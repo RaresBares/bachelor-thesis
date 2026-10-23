@@ -1,0 +1,20 @@
+\chapter{Draft Proofs}
+\label{app:draft_proofs}
+
+% All files in proofs/ that are not yet \input in a chapter, collected
+% automatically by .latexmkrc on every build. Remove
+% \input{appendix/draft_proofs} from thesis.tex before hand-in.
+This appendix collects the proofs of the thesis in three parts: far field, near field and approximation.
+Each part is a section, each proof a subsection of it, and each proof starts on a new page.
+The roadmap on the next page shows how they build on each other.
+
+\clearpage
+\section*{Roadmap}
+Each box is one proof; its number is the subsection in this appendix.
+An arrow points from a result to a proof that uses it.
+\begin{center}
+  \input{figures/roadmap}
+\end{center}
+\clearpage
+
+\InputIfFileExists{build/proofs_index.tex}{}{\misspar{Proof index missing, build with latexmk}}

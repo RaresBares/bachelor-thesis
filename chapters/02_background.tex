@@ -1,0 +1,547 @@
+\chapter{Background}
+\label{ch:background}
+
+This chapter introduces the setting, the notation and the mathematical tools used throughout the thesis.
+We first describe the geometry and the function spaces of currents and fields.
+We then recall spherical harmonics, spherical Bessel and Hankel functions, and the multipoles built from them.
+Finally, we define the near-field and far-field operators and show how they are related.
+
+\section{Notation}
+\label{sec:notation}
+
+Vectors are written in boldface, e.g.\ $\vect{x} \in \complexset^3$, and matrices in boldface capitals, e.g.\ $\matr{A} \in \complexset^{3 \times 3}$.
+The superscripts $\T$, $^*$ and $\Herm$ denote the transpose, the complex conjugate and the Hermitian transpose.
+For $\vect{a}, \vect{b} \in \complexset^3$, $\vect{a}\cdot\vect{b} = \vect{a}\T\vect{b}$ is the (bilinear) dot product, $\vect{a}\times\vect{b}$ the cross product and $\vect{a}\vect{b}\Herm$ the outer product.
+Inner products are linear in the first and conjugate-linear in the second argument, e.g.\ $\ip{\vect{a}}{\vect{b}} = \vect{b}\Herm\vect{a} = \vect{a}\cdot\vect{b}^*$.
+For real vectors, $\ip{\vect{a}}{\vect{b}} = \vect{a}\T\vect{b}$, e.g.\ $\ip{\hat{\vect{r}}}{\vect{r}'}$.
+For an operator $\mathcal{A}$, $\mathcal{A}^*$ denotes its adjoint.
+Unit vectors carry a hat, e.g.\ $\hat{\vect{r}} = \vect{r}/r$ with $r = \norm{\vect{r}}$.
+The identity matrix is $\matr{I}$, and $\matr{P}_{\hat{\vect{r}}} \define \matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T$ projects onto the plane orthogonal to $\hat{\vect{r}}$.
+The imaginary unit is $\mathrm{i}$, and all fields are time-harmonic with the time dependence $e^{-\mathrm{i}\omega t}$, which is suppressed.
+
+\section{Setting}
+\label{sec:setting}
+
+\paragraph{Geometry.}
+The \emph{system} $\Omega \subset \reals^3$ is the bounded region of space in which currents can flow.
+We assume that $\Omega$ is contained in the ball $B_a \define \set{\vect{r} \in \reals^3 : r \leq a}$.
+The fields are measured on the \emph{measurement sphere}
+\begin{equation}
+  S_R \define \set{\vect{r} \in \reals^3 : r = R}, \qquad R > a,
+  \label{eq:measurement_sphere}
+\end{equation}
+which encloses the system.
+Directions $\hat{\vect{r}}$ are points on the unit sphere $S^2$.
+Space is filled with a homogeneous medium with permittivity $\varepsilon$ and permeability $\mu$.
+The wavenumber is $k \define \omega\sqrt{\varepsilon\mu}$ and the wave impedance is $Z \define \sqrt{\mu/\varepsilon}$, so that $\omega\mu = kZ$.
+
+\begin{figure}[tb]
+  \centering
+  % Placeholder sketch, to be replaced by a final figure.
+  \input{figures/setting}
+  \caption{Setting. Antennas inside the system $\Omega \subset B_a$ carry the currents $\vect{J}$ and radiate the outgoing field $\vect{E}\outgoing$. Antennas outside the measurement sphere $S_R$ generate the incoming field $\vect{E}\incoming$.}
+  \label{fig:setting}
+\end{figure}
+
+\Cref{fig:setting} sketches the setting.
+
+\paragraph{Currents.}
+The currents $\vect{J}$ live in the Hilbert space $\currents \define L^2(B_a;\complexset^3)$, extended by zero outside $\Omega$, with inner product and norm
+\begin{equation}
+  \ip{\vect{J}_1}{\vect{J}_2}_{\currents} \define \int_{B_a} \vect{J}_1(\vect{r}) \cdot \vect{J}_2^*(\vect{r}) \dif V,
+  \qquad
+  \norm{\vect{J}}_{\currents} \define \sqrt{\ip{\vect{J}}{\vect{J}}_{\currents}}.
+  \label{eq:ip_currents}
+\end{equation}
+We consider currents of bounded norm, i.e.\ currents in the unit ball
+\begin{equation}
+  \unitball \define \set{\vect{J} \in \currents : \norm{\vect{J}}_{\currents} \leq 1}.
+  \label{eq:unit_ball_currents}
+\end{equation}
+In addition, we assume that the system contains only dipole currents.
+Their radiated field consists only of the dipole terms $\ell = 1$ of the multipole expansion \eqref{eq:multipole_expansion_out}, i.e.\ of the magnetic dipoles $\vect{M}\outgoing_{1m}$ and the electric dipoles $\vect{N}\outgoing_{1m}$, $m \in \set{-1,0,1}$:
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \sum_{m=-1}^{1} \del{ a_{1m}\,\vect{M}\outgoing_{1m}(\vect{r}) + b_{1m}\,\vect{N}\outgoing_{1m}(\vect{r}) },
+  \qquad r > a.
+  \label{eq:dipole_assumption}
+\end{equation}
+\misspar{Rethink: dipole currents only?}
+
+\paragraph{Fields.}
+The fields on the measurement sphere live in the Hilbert space $\fields \define L^2(S_R;\complexset^3)$ with
+\begin{equation}
+  \ip{\vect{E}_1}{\vect{E}_2}_{\fields} \define \int_{S_R} \vect{E}_1(\vect{r}) \cdot \vect{E}_2^*(\vect{r}) \dif S,
+  \qquad
+  \norm{\vect{E}}_{\fields} \define \sqrt{\ip{\vect{E}}{\vect{E}}_{\fields}}.
+  \label{eq:ip_fields}
+\end{equation}
+Far fields are tangential and depend on the direction only.
+They live in $\farfields \define L^2_t(S^2;\complexset^3)$ with $\ip{\vect{F}_1}{\vect{F}_2}_{\farfields} \define \int_{S^2} \vect{F}_1 \cdot \vect{F}_2^* \dif\Omega$.
+
+\paragraph{Incoming and outgoing fields.}
+A field is \emph{outgoing}, written $\vect{E}\outgoing$, if it satisfies the Silver--Müller radiation condition
+\begin{equation}
+  \lim_{r\to\infty} r \del{ (\nabla\times\vect{E}\outgoing) \times \hat{\vect{r}} - \mathrm{i}k\,\vect{E}\outgoing } = \vect{0},
+  \label{eq:radiation_condition}
+\end{equation}
+i.e.\ it behaves like $e^{\mathrm{i}kr}/r$ for large $r$ and carries energy away from the system.
+A field is \emph{incoming}, written $\vect{E}\incoming$, if it satisfies \eqref{eq:radiation_condition} with $-\mathrm{i}k$ replaced by $+\mathrm{i}k$, i.e.\ it behaves like $e^{-\mathrm{i}kr}/r$.
+Fields radiated by currents in $B_a$ are outgoing.
+
+\section{Maxwell's Equations}
+\label{sec:maxwell}
+
+With the time convention $e^{-\mathrm{i}\omega t}$, Maxwell's equations read
+\begin{equation}
+  \nabla\times\vect{E} = \mathrm{i}\omega\mu\,\vect{H},
+  \qquad
+  \nabla\times\vect{H} = \vect{J} - \mathrm{i}\omega\varepsilon\,\vect{E}.
+  \label{eq:maxwell}
+\end{equation}
+Eliminating $\vect{H}$ gives the vector wave equation
+\begin{equation}
+  \nabla\times\nabla\times\vect{E} - k^2\vect{E} = \mathrm{i}\omega\mu\,\vect{J}.
+  \label{eq:vector_wave_equation}
+\end{equation}
+Its outgoing solution is
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \mathrm{i}\omega\mu \int_{B_a} \matr{G}(\vect{r},\vect{r}')\,\vect{J}(\vect{r}') \dif V',
+  \label{eq:radiated_field}
+\end{equation}
+with the dyadic Green's function
+\begin{equation}
+  \matr{G}(\vect{r},\vect{r}') \define \del{\matr{I} + \frac{1}{k^2}\nabla\nabla\T} g(\vect{r},\vect{r}'),
+  \qquad
+  g(\vect{r},\vect{r}') \define \frac{e^{\mathrm{i}k\norm{\vect{r}-\vect{r}'}}}{4\pi\norm{\vect{r}-\vect{r}'}}.
+  \label{eq:greens_function}
+\end{equation}
+
+\section{Spherical Coordinates}
+\label{sec:spherical_coords}
+
+A point $\vect{r}$ is described by its radius $r \geq 0$, the polar angle $\theta \in [0,\pi]$ and the azimuth $\phi \in [0,2\pi)$, with
+\begin{equation}
+  \vect{r} = r\,\hat{\vect{r}}, \qquad
+  \hat{\vect{r}} = \begin{pmatrix} \sin\theta\cos\phi \\ \sin\theta\sin\phi \\ \cos\theta \end{pmatrix}.
+  \label{eq:spherical_coords}
+\end{equation}
+The local orthonormal basis is $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ with
+\begin{equation}
+  \hat{\boldsymbol{\theta}} = \begin{pmatrix} \cos\theta\cos\phi \\ \cos\theta\sin\phi \\ -\sin\theta \end{pmatrix},
+  \qquad
+  \hat{\boldsymbol{\phi}} = \begin{pmatrix} -\sin\phi \\ \cos\phi \\ 0 \end{pmatrix}.
+  \label{eq:spherical_basis}
+\end{equation}
+The surface element on $S^2$ is $\dif\Omega = \sin\theta \dif\theta \dif\phi$, and on $S_R$ it is $\dif S = R^2 \dif\Omega$.
+The surface gradient on $S^2$ is
+\begin{equation}
+  \nabla_\Omega \define \hat{\boldsymbol{\theta}}\,\frac{\partial}{\partial\theta} + \hat{\boldsymbol{\phi}}\,\frac{1}{\sin\theta}\frac{\partial}{\partial\phi},
+  \qquad
+  \nabla = \hat{\vect{r}}\,\frac{\partial}{\partial r} + \frac{1}{r}\nabla_\Omega.
+  \label{eq:surface_gradient}
+\end{equation}
+
+\section{Spherical Harmonics}
+\label{sec:spherical_harmonics}
+
+\subsection{Scalar Spherical Harmonics}
+\label{sec:scalar_spherical_harmonics}
+
+For degree $\ell \in \set{0, 1, 2, \dots}$ and order $m \in \set{-\ell, \dots, \ell}$, the spherical harmonics are
+\begin{equation}
+  Y_{\ell}^m(\hat{\vect{r}}) \define N_{\ell m}\, P_\ell^m(\cos\theta)\, e^{\mathrm{i} m\phi},
+  \qquad
+  N_{\ell m} \define \sqrt{\frac{2\ell+1}{4\pi}\,\frac{(\ell-m)!}{(\ell+m)!}},
+  \label{eq:Ylm}
+\end{equation}
+where $P_\ell^m(t) = (-1)^m (1-t^2)^{m/2} \frac{\mathrm{d}^m}{\mathrm{d}t^m} P_\ell(t)$ are the associated Legendre functions including the Condon--Shortley phase $(-1)^m$.
+They satisfy $Y_{\ell}^{-m} = (-1)^m Y_{\ell}^{m*}$ and are eigenfunctions of the angular part of the Laplacian.
+
+\begin{lemma}[Orthonormality and completeness]
+\label[lemma]{lem:Ylm_orthonormal}
+The spherical harmonics form an orthonormal basis of $L^2(S^2)$, i.e.\
+\begin{equation}
+  \int_{S^2} Y_{\ell}^m(\hat{\vect{r}})\, Y_{\ell'}^{m'*}(\hat{\vect{r}}) \dif\Omega = \delta_{\ell\ell'}\,\delta_{mm'},
+  \label{eq:Ylm_orthonormal}
+\end{equation}
+and every $f \in L^2(S^2)$ can be expanded as $f = \sum_{\ell,m} \ip{f}{Y_{\ell}^m}\, Y_{\ell}^m$.
+\end{lemma}
+
+\begin{lemma}[Addition theorem]
+\label[lemma]{lem:addition_theorem}
+For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$,
+\begin{equation}
+  \sum_{m=-\ell}^{\ell} Y_{\ell}^m(\hat{\vect{r}})\, Y_{\ell}^{m*}(\hat{\vect{s}}) = \frac{2\ell+1}{4\pi}\, P_\ell\del{\ip{\hat{\vect{r}}}{\hat{\vect{s}}}}.
+  \label{eq:addition_theorem}
+\end{equation}
+\end{lemma}
+
+\subsection{Vector Spherical Harmonics}
+\label{sec:vector_spherical_harmonics}
+
+Tangential vector fields on the sphere are expanded in vector spherical harmonics.
+
+\begin{definition}[Vector spherical harmonics]
+\label{def:vsh}
+For $\ell \geq 1$ we define
+\begin{equation}
+  \vect{\Psi}_{\ell m}(\hat{\vect{r}}) \define \nabla_\Omega Y_{\ell}^m(\hat{\vect{r}}),
+  \qquad
+  \vect{\Phi}_{\ell m}(\hat{\vect{r}}) \define \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m(\hat{\vect{r}}),
+  \label{eq:vsh}
+\end{equation}
+and their normalized versions $\vPsi_{\ell m} \define \vect{\Psi}_{\ell m}/\sqrt{\ell(\ell+1)}$ and $\vPhi_{\ell m} \define \vect{\Phi}_{\ell m}/\sqrt{\ell(\ell+1)}$.
+\end{definition}
+
+In components,
+\begin{equation}
+  \begin{aligned}
+    \vect{\Psi}_{\ell m} &= N_{\ell m}\, e^{\mathrm{i}m\phi} \sbr{ \partial_\theta P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\theta}} + \frac{\mathrm{i}m}{\sin\theta}\, P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\phi}} }, \\
+    \vect{\Phi}_{\ell m} &= N_{\ell m}\, e^{\mathrm{i}m\phi} \sbr{ -\frac{\mathrm{i}m}{\sin\theta}\, P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\theta}} + \partial_\theta P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\phi}} }.
+  \end{aligned}
+  \label{eq:vsh_components}
+\end{equation}
+Both families are tangential, and $\hat{\vect{r}}\times\vPsi_{\ell m} = \vPhi_{\ell m}$, $\hat{\vect{r}}\times\vPhi_{\ell m} = -\vPsi_{\ell m}$.
+With the angular momentum operator $\vect{L} \define -\mathrm{i}\,\vect{r}\times\nabla$, we have $\vect{\Phi}_{\ell m} = \mathrm{i}\,\vect{L}\,Y_{\ell}^m$.
+Together with the radial functions $\hat{\vect{r}}\,Y_{\ell}^m$ they span all vector fields on the sphere.
+
+\begin{lemma}[Orthonormality of vector spherical harmonics]
+\label[lemma]{lem:vsh_orthonormal}
+The set $\set{\vPhi_{\ell m}, \vPsi_{\ell m}}_{\ell\geq1,\,|m|\leq\ell}$ is an orthonormal basis of $\farfields = L^2_t(S^2;\complexset^3)$:
+\begin{equation}
+  \ip{\vPhi_{\ell m}}{\vPhi_{\ell' m'}}_{\farfields}
+  = \ip{\vPsi_{\ell m}}{\vPsi_{\ell' m'}}_{\farfields}
+  = \delta_{\ell\ell'}\,\delta_{mm'},
+  \qquad
+  \ip{\vPhi_{\ell m}}{\vPsi_{\ell' m'}}_{\farfields} = 0.
+  \label{eq:vsh_orthonormal}
+\end{equation}
+Equivalently, $\int_{S^2} \abs{\vect{\Phi}_{\ell m}}^2 \dif\Omega = \int_{S^2} \abs{\vect{\Psi}_{\ell m}}^2 \dif\Omega = \ell(\ell+1)$.
+\end{lemma}
+
+\section{Spherical Bessel and Hankel Functions}
+\label{sec:bessel_hankel}
+
+Separating the Helmholtz equation in spherical coordinates leads to the spherical Bessel equation for the radial part.
+Its solutions are the spherical Bessel functions of the first and second kind, $j_\ell$ and $y_\ell$, and the spherical Hankel functions
+\begin{equation}
+  h_\ell^{(1)}(x) \define j_\ell(x) + \mathrm{i}\,y_\ell(x),
+  \qquad
+  h_\ell^{(2)}(x) \define j_\ell(x) - \mathrm{i}\,y_\ell(x).
+  \label{eq:hankel}
+\end{equation}
+Their behaviour for small and large arguments determines their role:
+\begin{align}
+  j_\ell(x) &\sim \frac{x^\ell}{(2\ell+1)!!},
+  \qquad
+  h_\ell^{(1)}(x) \sim -\mathrm{i}\,\frac{(2\ell-1)!!}{x^{\ell+1}}, & x &\to 0,
+  \label{eq:bessel_small} \\
+  h_\ell^{(1)}(x) &\sim (-\mathrm{i})^{\ell+1}\,\frac{e^{\mathrm{i}x}}{x},
+  \qquad
+  h_\ell^{(2)}(x) \sim \mathrm{i}^{\ell+1}\,\frac{e^{-\mathrm{i}x}}{x}, & x &\to \infty.
+  \label{eq:hankel_large}
+\end{align}
+Hence $j_\ell$ is regular at the origin, $h_\ell^{(1)}$ describes outgoing waves and $h_\ell^{(2)}$ incoming waves, and $j_\ell = \tfrac{1}{2}\del{h_\ell^{(1)} + h_\ell^{(2)}}$.
+The Hankel functions are singular at the origin.
+For real $x$, $h_\ell^{(2)}(x) = h_\ell^{(1)}(x)^*$.
+For $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$ we write $z^s_\ell$ for the corresponding radial function,
+\begin{equation}
+  z^{\mathrm{reg}}_\ell \define j_\ell,
+  \qquad
+  z^{\mathrm{out}}_\ell \define h_\ell^{(1)},
+  \qquad
+  z^{\mathrm{in}}_\ell \define h_\ell^{(2)}.
+  \label{eq:radial_functions}
+\end{equation}
+
+\begin{lemma}[No zeros of the Hankel functions]
+\label[lemma]{lem:hankel_nonzero}
+For real $x > 0$,
+\begin{equation}
+  h_\ell^{(1)}(x) \neq 0
+  \qquad\text{and}\qquad
+  \del{x h_\ell^{(1)}(x)}' \neq 0.
+  \notag
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both $j_\ell$ and $y_\ell$ are real for real $x$.
+A zero of $h_\ell^{(1)}$ would be a common zero of $j_\ell$ and $y_\ell$, which contradicts the Wronskian $j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x) = x^{-2} \neq 0$.
+Likewise, the Riccati--Bessel functions $\psi_\ell(x) = x j_\ell(x)$ and $\chi_\ell(x) = x y_\ell(x)$ have the Wronskian $\psi_\ell\chi_\ell' - \psi_\ell'\chi_\ell = 1$, so $\psi_\ell'$ and $\chi_\ell'$ have no common zero.
+\end{proof}
+
+\section{Multipoles}
+\label{sec:multipoles}
+
+\begin{definition}[Scalar and vector spherical wave functions]
+\label{def:multipoles}
+Let $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$ and let $z^s_\ell$ be the radial function \eqref{eq:radial_functions}.
+For $\ell \geq 0$ and $|m| \leq \ell$ let $\psi^s_{\ell m}(\vect{r}) \define z^s_\ell(kr)\, Y_{\ell}^m(\hat{\vect{r}})$ and $\vect{L}^s_{\ell m} \define \nabla\psi^s_{\ell m}$.
+For $\ell \geq 1$ we define the multipoles
+\begin{equation}
+  \vect{M}^s_{\ell m}(\vect{r}) \define \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})},
+  \qquad
+  \vect{N}^s_{\ell m}(\vect{r}) \define \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}(\vect{r}).
+  \label{eq:multipoles}
+\end{equation}
+For $s = \mathrm{reg}$, $\mathrm{out}$ and $\mathrm{in}$ they are called regular, outgoing and incoming, e.g.\ $\vect{M}\regular_{\ell m}$, $\vect{N}\outgoing_{\ell m}$ or $\vect{L}\incoming_{\ell m}$.
+Statements written with $\vect{M}^s_{\ell m}$, $\vect{N}^s_{\ell m}$ and $\vect{L}^s_{\ell m}$ hold for all three kinds.
+\end{definition}
+
+For each $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the $\vect{M}^s_{\ell m}$ are the magnetic (TE) and the $\vect{N}^s_{\ell m}$ the electric (TM) multipoles.
+By \eqref{eq:hankel},
+\begin{equation}
+  \vect{M}\regular_{\ell m} = \tfrac{1}{2}\del{\vect{M}\outgoing_{\ell m} + \vect{M}\incoming_{\ell m}},
+  \notag
+\end{equation}
+and likewise for $\vect{N}$.
+
+\begin{lemma}[Properties of the multipoles]
+\label[lemma]{lem:multipole_properties}
+For $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the multipoles satisfy $\vect{M}^s_{\ell m}(\vect{r}) = -z^s_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})$ (\cref{lem:MultipoleCurl}), $\nabla\times\vect{M}^s_{\ell m} = k\,\vect{N}^s_{\ell m}$, $\nabla\times\vect{N}^s_{\ell m} = k\,\vect{M}^s_{\ell m}$ and $\nabla\cdot\vect{M}^s_{\ell m} = \nabla\cdot\vect{N}^s_{\ell m} = 0$.
+Hence they solve the source-free vector wave equation $\nabla\times\nabla\times\vect{E} - k^2\vect{E} = \vect{0}$, and each Cartesian component solves the Helmholtz equation $(\nabla^2 + k^2)u = 0$.
+The same holds for $\psi^s_{\ell m}$ and for each component of $\vect{L}^s_{\ell m}$, and $\nabla\times\vect{L}^s_{\ell m} = \vect{0}$, $\nabla\cdot\vect{L}^s_{\ell m} = -k^2\psi^s_{\ell m}$.
+Explicitly, with $x = kr$,
+\begin{equation}
+  \begin{aligned}
+    \vect{N}^s_{\ell m}(\vect{r}) &= \frac{\del{x z^s_\ell(x)}'}{x}\, \vPsi_{\ell m}(\hat{\vect{r}})
+    + \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(x)}{x}\, Y_{\ell}^m(\hat{\vect{r}})\,\hat{\vect{r}}, \\
+    \frac{\del{x z^s_\ell(x)}'}{x} &= \frac{1}{kr}\,\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r z^s_\ell(kr)}.
+  \end{aligned}
+  \label{eq:N_explicit}
+\end{equation}
+\end{lemma}
+
+\begin{lemma}[Far field of the outgoing multipoles]
+\label[lemma]{lem:multipole_far_field}
+For $r \to \infty$,
+\begin{equation}
+  \begin{aligned}
+    \vect{M}\outgoing_{\ell m}(\vect{r}) &= -\frac{e^{\mathrm{i}kr}}{kr}\,(-\mathrm{i})^{\ell+1}\,\vPhi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}), \\
+    \vect{N}\outgoing_{\ell m}(\vect{r}) &= \frac{e^{\mathrm{i}kr}}{kr}\,(-\mathrm{i})^{\ell}\,\vPsi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}).
+  \end{aligned}
+  \label{eq:multipole_far_field}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Insert the large-argument form \eqref{eq:hankel_large} into $\vect{M}\outgoing_{\ell m} = -h_\ell^{(1)}\vPhi_{\ell m}$.
+For $\vect{N}\outgoing_{\ell m}$, insert it into \eqref{eq:N_explicit} with $s = \mathrm{out}$.
+There $\del{x h_\ell^{(1)}(x)}' \sim (-\mathrm{i})^{\ell} e^{\mathrm{i}x}$, and the radial term is $O(r^{-2})$.
+\end{proof}
+
+\begin{definition}[Multipole expansion]
+\label{def:multipole_expansion}
+Outside $B_a$, the field radiated by a current $\vect{J} \in \currents$ is expanded as
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}
+  \del{ a_{\ell m}\,\vect{M}\outgoing_{\ell m}(\vect{r}) + b_{\ell m}\,\vect{N}\outgoing_{\ell m}(\vect{r}) },
+  \qquad r > a,
+  \label{eq:multipole_expansion_out}
+\end{equation}
+with coefficients $a_{\ell m}, b_{\ell m} \in \complexset$.
+More generally, every outgoing, divergence-free solution of $\nabla\times\nabla\times\vect{E} - k^2\vect{E} = \vect{0}$ outside a ball has such an expansion.
+Incoming fields are expanded in the same way in $\vect{M}\incoming_{\ell m}, \vect{N}\incoming_{\ell m}$, and fields without sources in $B_R$ in $\vect{M}\regular_{\ell m}, \vect{N}\regular_{\ell m}$.
+\end{definition}
+
+\section{Plane Wave Expansion}
+\label{sec:plane_wave_expansion}
+
+A plane wave is a regular field and can therefore be expanded in regular multipoles.
+
+\begin{lemma}[Scalar plane wave expansion]
+\label[lemma]{lem:plane_wave_scalar}
+For $\vect{k} = k\hat{\vect{k}}$,
+\begin{equation}
+  \begin{aligned}
+    e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}
+    &= 4\pi \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+    \mathrm{i}^{\ell}\, j_\ell(kr)\, Y_{\ell}^m(\hat{\vect{k}})\, Y_{\ell}^{m*}(\hat{\vect{r}}) \\
+    &= 4\pi \sum_{\ell=0}^{\infty}\sum_{m=-\ell}^{\ell}
+    \mathrm{i}^{\ell}\, j_\ell(kr)\, Y_{\ell}^{m*}(\hat{\vect{k}})\, Y_{\ell}^m(\hat{\vect{r}}).
+  \end{aligned}
+  \label{eq:plane_wave_scalar}
+\end{equation}
+The two forms agree because, by \cref{lem:addition_theorem}, the sum over $m$ is real.
+\end{lemma}
+
+\begin{lemma}[Vector plane wave expansion]
+\label[lemma]{lem:plane_wave_vector}
+For a polarization $\vect{E}_0 \in \complexset^3$ with $\hat{\vect{k}}\cdot\vect{E}_0 = 0$,
+\begin{equation}
+  \vect{E}_0\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}
+  = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}
+  \del{ p_{\ell m}\, \vect{M}\regular_{\ell m}(\vect{r}) + q_{\ell m}\, \vect{N}\regular_{\ell m}(\vect{r}) }
+  \label{eq:plane_wave_vector}
+\end{equation}
+with the coefficients
+\begin{equation}
+  p_{\ell m} = -4\pi\,\mathrm{i}^{\ell}\, \vPhi_{\ell m}^*(\hat{\vect{k}})\cdot\vect{E}_0,
+  \qquad
+  q_{\ell m} = -4\pi\,\mathrm{i}^{\ell+1}\, \vPsi_{\ell m}^*(\hat{\vect{k}})\cdot\vect{E}_0.
+  \label{eq:plane_wave_coefficients}
+\end{equation}
+\end{lemma}
+\begin{proof}[Proof sketch]
+Since $\hat{\vect{r}}\cdot\vect{M}\regular_{\ell m} = 0$, the coefficients of $\vect{N}\regular_{\ell m}$ follow from projecting $\vect{r}\cdot\vect{E}_0 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}$ onto $Y_{\ell}^m$.
+The coefficients of $\vect{M}\regular_{\ell m}$ follow in the same way from projecting $\vect{r}\cdot\nabla\times(\vect{E}_0 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}})$.
+Writing $\vect{r}\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}} = -\mathrm{i}\nabla_{\vect{k}} e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}$ and using \eqref{eq:plane_wave_scalar} and \eqref{eq:vsh} gives the result.
+\misspar{Write out the full proof or move it to the appendix}
+\end{proof}
+
+\section{Near-Field and Far-Field Operators}
+\label{sec:near_far_operators}
+
+\begin{definition}[Near-field operator]
+\label{def:near_field_operator}
+The near-field operator $\nearop : \currents \to \fields$ maps a current to its radiated field on the measurement sphere,
+\begin{equation}
+  (\nearop\vect{J})(\vect{r}) \define \mathrm{i}\omega\mu \int_{B_a} \matr{G}(\vect{r},\vect{r}')\,\vect{J}(\vect{r}') \dif V',
+  \qquad \vect{r} \in S_R.
+  \label{eq:near_field_operator}
+\end{equation}
+\end{definition}
+
+\begin{definition}[Far-field operator]
+\label{def:far_field_operator}
+The far-field operator $\farop : \currents \to \farfields$ maps a current to the far-field pattern of its radiated field,
+\begin{equation}
+  (\farop\vect{J})(\hat{\vect{r}}) \define c\, \matr{P}_{\hat{\vect{r}}} \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V',
+  \qquad
+  c \define \frac{\mathrm{i}\omega\mu}{4\pi\sqrt{Z}} = \frac{\mathrm{i}k\sqrt{Z}}{4\pi},
+  \qquad \hat{\vect{r}} \in S^2.
+  \label{eq:far_field_operator}
+\end{equation}
+The factor $1/\sqrt{Z}$ normalizes the far field to the radiated power.
+\end{definition}
+
+\paragraph{From the near field to the far field.}
+For $r \to \infty$ and fixed $\vect{r}' \in B_a$, $\norm{\vect{r}-\vect{r}'} = r - \ip{\hat{\vect{r}}}{\vect{r}'} + O(r^{-1})$.
+Hence
+\begin{equation}
+  \begin{aligned}
+    g(\vect{r},\vect{r}') &= \frac{e^{\mathrm{i}kr}}{4\pi r}\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} + O(r^{-2}), \\
+    \matr{G}(\vect{r},\vect{r}') &= \matr{P}_{\hat{\vect{r}}}\, g(\vect{r},\vect{r}') + O(r^{-2}),
+  \end{aligned}
+  \label{eq:greens_far}
+\end{equation}
+because each derivative in $\nabla\nabla\T$ contributes a factor $\mathrm{i}k\hat{\vect{r}}$ to leading order.
+Inserting \eqref{eq:greens_far} into \eqref{eq:radiated_field} gives
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \sqrt{Z}\,\frac{e^{\mathrm{i}kr}}{r}\,(\farop\vect{J})(\hat{\vect{r}}) + O(r^{-2}),
+  \label{eq:far_from_radiated}
+\end{equation}
+i.e.
+\begin{equation}
+  (\farop\vect{J})(\hat{\vect{r}}) = \frac{1}{\sqrt{Z}}\lim_{R\to\infty} R\, e^{-\mathrm{i}kR}\, (\nearop\vect{J})(R\hat{\vect{r}}).
+  \label{eq:far_from_near_limit}
+\end{equation}
+The far field is thus the near field on an infinitely large measurement sphere, up to the spherical wave factor $e^{\mathrm{i}kR}/R$ and the normalization $\sqrt{Z}$.
+
+\paragraph{Near and far field in terms of multipoles.}
+For a finite radius $R > a$ the two operators are related exactly through the multipole expansion \eqref{eq:multipole_expansion_out}.
+By \cref{lem:multipole_far_field} and \eqref{eq:N_explicit}, the far field and the tangential field on $S_R$ are
+\begin{align}
+  \farop\vect{J} &= \frac{1}{k\sqrt{Z}}\sum_{\ell,m} \del{ -(-\mathrm{i})^{\ell+1} a_{\ell m}\,\vPhi_{\ell m} + (-\mathrm{i})^{\ell}\, b_{\ell m}\,\vPsi_{\ell m} },
+  \label{eq:far_field_multipoles} \\
+  \matr{P}_{\hat{\vect{r}}}\,\nearop\vect{J} &= \sum_{\ell,m} \del{ -h_\ell^{(1)}(kR)\, a_{\ell m}\,\vPhi_{\ell m} + \frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{kR}\, b_{\ell m}\,\vPsi_{\ell m} }.
+  \label{eq:near_field_multipoles}
+\end{align}
+By \cref{lem:vsh_orthonormal}, the coefficients follow from the far field as
+\begin{equation}
+  a_{\ell m} = -k\sqrt{Z}\,\mathrm{i}^{\ell+1} \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields},
+  \qquad
+  b_{\ell m} = k\sqrt{Z}\,\mathrm{i}^{\ell} \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}.
+  \label{eq:multipole_coefficients}
+\end{equation}
+
+\begin{theorem}[Near-field and far-field operator]
+\label{thm:near_far}
+Let $R > a$ and define $\mathcal{T}_R$ on tangential fields by its action on the basis of \cref{lem:vsh_orthonormal},
+\begin{equation}
+  \mathcal{T}_R\vPhi_{\ell m} \define k\sqrt{Z}\,\mathrm{i}^{\ell+1} h_\ell^{(1)}(kR)\,\vPhi_{\ell m},
+  \qquad
+  \mathcal{T}_R\vPsi_{\ell m} \define \sqrt{Z}\,\mathrm{i}^{\ell}\,\frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{R}\,\vPsi_{\ell m}.
+  \label{eq:translation_operator}
+\end{equation}
+Then $\matr{P}_{\hat{\vect{r}}}\,\nearop = \mathcal{T}_R\,\farop$ on $\currents$.
+Moreover, $\mathcal{T}_R$ is injective, so $\farop = \mathcal{T}_R^{-1}\,\matr{P}_{\hat{\vect{r}}}\,\nearop$, and the tangential near field and the far field determine each other.
+\end{theorem}
+\begin{proof}
+Applying $\mathcal{T}_R$ to \eqref{eq:far_field_multipoles} and using $(-\mathrm{i})^{\ell}\,\mathrm{i}^{\ell} = 1$ gives \eqref{eq:near_field_multipoles}.
+The diagonal entries of $\mathcal{T}_R$ are nonzero by \cref{lem:hankel_nonzero}, so $\mathcal{T}_R$ is injective.
+\end{proof}
+
+By \eqref{eq:hankel_large}, both diagonal entries of $\mathcal{T}_R$ behave like $\sqrt{Z}\,e^{\mathrm{i}kR}/R$ as $R \to \infty$, which recovers \eqref{eq:far_from_near_limit}.
+For fixed $R$, however, $\abs{h_\ell^{(1)}(kR)}$ grows rapidly once $\ell > kR$.
+Recovering the far field from the near field ($\mathcal{T}_R^{-1}$) damps high orders and is stable, whereas computing the near field from the far field ($\mathcal{T}_R$) amplifies them.
+
+\section{Description Complexity}
+\label{sec:description_complexity}
+
+How many parameters does one need to describe every far field or near field of a given class up to an accuracy $\varepsilon$?
+We use the notions of \misspar{Cite: H.~B\"olcskei, lecture notes, Sec.~2.4--2.5 (Def.~2.18, 2.20, 2.24, 2.25, 2.27, Thm.~2.26)}, which only require a Hilbert space $\mathcal{H}$ and a compact class $\mathcal{C} \subseteq \mathcal{H}$.
+Throughout this section $\log$ denotes the logarithm to base $2$.
+
+\begin{definition}[Minimax code length and optimal exponent]
+\label{def:optimal_exponent}
+For $\ell \in \mathbb{N}$ let
+\begin{equation}
+  \mathfrak{E}^\ell \define \set{E : \mathcal{C} \to \set{0,1}^\ell}
+  \qquad\text{and}\qquad
+  \mathfrak{D}^\ell \define \set{D : \set{0,1}^\ell \to \mathcal{H}}
+  \notag
+\end{equation}
+be the sets of binary encoders and decoders of length $\ell$.
+An encoder-decoder pair $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ if $\sup_{f\in\mathcal{C}} \norm{D(E(f)) - f} \leq \varepsilon$.
+For $\varepsilon > 0$, the minimax code length is
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}) \define \min\set*{\ell \in \mathbb{N} : \exists\,(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell : \sup_{f\in\mathcal{C}} \norm{D(E(f)) - f} \leq \varepsilon},
+  \notag
+\end{equation}
+and the optimal exponent of $\mathcal{C}$ is
+\begin{equation}
+  \optexp(\mathcal{C}) \define \sup\set{\gamma \in \reals : \codelen(\varepsilon,\mathcal{C}) \in O\del{\varepsilon^{-1/\gamma}},\ \varepsilon \to 0}.
+  \label{eq:optimal_exponent}
+\end{equation}
+\end{definition}
+
+A large $\optexp$ means that the code length grows slowly when the accuracy increases, i.e.\ the class is small.
+
+\begin{definition}[Covering number]
+\label{def:covering_number}
+An $\varepsilon$-covering of $\mathcal{C}$ is a set $\set{x_1, \dots, x_N} \subseteq \mathcal{C}$ such that for each $x \in \mathcal{C}$ there is an $i \in \set{1,\dots,N}$ with $\norm{x - x_i} \leq \varepsilon$.
+The $\varepsilon$-covering number $\covnum(\varepsilon;\mathcal{C})$ is the cardinality of the smallest $\varepsilon$-covering.
+Its logarithm $\log\covnum(\varepsilon;\mathcal{C})$ is the metric entropy of $\mathcal{C}$.
+\end{definition}
+
+\begin{definition}[Effective best $M$-term approximation]
+\label{def:effective_exponent}
+A dictionary is a sequence $\dict = (\varphi_i)_{i\in\mathbb{N}}$ in $\mathcal{H}$.
+For a polynomial $\pi$ and $M \in \mathbb{N}$ let
+\begin{equation}
+  \varepsilon^\pi_{\mathcal{C},\dict}(M)
+  \define \sup_{f\in\mathcal{C}}\
+  \inf_{\substack{I_{f,M} \subseteq \set{1,\dots,\pi(M)},\\ \abs{I_{f,M}} = M,\ \abs{c_i} \leq \pi(M)}}
+  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}.
+  \notag
+\end{equation}
+The effective best $M$-term approximation rate of $\mathcal{C}$ in the dictionary $\dict$ is
+\begin{equation}
+  \effexp(\mathcal{C},\dict) \define \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ s.t. } \varepsilon^\pi_{\mathcal{C},\dict}(M) \in O(M^{-\gamma}),\ M \to \infty}.
+  \label{eq:effective_exponent}
+\end{equation}
+\end{definition}
+
+The restriction to the first $\pi(M)$ dictionary elements and to bounded coefficients makes the $M$ terms encodable with $O(M\log M)$ bits.
+This is why the effective rate can never beat the optimal exponent.
+
+\begin{theorem}[Effective rate and optimal exponent]
+\label{thm:effexp_le_optexp}
+The effective best $M$-term approximation rate of a compact class $\mathcal{C} \subseteq \mathcal{H}$ in a dictionary $\dict = (\varphi_i)_{i\in\mathbb{N}}$ satisfies $\effexp(\mathcal{C},\dict) \leq \optexp(\mathcal{C})$.
+\end{theorem}
+\misspar{Cite: B\"olcskei, lecture notes, Thm.~2.26 (proof there)}
+
+\begin{definition}[Kolmogorov--Donoho optimality]
+\label{def:optimal_dictionary}
+If the effective best $M$-term approximation rate of the class $\mathcal{C}$ in the dictionary $\dict$ satisfies $\effexp(\mathcal{C},\dict) = \optexp(\mathcal{C})$, we say that $\mathcal{C}$ is optimally representable by $\dict$.
+\end{definition}

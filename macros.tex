@@ -1,0 +1,99 @@
+% Math macros. Define notation by meaning, so it can be changed in one place.
+
+% Vectors and matrices
+\newcommand{\vect}[1]{\mathbf{#1}}
+\newcommand{\matr}[1]{\mathbf{#1}}
+
+% Transpose and Hermitian transpose: \matr{H}\T, \matr{H}\Herm
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\Herm}{^{\mathsf{H}}}
+
+% Number sets
+\newcommand{\reals}{\mathbb{R}}
+\newcommand{\complexset}{\mathbb{C}}
+
+% Operators
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+% Expectation: \Ex_{x}\sbr{f(x)}
+\DeclareMathOperator*{\Ex}{\mathbb{E}}
+
+% Definition sign: x \define y
+\newcommand{\define}{\coloneqq}
+\newcommand{\eqdef}{\eqqcolon}
+
+% Integral limits beside the integral sign instead of below
+% (the class loads kpfonts with the intlimits option)
+\let\intwithlimits\int
+\renewcommand{\int}{\intwithlimits\nolimits}
+
+% Inner product: \ip{a}{b}_{\currents}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+% Function spaces
+\newcommand{\currents}{\mathcal{J}}         % currents in the ball B_a
+\newcommand{\fields}{\mathcal{H}}           % fields on the measurement sphere S_R
+\newcommand{\farfields}{\mathcal{H}_\infty} % tangential far fields on the unit sphere
+\newcommand{\unitball}{\mathcal{B}}         % unit ball of currents
+\newcommand{\farset}{\mathcal{K}}           % far fields of all currents in the unit ball
+\newcommand{\bandlim}{\mathcal{V}}          % band-limited far fields: \bandlim_L
+
+% Normalized vector spherical harmonics: \vPhi_{\ell m}, \vPsi_{\ell m}
+\newcommand{\vPhi}{\hat{\vect{\Phi}}}
+\newcommand{\vPsi}{\hat{\vect{\Psi}}}
+
+% TE and TM modes: \sigma\TE_\ell, \sigma\TM_\ell
+\newcommand{\TE}{^{\mathrm{TE}}}
+\newcommand{\TM}{^{\mathrm{TM}}}
+
+% Sampling on the sphere: kernel \kernel_L, interpolation operator \interp_L
+\newcommand{\kernel}{\matr{K}}
+\newcommand{\interp}{\mathcal{R}}
+
+% Near-field and far-field operator, and the adjoint far-field operator
+\newcommand{\nearop}{\mathcal{G}_R}
+% (negative kern: the calligraphic F has a wide right side bearing)
+\newcommand{\farop}{\mathcal{F}\mkern-6mu\mathcal{F}}
+\newcommand{\faradj}{\farop^{*}}
+
+% Additional theorem-like environments (the class defines theorem, lemma,
+% corrolary and definition)
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{plain}
+
+% Lemmas, corollaries, propositions and remarks share the theorem counter, so
+% cleveref would call them "Theorem". Label them as \label[lemma]{lem:...},
+% \label[corrolary]{cor:...}, \label[proposition]{prop:...}, \label[remark]{rem:...}.
+\crefname{corrolary}{Corollary}{Corollaries}
+
+% Incoming, outgoing and regular fields: \vect{E}\outgoing, \vect{M}\incoming_{\ell m}
+\newcommand{\outgoing}{^{\mathrm{out}}}
+\newcommand{\incoming}{^{\mathrm{in}}}
+\newcommand{\regular}{^{\mathrm{reg}}}
+
+% Heading of a step inside a proof, e.g. \proofstep{Step 1: Curl trick.}
+% Always starts a new line flush left, also directly after "Proof." (there
+% the heading of the proof is still pending, so a line is started and ended).
+\makeatletter
+\newcommand{\proofstep}[1]{%
+  \if@inlabel\leavevmode\par\else\par\fi
+  \medskip\noindent\textit{#1}\enspace}
+\makeatother
+% Norms, absolute values and sets with fixed-size delimiters (commath's versions
+% always grow with the content). Starred form grows: \abs*{\frac{a}{b}}.
+\let\norm\relax
+\let\abs\relax
+\let\set\relax
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\set}{\{}{\}}
+
+% Description complexity (Boelcskei, lecture notes, Sec. 2.4-2.5)
+\newcommand{\codelen}{L}                      % minimax code length L(eps, C)
+\newcommand{\covnum}{N}                       % covering number N(eps; C)
+\newcommand{\optexp}{\gamma^{*}}              % optimal exponent
+\newcommand{\effexp}{\gamma^{*,\mathrm{eff}}} % effective best M-term rate
+\newcommand{\dict}{\mathcal{D}}               % dictionary

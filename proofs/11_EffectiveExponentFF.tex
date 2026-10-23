@@ -1,0 +1,103 @@
+% =============================================================================
+%  Effective best M-term rate of the far-field class in the VSH dictionary,
+%  and optimality of the VSH (working document, Thm 8.1; tasks (ii), (iii))
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    With the VSH ordered by degree, linear truncation already approximates every far field of the unit ball with an error that decays faster than any power of M. Hence the effective rate is infinite, equal to the optimal exponent, and the VSH represent the far-field class optimally.
+%
+%  Assumptions:
+%    - dictionary D_VSH ordered by increasing degree
+%
+%  Builds on:
+%    - thm:OptimalExponentFF, prop:FFSingularValueBounds, thm:FarFieldRepresentation, def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary
+%
+%  Idea of the proof:
+%    Keep all VSH up to degree L with the exact coefficients; the error is the largest discarded singular value, which decays geometrically in L, and L ~ sqrt(M/2).
+%
+%  Status:
+%    complete
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - not in the handwritten notes; from the working document (Sec. 8), with a full proof
+%
+%  Open questions:
+%    - every dictionary in which analytic functions on S^2 are approximated superpolynomially fast also reaches infinity; the criterion does not single out the VSH here
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{definition}[VSH dictionary]
+\label{def:VSHDictionary}
+The VSH dictionary $\dict_{\mathrm{VSH}}$ consists of $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, $\ell \geq 1$, $\abs{m} \leq \ell$, ordered by increasing degree $\ell$ (within one degree in any fixed order).
+Its first $2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)$ elements are exactly those of degree $\ell \leq L$.
+\end{definition}
+
+\begin{theorem}[Effective rate of the far fields and optimality of the VSH]
+\label{thm:EffectiveExponentFF}
+For the far-field class $\farset = \farop(\unitball)$,
+\begin{equation}
+  \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).
+  \label{eq:EffectiveExponentFF}
+\end{equation}
+Hence $\farset$ is optimally representable by the vector spherical harmonics (\cref{def:optimal_dictionary}).
+\end{theorem}
+\begin{proof}
+\proofstep{Step 1: Choice of the approximation.}
+Let $\sigma_{\max} \define \max_{\ell}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}$ and let $\pi(M) \define M + \lceil\sigma_{\max}\rceil$, a polynomial.
+For $M \geq 6$ let $L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}$.
+Let $f \in \farset$.
+By \cref{thm:FarFieldRepresentation},
+\begin{equation}
+  f = \sum_{\ell\geq1,\,m} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m} + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m} },
+  \qquad
+  \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2} \leq 1.
+  \notag
+\end{equation}
+As approximation we keep the terms of degree $\ell \leq L_M$ with their exact coefficients.
+These are the first $2L_M(L_M+2) \leq M$ dictionary elements; to have exactly $M$ indices we add further indices from $\set{1,\dots,M}$ with coefficient $0$.
+All indices lie in $\set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)}$, and all coefficients satisfy $\abs{\sigma\TE_\ell x_{\ell m}}, \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \leq \pi(M)$.
+So the approximation is admissible in \cref{def:effective_exponent}.
+
+\proofstep{Step 2: Error.}
+The error consists of the discarded degrees $\ell > L_M$.
+By orthonormality of the VSH,
+\begin{align}
+  \norm*{f - \sum_{\ell\leq L_M,\,m} \sbr{\dots}}^2
+  &= \sum_{\ell > L_M,\,m} \sbr{ (\sigma\TE_\ell)^2 \abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2 \abs{y_{\ell m}}^2 }
+  \notag \\
+  &\leq \max_{\ell > L_M} \max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
+  \notag \\
+  &\leq \del{C_q\, q^{L_M+1}}^2,
+  \notag
+\end{align}
+for any $q \in (0,1)$, by \cref{prop:FFSingularValueBounds}.
+The bound does not depend on $f$, so $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_q\, q^{L_M+1}$.
+
+\proofstep{Step 3: Rate.}
+By maximality of $L_M$, $M < 2(L_M+1)(L_M+3) \leq 2(L_M+2)^2$, hence $L_M + 1 > \sqrt{M/2} - 1$.
+So, with $q = \tfrac{1}{2}$,
+\begin{equation}
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_{1/2}\, 2^{1 - \sqrt{M/2}}.
+  \notag
+\end{equation}
+This decays faster than any power of $M$: for every $\gamma \geq 0$, $M^\gamma\, 2^{-\sqrt{M/2}} \to 0$.
+Hence $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) = O(M^{-\gamma})$ for every $\gamma$, and $\effexp(\farset,\dict_{\mathrm{VSH}}) = \infty$.
+
+\proofstep{Step 4: Optimality.}
+By \cref{thm:OptimalExponentFF}, $\optexp(\farset) = \infty$ as well, which gives \eqref{eq:EffectiveExponentFF}.
+By \cref{def:optimal_dictionary}, $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
+\end{proof}
+
+\begin{remark}[Linear truncation suffices]
+\label[remark]{rem:EffectiveExponentFF}
+The proof uses only the first $M$ dictionary elements with the exact coefficients, i.e.\ linear truncation.
+No search over the dictionary is needed, which is the best case for an interface.
+\end{remark}
+
+\misspar{Interpretation: what does the result mean?}

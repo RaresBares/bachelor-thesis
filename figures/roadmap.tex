@@ -1,0 +1,92 @@
+% Roadmap of the draft proofs: one box per proof (number = appendix section),
+% arrows point from a result to the proofs that use it.
+% Included from appendix/draft_proofs.tex. A new proof needs a new box here.
+\def\rnum#1{\fbox{\footnotesize\ref{app:proof_#1}}}
+\begin{tikzpicture}[
+  >={Stealth[length=2mm]},
+  res/.style={
+    draw, fill=white, align=flush left, text width=3.0cm, minimum height=0.95cm,
+    inner sep=3.5pt, font=\footnotesize,
+    drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, fill=black!70},
+  },
+  dep/.style={->, semithick},
+  head/.style={font=\bfseries},
+]
+  % Columns and rows
+  \def\xN{0}     \def\xB{3.75}  \def\xA{7.3}   \def\xS{11.05}
+  \def\dy{-1.7}
+
+  % Column headings and separators
+  \node[head] at (\xN, 0.95) {Near field};
+  \node[head] at ({(\xB+\xA)/2}, 0.95) {Far field};
+  \node[head] at (\xS, 0.95) {Approximation};
+  \draw[dashed] ({(\xN+\xB)/2}, 1.2) -- ({(\xN+\xB)/2}, {9.5*\dy});
+  \draw[dashed] ({(\xA+\xS)/2}, 1.2) -- ({(\xA+\xS)/2}, {9.5*\dy});
+
+  % Far field: operator and singular values
+  \node[res] (b1)  at (\xA, 0)       {\rnum{01_AdjFFOp} Adjoint far-field operator};
+  \node[res] (b2)  at (\xB, 0)       {\rnum{02_MultipoleCurl} Magnetic multipoles $\vect{M} = -z_\ell\vPhi$};
+  \node[res] (b3)  at (\xB, {1*\dy}) {\rnum{03_ElectricMultipoles} Electric multipoles $\vect{N}$};
+  \node[res] (b4)  at (\xA, {2*\dy}) {\rnum{04_FFAdjVSH} $\faradj$ maps $\vPhi, \vPsi$ to $\vect{M}, \vect{N}$};
+  \node[res] (b5)  at (\xB, {3*\dy}) {\rnum{05_MultipoleNorms} Norms of the multipoles};
+  \node[res] (b6)  at (\xA, {4*\dy}) {\rnum{06_FFSingularValues} SVD of the far-field operator};
+  \node[res] (b7)  at (\xA, {5*\dy}) {\rnum{07_FarFieldRepresentation} Far-field representation, ellipsoid};
+  % Far field: description complexity
+  \node[res] (b9)  at (\xB, {6*\dy}) {\rnum{09_SingularValueBoundsFF} Bessel/Hankel bounds, far-field $\sigma$};
+  \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code length, entropy of an ellipsoid};
+  \node[res] (b10) at (\xA, {6*\dy}) {\rnum{10_OptimalExponentFF} Optimal exponent $\optexp = \infty$};
+  \node[res] (b11) at (\xA, {8*\dy}) {\rnum{11_EffectiveExponentFF} VSH optimal: $\effexp = \optexp$};
+
+  % Near field
+  \node[res] (b12) at (\xN, {3*\dy}) {\rnum{12_GreenExpansion} Green's function in multipoles};
+  \node[res] (b13) at (\xN, {4*\dy}) {\rnum{13_NearFieldOp} Near-field operator in multipoles};
+  \node[res] (b14) at (\xN, {5*\dy}) {\rnum{14_NFSingularValues} Near-field singular values (TE/TM)};
+  \node[res] (b16) at (\xN, {6*\dy}) {\rnum{16_SingularValueBoundsNF} Bounds for the near-field $\sigma$};
+  \node[res] (b17) at (\xN, {7*\dy}) {\rnum{17_OptimalExponentNF} $\optexp = \infty$ ($R>a$), $\tfrac{3}{4}$ ($R=a$)};
+  \node[res] (b18) at (\xN, {8*\dy}) {\rnum{18_EffectiveExponentNF} Multipoles optimal: $\effexp = \optexp$};
+  \node[res] (b15) at (\xN, {9*\dy}) {\rnum{15_CoveringNumber} Covering number (heuristic)};
+
+  % Approximation
+  \node[res] (b19) at (\xS, 0)       {\rnum{19_CircleInterpolation} Interpolation on the circle};
+  \node[res] (b20) at (\xS, {1*\dy}) {\rnum{20_SincKernel} Vector sinc kernel};
+  \node[res] (b21) at (\xS, {2*\dy}) {\rnum{21_SphereQuadrature} Exact quadrature on the sphere};
+  \node[res] (b22) at (\xS, {3*\dy}) {\rnum{22_SphereInterpolation} Interpolation formula, discrete inner product};
+  \node[res] (b23) at (\xS, {8*\dy}) {\rnum{23_InterpolationError} Interpolation error};
+  \node[res] (b24) at (\xS, {9*\dy}) {\rnum{24_SamplingDictionary} Sampling dictionary optimal};
+
+  % Far-field dependencies
+  \draw[dep] (b1) -- (b4);
+  \draw[dep] (b2) -- (b3);
+  \draw[dep] (b3.east) -| ([xshift=-7mm]b4.north);
+  \draw[dep] (b3) -- (b5);
+  \draw[dep] (b4) -- (b6);
+  \draw[dep] (b5.south) |- (b6.west);
+  \draw[dep] (b5) -- (b9);
+  \draw[dep] (b6) -- (b7);
+  \draw[dep] (b7) -- (b10);
+  \draw[dep] (b9) -- (b10);
+  \draw[dep] (b8.east) -| ([xshift=-7mm]b10.south);
+  \draw[dep] (b10) -- (b11);
+
+  % Near-field dependencies
+  \draw[dep] (b4.west) -| (b12.north);
+  \draw[dep] (b12) -- (b13);
+  \draw[dep] (b13) -- (b14);
+  \draw[dep] (b5.south) |- (b14.east);
+  \draw[dep] (b14) -- (b16);
+  \draw[dep] (b9) -- (b16);
+  \draw[dep] (b16) -- (b17);
+  \draw[dep] (b8) -- (b17);
+  \draw[dep] (b17) -- (b18);
+  \draw[dep] (b11) -- (b18);
+  \draw[dep] (b14.west) -- ++(-0.15,0) |- (b15.west);
+
+  % Approximation dependencies
+  \draw[dep] (b19.east) -- ++(0.15,0) |- (b21.east);
+  \draw[dep] (b20) -- (b21);
+  \draw[dep] (b21) -- (b22);
+  \draw[dep] (b22) -- (b23);
+  \draw[dep] (b7.east) -| ([xshift=-7mm]b23.north);
+  \draw[dep] (b23) -- (b24);
+  \draw[dep] (b10.east) -- ++(0.3,0) |- (b24.west);
+\end{tikzpicture}

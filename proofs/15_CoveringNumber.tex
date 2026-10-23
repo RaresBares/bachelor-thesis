@@ -1,0 +1,80 @@
+% =============================================================================
+%  Covering number of the TE near fields for a = R (notes Untitled.pdf, p. 1
+%  bottom)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    Heuristic estimate of the covering number of the TE near fields for a = R: its logarithm grows like epsilon to the power -4/3.
+%
+%  Assumptions:
+%    - a = R, only TE modes (TM is unbounded for a = R, rem:NF_a_eq_R)
+%    - large-l asymptotics sigma_l = C l^(-3/2) for all relevant l
+%    - volume heuristic N(eps) ~ prod_{sigma_n > eps} 2 sigma_n / eps for an ellipsoid
+%
+%  Builds on:
+%    - cor:NFSingularValuesAsymptotic
+%
+%  Idea of the proof:
+%    Count the semi-axes above epsilon (with multiplicity 2l+1) and replace the sum by an integral.
+%
+%  Status:
+%    heuristic, not a rigorous proof; superseded by thm:OptimalExponentNF (rigorous)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - the factor 2 in 2 sigma/eps contributes l_eps^2 log 2, which is of the same order as the main term; it is kept here
+%    - the notes write gamma* = 3/4; 3/4 is the prefactor, the growth exponent is 4/3
+%    - constant C kept (notes: C = 1)
+%
+%  Open questions:
+%    - definition of gamma* (exponent or prefactor?)
+%    - cite the volume heuristic / a rigorous covering bound for ellipsoids
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{proposition}[Covering number of the TE near fields]
+\label[proposition]{prop:CoveringNumber}
+Let $a = R$ and assume $\sigma\TE_\ell = C\,\ell^{-3/2}$ with $C = Zka^{3/2}/(2\sqrt2)$ (\cref{cor:NFSingularValuesAsymptotic}).
+Let $N(\varepsilon)$ be the minimal number of balls of radius $\varepsilon$ that cover $\nearop(\unitball)$ restricted to TE modes, and let $\ell_\varepsilon \define (C/\varepsilon)^{2/3}$ be the degree with $\sigma\TE_{\ell_\varepsilon} = \varepsilon$.
+Under the volume heuristic $N(\varepsilon) \approx \prod_{n:\,\sigma_n > \varepsilon} 2\sigma_n/\varepsilon$,
+\begin{equation}
+  \log N(\varepsilon) \approx \del{\tfrac{3}{4} + \log 2}\, \ell_\varepsilon^2
+  = \del{\tfrac{3}{4} + \log 2} \del{\frac{C}{\varepsilon}}^{4/3}.
+  \label{eq:CoveringNumber}
+\end{equation}
+\end{proposition}
+\begin{proof}[Derivation]
+The near fields of the unit ball form an ellipsoid whose semi-axes are the singular values (as in \cref{cor:FarFieldEllipsoid}).
+The degree $\ell$ contributes $2\ell+1$ semi-axes of length $\sigma\TE_\ell$.
+Since $\sigma\TE_\ell = C\ell^{-3/2}$, we have $\sigma\TE_\ell > \varepsilon$ if and only if $\ell < \ell_\varepsilon$, and $\sigma\TE_\ell/\varepsilon = (\ell_\varepsilon/\ell)^{3/2}$.
+Hence
+\begin{equation}
+  \log N(\varepsilon) \approx \sum_{\ell < \ell_\varepsilon} (2\ell+1) \log\frac{2\sigma\TE_\ell}{\varepsilon}
+  = \sum_{\ell < \ell_\varepsilon} (2\ell+1) \sbr{ \log 2 + \frac{3}{2}\log\frac{\ell_\varepsilon}{\ell} }.
+  \notag
+\end{equation}
+Both sums are approximated by integrals ($\sum \approx \int$, valid for large $\ell_\varepsilon$).
+For the first one,
+\begin{equation}
+  \sum_{\ell<\ell_\varepsilon}(2\ell+1)\log 2 \approx \log 2 \int_0^{\ell_\varepsilon} 2\ell \dif\ell = \log 2\cdot\ell_\varepsilon^2.
+  \notag
+\end{equation}
+For the second one, with the substitution $\ell = \ell_\varepsilon s$,
+\begin{equation}
+  \sum_{\ell<\ell_\varepsilon} (2\ell+1)\,\frac{3}{2}\log\frac{\ell_\varepsilon}{\ell}
+  \approx 3\int_0^{\ell_\varepsilon} \ell\log\frac{\ell_\varepsilon}{\ell}\dif\ell
+  = 3\,\ell_\varepsilon^2 \int_0^1 s\log\frac{1}{s}\dif s
+  = \frac{3}{4}\,\ell_\varepsilon^2.
+  \notag
+\end{equation}
+Adding both gives \eqref{eq:CoveringNumber}.
+\end{proof}
+
+This heuristic is made rigorous in \cref{thm:OptimalExponentNF}: the metric entropy of the TE near fields on $S_a$ is of order $\varepsilon^{-4/3}$ up to a logarithm, and the optimal exponent is $\optexp = \tfrac{3}{4}$.
+
+\misspar{Interpretation: what does the result mean?}

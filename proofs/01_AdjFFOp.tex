@@ -1,0 +1,89 @@
+% =============================================================================
+%  Adjoint of the far-field operator (notes BA.pdf, pp. 2 and 4)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    The adjoint far-field operator maps a far field back to a current in the ball by integrating it against plane waves.
+%
+%  Assumptions:
+%    - inner products conjugate-linear in the second argument
+%    - F tangential (F in H_inf), so that P_r F = F
+%
+%  Builds on:
+%    - def:far_field_operator
+%
+%  Idea of the proof:
+%    As in the notes: write out <FF J, F> = <J, FF* F> as integrals, move the projector onto F (where it drops out, F is tangential), swap the integrals (Fubini), compare the integrands and conjugate.
+%
+%  Status:
+%    complete
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - projector is (I - r r^T), not (I + r r^T)
+%    - inner integral is a volume integral dV', not dOmega
+%    - exponent sign adapted to the convention exp(-ik<r,r'>) in FF
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{lemma}[Adjoint far-field operator]
+\label[lemma]{lem:AdjFFOp}
+The adjoint $\faradj : \farfields \to \currents$ of the far-field operator is
+\begin{equation}
+  (\faradj \vect{F})(\vect{r})
+  = -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega',
+  \qquad \vect{r} \in B_a.
+  \label{eq:AdjFFOp}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The adjoint is defined by
+\begin{equation}
+  \ip{\farop\vect{J}}{\vect{F}}_{\farfields} = \ip{\vect{J}}{\faradj\vect{F}}_{\currents}
+  \qquad\text{for all } \vect{J} \in \currents,\ \vect{F} \in \farfields.
+  \label{eq:AdjFFOp_def}
+\end{equation}
+We write out both sides as integrals, bring the left-hand side into the form of the right-hand side, and read off $\faradj\vect{F}$.
+The right-hand side is
+\begin{equation}
+  \ip{\vect{J}}{\faradj\vect{F}}_{\currents} = \int_{B_a} \vect{J}(\vect{r}') \cdot (\faradj\vect{F})^*(\vect{r}') \dif V'.
+  \notag
+\end{equation}
+For the left-hand side we insert \cref{def:far_field_operator}. Since $\omega\mu = kZ$, its constant is
+\begin{equation}
+  c = \frac{\mathrm{i}\omega\mu}{4\pi\sqrt{Z}} = \frac{\mathrm{i}k\sqrt{Z}}{4\pi}.
+  \notag
+\end{equation}
+\begin{align}
+  \ip{\farop\vect{J}}{\vect{F}}_{\farfields}
+  &= \int_{S^2} \sbr{ \frac{\mathrm{i}k\sqrt{Z}}{4\pi}\, (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T) \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' } \cdot \vect{F}^*(\hat{\vect{r}}) \dif\Omega
+  \notag \\
+  &= \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \del{(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{F}^*(\hat{\vect{r}})} \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega
+  \label{eq:AdjFFOp_step1} \\
+  &= \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}}) \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega
+  \label{eq:AdjFFOp_step2} \\
+  &= \int_{B_a} \vect{J}(\vect{r}') \cdot \sbr{ \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}})\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif\Omega } \dif V'.
+  \label{eq:AdjFFOp_step3}
+\end{align}
+In \eqref{eq:AdjFFOp_step1} we pulled out the constant and moved the projector to the other side of the dot product, which is allowed because $(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)$ is real and symmetric.
+In \eqref{eq:AdjFFOp_step2} we used that $\vect{F}$ is tangential, so $(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{F}^* = \vect{F}^*$.
+In \eqref{eq:AdjFFOp_step3} we swapped the two integrals (Fubini; both domains are bounded and the integrand is square-integrable).
+
+Now both sides of \eqref{eq:AdjFFOp_def} are integrals over $B_a$ of $\vect{J}(\vect{r}')$ against some field.
+Since this holds for every $\vect{J} \in \currents$, the two fields must agree:
+\begin{equation}
+  (\faradj\vect{F})^*(\vect{r}') = \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}})\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif\Omega.
+  \notag
+\end{equation}
+Taking the complex conjugate (which turns $\mathrm{i}$ into $-\mathrm{i}$) and renaming the variables ($\vect{r}' \to \vect{r}$, $\hat{\vect{r}} \to \hat{\vect{r}}'$) gives \eqref{eq:AdjFFOp}.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

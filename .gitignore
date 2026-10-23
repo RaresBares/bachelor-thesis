@@ -1,0 +1,30 @@
+# Build output (latexmk writes everything here)
+/build/
+
+# LaTeX artifacts, in case something gets compiled outside of latexmk
+*.aux
+*.acn
+*.acr
+*.alg
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.glg
+*.glo
+*.gls
+*.glsdefs
+*.ist
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+
+# Archives
+/thesis.tar.gz
+/thesis.zip
+
+# OS / editor
+.DS_Store

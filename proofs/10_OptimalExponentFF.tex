@@ -1,0 +1,95 @@
+% =============================================================================
+%  Optimal exponent of the far-field class
+%  (working document "Beschreibungskomplexitaet", Thm 7.2; task (i))
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    The far fields of all currents in the unit ball form a compact class whose code length grows only polylogarithmically in 1/eps, so the optimal exponent is infinite.
+%
+%  Assumptions:
+%    - class K = FF(unit ball), Hilbert space H_inf
+%
+%  Builds on:
+%    - cor:FarFieldEllipsoid, prop:FFSingularValueBounds, cor:CodeLengthCovering, cor:EllipsoidEntropy, def:optimal_exponent
+%
+%  Idea of the proof:
+%    K is an ellipsoid whose semi-axes are the singular values (SVD of FF). They decay faster than geometrically, so only O(log^2(1/eps)) semi-axes exceed eps. The entropy bound then gives a code length O(log^3(1/eps)), which is O(eps^(-1/gamma)) for every gamma.
+%
+%  Status:
+%    complete
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - not in the handwritten notes; from the working document (Sec. 7), with a full proof
+%
+%  Open questions:
+%    - gamma* = infinity means the exponent framework does not distinguish dictionaries here (see the remark)
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Optimal exponent of the far fields]
+\label{thm:OptimalExponentFF}
+The class $\farset = \farop(\unitball) \subseteq \farfields$ of the far fields of all currents in the unit ball is compact, and
+\begin{equation}
+  \codelen(\varepsilon,\farset) = O\del{\log^3(1/\varepsilon)},
+  \qquad \varepsilon \to 0.
+  \label{eq:OptimalExponentFF_length}
+\end{equation}
+In particular,
+\begin{equation}
+  \optexp(\farset) = \infty.
+  \label{eq:OptimalExponentFF}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{Step 1: $\farset$ is an ellipsoid.}
+By \cref{cor:FarFieldEllipsoid},
+\begin{equation}
+  \farset = \set*{ \sum_n \alpha_n\,\vect{u}_n : \sum_n \frac{\abs{\alpha_n}^2}{\sigma_n^2} \leq 1 },
+  \notag
+\end{equation}
+where $(\sigma_n, \vect{u}_n)$ runs through the pairs $(\sigma\TE_\ell, \vPhi_{\ell m})$ and $(\sigma\TM_\ell, \vPsi_{\ell m})$, $\ell \geq 1$, $\abs{m} \leq \ell$.
+We sort the $\sigma_n$ decreasingly; each degree $\ell$ contributes $2(2\ell+1)$ semi-axes.
+All $\sigma_n$ are positive, and $\sigma_n \to 0$ by \cref{prop:FFSingularValueBounds}.
+So $\farset$ is an ellipsoid as in \eqref{eq:ellipsoid}, and it is compact by \cref{cor:EllipsoidEntropy}.
+
+\proofstep{Step 2: Counting the large semi-axes.}
+Let $C \define C_{1/2}$ be the constant of \cref{prop:FFSingularValueBounds} for $q = \tfrac{1}{2}$, so $\sigma\TE_\ell, \sigma\TM_\ell \leq C\,2^{-\ell}$.
+If a semi-axis of degree $\ell$ exceeds $\delta \in (0, C)$, then $C\,2^{-\ell} > \delta$, i.e.\ $\ell < \log(C/\delta)$.
+Summing the multiplicities over these degrees,
+\begin{equation}
+  n(\delta)
+  \leq \sum_{\ell=1}^{\lfloor\log(C/\delta)\rfloor} 2(2\ell+1)
+  \leq 2\del{\log(C/\delta) + 1}^2.
+  \notag
+\end{equation}
+Here we used $\sum_{\ell=1}^{p}(2\ell+1) = (p+1)^2 - 1$.
+
+\proofstep{Step 3: Code length.}
+By \cref{cor:CodeLengthCovering} and the upper bound \eqref{eq:EllipsoidEntropyUpper}, with $d \define n(\varepsilon/4)$,
+\begin{equation}
+  \codelen(\varepsilon,\farset)
+  \leq 1 + \log\covnum(\varepsilon;\farset)
+  \leq 1 + d \log\del{ \frac{4\sqrt{d}\,\sigma_1}{\varepsilon} + 1 }.
+  \notag
+\end{equation}
+By Step 2, $d = O(\log^2(1/\varepsilon))$, and the logarithm is $O(\log(1/\varepsilon))$.
+This proves \eqref{eq:OptimalExponentFF_length}.
+
+\proofstep{Step 4: Optimal exponent.}
+For every $\gamma > 0$ we have $\log^3(1/\varepsilon) = O(\varepsilon^{-1/\gamma})$, because a power of $\log(1/\varepsilon)$ grows slower than any power of $1/\varepsilon$.
+By Step 3, $\codelen(\varepsilon,\farset) = O(\varepsilon^{-1/\gamma})$ for every $\gamma > 0$, so the supremum in \eqref{eq:optimal_exponent} is $\infty$.
+\end{proof}
+
+\begin{remark}[What $\optexp = \infty$ means]
+\label[remark]{rem:OptimalExponentFF}
+The far-field class is effectively finite-dimensional: only $O(\log^2(1/\varepsilon))$ directions matter at accuracy $\varepsilon$.
+The exponent $\optexp$ is designed for classes whose code length grows polynomially in $1/\varepsilon$, and for such a small class it only records $\infty$.
+\end{remark}
+
+\misspar{Interpretation: what does the result mean?}

@@ -1,0 +1,128 @@
+% =============================================================================
+%  Singular value decomposition of the far-field operator (notes BA.pdf, p. 7;
+%  Untitled.pdf, p. 2)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    Singular value decomposition of the far-field operator: regular magnetic multipoles (TE) are mapped to Phi, regular electric multipoles (TM) to Psi, and the singular values are the multipole norms times k sqrt(Z).
+%
+%  Assumptions:
+%    - constant of FF: i w mu / (4 pi sqrt(Z)) = i k sqrt(Z) / (4 pi)
+%
+%  Builds on:
+%    - lem:FFAdjVSH, lem:MultipoleNorms, lem:vsh_orthonormal
+%
+%  Idea of the proof:
+%    FF* maps the ONB {Phi, Psi} of H_inf to an orthogonal system in J; normalize it, and read off FF from <FF J, Phi> = <J, FF* Phi>.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - sigma_FF^2 = ||FF* Phi||^2 = 16 pi^2 |c|^2 int j^2 r^2 dr: the factor |c|^2 and the k in j_l(kr) were missing
+%    - right singular vectors carry phases i^(l+1) (TE) and i^(l+2) (TM), so that FF v = sigma Phi holds without extra phases
+%    - TM case added (sigma^TM = k sqrt(Z) ||N^reg||)
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Singular value decomposition of the far-field operator]
+\label{thm:FFSingularValues}
+For $\ell \geq 1$ and $|m| \leq \ell$ define the singular values and the right singular vectors
+\begin{align}
+  \sigma\TE_\ell &\define k\sqrt{Z}\, \norm{\vect{M}\regular_\ell}_{\currents},
+  &
+  \vect{v}\TE_{\ell m} &\define \mathrm{i}^{\ell+1}\, \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
+  \label{eq:FF_sv_TE} \\
+  \sigma\TM_\ell &\define k\sqrt{Z}\, \norm{\vect{N}\regular_\ell}_{\currents},
+  &
+  \vect{v}\TM_{\ell m} &\define \mathrm{i}^{\ell+2}\, \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}},
+  \label{eq:FF_sv_TM}
+\end{align}
+with the norms of \cref{lem:MultipoleNorms}.
+Then $\set{\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}}$ is an orthonormal system in $\currents$, and
+\begin{equation}
+  \begin{aligned}
+    \farop\vect{v}\TE_{\ell m} &= \sigma\TE_\ell\, \vPhi_{\ell m},
+    &
+    \faradj\vPhi_{\ell m} &= \sigma\TE_\ell\, \vect{v}\TE_{\ell m}, \\
+    \farop\vect{v}\TM_{\ell m} &= \sigma\TM_\ell\, \vPsi_{\ell m},
+    &
+    \faradj\vPsi_{\ell m} &= \sigma\TM_\ell\, \vect{v}\TM_{\ell m}.
+  \end{aligned}
+  \label{eq:FF_svd}
+\end{equation}
+Each singular value has multiplicity $2\ell+1$ (the orders $m$).
+\end{theorem}
+\begin{proof}
+By \cref{lem:FFAdjVSH}, $\faradj$ maps the orthonormal basis $\set{\vPhi_{\ell m}, \vPsi_{\ell m}}$ of $\farfields$ to multiples of the regular multipoles.
+Normalizing these multipoles gives the right singular vectors, and the factors in front are the singular values.
+
+\proofstep{Step 1: Adjoint.}
+We start from \cref{lem:FFAdjVSH} and multiply and divide by the norm of the multipole:
+\begin{align}
+  \faradj\vPhi_{\ell m}
+  &= k\sqrt{Z}\,\mathrm{i}^{\ell+1}\,\vect{M}\regular_{\ell m}
+  = k\sqrt{Z}\,\norm{\vect{M}\regular_\ell}_{\currents} \cdot \mathrm{i}^{\ell+1}\,\frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}}
+  = \sigma\TE_\ell\,\vect{v}\TE_{\ell m},
+  \notag \\
+  \faradj\vPsi_{\ell m}
+  &= k\sqrt{Z}\,\mathrm{i}^{\ell+2}\,\vect{N}\regular_{\ell m}
+  = k\sqrt{Z}\,\norm{\vect{N}\regular_\ell}_{\currents} \cdot \mathrm{i}^{\ell+2}\,\frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}}
+  = \sigma\TM_\ell\,\vect{v}\TM_{\ell m}.
+  \notag
+\end{align}
+In particular, by \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg},
+\begin{align}
+  (\sigma\TE_\ell)^2 &= \norm{\faradj\vPhi_{\ell m}}_{\currents}^2 = k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents}^2 = k^2 Z \int_0^a j_\ell(kr)^2\, r^2 \dif r,
+  \notag \\
+  (\sigma\TM_\ell)^2 &= \norm{\faradj\vPsi_{\ell m}}_{\currents}^2 = k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents}^2 = Z \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r.
+  \notag
+\end{align}
+For TM the factor $1/k^2$ of \eqref{eq:norm_N_reg} cancels the $k^2$.
+
+\proofstep{Step 2: Orthonormality.}
+The $\vect{v}$ are normalized by construction and orthogonal by \cref{lem:MultipoleNorms}.
+
+\proofstep{Step 3: Forward operator.}
+We compute the coefficients of $\farop\vect{v}\TE_{\ell m}$ in the basis $\set{\vPhi_{\ell'm'}, \vPsi_{\ell'm'}}$.
+Using the definition of the adjoint, Step 1 and that the $\sigma$ are real,
+\begin{align}
+  \ip{\farop\vect{v}\TE_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
+  &= \ip{\vect{v}\TE_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
+  = \sigma\TE_{\ell'} \ip{\vect{v}\TE_{\ell m}}{\vect{v}\TE_{\ell'm'}}_{\currents}
+  = \sigma\TE_\ell\,\delta_{\ell\ell'}\delta_{mm'},
+  \notag \\
+  \ip{\farop\vect{v}\TE_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
+  &= \ip{\vect{v}\TE_{\ell m}}{\faradj\vPsi_{\ell'm'}}_{\currents}
+  = \sigma\TM_{\ell'}\ip{\vect{v}\TE_{\ell m}}{\vect{v}\TM_{\ell'm'}}_{\currents}
+  = 0.
+  \notag
+\end{align}
+So the only nonzero coefficient is the one of $\vPhi_{\ell m}$, and $\farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\vPhi_{\ell m}$.
+
+For TM we compute the coefficients of $\farop\vect{v}\TM_{\ell m}$ in the same way:
+\begin{align}
+  \ip{\farop\vect{v}\TM_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
+  &= \ip{\vect{v}\TM_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
+  = \sigma\TE_{\ell'} \ip{\vect{v}\TM_{\ell m}}{\vect{v}\TE_{\ell'm'}}_{\currents}
+  = 0,
+  \notag \\
+  \ip{\farop\vect{v}\TM_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
+  &= \ip{\vect{v}\TM_{\ell m}}{\faradj\vPsi_{\ell'm'}}_{\currents}
+  = \sigma\TM_{\ell'}\ip{\vect{v}\TM_{\ell m}}{\vect{v}\TM_{\ell'm'}}_{\currents}
+  = \sigma\TM_\ell\,\delta_{\ell\ell'}\delta_{mm'}.
+  \notag
+\end{align}
+So the only nonzero coefficient is the one of $\vPsi_{\ell m}$, and $\farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\vPsi_{\ell m}$.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

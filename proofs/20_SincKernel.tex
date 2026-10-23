@@ -1,0 +1,173 @@
+% =============================================================================
+%  Band-limited far fields and the vector sinc kernel (notes Untitled.pdf,
+%  pp. 2 and 3)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Approximation
+%
+%  What is shown:
+%    Derivation of the vector sinc kernel: it reproduces band-limited far fields, has a closed form in Legendre polynomials and is a multiple of the tangential projector on the diagonal.
+%
+%  Assumptions:
+%    - band limit L: no VSH with degree l >= L+1
+%
+%  Builds on:
+%    - lem:vsh_orthonormal, lem:addition_theorem
+%
+%  Idea of the proof:
+%    Define band-limited field -> orthonormal functions -> extract coefficients -> insert into the expansion -> read off the kernel.
+%    Closed form: apply the surface gradients to the addition theorem.
+%
+%  Status:
+%    complete, checked numerically (reproducing property, closed form, diagonal)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - band-limited means coefficients vanish for l >= L+1 (notes: l >= 0)
+%    - inner sum runs over m = -l..l (notes: m = -L..L)
+%    - closed form holds for e tangent at p (otherwise replace e by P_p e)
+%    - K_L(r,r) is a matrix: ((L+1)^2-1)/(4pi) times P_r
+%
+%  Open questions:
+%    - "Huygens-Prinzip": interpretation of F as superposition of kernels
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{definition}[Band-limited far fields]
+\label{def:BandLimited}
+A far field $\vect{F} \in \farfields$ is \emph{band-limited} with band limit $L \geq 1$ if its coefficients vanish for $\ell \geq L+1$, i.e.\ if it lies in
+\begin{equation}
+  \bandlim_L \define \operatorname{span}\set{\vPhi_{\ell m}, \vPsi_{\ell m} : 1 \leq \ell \leq L,\ \abs{m} \leq \ell},
+  \qquad
+  \dim\bandlim_L = 2\del{(L+1)^2 - 1}.
+  \label{eq:BandLimited}
+\end{equation}
+\end{definition}
+
+By \cref{lem:vsh_orthonormal}, every $\vect{F} \in \bandlim_L$ has the expansion
+\begin{equation}
+  \vect{F} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ a_{\ell m}\vPhi_{\ell m} + b_{\ell m}\vPsi_{\ell m} },
+  \qquad
+  \begin{aligned}
+    a_{\ell m} &= \int_{S^2} \vPhi_{\ell m}(\hat{\vect{s}})\Herm\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}), \\
+    b_{\ell m} &= \int_{S^2} \vPsi_{\ell m}(\hat{\vect{s}})\Herm\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
+  \end{aligned}
+  \label{eq:BandLimitedCoefficients}
+\end{equation}
+With the unnormalized VSH this reads $a_{\ell m} = \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega$ etc.
+
+\begin{definition}[Vector sinc kernel]
+\label{def:SincKernel}
+For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$ let
+\begin{align}
+  \kernel_L(\hat{\vect{r}},\hat{\vect{s}})
+  &\define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm + \vPsi_{\ell m}(\hat{\vect{r}})\,\vPsi_{\ell m}(\hat{\vect{s}})\Herm }
+  \notag \\
+  &= \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \frac{\vect{\Phi}_{\ell m}(\hat{\vect{r}})\,\vect{\Phi}_{\ell m}(\hat{\vect{s}})\Herm + \vect{\Psi}_{\ell m}(\hat{\vect{r}})\,\vect{\Psi}_{\ell m}(\hat{\vect{s}})\Herm}{\ell(\ell+1)}
+  \in \complexset^{3\times3}.
+  \label{eq:SincKernel}
+\end{align}
+\end{definition}
+
+The kernel is Hermitian, $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\Herm = \kernel_L(\hat{\vect{s}},\hat{\vect{r}})$, and tangential, $\hat{\vect{r}}\T\kernel_L(\hat{\vect{r}},\hat{\vect{s}}) = \vect{0}\T$ and $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\hat{\vect{s}} = \vect{0}$.
+
+\begin{lemma}[Reproducing property]
+\label[lemma]{lem:SincKernelReproducing}
+For every $\vect{F} \in \farfields$, $\int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})$ is the orthogonal projection of $\vect{F}$ onto $\bandlim_L$.
+In particular, for $\vect{F} \in \bandlim_L$,
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
+  \label{eq:SincKernelReproducing}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Insert the coefficients \eqref{eq:BandLimitedCoefficients} into the expansion:
+\begin{equation}
+  a_{\ell m}\vPhi_{\ell m}(\hat{\vect{r}}) = \int_{S^2}\vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}),
+  \notag
+\end{equation}
+where $\vPhi_{\ell m}(\hat{\vect{r}})\vPhi_{\ell m}(\hat{\vect{s}})\Herm$ is a $3\times3$ matrix, and likewise for $b_{\ell m}\vPsi_{\ell m}$.
+Summing over $\ell \leq L$ and all $m$ gives
+\begin{equation}
+  \int_{S^2}\kernel_L(\cdot,\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}) = \sum_{\ell\leq L,\,m}\del{\ip{\vect{F}}{\vPhi_{\ell m}}\vPhi_{\ell m} + \ip{\vect{F}}{\vPsi_{\ell m}}\vPsi_{\ell m}},
+  \notag
+\end{equation}
+the orthogonal projection onto $\bandlim_L$.
+\end{proof}
+
+\begin{lemma}[Closed form of the kernel]
+\label[lemma]{lem:SincKernelClosedForm}
+Let $\hat{\vect{r}}, \hat{\vect{p}} \in S^2$, $t \define \ip{\hat{\vect{r}}}{\hat{\vect{p}}}$ and $\vect{e} \in \complexset^3$ with $\hat{\vect{p}}\cdot\vect{e} = 0$.
+With $\matr{P}_{\hat{\vect{r}}}\vect{v} = \vect{v} - (\hat{\vect{r}}\cdot\vect{v})\,\hat{\vect{r}}$ and
+\begin{equation}
+  \vect{A}_\ell(\vect{v}) \define P_\ell'(t)\, \matr{P}_{\hat{\vect{r}}}\vect{v} + P_\ell''(t)\, (\hat{\vect{r}}\cdot\vect{v})\, \matr{P}_{\hat{\vect{r}}}\hat{\vect{p}},
+  \label{eq:SincKernelA}
+\end{equation}
+we have
+\begin{equation}
+  \kernel_L(\hat{\vect{r}},\hat{\vect{p}})\,\vect{e}
+  = \sum_{\ell=1}^{L} \frac{2\ell+1}{4\pi\,\ell(\ell+1)} \sbr{ \vect{A}_\ell(\vect{e}) - \hat{\vect{r}}\times\vect{A}_\ell(\hat{\vect{p}}\times\vect{e}) }.
+  \label{eq:SincKernelClosedForm}
+\end{equation}
+\end{lemma}
+\begin{proof}
+\proofstep{$\vect{\Psi}$-part.}
+Since $\vect{\Psi}_{\ell m}(\hat{\vect{p}})\Herm\vect{e} = \vect{e}\cdot\nabla_\Omega^{\hat{\vect{p}}}Y_{\ell}^{m*}(\hat{\vect{p}})$, \cref{lem:addition_theorem} gives
+\begin{align}
+  \sum_{m}\vect{\Psi}_{\ell m}(\hat{\vect{r}})\,\vect{\Psi}_{\ell m}(\hat{\vect{p}})\Herm\vect{e}
+  &= \nabla_\Omega^{\hat{\vect{r}}}\sbr{ \vect{e}\cdot\nabla_\Omega^{\hat{\vect{p}}} \sum_m Y_{\ell}^m(\hat{\vect{r}})Y_{\ell}^{m*}(\hat{\vect{p}}) }
+  \notag \\
+  &= \frac{2\ell+1}{4\pi}\,\nabla_\Omega^{\hat{\vect{r}}}\sbr{ \vect{e}\cdot\nabla_\Omega^{\hat{\vect{p}}} P_\ell(t) }.
+  \notag
+\end{align}
+It remains to compute the two surface gradients.
+The surface gradient is the tangential projection of the gradient of any extension, and $\nabla_{\hat{\vect{p}}}\, t = \hat{\vect{r}}$, so
+\begin{equation}
+  \nabla_\Omega^{\hat{\vect{p}}}P_\ell(t) = P_\ell'(t)\,\matr{P}_{\hat{\vect{p}}}\hat{\vect{r}},
+  \qquad
+  \vect{e}\cdot\nabla_\Omega^{\hat{\vect{p}}}P_\ell(t) = P_\ell'(t)\,(\hat{\vect{r}}\cdot\vect{e}),
+  \notag
+\end{equation}
+where we used $\vect{e}\cdot\matr{P}_{\hat{\vect{p}}}\hat{\vect{r}} = \hat{\vect{r}}\cdot\vect{e}$, because $\vect{e}\perp\hat{\vect{p}}$.
+In the same way, now with $\nabla_{\hat{\vect{r}}}\, t = \hat{\vect{p}}$ and the product rule,
+\begin{equation}
+  \nabla_\Omega^{\hat{\vect{r}}}\sbr{P_\ell'(t)\,(\hat{\vect{r}}\cdot\vect{e})}
+  = \matr{P}_{\hat{\vect{r}}}\sbr{P_\ell''(t)\,(\hat{\vect{r}}\cdot\vect{e})\,\hat{\vect{p}} + P_\ell'(t)\,\vect{e}}
+  = \vect{A}_\ell(\vect{e}).
+  \notag
+\end{equation}
+
+\proofstep{$\vect{\Phi}$-part.}
+With $\vect{\Phi}_{\ell m} = \hat{\vect{r}}\times\vect{\Psi}_{\ell m}$ and $(\hat{\vect{p}}\times\vect{\Psi}^*)\cdot\vect{e} = -\vect{\Psi}^*\cdot(\hat{\vect{p}}\times\vect{e})$,
+\begin{align}
+  \sum_{m}\vect{\Phi}_{\ell m}(\hat{\vect{r}})\,\vect{\Phi}_{\ell m}(\hat{\vect{p}})\Herm\vect{e}
+  &= -\hat{\vect{r}}\times\sum_m\vect{\Psi}_{\ell m}(\hat{\vect{r}})\,\vect{\Psi}_{\ell m}(\hat{\vect{p}})\Herm(\hat{\vect{p}}\times\vect{e})
+  \notag \\
+  &= -\frac{2\ell+1}{4\pi}\,\hat{\vect{r}}\times\vect{A}_\ell(\hat{\vect{p}}\times\vect{e}),
+  \notag
+\end{align}
+where we applied the $\vect{\Psi}$-part to $\hat{\vect{p}}\times\vect{e}\perp\hat{\vect{p}}$.
+Dividing by $\ell(\ell+1)$ and summing over $\ell$ gives \eqref{eq:SincKernelClosedForm}.
+\end{proof}
+
+\begin{corrolary}[Kernel on the diagonal]
+\label[corrolary]{cor:SincKernelDiagonal}
+For $\hat{\vect{r}} \in S^2$,
+\begin{equation}
+  \kernel_L(\hat{\vect{r}},\hat{\vect{r}}) = \frac{(L+1)^2-1}{4\pi}\,\matr{P}_{\hat{\vect{r}}},
+  \qquad
+  \sum_{m=-\ell}^{\ell}\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 = \sum_{m=-\ell}^{\ell}\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2 = \frac{2\ell+1}{4\pi}.
+  \label{eq:SincKernelDiagonal}
+\end{equation}
+\end{corrolary}
+\begin{proof}
+For $\hat{\vect{p}} = \hat{\vect{r}}$ we have $t = 1$, $\matr{P}_{\hat{\vect{r}}}\hat{\vect{p}} = \vect{0}$ and $P_\ell'(1) = \ell(\ell+1)/2$.
+For tangential $\vect{v}$, $\vect{A}_\ell(\vect{v}) = \frac{\ell(\ell+1)}{2}\vect{v}$ and $-\hat{\vect{r}}\times\vect{A}_\ell(\hat{\vect{r}}\times\vect{v}) = \frac{\ell(\ell+1)}{2}\vect{v}$.
+Hence each of the two parts of degree $\ell$ contributes $\frac{2\ell+1}{8\pi}\matr{P}_{\hat{\vect{r}}}$, and $\sum_{\ell=1}^{L}\frac{2\ell+1}{4\pi} = \frac{(L+1)^2-1}{4\pi}$.
+Taking the trace of each part gives the second identity.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean? (Huygens principle)}

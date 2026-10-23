@@ -1,0 +1,74 @@
+% =============================================================================
+%  Near-field operator in terms of multipoles (notes BA.pdf, pp. 8-9;
+%  Untitled.pdf, p. 1)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    The near-field operator maps each regular multipole in the system to the corresponding outgoing multipole on the measurement sphere, with factor -k^2 Z.
+%
+%  Assumptions:
+%    - R > a, so |r| = R > |r'| for all r' in B_a
+%
+%  Builds on:
+%    - thm:GreenExpansion, def:near_field_operator
+%
+%  Idea of the proof:
+%    Insert the expansion of G into the definition and swap sum and integral.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - space of currents is L^2(B_a), not L^2(S^3); fields on S_R are taken with dS (full field, including the radial part)
+%    - prefactor i w mu (convention exp(-i w t)); i w mu * ik = -w mu k = -k^2 Z
+%    - inner product <J, M^reg> (conjugate on M), not <M^reg, J>
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{corrolary}[Near-field operator in multipoles]
+\label[corrolary]{cor:NearFieldOp}
+Let $R > a$.
+For $\vect{J} \in \currents$, $\vect{f} \in \fields$, $\vect{r} \in S_R$ and $\vect{r}' \in B_a$,
+\begin{align}
+  (\nearop\vect{J})(\vect{r})
+  &= -k^2 Z \sum_{\ell\geq1,\,m} \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \vect{M}\outgoing_{\ell m}(\vect{r})
+  - k^2 Z \sum_{\ell\geq1,\,m} \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} \vect{N}\outgoing_{\ell m}(\vect{r}),
+  \label{eq:NearFieldOp} \\
+  (\nearop^*\vect{f})(\vect{r}')
+  &= -k^2 Z \sum_{\ell\geq1,\,m} \ip{\vect{f}}{\vect{M}\outgoing_{\ell m}}_{\fields} \vect{M}\regular_{\ell m}(\vect{r}')
+  - k^2 Z \sum_{\ell\geq1,\,m} \ip{\vect{f}}{\vect{N}\outgoing_{\ell m}}_{\fields} \vect{N}\regular_{\ell m}(\vect{r}').
+  \label{eq:NearFieldOpAdj}
+\end{align}
+\end{corrolary}
+\begin{proof}
+For $\vect{r} \in S_R$ and $\vect{r}' \in B_a$ we have $\abs{\vect{r}} = R > a \geq \abs{\vect{r}'}$, so \cref{thm:GreenExpansion} applies.
+Inserting \eqref{eq:G_expansion} into \eqref{eq:near_field_operator} and exchanging sum and integral,
+\begin{align}
+  (\nearop\vect{J})(\vect{r})
+  &= \mathrm{i}\omega\mu\, \mathrm{i}k \sum_{\ell m} \vect{M}\outgoing_{\ell m}(\vect{r}) \int_{B_a} \vect{M}\regular_{\ell m}(\vect{r}')\Herm \vect{J}(\vect{r}') \dif V'
+  \notag \\
+  &\quad + \mathrm{i}\omega\mu\, \mathrm{i}k \sum_{\ell m} \vect{N}\outgoing_{\ell m}(\vect{r}) \int_{B_a} \vect{N}\regular_{\ell m}(\vect{r}')\Herm \vect{J}(\vect{r}') \dif V'.
+  \notag
+\end{align}
+The integrals are $\ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents}$ and $\ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents}$, and $\mathrm{i}\omega\mu\,\mathrm{i}k = -\omega\mu k = -k^2Z$.
+For the adjoint, since $-k^2Z$ is real,
+\begin{align}
+  \ip{\nearop\vect{J}}{\vect{f}}_{\fields}
+  &= -k^2Z \sum_{\ell m} \sbr{ \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \ip{\vect{M}\outgoing_{\ell m}}{\vect{f}}_{\fields} + \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} \ip{\vect{N}\outgoing_{\ell m}}{\vect{f}}_{\fields} }
+  \notag \\
+  &= \ip{\vect{J}}{\nearop^*\vect{f}}_{\currents}.
+  \notag
+\end{align}
+\misspar{Justify exchanging sum and integral (uniform convergence for $r' \leq a < R$)}
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

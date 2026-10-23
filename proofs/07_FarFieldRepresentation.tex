@@ -1,0 +1,134 @@
+% =============================================================================
+%  Representation of all far fields (notes Untitled.pdf, p. 2 left)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    Every far field is a sum over the VSH, weighted by the singular values and the coefficients of the current. For currents in the unit ball the far fields form an ellipsoid.
+%
+%  Assumptions:
+%    - ||J|| <= 1
+%
+%  Builds on:
+%    - thm:FFSingularValues, lem:vsh_orthonormal
+%
+%  Idea of the proof:
+%    Expand FF J in the ONB {Phi, Psi}; the coefficients are <J, u>, and Bessel's inequality bounds them.
+%
+%  Status:
+%    complete
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - Bessel's inequality: sum |x|^2 <= ||J||^2 (notes: ||J||)
+%    - the set equality needs both inclusions; the converse direction uses J = sum x_n v_n
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Representation of far fields]
+\label{thm:FarFieldRepresentation}
+For every $\vect{J} \in \currents$ the far field has the form
+\begin{equation}
+  (\farop\vect{J})(\hat{\vect{r}})
+  = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m}(\hat{\vect{r}}) + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m}(\hat{\vect{r}}) }
+  \label{eq:FarFieldRepresentation}
+\end{equation}
+with the coefficients $x_{\ell m} \define \ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}$ and $y_{\ell m} \define \ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}$,
+where $\sigma\TE_\ell, \sigma\TM_\ell, \vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ are from \cref{thm:FFSingularValues}, and
+\begin{equation}
+  \sum_{\ell,m} \del{ \abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2 } \leq \norm{\vect{J}}_{\currents}^2.
+  \label{eq:Bessel_coefficients}
+\end{equation}
+\end{theorem}
+\begin{proof}
+We expand $\farop\vect{J}$ in the orthonormal basis $\set{\vPhi_{\ell m}, \vPsi_{\ell m}}$ of \cref{lem:vsh_orthonormal}.
+Its coefficients follow from the definition of the adjoint and \cref{thm:FFSingularValues} (the $\sigma$ are real):
+\begin{align}
+  \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields}
+  &= \ip{\vect{J}}{\faradj\vPhi_{\ell m}}_{\currents}
+  = \sigma\TE_\ell\,\ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}
+  = \sigma\TE_\ell\, x_{\ell m},
+  \notag \\
+  \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}
+  &= \ip{\vect{J}}{\faradj\vPsi_{\ell m}}_{\currents}
+  = \sigma\TM_\ell\,\ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}
+  = \sigma\TM_\ell\, y_{\ell m}.
+  \notag
+\end{align}
+This is \eqref{eq:FarFieldRepresentation}.
+The $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ in the orthonormal system $\set{\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}}$, so \eqref{eq:Bessel_coefficients} is Bessel's inequality.
+\end{proof}
+
+\proofstep{One index instead of three.}
+By \eqref{eq:FF_svd}, the far-field operator maps each right singular vector to a VSH, scaled by its singular value:
+\begin{equation}
+  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m},
+  \qquad
+  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vPsi_{\ell m}.
+  \notag
+\end{equation}
+As for a matrix $\matr{A} = \matr{U}\matr{\Sigma}\matr{V}\Herm$, where $\matr{A}\vect{v}_n = \sigma_n\vect{u}_n$, the right singular vectors $\vect{v}$ live in the domain and the left singular vectors $\vect{u}$ in the range of the operator.
+Here the right singular vectors are currents in $\currents$ (the input).
+By \eqref{eq:FF_sv_TE} and \eqref{eq:FF_sv_TM} they are, up to a phase, the normalized regular multipoles:
+\begin{equation}
+  \vect{v}\TE_{\ell m} = \mathrm{i}^{\ell+1}\,\hat{\vect{M}}\regular_{\ell m},
+  \qquad
+  \vect{v}\TM_{\ell m} = \mathrm{i}^{\ell+2}\,\hat{\vect{N}}\regular_{\ell m}.
+  \notag
+\end{equation}
+The left singular vectors are far fields in $\farfields$ (the output), namely the VSH:
+\begin{equation}
+  \vect{u}\TE_{\ell m} \define \vPhi_{\ell m},
+  \qquad
+  \vect{u}\TM_{\ell m} \define \vPsi_{\ell m}.
+  \notag
+\end{equation}
+With this notation $\farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vect{u}\TE_{\ell m}$ and $\farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vect{u}\TM_{\ell m}$.
+So every mode consists of a triple (right singular vector, singular value, left singular vector), and it is labelled by three indices: the type (TE or TM), the degree $\ell \geq 1$ and the order $\abs{m} \leq \ell$.
+For the statements below only the triples matter, not the labels, so we number them consecutively with a single index $n \in \mathbb{N}$:
+\begin{equation}
+  (\vect{v}_n, \sigma_n, \vect{u}_n) \define
+  \begin{cases}
+    (\vect{v}\TE_{\ell m}, \sigma\TE_\ell, \vect{u}\TE_{\ell m}) = (\mathrm{i}^{\ell+1}\hat{\vect{M}}\regular_{\ell m}, \sigma\TE_\ell, \vPhi_{\ell m}) & \text{for a TE mode}, \\
+    (\vect{v}\TM_{\ell m}, \sigma\TM_\ell, \vect{u}\TM_{\ell m}) = (\mathrm{i}^{\ell+2}\hat{\vect{N}}\regular_{\ell m}, \sigma\TM_\ell, \vPsi_{\ell m}) & \text{for a TM mode}.
+  \end{cases}
+  \notag
+\end{equation}
+Then $\farop\vect{v}_n = \sigma_n\,\vect{u}_n$ for every $n$, the $\vect{v}_n$ are orthonormal in $\currents$, and the $\vect{u}_n$ are an orthonormal basis of $\farfields$ (\cref{lem:vsh_orthonormal}).
+One possible numbering runs through the degrees and, within each degree, first through the TE and then through the TM modes:
+\begin{equation}
+  \begin{array}{c|ccc|ccc|ccccc|c}
+    n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \cdots & 11 & 12 & \cdots & \cdots \\
+    \hline
+    \vect{u}_n & \vPhi_{1,-1} & \vPhi_{1,0} & \vPhi_{1,1} & \vPsi_{1,-1} & \vPsi_{1,0} & \vPsi_{1,1} & \vPhi_{2,-2} & \cdots & \vPhi_{2,2} & \vPsi_{2,-2} & \cdots & \cdots \\
+    \sigma_n & \sigma\TE_1 & \sigma\TE_1 & \sigma\TE_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TE_2 & \cdots & \sigma\TE_2 & \sigma\TM_2 & \cdots & \cdots
+  \end{array}
+  \notag
+\end{equation}
+The singular values depend only on $\ell$, not on $m$.
+Hence each $\sigma\TE_\ell$ and each $\sigma\TM_\ell$ appears $2\ell+1$ times in the sequence $(\sigma_n)$, and degree $\ell$ contributes $2(2\ell+1)$ modes in total.
+Which numbering we choose does not matter for the set in \cref{cor:FarFieldEllipsoid}: the sum $\sum_n\abs{x_n}^2$ has nonnegative terms, and the series $\sum_n x_n\sigma_n\vect{u}_n$ has orthogonal terms, so neither depends on the order.
+Where an order is needed (\cref{thm:OptimalExponentFF}), we sort the $\sigma_n$ decreasingly.
+
+\begin{corrolary}[Far fields of the unit ball]
+\label[corrolary]{cor:FarFieldEllipsoid}
+The set of far fields of all currents in the unit ball is the ellipsoid
+\begin{equation}
+  \farset \define \farop(\unitball)
+  = \set*{ \sum_n x_n\, \sigma_n\, \vect{u}_n : \sum_n \abs{x_n}^2 \leq 1 }
+  \label{eq:FarFieldEllipsoid}
+\end{equation}
+with semi-axes $\sigma_n$ along the directions $\vect{u}_n$.
+\end{corrolary}
+\begin{proof}
+Follows from the assumption $\norm{\vect{J}}_{\currents} \leq 1$, Bessel's inequality \eqref{eq:Bessel_coefficients} and the singular value decomposition \eqref{eq:FF_svd} of the far-field operator.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

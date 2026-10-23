@@ -1,0 +1,289 @@
+% =============================================================================
+%  Explicit bounds for spherical Bessel/Hankel functions and for the
+%  far-field singular values
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    Explicit bounds, valid for every degree, for the spherical Bessel and Hankel functions and their derivatives. From them follows that the norms of the regular multipoles and the far-field singular values decay faster than any geometric sequence in the degree.
+%
+%  Assumptions:
+%    - x > 0, l >= 1
+%
+%  Builds on:
+%    - thm:FFSingularValues, lem:MultipoleNorms
+%
+%  Idea of the proof:
+%    j_l: classical bound |J_nu(x)| <= (x/2)^nu / Gamma(nu+1) and the alternating power series. h_l: the closed formula for j_l^2 + y_l^2 is a sum of positive terms whose first term is the leading one; the other terms are at most (4x^2)^k/k! times it. Derivatives: (x f_l)' = x f_{l-1} - l f_l. Insert into the norms of the regular multipoles.
+%
+%  Status:
+%    complete, all bounds checked numerically (check_complexity.py)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - the notes use the asymptotic forms (~); here explicit inequalities valid for all l are proved, which is what the exponent theorems need
+%
+%  Open questions:
+%    - check the DLMF equation numbers (10.14.4, 10.49 sum formula, 10.51.2, 10.53.1)
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+We write $(-1)!! \define 1$, and $(xf)'$ is the derivative of $x \mapsto x f(x)$.
+For $f_\ell \in \set{j_\ell, h_\ell^{(1)}, h_\ell^{(2)}}$ and $\ell \geq 1$, the recurrence $f_\ell' = f_{\ell-1} - \frac{\ell+1}{x} f_\ell$ \misspar{Cite DLMF 10.51.2} gives
+\begin{equation}
+  (x f_\ell)'(x) = f_\ell(x) + x f_\ell'(x) = x f_{\ell-1}(x) - \ell f_\ell(x).
+  \label{eq:xf_derivative}
+\end{equation}
+
+\begin{lemma}[Bounds for spherical Bessel functions]
+\label[lemma]{lem:BesselBounds}
+Let $x > 0$.
+\begin{enumerate}[label=(\roman*)]
+  \item For $\ell \geq 0$,
+  \begin{equation}
+    \abs{j_\ell(x)} \leq \frac{x^\ell}{(2\ell+1)!!}.
+    \label{eq:BesselBound}
+  \end{equation}
+  \item For $\ell \geq 0$ and $x^2 \leq 2\ell+3$,
+  \begin{equation}
+    j_\ell(x) \geq \frac{1}{2}\,\frac{x^\ell}{(2\ell+1)!!}.
+    \label{eq:BesselLower}
+  \end{equation}
+  \item For $\ell \geq 1$,
+  \begin{equation}
+    \abs{(x j_\ell)'(x)} \leq \frac{3}{2}\,\frac{x^\ell}{(2\ell-1)!!}.
+    \label{eq:BesselDerivBound}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{(i)}
+We use $j_\ell(x) = \sqrt{\pi/(2x)}\,J_{\ell+1/2}(x)$ \misspar{Cite DLMF 10.47.3} and the bound \misspar{Cite DLMF 10.14.4}
+\begin{equation}
+  \abs{J_\nu(x)} \leq \frac{(x/2)^\nu}{\Gamma(\nu+1)}.
+  \notag
+\end{equation}
+With $\Gamma(\ell+\tfrac{3}{2}) = \sqrt{\pi}\,(2\ell+1)!!/2^{\ell+1}$,
+\begin{equation}
+  \abs{j_\ell(x)}
+  \leq \sqrt{\frac{\pi}{2x}}\,\del{\frac{x}{2}}^{\ell+1/2} \frac{2^{\ell+1}}{\sqrt{\pi}\,(2\ell+1)!!}
+  = \frac{x^\ell}{(2\ell+1)!!}.
+  \notag
+\end{equation}
+
+\proofstep{(ii)}
+By the power series \misspar{Cite DLMF 10.53.1},
+\begin{equation}
+  j_\ell(x) = \frac{x^\ell}{(2\ell+1)!!}\del{1 - \frac{x^2}{2(2\ell+3)} + \dots},
+  \notag
+\end{equation}
+an alternating series whose terms decrease for $x^2 \leq 2\ell+3$.
+Hence it is at least the sum of its first two terms, $j_\ell(x) \geq \frac{x^\ell}{(2\ell+1)!!}\del{1 - \frac{1}{2}}$.
+
+\proofstep{(iii)}
+By \eqref{eq:xf_derivative} and (i) for $\ell-1$ and $\ell$,
+\begin{equation}
+  \abs{(x j_\ell)'(x)}
+  \leq \frac{x^\ell}{(2\ell-1)!!} + \frac{\ell\,x^\ell}{(2\ell+1)!!}
+  = \frac{x^\ell}{(2\ell-1)!!}\del{1 + \frac{\ell}{2\ell+1}}
+  \leq \frac{3}{2}\,\frac{x^\ell}{(2\ell-1)!!}.
+  \qedhere
+  \notag
+\end{equation}
+\end{proof}
+
+\begin{lemma}[Bounds for spherical Hankel functions]
+\label[lemma]{lem:HankelBounds}
+Let $x > 0$.
+\begin{enumerate}[label=(\roman*)]
+  \item For $\ell \geq 0$,
+  \begin{equation}
+    \frac{(2\ell-1)!!}{x^{\ell+1}}
+    \leq \abs{h_\ell^{(1)}(x)} = \abs{h_\ell^{(2)}(x)}
+    \leq e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
+    \label{eq:HankelBound}
+  \end{equation}
+  \item For $\ell \geq 1$,
+  \begin{equation}
+    \abs{(x h_\ell^{(1)})'(x)} \leq (x^2 + \ell)\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
+    \label{eq:HankelDerivBound}
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\proofstep{(i)}
+For real $x$ the two Hankel functions are complex conjugates of each other, so they have the same absolute value, and
+\begin{equation}
+  \abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2.
+  \notag
+\end{equation}
+By \misspar{Cite DLMF 10.49.18}, this sum is a sum of positive terms,
+\begin{equation}
+  \abs{h_\ell^{(1)}(x)}^2 = \frac{1}{x^2} \sum_{k=0}^{\ell} T_k,
+  \qquad
+  T_k \define \frac{(2\ell-k)!\,(2\ell-2k)!}{k!\,((\ell-k)!)^2}\,(2x)^{2k-2\ell},
+  \notag
+\end{equation}
+whose first term is
+\begin{equation}
+  T_0 = \frac{((2\ell-1)!!)^2}{x^{2\ell}}.
+  \notag
+\end{equation}
+\emph{Lower bound.} Keeping only the first term,
+\begin{equation}
+  \abs{h_\ell^{(1)}(x)}^2 \geq \frac{T_0}{x^2} = \frac{((2\ell-1)!!)^2}{x^{2\ell+2}}.
+  \notag
+\end{equation}
+\emph{Upper bound.} We compare every term with the first one:
+\begin{equation}
+  \frac{T_k}{T_0}
+  = \frac{(2\ell-k)!}{(2\ell)!}
+  \cdot \frac{(2\ell-2k)!}{(2\ell)!}
+  \cdot \del{\frac{\ell!}{(\ell-k)!}}^2
+  \cdot \frac{(2x)^{2k}}{k!}.
+  \notag
+\end{equation}
+We bound the three factorial terms for $1 \leq k \leq \ell$.
+In the first one, $k$ factors remain in the denominator, and each of them is at least $2\ell-k+1 \geq \ell$:
+\begin{equation}
+  \frac{(2\ell-k)!}{(2\ell)!}
+  = \frac{1}{(2\ell)(2\ell-1)\cdots(2\ell-k+1)}
+  \leq \frac{1}{\ell^k}.
+  \notag
+\end{equation}
+In the second one, $2k$ factors remain; the first $k$ of them are again at least $\ell$ and the others at least $1$:
+\begin{equation}
+  \frac{(2\ell-2k)!}{(2\ell)!}
+  = \frac{1}{(2\ell)\cdots(2\ell-k+1)\cdot(2\ell-k)\cdots(2\ell-2k+1)}
+  \leq \frac{1}{\ell^k}.
+  \notag
+\end{equation}
+In the third one, $k$ factors remain in the numerator, and each of them is at most $\ell$:
+\begin{equation}
+  \frac{\ell!}{(\ell-k)!}
+  = \ell(\ell-1)\cdots(\ell-k+1)
+  \leq \ell^k.
+  \notag
+\end{equation}
+The powers of $\ell$ cancel, and
+\begin{equation}
+  \frac{T_k}{T_0}
+  \leq \frac{1}{\ell^k} \cdot \frac{1}{\ell^k} \cdot \ell^{2k} \cdot \frac{(4x^2)^k}{k!}
+  = \frac{(4x^2)^k}{k!}.
+  \notag
+\end{equation}
+Summing up and using the exponential series,
+\begin{equation}
+  \abs{h_\ell^{(1)}(x)}^2
+  = \frac{T_0}{x^2} \sum_{k=0}^{\ell} \frac{T_k}{T_0}
+  \leq \frac{T_0}{x^2} \sum_{k=0}^{\infty} \frac{(4x^2)^k}{k!}
+  = e^{4x^2}\,\frac{((2\ell-1)!!)^2}{x^{2\ell+2}}.
+  \notag
+\end{equation}
+Taking square roots in both bounds gives (i).
+
+\proofstep{(ii)}
+By \eqref{eq:xf_derivative} and (i) for $\ell-1$ and $\ell$,
+\begin{equation}
+  \abs{(x h_\ell^{(1)})'(x)}
+  \leq e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}} \del{\frac{x^2}{2\ell-1} + \ell}
+  \leq (x^2 + \ell)\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
+  \qedhere
+  \notag
+\end{equation}
+\end{proof}
+
+\begin{proposition}[Bounds for the far-field singular values]
+\label[proposition]{prop:FFSingularValueBounds}
+For $\ell \geq 1$:
+\begin{enumerate}[label=(\roman*)]
+  \item The norms of the regular multipoles satisfy
+  \begin{align}
+    \norm{\vect{M}\regular_\ell}_{\currents}^2
+    &\leq \frac{k^{2\ell}\, a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2},
+    \label{eq:MregNormBound} \\
+    \norm{\vect{N}\regular_\ell}_{\currents}^2
+    &\leq \frac{5}{2k^2}\cdot\frac{k^{2\ell}\, a^{2\ell+1}}{(2\ell+1)\,((2\ell-1)!!)^2}.
+    \label{eq:NregNormBound}
+  \end{align}
+  \item If $(ka)^2 \leq 2\ell+3$, then also
+  \begin{equation}
+    \norm{\vect{M}\regular_\ell}_{\currents}^2
+    \geq \frac{1}{4}\cdot\frac{k^{2\ell}\, a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2}.
+    \notag
+  \end{equation}
+  \item The singular values of \cref{thm:FFSingularValues} satisfy
+  \begin{equation}
+    \sigma\TE_\ell \leq k\sqrt{Z}\, a^{3/2}\, \frac{(ka)^\ell}{(2\ell+1)!!\,\sqrt{2\ell+3}},
+    \qquad
+    \sigma\TM_\ell \leq \sqrt{\frac{5Za}{2(2\ell+1)}}\, \frac{(ka)^\ell}{(2\ell-1)!!}.
+    \label{eq:FFSVBound}
+  \end{equation}
+  \item For every $q \in (0,1)$ there is a constant $C_q$ with $\sigma\TE_\ell, \sigma\TM_\ell \leq C_q\, q^\ell$ for all $\ell \geq 1$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We insert \cref{lem:BesselBounds} into the norms of \cref{lem:MultipoleNorms}.
+Note that $\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)} = (x j_\ell)'(x)$ at $x = kr$.
+
+\proofstep{Step 1: Magnetic multipoles, (i) and (ii).}
+By \eqref{eq:norm_M_reg} and \eqref{eq:BesselBound},
+\begin{equation}
+  \norm{\vect{M}\regular_\ell}_{\currents}^2
+  = \int_0^a j_\ell(kr)^2\, r^2 \dif r
+  \leq \int_0^a \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}\, r^2 \dif r
+  = \frac{k^{2\ell}}{((2\ell+1)!!)^2} \cdot \frac{a^{2\ell+3}}{2\ell+3}.
+  \notag
+\end{equation}
+If $(ka)^2 \leq 2\ell+3$, then $(kr)^2 \leq 2\ell+3$ for all $r \in [0,a]$, so \eqref{eq:BesselLower} gives
+\begin{equation}
+  j_\ell(kr)^2 \geq \frac{1}{4}\,\frac{(kr)^{2\ell}}{((2\ell+1)!!)^2},
+  \notag
+\end{equation}
+and the same integral gives (ii).
+
+\proofstep{Step 2: Electric multipoles, (i).}
+By \eqref{eq:norm_N_reg}, \eqref{eq:BesselBound} and \eqref{eq:BesselDerivBound}, and with $(2\ell+1)!! = (2\ell+1)(2\ell-1)!!$,
+\begin{align}
+  \norm{\vect{N}\regular_\ell}_{\currents}^2
+  &= \frac{1}{k^2} \int_0^a \sbr{ \del{(x j_\ell)'(kr)}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r
+  \notag \\
+  &\leq \frac{1}{k^2} \int_0^a \sbr{ \frac{9}{4} + \frac{\ell(\ell+1)}{(2\ell+1)^2} } \frac{(kr)^{2\ell}}{((2\ell-1)!!)^2} \dif r
+  \notag \\
+  &\leq \frac{1}{k^2} \cdot \frac{5}{2} \cdot \frac{k^{2\ell}}{((2\ell-1)!!)^2} \cdot \frac{a^{2\ell+1}}{2\ell+1},
+  \notag
+\end{align}
+because $\ell(\ell+1)/(2\ell+1)^2 < \tfrac{1}{4}$, so the bracket is less than $\tfrac{9}{4} + \tfrac{1}{4} = \tfrac{5}{2}$.
+
+\proofstep{Step 3: Singular values, (iii).}
+By \cref{thm:FFSingularValues},
+\begin{equation}
+  \sigma\TE_\ell = k\sqrt{Z}\,\norm{\vect{M}\regular_\ell}_{\currents},
+  \qquad
+  \sigma\TM_\ell = k\sqrt{Z}\,\norm{\vect{N}\regular_\ell}_{\currents}.
+  \notag
+\end{equation}
+Taking square roots in Steps 1 and 2 gives \eqref{eq:FFSVBound}.
+
+\proofstep{Step 4: Geometric decay, (iv).}
+We use $(2\ell+1)!! \geq (2\ell-1)!! \geq \ell!$ and, for $q \in (0,1)$, the exponential series:
+\begin{equation}
+  \frac{(ka)^\ell}{\ell!}
+  = q^\ell\, \frac{(ka/q)^\ell}{\ell!}
+  \leq q^\ell \sum_{m=0}^{\infty} \frac{(ka/q)^m}{m!}
+  = q^\ell\, e^{ka/q}.
+  \notag
+\end{equation}
+The remaining factors in \eqref{eq:FFSVBound} are at most $k\sqrt{Z}\,a^{3/2}$ and $\sqrt{5Za/6}$, so
+\begin{equation}
+  C_q \define \max\del{k\sqrt{Z}\,a^{3/2},\ \sqrt{5Za/6}}\, e^{ka/q}
+  \notag
+\end{equation}
+works.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

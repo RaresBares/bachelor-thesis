@@ -1,0 +1,95 @@
+% =============================================================================
+%  Interpolation formula and discrete inner product on the sphere (notes
+%  Untitled.pdf, p. 3)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Approximation
+%
+%  What is shown:
+%    A band-limited far field is reconstructed exactly from its samples at the (L+1)(2L+1) points via the sinc kernel, and the inner product of two band-limited far fields is a weighted sum over the samples.
+%
+%  Assumptions:
+%    - F, X, Y in V_L; points and weights from def:SpherePoints
+%
+%  Builds on:
+%    - lem:SincKernelReproducing, lem:SphereQuadrature (which uses lem:CircleInterpolation / lem:DiscreteOrthogonality)
+%
+%  Idea of the proof:
+%    Reproducing property + exact quadrature of each coefficient integral. Inner product: insert the interpolation formula and use the reproducing property again.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - discrete inner product: sum_q w_q Y(p_q)^H X(p_q) (notes: Y X^H, wrong order of conjugation)
+%    - index ranges: theta index 1..L+1 (L+1 nodes), phi index 0..2L
+%    - normalized VSH: lambda_n = 1
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Interpolation formula]
+\label{thm:SphereInterpolation}
+Let $\hat{\vect{p}}_q$ and $w_q$ be the points and weights of \cref{def:SpherePoints}.
+For every $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$,
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q)
+  = \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_{ik})\, \vect{F}(\hat{\vect{p}}_{ik}).
+  \label{eq:SphereInterpolation}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Let $\set{\vect{B}_n}$ denote the orthonormal basis $\set{\vPhi_{\ell m},\vPsi_{\ell m}}_{\ell\leq L}$ of $\bandlim_L$.
+Then $\kernel_L(\hat{\vect{r}},\hat{\vect{s}}) = \sum_n\vect{B}_n(\hat{\vect{r}})\vect{B}_n(\hat{\vect{s}})\Herm$ by \cref{def:SincKernel}, and $\vect{F} = \sum_{n'}c_{n'}\vect{B}_{n'}$.
+Inserting both into the right-hand side of \eqref{eq:SphereInterpolation} and exchanging the finite sums,
+\begin{align}
+  \sum_q w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{F}(\hat{\vect{p}}_q)
+  &= \sum_n\sum_{n'} c_{n'}\, \vect{B}_n(\hat{\vect{r}}) \sbr{ \sum_q w_q\, \vect{B}_n(\hat{\vect{p}}_q)\Herm\vect{B}_{n'}(\hat{\vect{p}}_q) }
+  \notag \\
+  &= \sum_n c_n\, \vect{B}_n(\hat{\vect{r}}) = \vect{F}(\hat{\vect{r}}).
+  \notag
+\end{align}
+In the second step, the bracket equals $\ip{\vect{B}_{n'}}{\vect{B}_n}_{\farfields} = \delta_{nn'}$ by \cref{lem:SphereQuadrature}, because both fields are band-limited.
+Equivalently: in the reproducing formula \eqref{eq:SincKernelReproducing}, each coefficient integral $\int\vect{B}_n\Herm\vect{F}\dif\Omega$ is computed exactly by the quadrature.
+\end{proof}
+
+\begin{definition}[Interpolation operator]
+\label{def:InterpolationOperator}
+For a continuous tangential field $\vect{G}$ on $S^2$ let
+\begin{equation}
+  (\interp_L\vect{G})(\hat{\vect{r}}) \define \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q).
+  \label{eq:InterpolationOperator}
+\end{equation}
+Then $\interp_L\vect{G} \in \bandlim_L$, and $\interp_L\vect{F} = \vect{F}$ for $\vect{F} \in \bandlim_L$ by \cref{thm:SphereInterpolation}.
+\end{definition}
+
+\begin{corrolary}[Discrete inner product]
+\label[corrolary]{cor:DiscreteInnerProduct}
+For all $\vect{X}, \vect{Y} \in \bandlim_L$,
+\begin{equation}
+  \ip{\vect{X}}{\vect{Y}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
+  \label{eq:DiscreteInnerProduct}
+\end{equation}
+\end{corrolary}
+\begin{proof}
+Insert \eqref{eq:SphereInterpolation} for $\vect{X}$ and use $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})$:
+\begin{align}
+  \ip{\vect{X}}{\vect{Y}}_{\farfields}
+  &= \int_{S^2}\vect{Y}(\hat{\vect{r}})\Herm \sum_q w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{X}(\hat{\vect{p}}_q)\dif\Omega
+  \notag \\
+  &= \sum_q w_q \sbr{ \int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,\vect{Y}(\hat{\vect{r}})\dif\Omega }\Herm \vect{X}(\hat{\vect{p}}_q)
+  \notag \\
+  &= \sum_q w_q\,\vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q),
+  \notag
+\end{align}
+where the last step is the reproducing property \eqref{eq:SincKernelReproducing} for $\vect{Y} \in \bandlim_L$.
+(This is also \cref{lem:SphereQuadrature} directly.)
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

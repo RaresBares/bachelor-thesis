@@ -1,0 +1,118 @@
+% =============================================================================
+%  Exact quadrature for band-limited far fields (notes Untitled.pdf, p. 3 middle)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Approximation
+%
+%  What is shown:
+%    (L+1) Gauss-Legendre nodes in cos(theta) times 2L+1 equispaced azimuths integrate all products of two band-limited far fields exactly.
+%
+%  Assumptions:
+%    - F, G in V_L
+%
+%  Builds on:
+%    - lem:DiscreteOrthogonality (circle result: trapezoid exact up to degree 2L), def:BandLimited
+%    - Gauss-Legendre with n nodes is exact for polynomials of degree <= 2n-1 (standard, to be cited)
+%
+%  Idea of the proof:
+%    The integrand of Phi^H Phi' etc. is e^{i(m'-m)phi} times a function of theta. phi: trapezoid exact since |m'-m| <= 2L. theta: for m = m' a polynomial in t = cos(theta) of degree <= l+l' <= 2L.
+%
+%  Status:
+%    complete, checked numerically (Gram matrix = identity)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - int pi(cos theta) sin theta d theta = int_{-1}^{1} pi(t) dt (notes: pi(arccos theta))
+%    - degree of the cross term is <= l+l'-1, of the others <= l+l'
+%    - j unified to i
+%
+%  Open questions:
+%    - is this the minimal number of points? (notes: "optimal")
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{definition}[Sampling points and weights]
+\label{def:SpherePoints}
+Let $t_1, \dots, t_{L+1}$ and $g_1, \dots, g_{L+1}$ be the Gauss--Legendre nodes and weights of order $L+1$ on $[-1,1]$.
+For $i = 1, \dots, L+1$ and $k = 0, \dots, 2L$ define the points $\hat{\vect{p}}_{ik}$ with spherical angles and the weights
+\begin{equation}
+  \theta_i \define \arccos t_i,
+  \qquad
+  \phi_k \define \frac{2\pi k}{2L+1},
+  \qquad
+  w_{ik} \define g_i\,\frac{2\pi}{2L+1}.
+  \label{eq:SpherePoints}
+\end{equation}
+These are $Q \define (L+1)(2L+1)$ points, and $\sum_{i,k} w_{ik} = 4\pi$.
+We also index them by a single index $q = 1, \dots, Q$.
+\end{definition}
+
+\begin{lemma}[Exact quadrature]
+\label[lemma]{lem:SphereQuadrature}
+For all $\vect{F}, \vect{G} \in \bandlim_L$,
+\begin{equation}
+  \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q) = \int_{S^2}\vect{G}\Herm\vect{F}\dif\Omega = \ip{\vect{F}}{\vect{G}}_{\farfields}.
+  \label{eq:SphereQuadrature}
+\end{equation}
+In particular, the quadrature computes the four integrals $\int\vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$, $\int\vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$, $\int\vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$ and $\int\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$ exactly for all $\ell, \ell' \leq L$.
+\end{lemma}
+\begin{proof}
+Both sides of \eqref{eq:SphereQuadrature} are sesquilinear, so it suffices to consider the four integrals above.
+Write $P = P_\ell^m(\cos\theta)$ and $P' = P_{\ell'}^{m'}(\cos\theta)$.
+By \eqref{eq:vsh_components},
+\begin{align}
+  \vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'} = \vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
+  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi} \sbr{ \partial_\theta P\,\partial_\theta P' + \frac{mm'}{\sin^2\theta}\,P\,P' },
+  \notag \\
+  \vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'} = -\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
+  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi}\, \frac{\mathrm{i}}{\sin\theta} \sbr{ m\,P\,\partial_\theta P' + m'\,\partial_\theta P\,P' }.
+  \notag
+\end{align}
+All four integrands have the form $e^{\mathrm{i}p\phi}A(\theta)$ with $p = m'-m$, $\abs{p} \leq 2L$.
+Since the points form a product grid, the quadrature factorizes,
+\begin{equation}
+  \sum_{i,k} w_{ik}\, e^{\mathrm{i}p\phi_k}A(\theta_i) = \sbr{\frac{2\pi}{2L+1}\sum_{k=0}^{2L}e^{\mathrm{i}p\phi_k}} \sbr{\sum_{i=1}^{L+1} g_i\,A(\arccos t_i)},
+  \notag
+\end{equation}
+and so does the integral, $\int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega = \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_{-1}^{1}A(\arccos t)\dif t$.
+
+\proofstep{$\phi$-part.}
+By \cref{lem:DiscreteOrthogonality} with $n = 2L+1$ and $\abs{p} \leq 2L$, the first factor equals $\int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}$.
+For $m \neq m'$ both sides vanish, whatever $A$ is.
+
+\proofstep{$\theta$-part for $m = m'$.}
+It remains to show that $A(\arccos t)$ is a polynomial in $t = \cos\theta$ of degree at most $2L$.
+Then Gauss--Legendre quadrature with $L+1$ nodes, which is exact up to degree $2(L+1)-1 = 2L+1$, computes the second factor exactly.
+By the definition of the associated Legendre functions,
+\begin{equation}
+  P = (1-t^2)^{\abs{m}/2}\,u(t),
+  \qquad
+  P' = (1-t^2)^{\abs{m}/2}\,\tilde{u}(t),
+  \qquad
+  \partial_\theta = -\sin\theta\,\frac{\mathrm{d}}{\mathrm{d}t},
+  \notag
+\end{equation}
+with polynomials $u$, $\tilde{u}$ of degree $\ell-\abs{m}$ and $\ell'-\abs{m}$.
+\begin{itemize}
+  \item \emph{First term.}
+  Differentiating, $\frac{\mathrm{d}P}{\mathrm{d}t} = (1-t^2)^{\abs{m}/2-1}\,v(t)$ with $v = -\abs{m}\,t\,u + (1-t^2)\,u'$ of degree $\leq \ell-\abs{m}+1$, and likewise $\tilde{v}$ for $P'$.
+  Hence
+  \begin{equation}
+    \partial_\theta P\,\partial_\theta P' = (1-t^2)\,\frac{\mathrm{d}P}{\mathrm{d}t}\frac{\mathrm{d}P'}{\mathrm{d}t} = (1-t^2)^{\abs{m}-1}\, v\,\tilde{v},
+    \notag
+  \end{equation}
+  a polynomial of degree $\leq \ell+\ell'$ for $m \neq 0$.
+  For $m = 0$ we have $P = u$ and directly $(1-t^2)\,u'\,\tilde{u}'$ of degree $\leq \ell+\ell'$.
+  \item \emph{Second term.}
+  $\frac{m^2}{\sin^2\theta}\,P\,P' = m^2\,(1-t^2)^{\abs{m}-1}\,u\,\tilde{u}$ is a polynomial of degree $\leq \ell+\ell'-2$ (and zero for $m = 0$).
+  \item \emph{Cross term.}
+  $\frac{\mathrm{i}m}{\sin\theta}\,\partial_\theta(P\,P') = -\mathrm{i}m\,\frac{\mathrm{d}}{\mathrm{d}t}(P\,P')$ with $P\,P' = (1-t^2)^{\abs{m}}\,u\,\tilde{u}$ is a polynomial of degree $\leq \ell+\ell'-1$.
+\end{itemize}
+Hence all integrands are polynomials of degree $\leq \ell+\ell' \leq 2L$.
+\misspar{Cite exactness of Gauss--Legendre quadrature}
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

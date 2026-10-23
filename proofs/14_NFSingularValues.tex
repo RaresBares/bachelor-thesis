@@ -1,0 +1,157 @@
+% =============================================================================
+%  Singular values of the near-field operator, TE and TM (notes Untitled.pdf,
+%  p. 1 bottom)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    Singular values of the near-field operator for TE and TM modes (products of multipole norms) and their decay for large l.
+%
+%  Assumptions:
+%    - R > a
+%
+%  Builds on:
+%    - cor:NearFieldOp, lem:MultipoleNorms, small-argument asymptotics (eq:bessel_small)
+%
+%  Idea of the proof:
+%    Orthogonality of the multipoles turns the expansion of cor:NearFieldOp into an SVD; the asymptotics follow from j_l ~ x^l/(2l+1)!! and h_l ~ -i (2l-1)!!/x^(l+1).
+%
+%  Status:
+%    complete, checked numerically (asymptotics: ratio exact/asymptotic = 1.05 at l = 40)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - normalized VSH, so the factor 1/(l(l+1)) drops out
+%    - sigma^TM in the notes only contained the ||N^reg|| part; the factor ||N^out||_H and k^2 were missing
+%    - asymptotics: "e^(-3/2)" in the notes means l^(-3/2); constants added
+%    - TM case added
+%
+%  Open questions:
+%    - "Wieso ist sigma endlich?" For a = R, sigma^TM grows like sqrt(l), so the near-field operator is unbounded on TM modes. Only TE stays bounded; see rem:NF_a_eq_R
+%    - incoming fields: same norms, hence same singular values (lem:MultipoleNorms)
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Singular values of the near-field operator]
+\label{thm:NFSingularValues}
+Let $R > a$.
+For $\ell \geq 1$ and $|m| \leq \ell$ let
+\begin{align}
+  \vect{v}\TE_{\ell m} &\define \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
+  &
+  \vect{u}\TE_{\ell m} &\define -\frac{\vect{M}\outgoing_{\ell m}}{\norm{\vect{M}\outgoing_\ell}_{\fields}},
+  \notag \\
+  \vect{v}\TM_{\ell m} &\define \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}},
+  &
+  \vect{u}\TM_{\ell m} &\define -\frac{\vect{N}\outgoing_{\ell m}}{\norm{\vect{N}\outgoing_\ell}_{\fields}}.
+  \notag
+\end{align}
+Then $\nearop\vect{v}_{\ell m} = \sigma_\ell(R)\,\vect{u}_{\ell m}$ and $\nearop^*\vect{u}_{\ell m} = \sigma_\ell(R)\,\vect{v}_{\ell m}$ for TE and TM, with
+\begin{align}
+  \sigma\TE_\ell(R) &= k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
+  \notag \\
+  &= k^2 Z\, R\, \abs{h_\ell^{(1)}(kR)} \sqrt{\int_0^a j_\ell(kr)^2\, r^2 \dif r},
+  \label{eq:NF_sv_TE} \\
+  \sigma\TM_\ell(R) &= k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}
+  \notag \\
+  &= Z \sqrt{\int_0^a \sbr{ \del{\tfrac{\mathrm{d}}{\mathrm{d}r}\sbr{r j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r}
+  \notag \\
+  &\qquad \times \sqrt{\abs{\tfrac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\abs{h_\ell^{(1)}(kR)}^2}.
+  \label{eq:NF_sv_TM}
+\end{align}
+Hence $\nearop\vect{J} = \sum_n \sigma_n \ip{\vect{J}}{\vect{v}_n}_{\currents} \vect{u}_n$, and each singular value has multiplicity $2\ell+1$.
+\end{theorem}
+\begin{proof}
+We start from \cref{cor:NearFieldOp} and look at a single TE term.
+We insert $\vect{M}\regular_{\ell m} = \norm{\vect{M}\regular_\ell}_{\currents}\,\vect{v}\TE_{\ell m}$ and $\vect{M}\outgoing_{\ell m} = -\norm{\vect{M}\outgoing_\ell}_{\fields}\,\vect{u}\TE_{\ell m}$.
+The norms are real, so they can be pulled out of the inner product:
+\begin{align}
+  -k^2 Z \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \vect{M}\outgoing_{\ell m}
+  &= -k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents} \del{-\norm{\vect{M}\outgoing_\ell}_{\fields}\,\vect{u}\TE_{\ell m}}
+  \notag \\
+  &= \underbrace{k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}}_{= \sigma\TE_\ell(R)} \ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}\, \vect{u}\TE_{\ell m}.
+  \notag
+\end{align}
+The TM terms work in the same way with $\vect{N}$ in place of $\vect{M}$.
+Hence
+\begin{equation}
+  \nearop\vect{J} = \sum_n \sigma_n \ip{\vect{J}}{\vect{v}_n}_{\currents} \vect{u}_n,
+  \qquad
+  \nearop^*\vect{f} = \sum_n \sigma_n \ip{\vect{f}}{\vect{u}_n}_{\fields} \vect{v}_n,
+  \notag
+\end{equation}
+where the second identity follows in the same way from \eqref{eq:NearFieldOpAdj}.
+By \cref{lem:MultipoleNorms}, $\set{\vect{v}_n}$ and $\set{\vect{u}_n}$ are orthonormal systems in $\currents$ and $\fields$.
+Inserting $\vect{J} = \vect{v}_n$ gives $\nearop\vect{v}_n = \sigma_n\vect{u}_n$, and inserting $\vect{f} = \vect{u}_n$ gives $\nearop^*\vect{u}_n = \sigma_n\vect{v}_n$.
+
+The explicit forms follow by inserting the norms of \cref{lem:MultipoleNorms}.
+For TM the two factors $1/k$ of \eqref{eq:norm_N_reg} and \eqref{eq:norm_N_out} cancel $k^2$.
+\end{proof}
+
+\begin{corrolary}[Decay of the singular values]
+\label[corrolary]{cor:NFSingularValuesAsymptotic}
+For fixed $k$, $a$, $R$ and $\ell \to \infty$,
+\begin{align}
+  \sigma\TE_\ell(R) &\simeq \frac{Z k\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}
+  \sim \frac{Z k\, a^{3/2}}{2\sqrt{2}}\; \ell^{-3/2} \del{\frac{a}{R}}^{\ell},
+  \label{eq:NF_sv_TE_asym} \\
+  \sigma\TM_\ell(R) &\simeq \frac{Z \sqrt{a}}{kR} \sqrt{\frac{\ell(\ell+1)}{2\ell+1}} \del{\frac{a}{R}}^{\ell}
+  \sim \frac{Z \sqrt{a}}{\sqrt{2}\, kR}\; \ell^{1/2} \del{\frac{a}{R}}^{\ell}.
+  \label{eq:NF_sv_TM_asym}
+\end{align}
+\end{corrolary}
+\begin{proof}
+For $\ell \gg kR$ the arguments $kr \leq ka$ and $kR$ are small compared to $\ell$, so we may use the small-argument forms \eqref{eq:bessel_small},
+\begin{equation}
+  j_\ell(x) \simeq \frac{x^\ell}{(2\ell+1)!!},
+  \qquad
+  h_\ell^{(1)}(x) \simeq -\mathrm{i}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
+  \notag
+\end{equation}
+We use $(2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!$ several times.
+
+\proofstep{TE.}
+The two factors in \eqref{eq:NF_sv_TE} become
+\begin{equation}
+  \int_0^a j_\ell(kr)^2\, r^2 \dif r \simeq \frac{k^{2\ell}a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2},
+  \qquad
+  \abs{h_\ell^{(1)}(kR)} \simeq \frac{(2\ell-1)!!}{(kR)^{\ell+1}}.
+  \notag
+\end{equation}
+Inserting both,
+\begin{equation}
+  \sigma\TE_\ell(R)
+  \simeq k^2 Z\, R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}} \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!}
+  = \frac{Z k\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}.
+  \notag
+\end{equation}
+
+\proofstep{TM.}
+From $r j_\ell(kr) \simeq k^\ell r^{\ell+1}/(2\ell+1)!!$ we get $\frac{\mathrm{d}}{\mathrm{d}r}[r j_\ell(kr)] \simeq (\ell+1)\,k^\ell r^\ell/(2\ell+1)!!$.
+Since $(\ell+1)^2 + \ell(\ell+1) = (\ell+1)(2\ell+1)$, the first root in \eqref{eq:NF_sv_TM} is
+\begin{equation}
+  \sqrt{\int_0^a (\ell+1)(2\ell+1)\, \frac{k^{2\ell} r^{2\ell}}{((2\ell+1)!!)^2} \dif r}
+  = \sqrt{\ell+1}\; \frac{k^{\ell} a^{\ell+1/2}}{(2\ell+1)!!}.
+  \notag
+\end{equation}
+From $R\,h_\ell^{(1)}(kR) \simeq -\mathrm{i}\,(2\ell-1)!!/(k^{\ell+1}R^{\ell})$ we get $\abs*{\frac{\mathrm{d}}{\mathrm{d}R}[R h_\ell^{(1)}(kR)]} \simeq \ell\,(2\ell-1)!!/(kR)^{\ell+1}$.
+Since $\ell^2 + \ell(\ell+1) = \ell(2\ell+1)$, the second root is
+\begin{equation}
+  \sqrt{\ell(2\ell+1)}\; \frac{(2\ell-1)!!}{(kR)^{\ell+1}}.
+  \notag
+\end{equation}
+Multiplying both roots with $Z$ gives \eqref{eq:NF_sv_TM_asym}.
+\end{proof}
+
+\begin{remark}[Measurement sphere on the system boundary]
+\label[remark]{rem:NF_a_eq_R}
+For $a < R$ both families decay geometrically like $(a/R)^\ell$.
+For $a = R$ the TE singular values still decay like $\ell^{-3/2}$, but the TM singular values grow like $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
+\misspar{Rethink: why is sigma finite? Measuring the E-field, TE behaves differently}
+\end{remark}
+
+\misspar{Interpretation: what does the result mean?}

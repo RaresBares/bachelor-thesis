@@ -1,0 +1,202 @@
+% =============================================================================
+%  Norms of the multipoles (notes Untitled.pdf, p. 1 bottom left)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far field
+%
+%  What is shown:
+%    Norms and orthogonality of the regular multipoles in the current space and of the outgoing/incoming multipoles on the measurement sphere.
+%
+%  Assumptions:
+%    - J = L^2(B_a), H = L^2(S_R) with the full (also radial) field
+%
+%  Builds on:
+%    - lem:vsh_orthonormal, lem:multipole_properties
+%
+%  Idea of the proof:
+%    Split dV = r^2 dr dOmega, use the orthonormality of Y, Phi, Psi and the explicit form of N.
+%
+%  Status:
+%    complete, checked numerically (computed with Claude and cross-checked)
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - normalized VSH, so the factor l(l+1) of the notes drops out
+%    - outgoing multipoles use h^(1) in the convention exp(-i w t); the notes use h^(2) (exp(+j w t)) and one pair was labelled "reg" instead of "out"
+%    - incoming and outgoing norms are equal, because h^(2) = (h^(1))* for real arguments
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{lemma}[Norms of the multipoles]
+\label[lemma]{lem:MultipoleNorms}
+For $\ell \geq 1$, $|m| \leq \ell$ and $R > a$,
+\begin{align}
+  \norm{\vect{M}\regular_{\ell m}}_{\currents}^2 &= \int_0^a j_\ell(kr)^2\, r^2 \dif r,
+  \label{eq:norm_M_reg} \\
+  \norm{\vect{N}\regular_{\ell m}}_{\currents}^2 &= \frac{1}{k^2} \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r,
+  \label{eq:norm_N_reg} \\
+  \norm{\vect{M}\outgoing_{\ell m}}_{\fields}^2 &= R^2 \abs{h_\ell^{(1)}(kR)}^2,
+  \label{eq:norm_M_out} \\
+  \norm{\vect{N}\outgoing_{\ell m}}_{\fields}^2 &= \frac{1}{k^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\, \abs{h_\ell^{(1)}(kR)}^2 },
+  \label{eq:norm_N_out} \\
+  \norm{\vect{M}\incoming_{\ell m}}_{\fields}^2 &= R^2 \abs{h_\ell^{(2)}(kR)}^2,
+  \label{eq:norm_M_in} \\
+  \norm{\vect{N}\incoming_{\ell m}}_{\fields}^2 &= \frac{1}{k^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(2)}(kR)}}^2 + \ell(\ell+1)\, \abs{h_\ell^{(2)}(kR)}^2 }.
+  \label{eq:norm_N_in}
+\end{align}
+Since $h_\ell^{(2)} = (h_\ell^{(1)})^*$ for real arguments, the incoming multipoles have the same norms as the outgoing ones.
+The norms do not depend on $m$, and we write $\norm{\vect{M}\regular_\ell}_{\currents}$ etc.
+Moreover, for each $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$ the family $\set{\vect{M}^s_{\ell m}, \vect{N}^s_{\ell m}}_{\ell, m}$ is orthogonal: for $s = \mathrm{reg}$ in the current space $\currents$, and for $s \in \set{\mathrm{out}, \mathrm{in}}$ in the field space $\fields$.
+\end{lemma}
+\begin{proof}
+We recall the two norms and the normalizations we need.
+The regular multipoles live in the current space, where the norm is an integral over the ball $B_a$; the outgoing and incoming multipoles live in the field space, where the norm is an integral over the measurement sphere $S_R$:
+\begin{equation}
+  \norm{\vect{F}}_{\currents}^2 = \int_{B_a} \abs{\vect{F}}^2 \dif V,
+  \quad \dif V = r^2\dif r\dif\Omega,
+  \qquad
+  \norm{\vect{F}}_{\fields}^2 = \int_{S_R} \abs{\vect{F}}^2 \dif S,
+  \quad \dif S = R^2\dif\Omega.
+  \notag
+\end{equation}
+By \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal},
+\begin{equation}
+  \int_{S^2} \abs{\vPhi_{\ell m}}^2 \dif\Omega
+  = \int_{S^2} \abs{\vPsi_{\ell m}}^2 \dif\Omega
+  = \int_{S^2} \abs{Y_{\ell}^m}^2 \dif\Omega
+  = 1.
+  \label{eq:norms_unit}
+\end{equation}
+
+\proofstep{Step 1: Regular magnetic multipoles.}
+By \cref{lem:MultipoleCurl}, $\vect{M}\regular_{\ell m}(\vect{r}) = -j_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})$.
+We insert this into the norm on $B_a$:
+\begin{align}
+  \norm{\vect{M}\regular_{\ell m}}_{\currents}^2
+  &= \int_{B_a} \abs{\vect{M}\regular_{\ell m}(\vect{r})}^2 \dif V
+  \notag \\
+  &= \int_0^a \int_{S^2} \abs{-j_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})}^2 \dif\Omega\; r^2 \dif r
+  \notag \\
+  &= \int_0^a j_\ell(kr)^2\, r^2 \dif r \cdot \int_{S^2} \abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 \dif\Omega
+  \notag \\
+  &= \int_0^a j_\ell(kr)^2\, r^2 \dif r.
+  \notag
+\end{align}
+In the third step the integrand splits into a radial factor and an angular factor, and $j_\ell$ is real.
+In the last step the angular integral is $1$ by \eqref{eq:norms_unit}.
+This is \eqref{eq:norm_M_reg}.
+
+\proofstep{Step 2: Outgoing and incoming magnetic multipoles.}
+By \cref{lem:MultipoleCurl}, the outgoing magnetic multipole is $\vect{M}\outgoing_{\ell m}(\vect{r}) = -h_\ell^{(1)}(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})$.
+On $S_R$ we have $r = R$, so the radial factor is the constant $h_\ell^{(1)}(kR)$:
+\begin{align}
+  \norm{\vect{M}\outgoing_{\ell m}}_{\fields}^2
+  &= \int_{S_R} \abs{\vect{M}\outgoing_{\ell m}(\vect{r})}^2 \dif S
+  \notag \\
+  &= \int_{S^2} \abs{-h_\ell^{(1)}(kR)\,\vPhi_{\ell m}(\hat{\vect{r}})}^2\, R^2 \dif\Omega
+  \notag \\
+  &= R^2 \abs{h_\ell^{(1)}(kR)}^2 \int_{S^2} \abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 \dif\Omega
+  \notag \\
+  &= R^2 \abs{h_\ell^{(1)}(kR)}^2.
+  \notag
+\end{align}
+In the last step we used \eqref{eq:norms_unit} again.
+This is \eqref{eq:norm_M_out}.
+The same computation with $h_\ell^{(2)}$ in place of $h_\ell^{(1)}$ gives
+\begin{equation}
+  \norm{\vect{M}\incoming_{\ell m}}_{\fields}^2 = R^2 \abs{h_\ell^{(2)}(kR)}^2,
+  \notag
+\end{equation}
+which is \eqref{eq:norm_M_in}.
+For real arguments the two Hankel functions are complex conjugates of each other, $h_\ell^{(2)}(x) = h_\ell^{(1)}(x)^*$, so $\abs{h_\ell^{(2)}(kR)} = \abs{h_\ell^{(1)}(kR)}$.
+Hence incoming and outgoing magnetic multipoles have the same norm.
+
+\proofstep{Step 3: Angular integral of the electric multipoles.}
+Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+By \cref{lem:ElectricMultipoles},
+\begin{equation}
+  \vect{N}^s_{\ell m}(\vect{r}) = A^s_\ell(r)\, \vPsi_{\ell m}(\hat{\vect{r}}) + B^s_\ell(r)\, Y_{\ell}^m(\hat{\vect{r}})\, \hat{\vect{r}},
+  \notag
+\end{equation}
+with the radial factors
+\begin{equation}
+  A^s_\ell(r) \define \frac{1}{kr}\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, z^s_\ell(kr)},
+  \qquad
+  B^s_\ell(r) \define \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(kr)}{kr}.
+  \notag
+\end{equation}
+We expand the square.
+The mixed term contains $\vPsi_{\ell m}\cdot\hat{\vect{r}} = 0$, because $\vPsi_{\ell m}$ is tangential, and $\abs{\hat{\vect{r}}} = 1$:
+\begin{equation}
+  \abs{\vect{N}^s_{\ell m}(\vect{r})}^2
+  = \abs{A^s_\ell(r)}^2 \abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2 + \abs{B^s_\ell(r)}^2 \abs{Y_{\ell}^m(\hat{\vect{r}})}^2.
+  \notag
+\end{equation}
+Integrating over the directions on a sphere of fixed radius $r$ and using \eqref{eq:norms_unit},
+\begin{align}
+  \int_{S^2} \abs{\vect{N}^s_{\ell m}(r\hat{\vect{r}})}^2 \dif\Omega
+  &= \abs{A^s_\ell(r)}^2 \int_{S^2} \abs{\vPsi_{\ell m}}^2 \dif\Omega + \abs{B^s_\ell(r)}^2 \int_{S^2} \abs{Y_{\ell}^m}^2 \dif\Omega
+  \notag \\
+  &= \abs{A^s_\ell(r)}^2 + \abs{B^s_\ell(r)}^2
+  \notag \\
+  &= \frac{1}{k^2 r^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, z^s_\ell(kr)}}^2 + \ell(\ell+1) \abs{z^s_\ell(kr)}^2 }.
+  \label{eq:N_sphere}
+\end{align}
+
+\proofstep{Step 4: Regular electric multipoles.}
+For $s = \mathrm{reg}$ we have $z\regular_\ell = j_\ell$, which is real.
+We write the norm on $B_a$ as a radial integral over the angular integral \eqref{eq:N_sphere}:
+\begin{align}
+  \norm{\vect{N}\regular_{\ell m}}_{\currents}^2
+  &= \int_0^a \del{ \int_{S^2} \abs{\vect{N}\regular_{\ell m}(r\hat{\vect{r}})}^2 \dif\Omega } r^2 \dif r
+  \notag \\
+  &= \int_0^a \frac{1}{k^2 r^2} \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } r^2 \dif r
+  \notag \\
+  &= \frac{1}{k^2} \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r.
+  \notag
+\end{align}
+In the last step the factor $r^2$ from $\dif V$ cancels the $1/r^2$.
+This is \eqref{eq:norm_N_reg}.
+
+\proofstep{Step 5: Outgoing and incoming electric multipoles.}
+For $s = \mathrm{out}$ we have $z\outgoing_\ell = h_\ell^{(1)}$.
+On $S_R$ we set $r = R$ in \eqref{eq:N_sphere}:
+\begin{align}
+  \norm{\vect{N}\outgoing_{\ell m}}_{\fields}^2
+  &= R^2 \int_{S^2} \abs{\vect{N}\outgoing_{\ell m}(R\hat{\vect{r}})}^2 \dif\Omega
+  \notag \\
+  &= R^2 \cdot \frac{1}{k^2 R^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\, \abs{h_\ell^{(1)}(kR)}^2 }
+  \notag \\
+  &= \frac{1}{k^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\, \abs{h_\ell^{(1)}(kR)}^2 }.
+  \notag
+\end{align}
+In the last step the factor $R^2$ from $\dif S$ cancels the $1/R^2$.
+This is \eqref{eq:norm_N_out}.
+The same computation with $h_\ell^{(2)}$ in place of $h_\ell^{(1)}$ gives
+\begin{equation}
+  \norm{\vect{N}\incoming_{\ell m}}_{\fields}^2
+  = \frac{1}{k^2} \sbr{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(2)}(kR)}}^2 + \ell(\ell+1)\, \abs{h_\ell^{(2)}(kR)}^2 },
+  \notag
+\end{equation}
+which is \eqref{eq:norm_N_in}.
+Since $R$ is real, $\frac{\mathrm{d}}{\mathrm{d}R}[R\, h_\ell^{(2)}(kR)] = \del{\frac{\mathrm{d}}{\mathrm{d}R}[R\, h_\ell^{(1)}(kR)]}^*$, so as in Step 2 incoming and outgoing electric multipoles have the same norm.
+
+\proofstep{Step 6: Orthogonality.}
+Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+On a sphere of fixed radius $r$, the angular part of $\vect{M}^s_{\ell m}$ is $\vPhi_{\ell m}$, and the angular part of $\vect{N}^s_{\ell m}$ is a combination of $\vPsi_{\ell m}$ and $Y_{\ell}^m\hat{\vect{r}}$.
+These functions are mutually orthogonal in $L^2(S^2;\complexset^3)$:
+\begin{itemize}
+  \item for different $(\ell,m)$ by \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal};
+  \item between $\vPhi$ and $\vPsi$ by \cref{lem:vsh_orthonormal};
+  \item between $Y_{\ell}^m\hat{\vect{r}}$ and $\vPhi$, $\vPsi$ because $\hat{\vect{r}} \perp \vPhi, \vPsi$ pointwise.
+\end{itemize}
+Integrating over $r \in [0,a]$ (for $\currents$) or setting $r = R$ (for $\fields$) keeps the orthogonality.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

@@ -1,0 +1,129 @@
+% =============================================================================
+%  Interpolation error for far fields that are not band-limited (notes
+%  Untitled.pdf, p. 3 bottom right)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Approximation
+%
+%  What is shown:
+%    For a far field of a current in the unit ball, the interpolation error splits into cut-off and aliasing, and both are bounded by the tail sum of the squared singular values.
+%
+%  Assumptions:
+%    - F = FF J with ||J|| <= 1
+%
+%  Builds on:
+%    - thm:FarFieldRepresentation, thm:SphereInterpolation, cor:DiscreteInnerProduct, cor:SincKernelDiagonal, lem:SincKernelReproducing
+%
+%  Idea of the proof:
+%    F - R_L F = F_>L - R_L F_>L (Pythagoras). Cut-off by the largest singular value, aliasing by the samples (Bessel-type inequality) and a pointwise Cauchy-Schwarz bound.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - first step of the aliasing lemma is an equality, not <=
+%    - pointwise bound: |F_>L(r)|^2 <= S_L^2/(4 pi) (notes: S_L/(4 pi)); S_L^2 defined below
+%    - Bessel's inequality with ||J||^2
+%
+%  Open questions:
+%    - "Far-Field Power Wave" from Alex's paper -> sampling theorem / sinc sampling: compare
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{lemma}[Aliasing bound]
+\label[lemma]{lem:AliasingBound}
+For every continuous tangential field $\vect{G}$ on $S^2$, $\norm{\interp_L\vect{G}}_{\farfields}^2 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2$.
+\end{lemma}
+\begin{proof}
+We compute two sums over the samples.
+First, we insert the definition \eqref{eq:InterpolationOperator} of $\interp_L\vect{G}$ once into $\norm{\interp_L\vect{G}}^2$.
+With $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})$ and the reproducing property for $\interp_L\vect{G} \in \bandlim_L$,
+\begin{align}
+  \norm{\interp_L\vect{G}}^2
+  &= \sum_q w_q \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)\dif\Omega
+  \notag \\
+  &= \sum_q w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q).
+  \notag
+\end{align}
+In particular this sum is real.
+Second, \cref{cor:DiscreteInnerProduct} gives $\sum_q w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2 = \norm{\interp_L\vect{G}}^2$.
+Expanding the square and inserting both sums,
+\begin{align}
+  0 &\leq \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  \notag \\
+  &= \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\operatorname{Re}\sum_q w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) + \sum_q w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  \notag \\
+  &= \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\norm{\interp_L\vect{G}}^2 + \norm{\interp_L\vect{G}}^2
+  = \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - \norm{\interp_L\vect{G}}^2.
+  \qedhere \notag
+\end{align}
+\end{proof}
+
+\begin{theorem}[Interpolation error]
+\label{thm:InterpolationError}
+Let $\vect{F} = \farop\vect{J}$ with $\vect{J} \in \unitball$, let $\vect{F}_{\leq L}$ be its orthogonal projection onto $\bandlim_L$ and $\vect{F}_{>L} \define \vect{F} - \vect{F}_{\leq L}$.
+With
+\begin{equation}
+  S_L^2 \define \sum_{\ell > L} (2\ell+1)\del{ (\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2 },
+  \label{eq:SL}
+\end{equation}
+we have
+\begin{equation}
+  \begin{aligned}
+    \norm{\vect{F} - \interp_L\vect{F}}_{\farfields}^2
+    &= \underbrace{\norm{\vect{F}_{>L}}^2}_{\text{cut-off}} + \underbrace{\norm{\interp_L\vect{F}_{>L}}^2}_{\text{aliasing}} \\
+    &\leq \max_{\ell > L}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 + S_L^2
+    \leq 2S_L^2.
+  \end{aligned}
+  \label{eq:InterpolationError}
+\end{equation}
+\end{theorem}
+\begin{proof}
+\proofstep{Pythagoras.}
+By \cref{thm:SphereInterpolation}, $\interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L}$, so $\vect{F} - \interp_L\vect{F} = \vect{F}_{>L} - \interp_L\vect{F}_{>L}$.
+Since $\vect{F}_{>L} \perp \bandlim_L \ni \interp_L\vect{F}_{>L}$, the squared norm splits into the two terms.
+
+\proofstep{Cut-off.}
+By \cref{thm:FarFieldRepresentation},
+\begin{equation}
+  \vect{F}_{>L} = \sum_{\ell>L,\,m}\sbr{\sigma\TE_\ell x_{\ell m}\vPhi_{\ell m} + \sigma\TM_\ell y_{\ell m}\vPsi_{\ell m}},
+  \qquad
+  \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2} \leq \norm{\vect{J}}^2 \leq 1.
+  \notag
+\end{equation}
+Hence
+\begin{equation}
+  \norm{\vect{F}_{>L}}^2 = \sum_{\ell>L,\,m}\sbr{(\sigma\TE_\ell)^2\abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2\abs{y_{\ell m}}^2} \leq \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2.
+  \notag
+\end{equation}
+
+\proofstep{Aliasing.}
+By \cref{lem:AliasingBound}, the positivity of the weights and $\sum_q w_q = 4\pi$,
+\begin{equation}
+  \norm{\interp_L\vect{F}_{>L}}^2 \leq \sum_q w_q\abs{\vect{F}_{>L}(\hat{\vect{p}}_q)}^2 \leq 4\pi\max_{\hat{\vect{r}}}\abs{\vect{F}_{>L}(\hat{\vect{r}})}^2.
+  \notag
+\end{equation}
+It remains to bound $\vect{F}_{>L}$ pointwise.
+By the triangle and Cauchy--Schwarz inequalities and \cref{cor:SincKernelDiagonal},
+\begin{align}
+  \abs{\vect{F}_{>L}(\hat{\vect{r}})}^2
+  &\leq \Big( \sum_{\ell>L,\,m}\abs{x_{\ell m}}\,\sigma\TE_\ell\abs{\vPhi_{\ell m}(\hat{\vect{r}})} + \abs{y_{\ell m}}\,\sigma\TM_\ell\abs{\vPsi_{\ell m}(\hat{\vect{r}})} \Big)^2
+  \notag \\
+  &\leq \underbrace{\sum_{\ell>L,\,m}\del{\abs{x_{\ell m}}^2+\abs{y_{\ell m}}^2}}_{\leq 1} \cdot \sum_{\ell>L,\,m}\del{(\sigma\TE_\ell)^2\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
+  \notag \\
+  &\leq \sum_{\ell>L}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
+  = \frac{S_L^2}{4\pi}.
+  \notag
+\end{align}
+Hence $\norm{\interp_L\vect{F}_{>L}}^2 \leq S_L^2$.
+Finally, $\max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \leq S_L^2$, because every term of \eqref{eq:SL} is nonnegative and $2\ell+1 \geq 1$.
+\end{proof}
+
+The far-field singular values decay superexponentially: for $\ell \gg ka$, $\sigma_\ell \propto \norm{\vect{M}\regular_\ell}_{\currents}$ behaves like $(ka)^\ell/(2\ell+1)!!$.
+Hence $S_L$ falls quickly with $L$ once $L > ka$.
+
+\misspar{Interpretation: what does the result mean?}

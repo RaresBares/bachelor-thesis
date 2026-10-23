@@ -1,0 +1,193 @@
+% =============================================================================
+%  Multipole expansion of the dyadic Green's function (notes Untitled.pdf, p. 1)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    Outside the source radius the dyadic Green's function is a sum of products of outgoing and conjugated regular multipoles. The gradient (L) terms cancel.
+%
+%  Assumptions:
+%    - |r| > |r'|
+%    - scalar addition theorem g = ik sum h_l(kr) j_l(kr') Y(r) Y*(r') (standard, to be cited)
+%    - the series converge uniformly on compact subsets of |r| > |r'|, so they may be differentiated term-wise
+%
+%  Builds on:
+%    - lem:multipole_properties, lem:MultipoleCurl, lem:PhiDegree, lem:hankel_nonzero, def:multipole_expansion
+%
+%  Idea of the proof:
+%    D = (I g - R) e_j solves Helmholtz; its Phi-projections and those of curl D vanish, and div D = 0. Then curl D = 0, so the Laplacian of D vanishes and D = k^-2 * 0 = 0.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - convention exp(-i w t): factor ik instead of -jk, h^(1) instead of h^(2)
+%    - normalized VSH: the factors 1/(l(l+1)) are absorbed into M and N
+%    - the L-term carries 1/k^2 also in the statement (missing in the first line), and its sum starts at l = 0
+%    - conjugation: projections use Phi* and the result is (M^reg)^H e_j
+%    - the step "curl D = sum ... Phi" (yellow note) is replaced by a complete argument: Step 4 below
+%
+%  Open questions:
+%    - cite the scalar addition theorem and the convergence statement
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{theorem}[Multipole expansion of the Green's function]
+\label{thm:GreenExpansion}
+Let $\abs{\vect{r}} > \abs{\vect{r}'}$.
+Then
+\begin{align}
+  \matr{I}\, g(\vect{r},\vect{r}')
+  &= \mathrm{i}k \sum_{\ell\geq1,\,m} \sbr{ \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm + \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm }
+  \notag \\
+  &\quad + \frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm,
+  \label{eq:Ig_expansion} \\
+  \matr{G}(\vect{r},\vect{r}')
+  &= \mathrm{i}k \sum_{\ell\geq1,\,m} \sbr{ \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm + \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm }.
+  \label{eq:G_expansion}
+\end{align}
+\end{theorem}
+\begin{proof}
+We use the scalar addition theorem
+\begin{equation}
+  \begin{aligned}
+    g(\vect{r},\vect{r}') &= \mathrm{i}k \sum_{\ell\geq0,\,m} h_\ell^{(1)}(kr)\, j_\ell(kr')\, Y_{\ell}^m(\hat{\vect{r}})\, Y_{\ell}^{m*}(\hat{\vect{r}}') \\
+    &= \mathrm{i}k \sum_{\ell\geq0,\,m} \psi\outgoing_{\ell m}(\vect{r})\, \psi\regular_{\ell m}(\vect{r}')^*,
+    \qquad \abs{\vect{r}} > \abs{\vect{r}'}.
+  \end{aligned}
+  \label{eq:scalar_addition}
+\end{equation}
+\misspar{Cite the scalar addition theorem}
+Fix $\vect{r}'$ and a Cartesian unit vector $\hat{\vect{e}}_j$, and define for $r > r'$
+$\vect{D}(\vect{r}) \define \vect{z}_1 + \vect{z}_2 + \vect{z}_3 + \vect{z}_4$ with
+\begin{align}
+  \vect{z}_1 &\define g(\vect{r},\vect{r}')\, \hat{\vect{e}}_j,
+  &
+  \vect{z}_2 &\define -\mathrm{i}k \sum_{\ell m} \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j,
+  \notag \\
+  \vect{z}_3 &\define -\mathrm{i}k \sum_{\ell m} \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j,
+  &
+  \vect{z}_4 &\define -\frac{\mathrm{i}}{k} \sum_{\ell m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j.
+  \notag
+\end{align}
+\eqref{eq:Ig_expansion} is equivalent to $\vect{D} = \vect{0}$ for $j = 1,2,3$.
+
+The proof has five steps.
+We show that $\vect{D}$ has no $\vPhi$-component (Step 1), that $\nabla\times\vect{D}$ has no $\vPhi$-component (Step 2) and that $\nabla\cdot\vect{D} = 0$ (Step 3).
+From this we conclude $\nabla\times\vect{D} = \vect{0}$ (Step 4).
+A field that solves the Helmholtz equation and is both curl-free and divergence-free must vanish (Step 5).
+Throughout we use the following observation: since $g(\vect{r},\vect{r}')$ depends only on $\vect{r}-\vect{r}'$,
+\begin{equation}
+  \nabla g = -\nabla' g,
+  \label{eq:grad_swap}
+\end{equation}
+where $\nabla'$ acts on $\vect{r}'$.
+
+
+Each Cartesian component of each $\vect{z}_i$ solves $(\nabla^2 + k^2)u = 0$ for $r > r'$ (\cref{lem:multipole_properties}), hence so does $\vect{D}$, and $\vect{D}$ is outgoing.
+For a field $\vect{F}$ define its $\vPhi$-projection on the sphere of radius $r$,
+\begin{equation}
+  P_{\ell m}[\vect{F}](r) \define \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}}) \cdot \vect{F}(r\hat{\vect{r}}) \dif\Omega.
+  \notag
+\end{equation}
+We use that, for $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, $\vect{M}^s_{\ell m} = -z^s_\ell\vPhi_{\ell m}$, whereas $\vect{N}^s_{\ell m}$ and
+\begin{equation}
+  \vect{L}^s_{\ell m} = k {z^s_\ell}'(kr)\, Y_{\ell}^m\,\hat{\vect{r}} + \frac{z^s_\ell(kr)}{r}\sqrt{\ell(\ell+1)}\,\vPsi_{\ell m}
+  \notag
+\end{equation}
+have no $\vPhi$-component.
+Hence
+\begin{equation}
+  \begin{aligned}
+    P_{\ell m}[\vect{M}\outgoing_{\ell'm'}] &= -h_\ell^{(1)}(kr)\,\delta_{\ell\ell'}\delta_{mm'}, \\
+    P_{\ell m}[\vect{N}\outgoing_{\ell'm'}] &= P_{\ell m}[\vect{L}\outgoing_{\ell'm'}] = 0.
+  \end{aligned}
+  \notag
+\end{equation}
+
+\proofstep{Step 1: $P_{\ell m}[\vect{D}] = 0$.}
+\begin{enumerate}[label=(\roman*)]
+  \item By \eqref{eq:scalar_addition} and \cref{lem:PhiDegree} (applied to $\vPhi_{\ell m}^*$),
+  \begin{align}
+    P_{\ell m}[\vect{z}_1]
+    &= \mathrm{i}k \sum_{\ell'm'} h_{\ell'}^{(1)}(kr)\, j_{\ell'}(kr')\, Y_{\ell'}^{m'*}(\hat{\vect{r}}')\, \hat{\vect{e}}_j \cdot \int_{S^2} \vPhi_{\ell m}^*\, Y_{\ell'}^{m'} \dif\Omega
+    \notag \\
+    &= \mathrm{i}k\, h_\ell^{(1)}(kr)\, j_\ell(kr')\, \hat{\vect{e}}_j\cdot\vPhi_{\ell m}^*(\hat{\vect{r}}')
+    = -\mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{align}
+  \item $P_{\ell m}[\vect{z}_2] = -\mathrm{i}k\,\del{-h_\ell^{(1)}(kr)}\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j = \mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$.
+  \item $P_{\ell m}[\vect{z}_3] = 0$, because $\vect{N}\outgoing \perp \vPhi_{\ell m}$.
+  \item $P_{\ell m}[\vect{z}_4] = 0$, because $\vect{L}\outgoing$ consists of $\hat{\vect{r}}Y$ and $\vPsi$ only.
+\end{enumerate}
+Summing up, $P_{\ell m}[\vect{D}] = 0$ for all $\ell, m, r$.
+
+\proofstep{Step 2: $P_{\ell m}[\nabla\times\vect{D}] = 0$.}
+\begin{enumerate}[label=(\roman*)]
+  \item By \eqref{eq:grad_swap}, $\nabla\times\vect{z}_1 = \nabla g\times\hat{\vect{e}}_j = -\nabla' g\times\hat{\vect{e}}_j$.
+  With $\vPhi^*\cdot(\nabla'g\times\hat{\vect{e}}_j) = -\hat{\vect{e}}_j\cdot\nabla'\times(g\,\vPhi^*)$ and \cref{lem:PhiDegree},
+  \begin{align}
+    P_{\ell m}[\nabla\times\vect{z}_1]
+    &= \hat{\vect{e}}_j \cdot \nabla'\times\int_{S^2} g(r\hat{\vect{r}},\vect{r}')\, \vPhi_{\ell m}^*(\hat{\vect{r}}) \dif\Omega
+    = \hat{\vect{e}}_j \cdot \nabla'\times\del{-\mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')^*}
+    \notag \\
+    &= -\mathrm{i}k^2\, h_\ell^{(1)}(kr)\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{align}
+  \item $\nabla\times\vect{z}_2 = -\mathrm{i}k \sum k\,\vect{N}\outgoing_{\ell m}\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$, hence $P_{\ell m}[\nabla\times\vect{z}_2] = 0$.
+  \item $\nabla\times\vect{z}_3 = -\mathrm{i}k \sum k\,\vect{M}\outgoing_{\ell m}\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$, hence $P_{\ell m}[\nabla\times\vect{z}_3] = \mathrm{i}k^2\, h_\ell^{(1)}(kr)\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$.
+  \item $\nabla\times\vect{L}\outgoing_{\ell m} = \nabla\times\nabla\psi\outgoing_{\ell m} = \vect{0}$, hence $P_{\ell m}[\nabla\times\vect{z}_4] = 0$.
+\end{enumerate}
+Summing up, $P_{\ell m}[\nabla\times\vect{D}] = 0$.
+
+\proofstep{Step 3: $\nabla\cdot\vect{D} = 0$.}
+\begin{enumerate}[label=(\roman*)]
+  \item By \eqref{eq:scalar_addition},
+  \[
+    \nabla\cdot\vect{z}_1 = \partial_j g = -\partial_j' g = -\mathrm{i}k \sum_{\ell m} \psi\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+  \]
+  \item $\nabla\cdot\vect{z}_2 = 0$, because $\nabla\cdot\vect{M}\outgoing_{\ell m} = 0$.
+  \item $\nabla\cdot\vect{z}_3 = 0$, because $\nabla\cdot\vect{N}\outgoing_{\ell m} = 0$.
+  \item $\nabla\cdot\vect{L}\outgoing_{\ell m} = \nabla^2\psi\outgoing_{\ell m} = -k^2\psi\outgoing_{\ell m}$ (Helmholtz equation), hence
+  \[
+    \nabla\cdot\vect{z}_4 = \mathrm{i}k \sum_{\ell m} \psi\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+  \]
+\end{enumerate}
+Summing up, $\nabla\cdot\vect{D} = 0$.
+
+\proofstep{Step 4: $\nabla\times\vect{D} = \vect{0}$.}
+By Step 3, $\nabla\times\vect{D}$ is an outgoing, divergence-free solution of the vector wave equation for $r > r'$, so by \cref{def:multipole_expansion}
+$\nabla\times\vect{D} = \sum_{\ell m}\del{\alpha_{\ell m}\vect{M}\outgoing_{\ell m} + \beta_{\ell m}\vect{N}\outgoing_{\ell m}}$.
+Step 2 gives $0 = P_{\ell m}[\nabla\times\vect{D}] = -\alpha_{\ell m}\, h_\ell^{(1)}(kr)$, hence $\alpha_{\ell m} = 0$ by \cref{lem:hankel_nonzero}.
+Moreover, by Step 3 and the Helmholtz equation, $\nabla\times\nabla\times\vect{D} = \nabla(\nabla\cdot\vect{D}) - \nabla^2\vect{D} = k^2\vect{D}$, so Step 1 gives
+\begin{equation}
+  0 = k^2 P_{\ell m}[\vect{D}] = P_{\ell m}[\nabla\times\nabla\times\vect{D}] = P_{\ell m}\Big[\sum_{\ell'm'} \beta_{\ell'm'}\, k\, \vect{M}\outgoing_{\ell'm'}\Big] = -k\,\beta_{\ell m}\, h_\ell^{(1)}(kr),
+  \notag
+\end{equation}
+hence $\beta_{\ell m} = 0$.
+
+\proofstep{Step 5: $\vect{D} = \vect{0}$.}
+By Steps 3 and 4, $\nabla^2\vect{D} = \nabla(\nabla\cdot\vect{D}) - \nabla\times\nabla\times\vect{D} = \vect{0}$.
+Together with $(\nabla^2 + k^2)\vect{D} = \vect{0}$ this gives $k^2\vect{D} = \vect{0}$, i.e.\ $\vect{D} = \vect{0}$.
+This proves \eqref{eq:Ig_expansion}.
+
+\proofstep{From $\matr{I}g$ to $\matr{G}$.}
+By \eqref{eq:scalar_addition},
+\begin{equation}
+  \nabla\nabla'^{\mathsf{T}} g = \mathrm{i}k \sum_{\ell m} \nabla\psi\outgoing_{\ell m}(\vect{r})\, \del{\nabla'\psi\regular_{\ell m}(\vect{r}')^*}\T = \mathrm{i}k \sum_{\ell m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm.
+  \notag
+\end{equation}
+By \eqref{eq:grad_swap},
+\begin{equation}
+  \frac{1}{k^2}\nabla\nabla\T g = -\frac{1}{k^2}\nabla\nabla'^{\mathsf{T}} g = -\frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm.
+  \notag
+\end{equation}
+Adding this to \eqref{eq:Ig_expansion}, the $\vect{L}$-terms cancel, and \eqref{eq:greens_function} gives \eqref{eq:G_expansion}.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

@@ -1,0 +1,117 @@
+% =============================================================================
+%  Effective best M-term rate of the near-field classes in the multipole
+%  dictionary, and its optimality
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    In the dictionary of the normalized outgoing multipoles on the measurement sphere (the left singular vectors of the near-field operator), linear truncation reaches the optimal exponent: infinity for R > a and 3/4 for the TE near fields on the boundary R = a. So the multipoles represent the near-field classes optimally.
+%
+%  Assumptions:
+%    - dictionaries ordered by increasing degree
+%
+%  Builds on:
+%    - thm:OptimalExponentNF, prop:NFSingularValueBounds, thm:NFSingularValues, def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary
+%
+%  Idea of the proof:
+%    Keep all dictionary elements up to degree L with the exact coefficients; the error is the largest discarded singular value. For R > a it decays geometrically in L ~ sqrt(M/2). For R = a it is at most c_2 (L+1)^(-3/2) with L ~ sqrt(M), i.e. O(M^(-3/4)). The upper bound gamma_eff <= gamma* = 3/4 is the general theorem.
+%
+%  Status:
+%    complete
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - not in the handwritten notes; added
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{definition}[Multipole dictionaries on the measurement sphere]
+\label{def:NFDictionary}
+For $R \geq a$ let $\dict_R$ consist of the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ of \cref{thm:NFSingularValues} on $S_R$, i.e.\ the normalized outgoing multipoles, ordered by increasing degree $\ell$.
+Let $\dict\TE_a$ consist of the $\vect{u}\TE_{\ell m}$ on $S_a$ only, ordered in the same way.
+\end{definition}
+
+On $S_R$ we have $\vect{M}\outgoing_{\ell m} = -h_\ell^{(1)}(kR)\,\vPhi_{\ell m}$ by \cref{lem:MultipoleCurl}, so
+\begin{equation}
+  \vect{u}\TE_{\ell m} = \frac{h_\ell^{(1)}(kR)}{R\,\abs{h_\ell^{(1)}(kR)}}\,\vPhi_{\ell m}.
+  \notag
+\end{equation}
+Up to a constant phase and the factor $1/R$, the TE part of $\dict_R$ is the VSH dictionary on the sphere of radius $R$.
+
+\begin{theorem}[Effective rate of the near fields and optimality of the multipoles]
+\label{thm:EffectiveExponentNF}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For $R > a$,
+  \begin{equation}
+    \effexp(\mathcal{K}_R, \dict_R) = \infty = \optexp(\mathcal{K}_R).
+    \label{eq:EffectiveExponentNF_out}
+  \end{equation}
+  \item For $R = a$,
+  \begin{equation}
+    \effexp(\mathcal{K}\TE_a, \dict\TE_a) = \frac{3}{4} = \optexp(\mathcal{K}\TE_a).
+    \label{eq:EffectiveExponentNF_boundary}
+  \end{equation}
+\end{enumerate}
+In both cases the class is optimally representable by the multipole dictionary (\cref{def:optimal_dictionary}).
+\end{theorem}
+\begin{proof}
+\proofstep{Step 1: Linear truncation.}
+Let $\sigma_{\max}$ be the largest semi-axis of the class and $\pi(M) \define M + \lceil\sigma_{\max}\rceil$.
+By Step 1 of the proof of \cref{thm:OptimalExponentNF}, every $f$ in the class has the form $f = \sum_n \sigma_n x_n\vect{u}_n$ with $\sum_n\abs{x_n}^2 \leq 1$, where $n$ runs through the dictionary in its order.
+As in Step 1 of the proof of \cref{thm:EffectiveExponentFF}, we keep all terms up to a degree $L_M$ with their exact coefficients and pad with zero coefficients to exactly $M$ indices in $\set{1,\dots,M}$.
+The coefficients satisfy $\abs{\sigma_n x_n} \leq \sigma_{\max} \leq \pi(M)$, so the approximation is admissible.
+By orthonormality, its error is at most the largest discarded semi-axis:
+\begin{equation}
+  \norm*{f - \sum_{\deg n \leq L_M} \sigma_n x_n\vect{u}_n}^2
+  = \sum_{\deg n > L_M} \sigma_n^2 \abs{x_n}^2
+  \leq \max_{\deg n > L_M} \sigma_n^2.
+  \notag
+\end{equation}
+
+\proofstep{Step 2: Case $R > a$.}
+Here $L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}$ for $M \geq 6$, so $L_M + 1 > \sqrt{M/2} - 1$ as in the far field.
+By Step 2 of the proof of \cref{thm:OptimalExponentNF}, $\sigma\TE_\ell(R), \sigma\TM_\ell(R) \leq C\,q^\ell$ with $q < 1$.
+Hence $\varepsilon^\pi_{\mathcal{K}_R,\dict_R}(M) \leq C\,q^{\sqrt{M/2}-1}$, which decays faster than any power of $M$.
+So $\effexp(\mathcal{K}_R,\dict_R) = \infty$, and with \cref{thm:OptimalExponentNF}(i) this gives \eqref{eq:EffectiveExponentNF_out}.
+
+\proofstep{Step 3: Case $R = a$, lower bound for the rate.}
+The first $L(L+2) = \sum_{\ell=1}^L (2\ell+1)$ elements of $\dict\TE_a$ are those of degree $\leq L$.
+Let $L_M \define \max\set{L \geq 1 : L(L+2) \leq M}$ for $M \geq 3$.
+By maximality, $M < (L_M+1)(L_M+3) \leq (L_M+2)^2$, hence $L_M + 1 > \sqrt{M} - 1 \geq \tfrac{1}{2}\sqrt{M}$ for $M \geq 4$.
+By Step 1 and the upper bound in \eqref{eq:NF_boundary_twosided},
+\begin{equation}
+  \varepsilon^\pi_{\mathcal{K}\TE_a,\dict\TE_a}(M)
+  \leq \max_{\ell > L_M} c_2\,\ell^{-3/2}
+  = c_2\,(L_M+1)^{-3/2}
+  \leq c_2\, 2^{3/2}\, M^{-3/4}.
+  \notag
+\end{equation}
+So $\varepsilon^\pi_{\mathcal{K}\TE_a,\dict\TE_a}(M) = O(M^{-3/4})$, and $\effexp(\mathcal{K}\TE_a,\dict\TE_a) \geq \tfrac{3}{4}$.
+
+\proofstep{Step 4: Case $R = a$, upper bound for the rate.}
+By \cref{thm:effexp_le_optexp} and \cref{thm:OptimalExponentNF}(ii),
+\begin{equation}
+  \effexp(\mathcal{K}\TE_a,\dict\TE_a) \leq \optexp(\mathcal{K}\TE_a) = \frac{3}{4}.
+  \notag
+\end{equation}
+Together with Step 3 this gives \eqref{eq:EffectiveExponentNF_boundary}.
+
+\proofstep{Step 5: Optimality.}
+In both cases $\effexp = \optexp$, so by \cref{def:optimal_dictionary} the class is optimally representable by the multipole dictionary.
+\end{proof}
+
+\begin{remark}[Why the boundary case is the interesting one]
+\label[remark]{rem:EffectiveExponentNF}
+For $R > a$ (and in the far field) the optimal exponent is $\infty$, and every reasonable dictionary reaches it, so optimality is a weak statement.
+On the boundary $R = a$ the optimal exponent is finite, and the statement has content: no dictionary with polynomial search depth can beat the rate $M^{-3/4}$ that the multipoles reach by plain truncation.
+\end{remark}
+
+\misspar{Interpretation: what does the result mean?}
