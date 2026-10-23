@@ -1,5 +1,6 @@
-# Build output (latexmk writes everything here)
-/build/
+# Build output (latexmk writes everything here), except the compiled thesis
+/build/*
+!/build/thesis.pdf
 
 # LaTeX artifacts, in case something gets compiled outside of latexmk
 *.aux
