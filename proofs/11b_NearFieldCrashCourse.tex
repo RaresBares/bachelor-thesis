@@ -1,0 +1,73 @@
+% =============================================================================
+%  Crash course for the near-field part (not a proof, one page, can be removed)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Near field
+%
+%  What is shown:
+%    Crash course: what the near-field part is about, which objects appear (g, I, G, multipoles) and how the results fit together. Not a proof; this page can be removed later.
+%
+%  Status:
+%    draft
+% =============================================================================
+
+\paragraph{The question.}
+Currents $\vect{J}$ in the ball $B_a$ radiate an electric field $\vect{E}$.
+The far-field part looked at this field infinitely far away, where only the direction matters.
+The near-field part measures it on the sphere $S_R$ of finite radius $R \geq a$ around the sources.
+The question is the same: how many bits are needed to describe all such fields up to an error $\varepsilon$?
+
+\paragraph{From current to field: Green's functions.}
+The field is a superposition of the fields of point sources,
+\begin{gather}
+  \vect{E}(\vect{r}) = \mathrm{i}\omega\mu \int_{B_a} \matr{G}(\vect{r},\vect{r}')\,\vect{J}(\vect{r}') \dif V',
+  \notag \\
+  \matr{G}(\vect{r},\vect{r}') = \del{\matr{I} + \frac{1}{k^2}\nabla\nabla\T} g(\vect{r},\vect{r}'),
+  \qquad
+  g(\vect{r},\vect{r}') = \frac{e^{\mathrm{i}k\norm{\vect{r}-\vect{r}'}}}{4\pi\norm{\vect{r}-\vect{r}'}}.
+  \notag
+\end{gather}
+\begin{itemize}
+  \item $\vect{r}'$ is the source point in $B_a$, $\vect{r}$ the observation point, and $k$ the wavenumber.
+  \item $g$ is the \emph{scalar Green's function}: the spherical wave sent out by a point source at $\vect{r}'$.
+  \item $\matr{I}$ is the $3\times3$ identity matrix. The term $\matr{I}g$ alone would just copy the direction of the current.
+  \item $\matr{G}$ is the \emph{dyadic Green's function}, a $3\times3$ matrix. Its $j$-th column is the field at $\vect{r}$ of a point current at $\vect{r}'$ pointing in direction $\vect{e}_j$. The extra term $\frac{1}{k^2}\nabla\nabla\T g$ makes this field divergence-free, as an electric field without charges must be.
+  \item The \emph{near-field operator} $\nearop$ maps $\vect{J}$ to this field restricted to $S_R$ (\cref{def:near_field_operator}).
+\end{itemize}
+
+\paragraph{Building blocks: multipoles.}
+Every wave splits into a radial part times an angular part.
+The radial part is $j_\ell(kr)$ for \emph{regular} waves (finite at the origin, used inside $B_a$) and $h^{(1)}_\ell(kr)$ for \emph{outgoing} waves (behave like $e^{\mathrm{i}kr}/r$, used on $S_R$).
+The angular part is a spherical harmonic of degree $\ell$.
+Together they give the \emph{scalar} spherical waves
+\begin{equation}
+  \psi\regular_{\ell m}(\vect{r}) = j_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}),
+  \qquad
+  \psi\outgoing_{\ell m}(\vect{r}) = h^{(1)}_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}),
+  \notag
+\end{equation}
+They are exactly the solutions of the scalar Helmholtz equation
+\begin{equation}
+  \del{\nabla^2 + k^2}\psi = 0
+  \notag
+\end{equation}
+that separate into a radial and an angular part, and every solution is a superposition of them: of the $\psi\regular_{\ell m}$ inside a ball without sources, and of the $\psi\outgoing_{\ell m}$ outside a ball containing all sources.
+They are not the vector spherical harmonics $\vPsi_{\ell m}$, which only depend on the direction and are tangential.
+From $\psi_{\ell m}$ one builds the vector waves $\vect{M}_{\ell m}$ (TE), $\vect{N}_{\ell m}$ (TM) and $\vect{L}_{\ell m} = \nabla\psi_{\ell m}$ (gradients, they do not radiate), each regular or outgoing (\cref{def:multipoles}).
+
+\paragraph{The chain of results.}
+\begin{enumerate}
+  \item \emph{Green's function} (\cref{thm:GreenExpansion,cor:GreenExpansionG}). For $\norm{\vect{r}} > \norm{\vect{r}'}$, $\matr{G}$ separates into outgoing multipoles at $\vect{r}$ times regular multipoles at $\vect{r}'$; the $\vect{L}$-terms cancel.
+  \item \emph{Near-field operator} (\cref{cor:NearFieldOp}). Inserting this into $\vect{E}$: each regular multipole component of $\vect{J}$ excites exactly one outgoing multipole on $S_R$.
+  \item \emph{SVD} (\cref{thm:NFSingularValues}). So the right singular vectors are the normalized $\vect{M}\regular_{\ell m}, \vect{N}\regular_{\ell m}$, the left ones the normalized $\vect{M}\outgoing_{\ell m}, \vect{N}\outgoing_{\ell m}$, and the singular values are products of their norms.
+  \item \emph{Decay} (\cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}). The singular values behave like $(a/R)^\ell$ times a polynomial in $\ell$.
+  \item \emph{Description complexity} (\cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM,thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary}). For $R > a$ the decay is geometric, and as for the far field $\optexp = \infty$. For $R = a$ the TE singular values only decay like $\ell^{-3/2}$, and $\optexp = 3/4$. In both cases the outgoing multipoles are an optimal dictionary.
+\end{enumerate}
+
+\paragraph{Difference to the far field.}
+In the far field, $h^{(1)}_\ell(kr) \approx (-\mathrm{i})^{\ell+1} e^{\mathrm{i}kr}/(kr)$ loses its dependence on $\ell$, and only the decay of the regular norms remains.
+On $S_R$, the factor $h^{(1)}_\ell(kR)$ stays and grows with $\ell$.
+It competes with the decay of the regular norms, and the result is the factor $(a/R)^\ell$: fast decay for $R > a$, no geometric decay for $R = a$.

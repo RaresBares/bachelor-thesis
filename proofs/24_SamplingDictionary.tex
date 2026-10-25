@@ -15,7 +15,7 @@
 %    - class K = FF(unit ball); points and weights from def:SpherePoints
 %
 %  Builds on:
-%    - def:SincKernel, def:SpherePoints, thm:SphereInterpolation, thm:InterpolationError, prop:FFSingularValueBounds, thm:OptimalExponentFF, def:effective_exponent, def:optimal_dictionary
+%    - def:SincKernel, def:SpherePoints, thm:SphereInterpolation, thm:InterpolationError, cor:FFSingularValuesGeometric, thm:OptimalExponentFF, def:effective_exponent, def:optimal_dictionary
 %
 %  Idea of the proof:
 %    The kernel K_L(r,p) is a matrix, so the dictionary elements are its two tangential columns at each grid point. The interpolation formula is a linear combination of the columns of level L with the coefficients w_q F_theta(p_q), w_q F_phi(p_q). Take the largest level that fits into M terms; the error is bounded by the interpolation error 2 S_L^2, which decays geometrically in L, and L ~ sqrt(M)/2.
@@ -35,7 +35,7 @@
 The kernel $\kernel_L(\hat{\vect{r}},\hat{\vect{p}})$ of \cref{def:SincKernel} is a matrix.
 The elements of the dictionary are therefore not the kernels themselves but their columns in the two tangential directions at the grid points.
 For a grid point $\hat{\vect{p}}_q$ of \cref{def:SpherePoints} let $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ be the unit vectors in $\theta$- and $\phi$-direction at $\hat{\vect{p}}_q$.
-They are well defined, because the Gauss--Legendre nodes satisfy $t_i \in (-1,1)$, so no grid point is a pole.
+They are well defined, because the Gauss--Legendre nodes satisfy $\mathrm{node}^{\mathrm{Gauss}}_i \in (-1,1)$, so no grid point is a pole.
 
 \begin{definition}[Sampling dictionary]
 \label{def:SamplingDictionary}
@@ -99,7 +99,7 @@ Hence $\farset$ is optimally representable by the sampling dictionary (\cref{def
 \end{theorem}
 \begin{proof}
 \proofstep{Step 1: Geometric bounds.}
-Let $C \define C_{1/2}$ be the constant of \cref{prop:FFSingularValueBounds} for $q = \tfrac{1}{2}$, so $\sigma\TE_\ell, \sigma\TM_\ell \leq C\,2^{-\ell}$ for all $\ell \geq 1$.
+Let $C \define C_{1/2}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = \tfrac{1}{2}$, so $\sigma\TE_\ell, \sigma\TM_\ell \leq C\,2^{-\ell}$ for all $\ell \geq 1$.
 For $L \geq 0$ let $S_L^2 \define \sum_{\ell > L}(2\ell+1)\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}$ as in \eqref{eq:SL}.
 With $2\ell+1 \leq 3\cdot 2^{\ell-1}$ for $\ell \geq 1$,
 \begin{equation}
@@ -172,7 +172,7 @@ So
   \notag
 \end{equation}
 This decays faster than any power of $M$: for every $\gamma \geq 0$, $M^\gamma\, 2^{-\sqrt{M}/4} \to 0$.
-Hence $\varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) = O(M^{-\gamma})$ for every $\gamma$, and $\effexp(\farset,\dict_{\mathrm{samp}}) = \infty$.
+Hence $\varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \in O(M^{-\gamma})$ for every $\gamma$, and $\effexp(\farset,\dict_{\mathrm{samp}}) = \infty$.
 
 \proofstep{Step 6: Optimality.}
 By \cref{thm:OptimalExponentFF}, $\optexp(\farset) = \infty$ as well, which gives \eqref{eq:SamplingDictionaryOptimal}.

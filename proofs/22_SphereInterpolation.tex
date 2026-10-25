@@ -15,7 +15,7 @@
 %    - F, X, Y in V_L; points and weights from def:SpherePoints
 %
 %  Builds on:
-%    - lem:SincKernelReproducing, lem:SphereQuadrature (which uses lem:CircleInterpolation / lem:DiscreteOrthogonality)
+%    - lem:SincKernelReproducing, lem:SphereQuadrature (which uses lem:DiscreteOrthogonality)
 %
 %  Idea of the proof:
 %    Reproducing property + exact quadrature of each coefficient integral. Inner product: insert the interpolation formula and use the reproducing property again.
@@ -45,18 +45,13 @@ For every $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$,
 \end{equation}
 \end{theorem}
 \begin{proof}
-Let $\set{\vect{B}_n}$ denote the orthonormal basis $\set{\vPhi_{\ell m},\vPsi_{\ell m}}_{\ell\leq L}$ of $\bandlim_L$.
-Then $\kernel_L(\hat{\vect{r}},\hat{\vect{s}}) = \sum_n\vect{B}_n(\hat{\vect{r}})\vect{B}_n(\hat{\vect{s}})\Herm$ by \cref{def:SincKernel}, and $\vect{F} = \sum_{n'}c_{n'}\vect{B}_{n'}$.
-Inserting both into the right-hand side of \eqref{eq:SphereInterpolation} and exchanging the finite sums,
-\begin{align}
-  \sum_q w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{F}(\hat{\vect{p}}_q)
-  &= \sum_n\sum_{n'} c_{n'}\, \vect{B}_n(\hat{\vect{r}}) \sbr{ \sum_q w_q\, \vect{B}_n(\hat{\vect{p}}_q)\Herm\vect{B}_{n'}(\hat{\vect{p}}_q) }
-  \notag \\
-  &= \sum_n c_n\, \vect{B}_n(\hat{\vect{r}}) = \vect{F}(\hat{\vect{r}}).
+By the reproducing property \eqref{eq:SincKernelReproducing},
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
   \notag
-\end{align}
-In the second step, the bracket equals $\ip{\vect{B}_{n'}}{\vect{B}_n}_{\farfields} = \delta_{nn'}$ by \cref{lem:SphereQuadrature}, because both fields are band-limited.
-Equivalently: in the reproducing formula \eqref{eq:SincKernelReproducing}, each coefficient integral $\int\vect{B}_n\Herm\vect{F}\dif\Omega$ is computed exactly by the quadrature.
+\end{equation}
+For fixed $\hat{\vect{r}}$, the kernel \eqref{eq:SincKernel} contains as functions of $\hat{\vect{s}}$ only $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ up to degree $L$, so it lies in $\bandlim_L$, and so does $\vect{F}$.
+Hence \cref{lem:SphereQuadrature} computes the integral exactly, which is \eqref{eq:SphereInterpolation}.
 \end{proof}
 
 \begin{definition}[Interpolation operator]

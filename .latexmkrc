@@ -45,11 +45,14 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
     close $fh;
 
     # A numeric prefix (e.g. 03_) only sets the order and is not printed.
-    (my $title = $name) =~ s/^\d+_//;
+    (my $title = $name) =~ s/^\d+[a-z]?_//;
     push @proofs, { name => $name, title => $title, doc => \%doc };
   }
 
-  open(my $out, '>', 'build/proofs_index.tex') or die "proofs_index.tex: $!";
+  # Collect the index in a string and only write it when it changed, so that
+  # editors watching build/ are not retriggered by every run.
+  my $index = '';
+  open(my $out, '>', \$index) or die "proofs_index: $!";
 
   # Proofs are grouped by the "Part" field of their header (in file order):
   # each part is a section, each proof a subsection of it.
@@ -71,6 +74,15 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
   }
   print $out "\\misspar{No draft proofs in proofs/}\n" unless $count;
   close $out;
+
+  my $file = 'build/proofs_index.tex';
+  my $old = '';
+  if (open(my $in, '<', $file)) { local $/; $old = <$in>; close $in; }
+  if ($old ne $index) {
+    open(my $fh, '>', $file) or die "$file: $!";
+    print $fh $index;
+    close $fh;
+  }
 }
 
 sub makeglossaries {

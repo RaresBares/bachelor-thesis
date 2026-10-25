@@ -15,7 +15,7 @@
 %    - R > a for (i); R = a and TE modes only for (ii) (TM is unbounded for R = a, rem:NF_a_eq_R)
 %
 %  Builds on:
-%    - thm:NFSingularValues, prop:NFSingularValueBounds, cor:CodeLengthCovering, cor:EllipsoidEntropy, def:optimal_exponent
+%    - thm:NFSingularValues, prop:NFSVBoundTE, prop:NFSVBoundTM, prop:NFSVLowerTE, cor:NFSingularValuesAsymptotic, lem:ExponentCombinedClasses, cor:CodeLengthCovering, cor:EllipsoidEntropy, def:optimal_exponent
 %
 %  Idea of the proof:
 %    As for the far field, the class is an ellipsoid with the near-field singular values as semi-axes. (i) Geometric decay (a/R)^l gives polylogarithmic code length. (ii) sigma_l ~ l^(-3/2) and multiplicity 2l+1: about eps^(-4/3) semi-axes exceed eps, so the code length is eps^(-4/3) up to a logarithm, from above and from below; hence gamma* = 3/4.
@@ -36,30 +36,37 @@
 \begin{definition}[Near-field classes]
 \label{def:NearFieldClasses}
 For $R > a$ let $\mathcal{K}_R \define \nearop(\unitball) \subseteq \fields$ be the near fields of all currents in the unit ball on the measurement sphere $S_R$.
-For the measurement sphere on the boundary of the source ball, $R = a$, let
-\begin{equation}
-  \mathcal{K}\TE_a \define \set*{ \sum_{\ell\geq1,\,m} \sigma\TE_\ell(a)\, x_{\ell m}\, \vect{u}\TE_{\ell m} : \sum_{\ell,m}\abs{x_{\ell m}}^2 \leq 1 } \subseteq L^2(S_a;\complexset^3),
+For $R \geq a$, the TE and the TM near fields on $S_R$ are
+\begin{align}
+  \mathcal{K}\TE_R &\define \set*{ \sum_{\ell\geq1,\,m} \sigma\TE_\ell(R)\, x_{\ell m}\, \vect{u}\TE_{\ell m} : \sum_{\ell,m}\abs{x_{\ell m}}^2 \leq 1 },
+  \notag \\
+  \mathcal{K}\TM_R &\define \set*{ \sum_{\ell\geq1,\,m} \sigma\TM_\ell(R)\, x_{\ell m}\, \vect{u}\TM_{\ell m} : \sum_{\ell,m}\abs{x_{\ell m}}^2 \leq 1 },
   \notag
-\end{equation}
-with $\sigma\TE_\ell(a)$ and $\vect{u}\TE_{\ell m}$ from \cref{thm:NFSingularValues} at $R = a$.
-These are the TE near fields on $S_a$.
+\end{align}
+with $\sigma_\ell(R)$ and $\vect{u}_{\ell m}$ from \cref{thm:NFSingularValues}; for $R = a$ only convergent series are taken.
 \misspar{Justify that $\mathcal{K}\TE_a$ is the limit $R \to a$ of the TE part of $\mathcal{K}_R$}
 \end{definition}
 
-For $R = a$ we restrict to TE: the TM singular values grow like $\ell^{1/2}$ (\cref{rem:NF_a_eq_R}), so the TM near fields on $S_a$ do not form a bounded, let alone compact, class.
+\noindent All these classes are ellipsoids in the sense of \eqref{eq:ellipsoid}, as in \cref{cor:FarFieldEllipsoid}: their semi-axes are the singular values, and the degree $\ell$ contributes $2\ell+1$ semi-axes for TE and $2\ell+1$ for TM.
+In the proofs we use the code length bounds of \cref{cor:CodeLengthCovering},
+\begin{equation}
+  \log\covnum(2\varepsilon;\mathcal{C}) \leq \codelen(\varepsilon,\mathcal{C}) \leq 1 + \log\covnum(\varepsilon;\mathcal{C}),
+  \notag
+\end{equation}
+and the ellipsoid bounds of \cref{lem:EllipsoidLower,lem:EllipsoidUpper}, with $n(\delta)$ the number of semi-axes larger than $\delta$.
 
-\begin{theorem}[Optimal exponent of the near fields]
+\begin{theorem}[Optimal exponent of the TE near fields]
 \label{thm:OptimalExponentNF}
 \leavevmode
 \begin{enumerate}[label=(\roman*)]
-  \item For $R > a$, the class $\mathcal{K}_R$ is compact, $\codelen(\varepsilon,\mathcal{K}_R) = O\del{\log^3(1/\varepsilon)}$, and
+  \item For $R > a$, the class $\mathcal{K}\TE_R$ is compact, $\codelen(\varepsilon,\mathcal{K}\TE_R) \in O\del{\log^3(1/\varepsilon)}$, and
   \begin{equation}
-    \optexp(\mathcal{K}_R) = \infty.
+    \optexp(\mathcal{K}\TE_R) = \infty.
     \label{eq:OptimalExponentNF_out}
   \end{equation}
-  \item For $R = a$, the class $\mathcal{K}\TE_a$ is compact, and there are constants $c, C > 0$ with
+  \item For $R = a$, the class $\mathcal{K}\TE_a$ is compact, and for every $\eta > 0$ there are constants $c, C_\eta > 0$ with
   \begin{equation}
-    c\,\varepsilon^{-4/3} \leq \codelen(\varepsilon,\mathcal{K}\TE_a) \leq C\,\varepsilon^{-4/3}\log(1/\varepsilon)
+    c\,\varepsilon^{-4/3} \leq \codelen(\varepsilon,\mathcal{K}\TE_a) \leq C_\eta\,\varepsilon^{-4/3-\eta}
     \label{eq:OptimalExponentNF_length}
   \end{equation}
   for all sufficiently small $\varepsilon$.
@@ -71,91 +78,286 @@ For $R = a$ we restrict to TE: the TM singular values grow like $\ell^{1/2}$ (\c
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-\proofstep{Step 1: The classes are ellipsoids.}
-By \cref{thm:NFSingularValues}, $\nearop\vect{J} = \sum_n \sigma_n(R)\ip{\vect{J}}{\vect{v}_n}_{\currents}\vect{u}_n$ with orthonormal systems $(\vect{v}_n)$ and $(\vect{u}_n)$.
-As in the proof of \cref{cor:FarFieldEllipsoid}, this gives
+\noindent\emph{Overview.}
+In both cases $\mathcal{K}\TE_R$ is an ellipsoid whose semi-axes are the TE singular values.
+We bound the semi-axes, count those larger than a threshold, and insert this count into the code length bounds above.
+
+\proofstep{Case 1: $R > a$.}
+\par\noindent\emph{(i) Compactness.}
+The semi-axes $\sigma\TE_\ell(R)$ tend to zero by \cref{prop:NFSVBoundTE}.
+An ellipsoid in a Hilbert space whose semi-axes tend to zero is compact (\cref{cor:EllipsoidEntropy}) \misspar{Cite compactness of ellipsoids: e.g.\ Kreyszig, Introductory Functional Analysis}.
+For $R > a$ this also follows from the operator: the TE part of $\nearop$ has a smooth kernel on $S_R \times B_a$, so it is compact and maps the unit ball to a relatively compact set \misspar{Cite: Kress, Linear Integral Equations; Colton \& Kress, Inverse Acoustic and Electromagnetic Scattering Theory}.
+
+\noindent\emph{We proved:} $\mathcal{K}\TE_R$ is compact.
+
+\noindent\emph{(ii) Geometric decay.}
+By \eqref{eq:NFSVBoundTE} the semi-axes are a polynomial in $\ell$ times $(a/R)^\ell$.
+For a fixed $q \in (a/R, 1)$ the polynomial times $(a/(Rq))^\ell$ tends to zero, so there is a constant $C$ with
 \begin{equation}
-  \mathcal{K}_R = \set*{ \sum_n \sigma_n(R)\, x_n\, \vect{u}_n : \sum_n \abs{x_n}^2 \leq 1 }:
+  \sigma\TE_\ell(R) \leq C\,q^\ell
+  \qquad\text{for all } \ell \geq 1.
   \notag
 \end{equation}
-``$\subseteq$'' with $x_n = \ip{\vect{J}}{\vect{v}_n}_{\currents}$ and Bessel's inequality, ``$\supseteq$'' with $\vect{J} = \sum_n x_n\vect{v}_n$.
-Writing $\alpha_n = \sigma_n(R)\,x_n$, this is the ellipsoid \eqref{eq:ellipsoid} with semi-axes $\sigma_n(R)$ along $\vect{u}_n$.
-The same holds for $\mathcal{K}\TE_a$ with the semi-axes $\sigma\TE_\ell(a)$, each with multiplicity $2\ell+1$.
-All semi-axes are positive, and by \cref{prop:NFSingularValueBounds} they tend to $0$ (for $R = a$ only the TE ones, which are the only ones in $\mathcal{K}\TE_a$).
-So both classes are compact by \cref{cor:EllipsoidEntropy}.
 
-\proofstep{Step 2: Case $R > a$.}
-Fix $q \in (a/R, 1)$.
-The right-hand sides of \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVBoundTM} are a polynomial in $\ell$ times $(a/R)^\ell$, and $\mathrm{poly}(\ell)\,(a/(Rq))^\ell \to 0$.
-Hence there is $C$ with $\sigma\TE_\ell(R), \sigma\TM_\ell(R) \leq C\,q^\ell$ for all $\ell \geq 1$.
-From here the proof is the same as Steps 2--4 of \cref{thm:OptimalExponentFF}, with $\log(C/\delta)/\log(1/q)$ in place of $\log(C/\delta)$.
-This proves (i).
+\noindent\emph{We proved:}
+\begin{equation}
+  \sigma\TE_\ell(R) \leq C\,q^\ell \qquad \text{for all } \ell \geq 1.
+  \notag
+\end{equation}
 
-\proofstep{Step 3: Case $R = a$, two-sided bounds for the semi-axes.}
+\noindent\emph{(iii) Counting.}
+A semi-axis larger than $\delta$ needs $C\,q^\ell > \delta$, i.e.\ a degree below $p_\delta \define \log(C/\delta)/\log(1/q)$.
+Each degree has $2\ell+1$ semi-axes, so
+\begin{equation}
+  n(\delta)
+  \leq \sum_{\ell < p_\delta} (2\ell+1)
+  \leq (p_\delta + 1)^2
+  \in O\del{\log^2(1/\delta)}.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  n(\delta) \in O\del{\log^2(1/\delta)}.
+  \notag
+\end{equation}
+
+\noindent\emph{(iv) Code length.}
+With $\delta = \varepsilon/4$, the upper bounds of \cref{cor:CodeLengthCovering} and \cref{lem:EllipsoidUpper} give
+\begin{align}
+  \codelen(\varepsilon,\mathcal{K}\TE_R)
+  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_R)
+  \notag \\
+  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \notag \\
+  &\in O\del{\log^2(1/\varepsilon)} \cdot O\del{\log(1/\varepsilon)}
+  = O\del{\log^3(1/\varepsilon)}.
+  \notag
+\end{align}
+Since $\log^3(1/\varepsilon)$ grows slower than every power of $1/\varepsilon$, every $\gamma$ satisfies $\codelen(\varepsilon,\mathcal{K}\TE_R) \in O(\varepsilon^{-1/\gamma})$, as for the far field (\cref{thm:OptimalExponentFF}).
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_R) \in O\del{\log^3(1/\varepsilon)}, \qquad \optexp(\mathcal{K}\TE_R) = \infty.
+  \notag
+\end{equation}
+This is (i) of the theorem.
+
+\proofstep{Case 2: $R = a$.}
+\par\noindent\emph{(i) Compactness.}
+As in Case 1, the semi-axes $\sigma\TE_\ell(a)$ tend to zero by \cref{prop:NFSVBoundTE}, so the ellipsoid $\mathcal{K}\TE_a$ is compact (\cref{cor:EllipsoidEntropy}).
+
+\noindent\emph{(ii) Two-sided bounds for the semi-axes.}
 We show that there are constants $0 < c_1 \leq c_2$ with
 \begin{equation}
   c_1\, \ell^{-3/2} \leq \sigma\TE_\ell(a) \leq c_2\, \ell^{-3/2}
-  \qquad\text{for all } \ell \geq 1.
+  \qquad \text{for all } \ell \geq 1.
   \label{eq:NF_boundary_twosided}
 \end{equation}
-For $R = a$ the factor $(a/R)^\ell$ in \cref{prop:NFSingularValueBounds} equals $1$.
-For $\ell \geq 1$ we have $2\ell \leq 2\ell+1 \leq 3\ell$ and $2\ell \leq 2\ell+3 \leq 5\ell$, hence
+For $R = a$ the factor $(a/R)^\ell$ in \cref{prop:NFSVBoundTE,prop:NFSVLowerTE} equals $1$.
+To turn the remaining factors in $\ell$ into a pure power, we use that for $\ell \geq 1$
+\begin{equation}
+  2\ell \leq 2\ell+1 \leq 3\ell
+  \quad\text{and}\quad
+  2\ell \leq 2\ell+3 \leq 5\ell,
+  \notag
+\end{equation}
+and multiplying the first with the square root of the second,
 \begin{equation}
   2\sqrt{2}\,\ell^{3/2} \leq (2\ell+1)\sqrt{2\ell+3} \leq 3\sqrt{5}\,\ell^{3/2}.
   \notag
 \end{equation}
-So \eqref{eq:NFSVBoundTE} gives the upper bound with $c_2 \define kZa^{3/2}e^{2(ka)^2}/(2\sqrt{2})$.
-For $\ell \geq \ell_0 \define \lceil((ka)^2-3)/2\rceil$, \eqref{eq:NFSVLowerTE} gives $\sigma\TE_\ell(a) \geq kZa^{3/2}/(6\sqrt{5})\,\ell^{-3/2}$.
-The finitely many $\sigma\TE_\ell(a)$ with $\ell < \ell_0$ are positive.
-So $c_1 \define \min\del{ kZa^{3/2}/(6\sqrt{5}),\ \min_{\ell<\ell_0}\sigma\TE_\ell(a)\,\ell^{3/2} } > 0$ works.
-
-\proofstep{Step 4: Case $R = a$, counting the large semi-axes.}
-Each degree contributes $2\ell+1$ semi-axes, and $\sum_{\ell=1}^p (2\ell+1) = p(p+2)$.
-\begin{itemize}
-  \item \emph{Upper bound.} If $\sigma\TE_\ell(a) > \delta$, then $c_2\ell^{-3/2} > \delta$, i.e.\ $\ell < y \define (c_2/\delta)^{2/3}$.
-  For $\delta \leq c_2$ we have $y \geq 1$, and
-  \begin{equation}
-    n(\delta) \leq \sum_{1\leq\ell<y} (2\ell+1) \leq (y+1)^2 \leq 4y^2 = 4\del{\frac{c_2}{\delta}}^{4/3}.
-    \notag
-  \end{equation}
-  \item \emph{Lower bound.} If $c_1\ell^{-3/2} > \delta$, i.e.\ $\ell < z \define (c_1/\delta)^{2/3}$, then $\sigma\TE_\ell(a) > \delta$.
-  With $p \define \lceil z\rceil - 1 \geq z - 1$ and $z \geq 2$, i.e.\ $\delta \leq c_1/2^{3/2}$,
-  \begin{equation}
-    n(\delta) \geq p(p+2) \geq (z-1)^2 \geq \frac{z^2}{4} = \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3}.
-    \notag
-  \end{equation}
-\end{itemize}
-
-\proofstep{Step 5: Case $R = a$, code length.}
 \emph{Upper bound.}
-By \cref{cor:CodeLengthCovering} and \eqref{eq:EllipsoidEntropyUpper} with $d \define n(\varepsilon/4) \leq 4(4c_2/\varepsilon)^{4/3}$,
+The upper bound of \cref{prop:NFSVBoundTE} holds for all $\ell$, and with the left inequality above,
 \begin{equation}
-  \codelen(\varepsilon,\mathcal{K}\TE_a)
-  \leq 1 + d \log\del{ \frac{4\sqrt{d}\,\sigma_1}{\varepsilon} + 1 }
-  \leq C\,\varepsilon^{-4/3}\log(1/\varepsilon),
+  \sigma\TE_\ell(a)
+  \overset{\eqref{eq:NFSVBoundTE}}{\leq} \frac{kZ\, a^{3/2}\, e^{2(ka)^2}}{(2\ell+1)\sqrt{2\ell+3}}
+  \leq \frac{kZ\, a^{3/2}\, e^{2(ka)^2}}{2\sqrt{2}}\,\ell^{-3/2}
+  \eqdef c_2\,\ell^{-3/2}.
   \notag
 \end{equation}
-because the logarithm is $O(\log(1/\varepsilon))$.
+\emph{Lower bound for large $\ell$.}
+The lower bound of \cref{prop:NFSVLowerTE} needs $(ka)^2 \leq 2\ell+3$, i.e.\ it holds for all $\ell \geq \ell_0 \define \lceil ((ka)^2 - 3)/2 \rceil$.
+For these $\ell$, with the right inequality above,
+\begin{equation}
+  \sigma\TE_\ell(a)
+  \overset{\eqref{eq:NFSVLowerTE}}{\geq} \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}}
+  \geq \frac{kZ\, a^{3/2}}{6\sqrt{5}}\,\ell^{-3/2}.
+  \notag
+\end{equation}
+\emph{Lower bound for small $\ell$.}
+The finitely many degrees $\ell < \ell_0$ are not covered by \cref{prop:NFSVLowerTE}.
+Each of these singular values is positive, as a product of the norms of two nonzero multipoles (\cref{thm:NFSingularValues}), so
+\begin{equation}
+  m \define \min_{1 \leq \ell < \ell_0} \sigma\TE_\ell(a)\,\ell^{3/2} > 0
+  \notag
+\end{equation}
+is a minimum over finitely many positive numbers.
+\emph{Together.}
+Both lower bounds hold with the smaller of the two constants,
+\begin{equation}
+  c_1 \define \min\del{\frac{kZ\, a^{3/2}}{6\sqrt{5}},\ m} > 0,
+  \notag
+\end{equation}
+which proves \eqref{eq:NF_boundary_twosided}.
 
+\noindent\emph{We proved:}
+\begin{equation}
+  c_1\, \ell^{-3/2} \leq \sigma\TE_\ell(a) \leq c_2\, \ell^{-3/2} \qquad \text{for all } \ell \geq 1.
+  \notag
+\end{equation}
+
+\noindent\emph{(iii) Counting.}
+We count the semi-axes larger than $\delta$, using that the degree $\ell$ contributes $2\ell+1$ of them and that the odd numbers sum to a square,
+\begin{equation}
+  \sum_{\ell=1}^{p} (2\ell+1) = (p+1)^2 - 1 = p\,(p+2).
+  \notag
+\end{equation}
+\emph{Upper bound.}
+If a semi-axis of degree $\ell$ is larger than $\delta$, then by the upper bound in \eqref{eq:NF_boundary_twosided}
+\begin{equation}
+  \delta < \sigma\TE_\ell(a) \leq c_2\,\ell^{-3/2}
+  \quad\Longrightarrow\quad
+  \ell < y \define \del{\frac{c_2}{\delta}}^{2/3}.
+  \notag
+\end{equation}
+So only the degrees below $y$ can contribute, at most all of their semi-axes.
+For $\delta \leq c_2$ we have $y \geq 1$, hence $y + 1 \leq 2y$, and
+\begin{equation}
+  n(\delta)
+  \leq \sum_{\ell=1}^{\lfloor y \rfloor} (2\ell+1)
+  = \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
+  \leq (y+1)^2
+  \leq 4y^2
+  = 4\del{\frac{c_2}{\delta}}^{4/3}.
+  \notag
+\end{equation}
 \emph{Lower bound.}
-By \cref{cor:CodeLengthCovering} and \eqref{eq:EllipsoidEntropyLower} with $2\varepsilon$ in place of $\varepsilon$,
+Conversely, if the degree is small enough, then by the lower bound in \eqref{eq:NF_boundary_twosided} all its semi-axes are larger than $\delta$:
 \begin{equation}
-  \codelen(\varepsilon,\mathcal{K}\TE_a)
-  \geq \log\covnum(2\varepsilon;\mathcal{K}\TE_a)
-  \geq \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
-  \geq n(4\varepsilon)
-  \geq \frac{1}{4}\del{\frac{c_1}{4\varepsilon}}^{4/3}.
+  \ell < z \define \del{\frac{c_1}{\delta}}^{2/3}
+  \quad\Longrightarrow\quad
+  \sigma\TE_\ell(a) \geq c_1\,\ell^{-3/2} > \delta.
   \notag
 \end{equation}
-In the third step we dropped the semi-axes in $(2\varepsilon, 4\varepsilon]$ and used $\log(\sigma_n/(2\varepsilon)) \geq \log 2 = 1$ for $\sigma_n > 4\varepsilon$; the last step is Step 4.
-This proves \eqref{eq:OptimalExponentNF_length}.
+Let $p$ be the largest integer below $z$, so $p \geq z - 1$.
+All degrees $1, \dots, p$ contribute all of their semi-axes.
+For $\delta \leq c_1/2^{3/2}$ we have $z \geq 2$, hence $z - 1 \geq z/2$, and
+\begin{equation}
+  n(\delta)
+  \geq \sum_{\ell=1}^{p} (2\ell+1)
+  = p\,(p+2)
+  \geq p^2
+  \geq (z-1)^2
+  \geq \frac{z^2}{4}
+  = \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3}.
+  \notag
+\end{equation}
 
-\proofstep{Step 6: Case $R = a$, optimal exponent.}
-If $\gamma < \tfrac{3}{4}$, then $1/\gamma > \tfrac{4}{3}$ and $\varepsilon^{-4/3}\log(1/\varepsilon) = O(\varepsilon^{-1/\gamma})$, so by the upper bound $\codelen(\varepsilon,\mathcal{K}\TE_a) = O(\varepsilon^{-1/\gamma})$.
-Hence $\optexp(\mathcal{K}\TE_a) \geq \tfrac{3}{4}$.
-If $\gamma > \tfrac{3}{4}$, then $1/\gamma < \tfrac{4}{3}$, and by the lower bound $\codelen(\varepsilon,\mathcal{K}\TE_a)/\varepsilon^{-1/\gamma} \geq c\,\varepsilon^{1/\gamma - 4/3} \to \infty$.
-So $\codelen(\varepsilon,\mathcal{K}\TE_a) = O(\varepsilon^{-1/\gamma})$ fails, and $\optexp(\mathcal{K}\TE_a) \leq \tfrac{3}{4}$.
-This proves \eqref{eq:OptimalExponentNF_boundary}.
+\noindent\emph{We proved:}
+\begin{equation}
+  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3} \leq n(\delta) \leq 4\del{\frac{c_2}{\delta}}^{4/3} \qquad \text{for small } \delta.
+  \notag
+\end{equation}
+
+\noindent\emph{(iv) Code length from above.}
+\begin{align}
+  \codelen(\varepsilon,\mathcal{K}\TE_a)
+  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_a)
+  \notag \\
+  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \notag \\
+  &\overset{\text{(iii)}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \notag \\
+  &\leq C\,\varepsilon^{-4/3}\log(1/\varepsilon),
+  \notag
+\end{align}
+because the remaining logarithm is $O(\log(1/\varepsilon))$.
+Since a logarithm grows slower than every power, $\log(1/\varepsilon) \leq \varepsilon^{-\eta}$ for every $\eta > 0$ and small $\varepsilon$.
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \leq C_\eta\,\varepsilon^{-4/3-\eta}
+  \qquad\text{for every } \eta > 0.
+  \notag
+\end{equation}
+
+\noindent\emph{(v) Code length from below.}
+\begin{align}
+  \codelen(\varepsilon,\mathcal{K}\TE_a)
+  &\overset{\eqref{eq:CodeLengthCovering}}{\geq} \log\covnum(2\varepsilon;\mathcal{K}\TE_a)
+  \notag \\
+  &\overset{\eqref{eq:EllipsoidEntropyLower}}{\geq} \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
+  \notag \\
+  &\overset{(*)}{\geq} \sum_{n:\,\sigma_n > 4\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
+  \notag \\
+  &\overset{(**)}{\geq} \sum_{n:\,\sigma_n > 4\varepsilon} \log 2
+  \notag \\
+  &= n(4\varepsilon) \cdot \log 2
+  = n(4\varepsilon)
+  \overset{\text{(iii)}}{\geq} \frac{1}{4}\del{\frac{c_1}{4\varepsilon}}^{4/3}.
+  \notag
+\end{align}
+In $(*)$ we drop the semi-axes between $2\varepsilon$ and $4\varepsilon$.
+This can only make the sum smaller, because every dropped term is positive: for $\sigma_n > 2\varepsilon$ the ratio $\sigma_n/(2\varepsilon)$ is larger than $1$, so its logarithm is positive.
+In $(**)$ we use that every remaining semi-axis is larger than $4\varepsilon$, so each ratio is larger than $2$ and each logarithm is at least $\log 2$.
+In the next step all terms of the sum are the same number $\log 2$, so the sum is this number times the number of terms.
+The sum runs over the semi-axes larger than $4\varepsilon$, and by \eqref{eq:counting_function} there are exactly $n(4\varepsilon)$ of them.
+Finally $\log 2 = 1$, since $\log$ is the logarithm to base $2$.
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \geq c\,\varepsilon^{-4/3}.
+  \notag
+\end{equation}
+Together with (iv) this is \eqref{eq:OptimalExponentNF_length}.
+
+\misspar{Proof that it is actually $3/4$}
+
+\misspar{Proof compactness}
+\end{proof}
+
+\begin{theorem}[Optimal exponent of the TM near fields]
+\label{thm:OptimalExponentNFTM}
+\leavevmode
+\begin{enumerate}[label=(\roman*)]
+  \item For $R > a$, the class $\mathcal{K}\TM_R$ is compact, $\codelen(\varepsilon,\mathcal{K}\TM_R) \in O\del{\log^3(1/\varepsilon)}$, and
+  \begin{equation}
+    \optexp(\mathcal{K}\TM_R) = \infty.
+    \notag
+  \end{equation}
+  \item For $R = a$, the class $\mathcal{K}\TM_a$ is unbounded, and no code of finite length describes it:
+  \begin{equation}
+    \codelen(\varepsilon,\mathcal{K}\TM_a) = \infty
+    \qquad\text{for every } \varepsilon > 0.
+    \notag
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\proofstep{(i)}
+By \eqref{eq:NFSVBoundTM} the TM semi-axes are again a polynomial in $\ell$ times $(a/R)^\ell$, so for $q \in (a/R, 1)$ there is a constant $C$ with
+\begin{equation}
+  \sigma\TM_\ell(R) \leq C\,q^\ell
+  \qquad\text{for all } \ell \geq 1.
+  \notag
+\end{equation}
+From here Case 1 of the proof of \cref{thm:OptimalExponentNF} applies word for word with TM in place of TE.
+
+\proofstep{(ii)}
+\emph{(a) The class is unbounded.}
+By \cref{cor:NFSingularValuesAsymptotic} at $R = a$, the TM semi-axes grow:
+\begin{equation}
+  \sigma\TM_\ell(a) \sim \frac{Z}{\sqrt{2}\,k\sqrt{a}}\; \ell^{1/2} \to \infty.
+  \notag
+\end{equation}
+Choosing $x_{\ell m} = 1$ for one pair $(\ell, m)$ and $0$ otherwise, $\mathcal{K}\TM_a$ contains $\sigma\TM_\ell(a)\,\vect{u}\TM_{\ell m}$, whose norm is $\sigma\TM_\ell(a)$.
+So $\mathcal{K}\TM_a$ contains elements of arbitrarily large norm.
+
+\noindent\emph{(b) No finite code.}
+A code of length $\ell$ has at most $2^\ell$ code words, so its decoder has at most $2^\ell$ outputs.
+If it reached accuracy $\varepsilon$, every element of the class would lie within $\varepsilon$ of one of these finitely many outputs, and the class would be bounded.
+By (a) this is impossible, so $\codelen(\varepsilon,\mathcal{K}\TM_a) = \infty$.
 \end{proof}
 
 \begin{remark}[Jump of the description complexity]

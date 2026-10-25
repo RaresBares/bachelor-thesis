@@ -31,64 +31,91 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{proposition}[Bounds for the near-field singular values]
-\label[proposition]{prop:NFSingularValueBounds}
-Let $\ell \geq 1$ and $R \geq a$, where for $R = a$ the singular values are defined by the formulas \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}.
-Then
+\noindent In the following three propositions, $\ell \geq 1$ and $R \geq a$; for $R = a$ the singular values are defined by the formulas \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}.
+All three proofs start from the products of \cref{thm:NFSingularValues} (ii), insert the bounds for the regular norms from the far field (\cref{prop:FFSingularValueBounds}) and the bounds for the Hankel functions (\cref{lem:HankelBounds}) into the outgoing norms of \cref{lem:MultipoleNorms}, and then simplify.
+
+\begin{proposition}[Upper bound for the TE singular values]
+\label[proposition]{prop:NFSVBoundTE}
+\begin{equation}
+  \sigma\TE_\ell(R) \leq \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
+  \label{eq:NFSVBoundTE}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Over each relation sign we note the equation that is inserted there; the last step only sorts the powers of $k$, $a$, $R$ and uses $(2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!$.
 \begin{align}
-  \sigma\TE_\ell(R) &\leq \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell,
-  \label{eq:NFSVBoundTE} \\
-  \sigma\TM_\ell(R) &\leq Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{R}}^\ell,
-  \label{eq:NFSVBoundTM}
+  \sigma\TE_\ell(R)
+  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
+  \notag \\
+  &\overset{\eqref{eq:MregNormBound}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
+  \notag \\
+  &\overset{\eqref{eq:norm_M_out}}{=} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
+  \notag \\
+  &\overset{\eqref{eq:HankelBound}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \notag \\
+  &= \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
+  \qedhere
+  \notag
 \end{align}
-and if $(ka)^2 \leq 2\ell+3$, then
+\end{proof}
+
+\begin{proposition}[Upper bound for the TM singular values]
+\label[proposition]{prop:NFSVBoundTM}
+\begin{equation}
+  \sigma\TM_\ell(R) \leq Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{R}}^\ell.
+  \label{eq:NFSVBoundTM}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Over each relation sign we note the equation that is inserted there.
+The derivative in \eqref{eq:norm_N_out} is the derivative $(x h_\ell^{(1)})'$ at $x = kR$ (chain rule, as for the far field), so \eqref{eq:HankelDerivBound} applies to it.
+\begin{align}
+  \sigma\TM_\ell(R)
+  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}
+  \notag \\
+  &\overset{\eqref{eq:NregNormBound}}{\leq} k^2 Z \cdot \sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell-1} a^\ell}{(2\ell-1)!!} \cdot \norm{\vect{N}\outgoing_\ell}_{\fields}
+  \notag \\
+  &\overset{\eqref{eq:norm_N_out}}{=} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \abs{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\,\abs{h_\ell^{(1)}(kR)}^2 }
+  \notag \\
+  &\overset{\eqref{eq:HankelBound},\,\eqref{eq:HankelDerivBound}}{\leq} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \del{(kR)^2 + \ell}^2 + \ell(\ell+1) }\; e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \notag \\
+  &\overset{(*)}{\leq} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \del{(kR)^2 + 2\ell}\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \notag \\
+  &= Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{R}}^\ell.
+  \notag
+\end{align}
+In $(*)$ we bounded the root, since
+\begin{equation}
+  \del{(kR)^2 + 2\ell}^2 - \del{(kR)^2 + \ell}^2 - \ell(\ell+1) = 2\ell\,(kR)^2 + 2\ell^2 - \ell \geq 0.
+  \notag
+\end{equation}
+In the last step the double factorials cancel and we sorted the powers of $k$, $a$ and $R$.
+\end{proof}
+
+\begin{proposition}[Lower bound for the TE singular values]
+\label[proposition]{prop:NFSVLowerTE}
+If $(ka)^2 \leq 2\ell+3$, then
 \begin{equation}
   \sigma\TE_\ell(R) \geq \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVLowerTE}
 \end{equation}
 \end{proposition}
 \begin{proof}
-Let $x \define kR$.
-Note that $\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)$.
-
-\proofstep{Step 1: Norms of the outgoing multipoles.}
-By \eqref{eq:norm_M_out} and \eqref{eq:HankelBound},
-\begin{equation}
-  \frac{R\,(2\ell-1)!!}{x^{\ell+1}} \leq \norm{\vect{M}\outgoing_\ell}_{\fields} = R\,\abs{h_\ell^{(1)}(x)} \leq e^{2x^2}\,\frac{R\,(2\ell-1)!!}{x^{\ell+1}}.
-  \notag
-\end{equation}
-By \eqref{eq:norm_N_out}, \eqref{eq:HankelBound} and \eqref{eq:HankelDerivBound}, and since $(x^2+\ell)^2 + \ell(\ell+1) \leq (x^2 + 2\ell)^2$,
-\begin{equation}
-  \norm{\vect{N}\outgoing_\ell}_{\fields}
-  = \frac{1}{k}\sqrt{ \abs{(x h_\ell^{(1)})'(x)}^2 + \ell(\ell+1)\abs{h_\ell^{(1)}(x)}^2 }
-  \leq \frac{1}{k}\,(x^2 + 2\ell)\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
-  \notag
-\end{equation}
-
-\proofstep{Step 2: TE.}
-By \cref{thm:NFSingularValues}, $\sigma\TE_\ell(R) = k^2 Z\,\norm{\vect{M}\regular_\ell}_{\currents}\norm{\vect{M}\outgoing_\ell}_{\fields}$.
-We insert \eqref{eq:MregNormBound} and Step 1.
-With $(2\ell+1)!! = (2\ell+1)(2\ell-1)!!$ the double factorials cancel up to $2\ell+1$:
-\begin{equation}
-  \sigma\TE_\ell(R)
-  \leq k^2 Z\, \frac{k^\ell a^{\ell+3/2}}{(2\ell+1)!!\sqrt{2\ell+3}}\cdot e^{2x^2}\,\frac{R\,(2\ell-1)!!}{(kR)^{\ell+1}}
-  = \frac{kZ\, a^{3/2}\, e^{2x^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
-  \notag
-\end{equation}
-This is \eqref{eq:NFSVBoundTE}.
-If $(ka)^2 \leq 2\ell+3$, the lower bounds for $\norm{\vect{M}\regular_\ell}_{\currents}$ (\cref{prop:FFSingularValueBounds}) and for $\norm{\vect{M}\outgoing_\ell}_{\fields}$ give \eqref{eq:NFSVLowerTE} in the same way, with the factor $\tfrac{1}{2} = \sqrt{1/4}$ instead of $e^{2x^2}$.
-
-\proofstep{Step 3: TM.}
-By \cref{thm:NFSingularValues}, $\sigma\TM_\ell(R) = k^2 Z\,\norm{\vect{N}\regular_\ell}_{\currents}\norm{\vect{N}\outgoing_\ell}_{\fields}$.
-We insert \eqref{eq:NregNormBound} and Step 1:
+As for \cref{prop:NFSVBoundTE}, with lower bounds instead of upper bounds; the first one needs $(ka)^2 \leq 2\ell+3$.
 \begin{align}
-  \sigma\TM_\ell(R)
-  &\leq k^2 Z\, \sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell-1} a^\ell}{(2\ell-1)!!} \cdot \frac{1}{k}\,(x^2 + 2\ell)\, e^{2x^2}\,\frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \sigma\TE_\ell(R)
+  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
   \notag \\
-  &= Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{(x^2 + 2\ell)\, e^{2x^2}}{kR} \del{\frac{a}{R}}^\ell.
+  &\overset{\eqref{eq:MregNormLower}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
+  \notag \\
+  &\overset{\eqref{eq:norm_M_out}}{=} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
+  \notag \\
+  &\overset{\eqref{eq:HankelBound}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \notag \\
+  &= \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
+  \qedhere
   \notag
 \end{align}
-This is \eqref{eq:NFSVBoundTM}.
 \end{proof}
 
 \misspar{Interpretation: what does the result mean?}

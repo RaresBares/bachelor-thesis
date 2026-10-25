@@ -36,19 +36,121 @@
 
 \begin{definition}[Sampling points and weights]
 \label{def:SpherePoints}
-Let $t_1, \dots, t_{L+1}$ and $g_1, \dots, g_{L+1}$ be the Gauss--Legendre nodes and weights of order $L+1$ on $[-1,1]$.
+Let
+\begin{equation}
+  \mathrm{node}^{\mathrm{Gauss}}_i
+  \quad\text{and}\quad
+  \mathrm{weight}^{\mathrm{Gauss}}_i,
+  \qquad i = 1, \dots, L+1,
+  \notag
+\end{equation}
+be the Gauss--Legendre nodes and weights of order $L+1$ on $[-1,1]$.
 For $i = 1, \dots, L+1$ and $k = 0, \dots, 2L$ define the points $\hat{\vect{p}}_{ik}$ with spherical angles and the weights
 \begin{equation}
-  \theta_i \define \arccos t_i,
+  \theta_i \define \arccos \mathrm{node}^{\mathrm{Gauss}}_i,
   \qquad
   \phi_k \define \frac{2\pi k}{2L+1},
   \qquad
-  w_{ik} \define g_i\,\frac{2\pi}{2L+1}.
+  w_{ik} \define \mathrm{weight}^{\mathrm{Gauss}}_i\,\frac{2\pi}{2L+1}.
   \label{eq:SpherePoints}
 \end{equation}
 These are $Q \define (L+1)(2L+1)$ points, and $\sum_{i,k} w_{ik} = 4\pi$.
 We also index them by a single index $q = 1, \dots, Q$.
 \end{definition}
+
+\begin{lemma}[Degrees of the $\theta$-factors]
+\label[lemma]{lem:ThetaDegrees}
+Let $\ell, \ell' \geq 0$ and let $m$ be an integer with $\abs{m} \leq \ell$ and $\abs{m} \leq \ell'$.
+Then the three functions of $t \in [-1, 1]$
+\begin{align}
+  \text{first term:}\quad & (1-t^2)\,\frac{\mathrm{d}P_\ell^m}{\mathrm{d}t}(t)\,\frac{\mathrm{d}P_{\ell'}^m}{\mathrm{d}t}(t), \notag \\
+  \text{second term:}\quad & \frac{m^2}{1-t^2}\,P_\ell^m(t)\,P_{\ell'}^m(t), \notag \\
+  \text{cross term:}\quad & m\,\frac{\mathrm{d}}{\mathrm{d}t}\del{P_\ell^m(t)\,P_{\ell'}^m(t)} \notag
+\end{align}
+are polynomials of degree at most
+\begin{equation}
+  \ell+\ell', \qquad \ell+\ell'-2, \qquad \ell+\ell'-1,
+  \notag
+\end{equation}
+respectively.
+\end{lemma}
+\begin{proof}
+We first look at the degree of the associated Legendre functions.
+By definition, $P_\ell^m$ is $(1-t^2)^{\abs{m}/2}$ times the $\abs{m}$-th derivative of the Legendre polynomial $P_\ell$ (up to a constant factor), and $P_\ell$ has degree $\ell$ \misspar{Cite DLMF 14.6.1, 14.9.3}.
+Each derivative lowers the degree by one, so
+\begin{equation}
+  P_\ell^m(t) = (1-t^2)^{\abs{m}/2}\,u_{\ell m}(t),
+  \qquad
+  u_{\ell m} \text{ a polynomial of degree } \ell-\abs{m}.
+  \label{eq:LegendreFactor}
+\end{equation}
+In all three terms we count degrees with the rule
+\begin{equation}
+  \deg\del{(1-t^2)^k\,u} = 2k + \deg u,
+  \qquad k \in \mathbb{N}_0.
+  \notag
+\end{equation}
+
+\noindent\emph{First term.}
+By the product rule,
+\begin{equation}
+  \frac{\mathrm{d}P_\ell^m}{\mathrm{d}t}
+  \overset{\eqref{eq:LegendreFactor}}{=} (1-t^2)^{\abs{m}/2}\,u_{\ell m}' - \abs{m}\,t\,(1-t^2)^{\abs{m}/2-1}\,u_{\ell m}
+  = (1-t^2)^{\abs{m}/2-1}\,v_{\ell m}
+  \notag
+\end{equation}
+with the polynomial
+\begin{equation}
+  v_{\ell m} \define (1-t^2)\,u_{\ell m}' - \abs{m}\,t\,u_{\ell m},
+  \qquad
+  \deg v_{\ell m} \leq \ell-\abs{m}+1.
+  \notag
+\end{equation}
+For $m \neq 0$ the first term is therefore
+\begin{equation}
+  (1-t^2)\,\frac{\mathrm{d}P_\ell^m}{\mathrm{d}t}\,\frac{\mathrm{d}P_{\ell'}^m}{\mathrm{d}t}
+  = (1-t^2)^{\abs{m}-1}\,v_{\ell m}\,v_{\ell'm},
+  \notag
+\end{equation}
+of degree at most
+\begin{equation}
+  2(\abs{m}-1) + (\ell-\abs{m}+1) + (\ell'-\abs{m}+1) = \ell+\ell'.
+  \notag
+\end{equation}
+For $m = 0$ the first term is $(1-t^2)\,u_{\ell 0}'\,u_{\ell'0}'$, of degree at most
+\begin{equation}
+  2 + (\ell-1) + (\ell'-1) = \ell+\ell'.
+  \notag
+\end{equation}
+
+\noindent\emph{Second term.}
+For $m = 0$ it is zero. For $m \neq 0$,
+\begin{equation}
+  \frac{m^2}{1-t^2}\,P_\ell^m\,P_{\ell'}^m
+  \overset{\eqref{eq:LegendreFactor}}{=} \frac{m^2}{1-t^2}\,(1-t^2)^{\abs{m}/2}\,u_{\ell m}\,(1-t^2)^{\abs{m}/2}\,u_{\ell'm}
+  = m^2\,(1-t^2)^{\abs{m}-1}\,u_{\ell m}\,u_{\ell'm},
+  \notag
+\end{equation}
+of degree at most
+\begin{equation}
+  2(\abs{m}-1) + (\ell-\abs{m}) + (\ell'-\abs{m}) = \ell+\ell'-2.
+  \notag
+\end{equation}
+
+\noindent\emph{Cross term.}
+The product inside the derivative is
+\begin{equation}
+  P_\ell^m\,P_{\ell'}^m
+  \overset{\eqref{eq:LegendreFactor}}{=} (1-t^2)^{\abs{m}}\,u_{\ell m}\,u_{\ell'm},
+  \notag
+\end{equation}
+of degree at most
+\begin{equation}
+  2\abs{m} + (\ell-\abs{m}) + (\ell'-\abs{m}) = \ell+\ell'.
+  \notag
+\end{equation}
+Differentiating lowers the degree by one, so the cross term has degree at most $\ell+\ell'-1$.
+\end{proof}
 
 \begin{lemma}[Exact quadrature]
 \label[lemma]{lem:SphereQuadrature}
@@ -60,59 +162,208 @@ For all $\vect{F}, \vect{G} \in \bandlim_L$,
 In particular, the quadrature computes the four integrals $\int\vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$, $\int\vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$, $\int\vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$ and $\int\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$ exactly for all $\ell, \ell' \leq L$.
 \end{lemma}
 \begin{proof}
-Both sides of \eqref{eq:SphereQuadrature} are sesquilinear, so it suffices to consider the four integrals above.
-Write $P = P_\ell^m(\cos\theta)$ and $P' = P_{\ell'}^{m'}(\cos\theta)$.
-By \eqref{eq:vsh_components},
-\begin{align}
-  \vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'} = \vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
-  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi} \sbr{ \partial_\theta P\,\partial_\theta P' + \frac{mm'}{\sin^2\theta}\,P\,P' },
-  \notag \\
-  \vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'} = -\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
-  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi}\, \frac{\mathrm{i}}{\sin\theta} \sbr{ m\,P\,\partial_\theta P' + m'\,\partial_\theta P\,P' }.
-  \notag
-\end{align}
-All four integrands have the form $e^{\mathrm{i}p\phi}A(\theta)$ with $p = m'-m$, $\abs{p} \leq 2L$.
-Since the points form a product grid, the quadrature factorizes,
+We first show the formula in particular for the four products $\vect{\Phi}\Herm\vect{\Phi}$, $\vect{\Psi}\Herm\vect{\Psi}$, $\vect{\Phi}\Herm\vect{\Psi}$ and $\vect{\Psi}\Herm\vect{\Phi}$ of two harmonics of degree $\ell, \ell' \leq L$.
+For this we write each product with the associated Legendre functions $P_\ell^m$, split each integral into a $\phi$-part and a $\theta$-part, and show that the quadrature computes both parts exactly.
+At the end we conclude the formula for all $\vect{F}, \vect{G} \in \bandlim_L$.
+
+\proofstep{The four products.}
+With $Y_\ell^m(\theta,\phi) = N_{\ell m}\, e^{\mathrm{i}m\phi}\, P_\ell^m(\cos\theta)$ and the surface gradient in spherical coordinates, $\vect{\Psi}_{\ell m} = \nabla_\Omega Y_\ell^m$ has the components
 \begin{equation}
-  \sum_{i,k} w_{ik}\, e^{\mathrm{i}p\phi_k}A(\theta_i) = \sbr{\frac{2\pi}{2L+1}\sum_{k=0}^{2L}e^{\mathrm{i}p\phi_k}} \sbr{\sum_{i=1}^{L+1} g_i\,A(\arccos t_i)},
+  \vect{\Psi}_{\ell m} = a_{\ell m}\,\hat{\boldsymbol{\theta}} + b_{\ell m}\,\hat{\boldsymbol{\phi}},
   \notag
 \end{equation}
-and so does the integral, $\int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega = \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_{-1}^{1}A(\arccos t)\dif t$.
+\begin{equation}
+  a_{\ell m} = N_{\ell m}\, e^{\mathrm{i}m\phi}\, \partial_\theta P_\ell^m(\cos\theta),
+  \qquad
+  b_{\ell m} = N_{\ell m}\, e^{\mathrm{i}m\phi}\, \frac{\mathrm{i}m}{\sin\theta}\, P_\ell^m(\cos\theta).
+  \notag
+\end{equation}
+Since $\hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$ and $\hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}}$, the field $\vect{\Phi}_{\ell m} = \hat{\vect{r}}\times\vect{\Psi}_{\ell m}$ is $\vect{\Psi}_{\ell m}$ turned by a right angle in the tangent plane:
+\begin{equation}
+  \vect{\Phi}_{\ell m} = -b_{\ell m}\,\hat{\boldsymbol{\theta}} + a_{\ell m}\,\hat{\boldsymbol{\phi}}.
+  \notag
+\end{equation}
+A rotation by a right angle does not change inner products, which is why $\vect{\Phi}\Herm\vect{\Phi} = \vect{\Psi}\Herm\vect{\Psi}$.
+Explicitly, with $a = a_{\ell m}$, $b = b_{\ell m}$, $a' = a_{\ell'm'}$, $b' = b_{\ell'm'}$,
+\begin{align}
+  \vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
+  &= (-b)^*(-b') + a^* a'
+  = a^* a' + b^* b'
+  = \vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'},
+  \notag \\
+  \vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}
+  &= (-b)^* a' + a^* b'
+  = -\del{a^*(-b') + b^* a'}
+  = -\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}.
+  \notag
+\end{align}
+Inserting $a, b, a', b'$ gives
+\begin{align}
+  \vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}
+  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi} \Big[ \partial_\theta P_\ell^m(\cos\theta)\, \partial_\theta P_{\ell'}^{m'}(\cos\theta)
+  \notag \\
+  &\hspace{9em} + \frac{mm'}{\sin^2\theta}\, P_\ell^m(\cos\theta)\, P_{\ell'}^{m'}(\cos\theta) \Big],
+  \notag \\
+  \vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}
+  &= N_{\ell m}N_{\ell'm'}\, e^{\mathrm{i}(m'-m)\phi}\, \frac{\mathrm{i}}{\sin\theta} \Big[ m\, P_\ell^m(\cos\theta)\, \partial_\theta P_{\ell'}^{m'}(\cos\theta)
+  \notag \\
+  &\hspace{9em} + m'\, \partial_\theta P_\ell^m(\cos\theta)\, P_{\ell'}^{m'}(\cos\theta) \Big].
+  \notag
+\end{align}
+
+\proofstep{Splitting into $\phi$-part and $\theta$-part.}
+All four products have the form $e^{\mathrm{i}p\phi}A(\theta)$ with the frequency $p \define m'-m$ and a function $A$ of $\theta$ alone.
+With $\dif\Omega = \sin\theta\dif\theta\dif\phi$, the integral splits into a $\phi$-part and a $\theta$-part,
+\begin{equation}
+  \int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega = \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_0^{\pi}A(\theta)\,\sin\theta\dif\theta.
+  \label{eq:QuadSplitIntegral}
+\end{equation}
+Since the points form a product grid and $w_{ik} = \mathrm{weight}^{\mathrm{Gauss}}_i \cdot 2\pi/(2L+1)$, the quadrature splits in the same way,
+\begin{equation}
+  \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, e^{\mathrm{i}p\phi_k}A(\theta_i) = \sbr{\frac{2\pi}{2L+1}\sum_{k=0}^{2L}e^{\mathrm{i}p\phi_k}} \cdot \sbr{\sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\,A(\theta_i)}.
+  \label{eq:QuadSplitSum}
+\end{equation}
+So we have to compare the two $\phi$-parts and the two $\theta$-parts.
 
 \proofstep{$\phi$-part.}
-By \cref{lem:DiscreteOrthogonality} with $n = 2L+1$ and $\abs{p} \leq 2L$, the first factor equals $\int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}$.
-For $m \neq m'$ both sides vanish, whatever $A$ is.
+\emph{Range of $p$.}
+Since $\abs{m} \leq \ell \leq L$ and $\abs{m'} \leq \ell' \leq L$, the frequency satisfies
+\begin{equation}
+  \abs{p} \leq \abs{m} + \abs{m'} \leq 2L.
+  \notag
+\end{equation}
+
+\noindent\emph{The integral.}
+For $p \neq 0$, the function $e^{\mathrm{i}p\phi}$ runs through whole periods on $[0, 2\pi]$ and integrates to zero, while $p = 0$ gives the length $2\pi$:
+\begin{equation}
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\,\delta_{p0}.
+  \notag
+\end{equation}
+
+\noindent\emph{How many points we need.}
+For $n$ equispaced azimuths $\phi_k = 2\pi k/n$, \cref{lem:DiscreteOrthogonality} gives
+\begin{equation}
+  \frac{2\pi}{n}\sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k}
+  = \begin{cases}
+      2\pi, & \text{if } p \text{ is a multiple of } n, \\
+      0, & \text{otherwise}.
+    \end{cases}
+  \notag
+\end{equation}
+This agrees with the integral for every $p$ in the range exactly if no $p \neq 0$ in the range is a multiple of $n$.
+If $n \leq 2L$, then $p = n$ is such a multiple and the quadrature fails.
+Hence we need
+\begin{equation}
+  n \geq 2L+1.
+  \notag
+\end{equation}
+\cref{def:SpherePoints} takes the smallest such number, $n = 2L+1$, and then $p = 0$ is the only multiple of $n$ in the range:
+\begin{equation}
+  \frac{2\pi}{2L+1}\sum_{k=0}^{2L} e^{\mathrm{i}p\phi_k}
+  \overset{\eqref{eq:DiscreteOrthogonality}}{=} \frac{2\pi}{2L+1}\cdot(2L+1)\,\delta_{p0}
+  = 2\pi\,\delta_{p0}.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:} for every integer $p$ with $\abs{p} \leq 2L$,
+\begin{equation}
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = \frac{2\pi}{2L+1}\sum_{k=0}^{2L} e^{\mathrm{i}p\phi_k}
+  = \begin{cases}
+      0, & m \neq m', \\
+      2\pi, & m = m'.
+    \end{cases}
+  \label{eq:PhiQuadratureExact}
+\end{equation}
+So for $m \neq m'$ quadrature and integral both vanish, whatever $A$ is, and for $m = m'$ it remains to compare the $\theta$-factors.
 
 \proofstep{$\theta$-part for $m = m'$.}
-It remains to show that $A(\arccos t)$ is a polynomial in $t = \cos\theta$ of degree at most $2L$.
-Then Gauss--Legendre quadrature with $L+1$ nodes, which is exact up to degree $2(L+1)-1 = 2L+1$, computes the second factor exactly.
-By the definition of the associated Legendre functions,
+For $m = m'$ the $\theta$-factors of the four products are, up to the constant $N_{\ell m}N_{\ell'm}$,
+\begin{align}
+  \vect{\Psi}\Herm\vect{\Psi} = \vect{\Phi}\Herm\vect{\Phi}:\quad & \partial_\theta P_\ell^m(\cos\theta)\,\partial_\theta P_{\ell'}^m(\cos\theta) + \frac{m^2}{\sin^2\theta}\,P_\ell^m(\cos\theta)\,P_{\ell'}^m(\cos\theta), \notag \\
+  \vect{\Phi}\Herm\vect{\Psi} = -\vect{\Psi}\Herm\vect{\Phi}:\quad & \mathrm{i}\,\frac{m}{\sin\theta}\,\partial_\theta\del{P_\ell^m(\cos\theta)\,P_{\ell'}^m(\cos\theta)}. \notag
+\end{align}
+We substitute $t = \cos\theta$ once. On $[0, \pi]$,
 \begin{equation}
-  P = (1-t^2)^{\abs{m}/2}\,u(t),
-  \qquad
-  P' = (1-t^2)^{\abs{m}/2}\,\tilde{u}(t),
+  \sin\theta = (1-t^2)^{1/2},
   \qquad
   \partial_\theta = -\sin\theta\,\frac{\mathrm{d}}{\mathrm{d}t},
   \notag
 \end{equation}
-with polynomials $u$, $\tilde{u}$ of degree $\ell-\abs{m}$ and $\ell'-\abs{m}$.
-\begin{itemize}
-  \item \emph{First term.}
-  Differentiating, $\frac{\mathrm{d}P}{\mathrm{d}t} = (1-t^2)^{\abs{m}/2-1}\,v(t)$ with $v = -\abs{m}\,t\,u + (1-t^2)\,u'$ of degree $\leq \ell-\abs{m}+1$, and likewise $\tilde{v}$ for $P'$.
-  Hence
-  \begin{equation}
-    \partial_\theta P\,\partial_\theta P' = (1-t^2)\,\frac{\mathrm{d}P}{\mathrm{d}t}\frac{\mathrm{d}P'}{\mathrm{d}t} = (1-t^2)^{\abs{m}-1}\, v\,\tilde{v},
-    \notag
-  \end{equation}
-  a polynomial of degree $\leq \ell+\ell'$ for $m \neq 0$.
-  For $m = 0$ we have $P = u$ and directly $(1-t^2)\,u'\,\tilde{u}'$ of degree $\leq \ell+\ell'$.
-  \item \emph{Second term.}
-  $\frac{m^2}{\sin^2\theta}\,P\,P' = m^2\,(1-t^2)^{\abs{m}-1}\,u\,\tilde{u}$ is a polynomial of degree $\leq \ell+\ell'-2$ (and zero for $m = 0$).
-  \item \emph{Cross term.}
-  $\frac{\mathrm{i}m}{\sin\theta}\,\partial_\theta(P\,P') = -\mathrm{i}m\,\frac{\mathrm{d}}{\mathrm{d}t}(P\,P')$ with $P\,P' = (1-t^2)^{\abs{m}}\,u\,\tilde{u}$ is a polynomial of degree $\leq \ell+\ell'-1$.
-\end{itemize}
-Hence all integrands are polynomials of degree $\leq \ell+\ell' \leq 2L$.
+so the $\theta$-factors become
+\begin{align}
+  \vect{\Psi}\Herm\vect{\Psi} = \vect{\Phi}\Herm\vect{\Phi}:\quad & (1-t^2)\,\frac{\mathrm{d}P_\ell^m}{\mathrm{d}t}\,\frac{\mathrm{d}P_{\ell'}^m}{\mathrm{d}t} + \frac{m^2}{1-t^2}\,P_\ell^m\,P_{\ell'}^m, \notag \\
+  \vect{\Phi}\Herm\vect{\Psi} = -\vect{\Psi}\Herm\vect{\Phi}:\quad & -\mathrm{i}\,m\,\frac{\mathrm{d}}{\mathrm{d}t}\del{P_\ell^m\,P_{\ell'}^m}, \notag
+\end{align}
+i.e.\ first term plus second term, and $-\mathrm{i}$ times the cross term of \cref{lem:ThetaDegrees}.
+By that lemma, $A(\arccos t)$ is a polynomial in $t$ of degree at most
+\begin{equation}
+  \ell+\ell' \leq 2L,
+  \notag
+\end{equation}
+and Gauss--Legendre quadrature with $L+1$ nodes is exact for polynomials up to degree
+\begin{equation}
+  2(L+1)-1 = 2L+1.
+  \notag
+\end{equation}
 \misspar{Cite exactness of Gauss--Legendre quadrature}
+Hence
+\begin{align}
+  \int_0^{\pi} A(\theta)\,\sin\theta\dif\theta
+  &\overset{t = \cos\theta}{=} \int_{-1}^{1} A(\arccos t)\dif t
+  \notag \\
+  &\overset{(*)}{=} \sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\, A\del{\arccos \mathrm{node}^{\mathrm{Gauss}}_i}
+  \notag \\
+  &\overset{\eqref{eq:SpherePoints}}{=} \sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\, A(\theta_i).
+  \notag
+\end{align}
+In $(*)$, the integrand is a polynomial of degree at most $2L \leq 2L+1$, so Gauss--Legendre quadrature with the weights $\mathrm{weight}^{\mathrm{Gauss}}_i$ and the nodes $\mathrm{node}^{\mathrm{Gauss}}_i$ is exact.
+
+\noindent\emph{We proved:} for $m = m'$,
+\begin{equation}
+  \int_0^{\pi} A(\theta)\,\sin\theta\dif\theta = \sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\, A(\theta_i).
+  \label{eq:ThetaQuadratureExact}
+\end{equation}
+
+\proofstep{The four products.}
+Putting the two parts together, for each of the four products $e^{\mathrm{i}p\phi}A(\theta)$,
+\begin{align}
+  \int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega
+  &\overset{\eqref{eq:QuadSplitIntegral}}{=} \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_0^{\pi}A(\theta)\,\sin\theta\dif\theta
+  \notag \\
+  &\overset{(*)}{=} \sbr{\frac{2\pi}{2L+1}\sum_{k=0}^{2L}e^{\mathrm{i}p\phi_k}} \cdot \sbr{\sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\,A(\theta_i)}
+  \notag \\
+  &\overset{\eqref{eq:QuadSplitSum}}{=} \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, e^{\mathrm{i}p\phi_k}A(\theta_i).
+  \notag
+\end{align}
+In $(*)$: for $m \neq m'$ both $\phi$-parts are zero by \eqref{eq:PhiQuadratureExact}; for $m = m'$ both $\phi$-parts are $2\pi$ by \eqref{eq:PhiQuadratureExact} and the $\theta$-parts agree by \eqref{eq:ThetaQuadratureExact}.
+
+\noindent\emph{We proved:} for all $\ell, \ell' \leq L$, all $m, m'$, and all $\vect{X}, \vect{Y} \in \set{\vect{\Phi}, \vect{\Psi}}$,
+\begin{equation}
+  \int_{S^2}\vect{X}_{\ell m}\Herm\vect{Y}_{\ell'm'}\dif\Omega = \sum_{q=1}^{Q} w_q\, \vect{X}_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{Y}_{\ell'm'}(\hat{\vect{p}}_q).
+  \label{eq:QuadFourProducts}
+\end{equation}
+
+\proofstep{All $\vect{F}, \vect{G} \in \bandlim_L$.}
+Every $\vect{F}, \vect{G} \in \bandlim_L$ is a linear combination of harmonics of degree at most $L$,
+\begin{equation}
+  \vect{F} = \sum_{\ell'=1}^{L}\sum_{m'=-\ell'}^{\ell'} \del{ f^{\Phi}_{\ell'm'}\vect{\Phi}_{\ell'm'} + f^{\Psi}_{\ell'm'}\vect{\Psi}_{\ell'm'} },
+  \qquad
+  \vect{G} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \del{ g^{\Phi}_{\ell m}\vect{\Phi}_{\ell m} + g^{\Psi}_{\ell m}\vect{\Psi}_{\ell m} }.
+  \notag
+\end{equation}
+Inserting both, $\vect{G}\Herm\vect{F}$ is a finite sum of the four products, each multiplied by a constant of the form $g^{*}f$.
+The integral and the quadrature are both linear, so we can apply \eqref{eq:QuadFourProducts} to every summand:
+\begin{align}
+  \int_{S^2}\vect{G}\Herm\vect{F}\dif\Omega
+  &= \sum_{\vect{X},\vect{Y} \in \set{\vect{\Phi},\vect{\Psi}}}\; \sum_{\ell,m}\sum_{\ell',m'} \del{g^{X}_{\ell m}}^{*} f^{Y}_{\ell'm'} \int_{S^2}\vect{X}_{\ell m}\Herm\vect{Y}_{\ell'm'}\dif\Omega
+  \notag \\
+  &\overset{\eqref{eq:QuadFourProducts}}{=} \sum_{\vect{X},\vect{Y} \in \set{\vect{\Phi},\vect{\Psi}}}\; \sum_{\ell,m}\sum_{\ell',m'} \del{g^{X}_{\ell m}}^{*} f^{Y}_{\ell'm'} \sum_{q=1}^{Q} w_q\, \vect{X}_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{Y}_{\ell'm'}(\hat{\vect{p}}_q)
+  \notag \\
+  &= \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q).
+  \notag
+\end{align}
+In the last step we exchanged the finite sums and put $\vect{F}$ and $\vect{G}$ back together at each point $\hat{\vect{p}}_q$.
+This is \eqref{eq:SphereQuadrature}.
 \end{proof}
 
 \misspar{Interpretation: what does the result mean?}

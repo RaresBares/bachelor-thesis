@@ -15,7 +15,7 @@
 %    - dictionary D_VSH ordered by increasing degree
 %
 %  Builds on:
-%    - thm:OptimalExponentFF, prop:FFSingularValueBounds, thm:FarFieldRepresentation, def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary
+%    - thm:OptimalExponentFF, cor:FFSingularValuesGeometric, thm:FarFieldRepresentation, def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary
 %
 %  Idea of the proof:
 %    Keep all VSH up to degree L with the exact coefficients; the error is the largest discarded singular value, which decays geometrically in L, and L ~ sqrt(M/2).
@@ -48,9 +48,24 @@ For the far-field class $\farset = \farop(\unitball)$,
 Hence $\farset$ is optimally representable by the vector spherical harmonics (\cref{def:optimal_dictionary}).
 \end{theorem}
 \begin{proof}
+Recall from \cref{def:effective_exponent} that
+\begin{equation}
+  \effexp(\farset,\dict_{\mathrm{VSH}}) = \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ s.t. } \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \in O(M^{-\gamma}),\ M \to \infty}.
+  \notag
+\end{equation}
+
 \proofstep{Step 1: Choice of the approximation.}
-Let $\sigma_{\max} \define \max_{\ell}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}$ and let $\pi(M) \define M + \lceil\sigma_{\max}\rceil$, a polynomial.
-For $M \geq 6$ let $L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}$.
+Let $\sigma_{\max}$ be the largest singular value,
+\begin{equation}
+  \sigma_{\max} \define \max_{\ell \geq 1}\, \max\set{\sigma\TE_\ell, \sigma\TM_\ell},
+  \notag
+\end{equation}
+and let $\pi(M) \define M + \lceil\sigma_{\max}\rceil$, a polynomial.
+For $M \geq 6$ let $L_M$ be the largest degree such that all VSH up to this degree fit into $M$ terms,
+\begin{equation}
+  L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}.
+  \notag
+\end{equation}
 Let $f \in \farset$.
 By \cref{thm:FarFieldRepresentation},
 \begin{equation}
@@ -65,29 +80,48 @@ All indices lie in $\set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)}$, and all coe
 So the approximation is admissible in \cref{def:effective_exponent}.
 
 \proofstep{Step 2: Error.}
-The error consists of the discarded degrees $\ell > L_M$.
-By orthonormality of the VSH,
+By \cref{def:effective_exponent}, $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ is the worst case over $f$ of the best admissible $M$-term error.
+Our approximation from Step 1 is admissible, so the best error is at most its error.
+The error consists of the discarded degrees $\ell > L_M$, and by orthonormality of the VSH
 \begin{align}
-  \norm*{f - \sum_{\ell\leq L_M,\,m} \sbr{\dots}}^2
-  &= \sum_{\ell > L_M,\,m} \sbr{ (\sigma\TE_\ell)^2 \abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2 \abs{y_{\ell m}}^2 }
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)^2
+  &= \sup_{f\in\farset}\
+  \inf_{\substack{I_{f,M} \subseteq \set{1,\dots,\pi(M)},\\ \abs{I_{f,M}} = M,\ \abs{c_i} \leq \pi(M)}}
+  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}^2
   \notag \\
-  &\leq \max_{\ell > L_M} \max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
+  &\leq \sup_{f\in\farset} \norm*{f - \sum_{\ell\leq L_M,\,m} \sbr{\dots}}^2
+  \notag \\
+  &= \sup_{f\in\farset} \sum_{\ell > L_M,\,m} \sbr{ (\sigma\TE_\ell)^2 \abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2 \abs{y_{\ell m}}^2 }
+  \notag \\
+  &\leq \max_{\ell > L_M} \max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 \cdot \sup_{f\in\farset} \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
   \notag \\
   &\leq \del{C_q\, q^{L_M+1}}^2,
   \notag
 \end{align}
-for any $q \in (0,1)$, by \cref{prop:FFSingularValueBounds}.
-The bound does not depend on $f$, so $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_q\, q^{L_M+1}$.
+for any $q \in (0,1)$, by \cref{cor:FFSingularValuesGeometric}.
 
 \proofstep{Step 3: Rate.}
-By maximality of $L_M$, $M < 2(L_M+1)(L_M+3) \leq 2(L_M+2)^2$, hence $L_M + 1 > \sqrt{M/2} - 1$.
-So, with $q = \tfrac{1}{2}$,
+By maximality of $L_M$, the degree $L_M + 1$ no longer fits into $M$ terms:
 \begin{equation}
-  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_{1/2}\, 2^{1 - \sqrt{M/2}}.
+  M < 2(L_M+1)(L_M+3) \leq 2(L_M+2)^2
+  \quad\Longrightarrow\quad
+  L_M + 1 > \sqrt{M/2} - 1.
   \notag
 \end{equation}
-This decays faster than any power of $M$: for every $\gamma \geq 0$, $M^\gamma\, 2^{-\sqrt{M/2}} \to 0$.
-Hence $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) = O(M^{-\gamma})$ for every $\gamma$, and $\effexp(\farset,\dict_{\mathrm{VSH}}) = \infty$.
+With $q = \tfrac{1}{2}$, Step 2 gives
+\begin{equation}
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_{1/2}\, 2^{-(L_M+1)} \leq 2\,C_{1/2}\, 2^{-\sqrt{M/2}}.
+  \notag
+\end{equation}
+This is in $O(M^{-\gamma})$ for every $\gamma \geq 0$.
+Indeed, with $s \define \sqrt{M/2}$, i.e.\ $M = 2s^2$,
+\begin{equation}
+  \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}} = \frac{(2s^2)^\gamma}{2^s} \to 0
+  \qquad (M \to \infty,\ s \to \infty),
+  \notag
+\end{equation}
+because an exponential grows faster than any polynomial.
+Hence $\effexp(\farset,\dict_{\mathrm{VSH}}) = \infty$.
 
 \proofstep{Step 4: Optimality.}
 By \cref{thm:OptimalExponentFF}, $\optexp(\farset) = \infty$ as well, which gives \eqref{eq:EffectiveExponentFF}.

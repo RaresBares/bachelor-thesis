@@ -1,0 +1,94 @@
+% =============================================================================
+%  Optimal exponent of combined classes: union and sum take the minimum
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Description complexity
+%
+%  What is shown:
+%    If two classes have optimal exponents a and b, their union and their sum have optimal exponent min(a, b): the combined class is as hard to describe as the harder of the two.
+%
+%  Assumptions:
+%    - for the sum: 0 lies in both classes (true for ellipsoids around 0)
+%
+%  Builds on:
+%    - def:optimal_exponent
+%
+%  Idea of the proof:
+%    A larger class is never easier (restrict the encoder), so the exponent is at most the minimum. Conversely, encode the two parts separately and concatenate the bit strings (one extra bit for the union, accuracy eps/2 per part for the sum); constants do not change the exponent.
+%
+%  Status:
+%    draft, complete
+%
+%  Open questions:
+%    - use it in thm:OptimalExponentNF (i) to combine the TE and TM classes
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{lemma}[Optimal exponent of combined classes]
+\label[lemma]{lem:ExponentCombinedClasses}
+Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be compact with optimal exponents $\optexp(\mathcal{C}_1) = a$ and $\optexp(\mathcal{C}_2) = b$.
+\begin{enumerate}[label=(\roman*)]
+  \item The union has the smaller exponent:
+  \begin{equation}
+    \optexp(\mathcal{C}_1 \cup \mathcal{C}_2) = \min(a, b).
+    \notag
+  \end{equation}
+  \item If $0 \in \mathcal{C}_1$ and $0 \in \mathcal{C}_2$, the same holds for the sum $\mathcal{C}_1 + \mathcal{C}_2 \define \set{f_1 + f_2 : f_1 \in \mathcal{C}_1,\ f_2 \in \mathcal{C}_2}$:
+  \begin{equation}
+    \optexp(\mathcal{C}_1 + \mathcal{C}_2) = \min(a, b).
+    \notag
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\mathcal{C}$ denote the union or the sum.
+
+\proofstep{Step 1: At most $\min(a, b)$.}
+A larger class is never easier to encode: if $\mathcal{C}' \subseteq \mathcal{C}$, then every encoder-decoder pair that reaches accuracy $\varepsilon$ on $\mathcal{C}$ also reaches it on $\mathcal{C}'$ (restrict the encoder), so
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}') \leq \codelen(\varepsilon,\mathcal{C}).
+  \notag
+\end{equation}
+Hence every $\gamma$ with $\codelen(\varepsilon,\mathcal{C}) \in O(\varepsilon^{-1/\gamma})$ also satisfies $\codelen(\varepsilon,\mathcal{C}') \in O(\varepsilon^{-1/\gamma})$, and $\optexp(\mathcal{C}) \leq \optexp(\mathcal{C}')$.
+Both $\mathcal{C}_1$ and $\mathcal{C}_2$ are contained in the union, and, since $0$ lies in both classes, also in the sum.
+So $\optexp(\mathcal{C}) \leq a$ and $\optexp(\mathcal{C}) \leq b$.
+
+\proofstep{Step 2: At least $\min(a, b)$.}
+Let $\gamma < \min(a, b)$.
+By the definition of $\optexp$ as a supremum there are $\gamma_1 > \gamma$ and $\gamma_2 > \gamma$ with $\codelen(\varepsilon,\mathcal{C}_i) \in O(\varepsilon^{-1/\gamma_i})$, and since $\varepsilon^{-1/\gamma_i} \leq \varepsilon^{-1/\gamma}$ for $\varepsilon < 1$, there is a constant $K$ with
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}_i) \leq K\,\varepsilon^{-1/\gamma},
+  \qquad i = 1, 2,
+  \notag
+\end{equation}
+for all small $\varepsilon$.
+We encode the two parts separately and concatenate the bit strings; the decoders may be arbitrary maps (\cref{def:optimal_exponent}), so this is allowed.
+
+\noindent\emph{Union.}
+The first bit says from which class $f$ comes, and the remaining bits are the code of $f$ in this class, filled up with zeros to the longer of the two lengths:
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}_1 \cup \mathcal{C}_2)
+  \leq 1 + \max\del{\codelen(\varepsilon,\mathcal{C}_1),\, \codelen(\varepsilon,\mathcal{C}_2)}
+  \leq 1 + K\,\varepsilon^{-1/\gamma}.
+  \notag
+\end{equation}
+
+\noindent\emph{Sum.}
+For each $f$ we fix one decomposition $f = f_1 + f_2$.
+We encode $f_1$ and $f_2$ with accuracy $\varepsilon/2$ each and decode to the sum of the two decoded parts, so the error is at most $\varepsilon/2 + \varepsilon/2 = \varepsilon$:
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}_1 + \mathcal{C}_2)
+  \leq \codelen(\varepsilon/2,\mathcal{C}_1) + \codelen(\varepsilon/2,\mathcal{C}_2)
+  \leq 2K\,2^{1/\gamma}\,\varepsilon^{-1/\gamma}.
+  \notag
+\end{equation}
+
+In both cases $\codelen(\varepsilon,\mathcal{C}) \in O(\varepsilon^{-1/\gamma})$, so $\optexp(\mathcal{C}) \geq \gamma$.
+Since $\gamma < \min(a, b)$ was arbitrary, $\optexp(\mathcal{C}) \geq \min(a, b)$.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

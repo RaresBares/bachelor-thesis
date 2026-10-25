@@ -1,0 +1,83 @@
+% =============================================================================
+%  Discrete orthogonality on the circle (notes Untitled.pdf, p. 3 top left)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Approximation
+%
+%  What is shown:
+%    The exponentials at n equispaced points on the circle are discretely orthogonal, so the trapezoidal rule with n points is exact for trigonometric polynomials of degree <= n-1.
+%
+%  Assumptions:
+%    - n equispaced points phi_k = 2 pi k / n
+%
+%  Builds on:
+%    - nothing (elementary)
+%
+%  Idea of the proof:
+%    Discrete orthogonality of e^{ip phi_k}: the geometric sum vanishes unless n divides p.
+%
+%  Status:
+%    complete, checked numerically
+%
+%  Corrections w.r.t. the handwritten notes:
+%    - the sum runs over the sample index k, sum_k e^{ip phi_k} = n if n | p, and 0 otherwise (notes: sum over m, always 0)
+%    - j and i unified to i
+%    - the interpolation formula on the circle (Dirichlet kernel) was removed, since it is not used later
+%
+%  Open questions:
+%    - ...
+% =============================================================================
+
+\misspar{Motivation: why do we need this result?}
+
+\begin{lemma}[Discrete orthogonality]
+\label[lemma]{lem:DiscreteOrthogonality}
+Let $n \geq 1$ be the number of points and let
+\begin{equation}
+  \phi_k \define \frac{2\pi k}{n},
+  \qquad k = 0, \dots, n-1,
+  \notag
+\end{equation}
+be $n$ equispaced points on $[0, 2\pi)$.
+Then for every integer frequency $p \in \mathbb{Z}$,
+\begin{equation}
+  \sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k} =
+  \begin{cases}
+    n, & \text{if } p \text{ is a multiple of } n, \\
+    0, & \text{otherwise}.
+  \end{cases}
+  \label{eq:DiscreteOrthogonality}
+\end{equation}
+Consequently, the trapezoidal rule with these $n$ points is exact for trigonometric polynomials of degree at most $n-1$:
+\begin{equation}
+  \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k) = \int_0^{2\pi} g(\phi)\dif\phi
+  \qquad\text{for}\qquad
+  g(\phi) = \sum_{|p| \leq n-1} g_p\, e^{\mathrm{i}p\phi}.
+  \label{eq:TrapezoidExact}
+\end{equation}
+\end{lemma}
+\begin{proof}
+All terms of the sum are powers of one number,
+\begin{equation}
+  e^{\mathrm{i}p\phi_k} = q^k,
+  \qquad
+  q \define e^{2\pi\mathrm{i}p/n},
+  \qquad
+  q^n = e^{2\pi\mathrm{i}p} = 1.
+  \notag
+\end{equation}
+If $p$ is a multiple of $n$, then $q = 1$, every term is $1$, and the sum is $n$.
+Otherwise $q \neq 1$, and the geometric sum vanishes:
+\begin{equation}
+  \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} = \frac{1-1}{1-q} = 0.
+  \notag
+\end{equation}
+For \eqref{eq:TrapezoidExact} we insert $g$ and apply \eqref{eq:DiscreteOrthogonality} to each frequency.
+For $\abs{p} \leq n-1$ the only multiple of $n$ is $p = 0$, so only $g_0$ survives on the left, and also on the right, where $\int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}$.
+Hence both sides equal $2\pi g_0$.
+\end{proof}
+
+\misspar{Interpretation: what does the result mean?}

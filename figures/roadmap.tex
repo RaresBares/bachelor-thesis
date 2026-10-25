@@ -36,6 +36,7 @@
   \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code length, entropy of an ellipsoid};
   \node[res] (b10) at (\xA, {6*\dy}) {\rnum{10_OptimalExponentFF} Optimal exponent $\optexp = \infty$};
   \node[res] (b11) at (\xA, {8*\dy}) {\rnum{11_EffectiveExponentFF} VSH optimal: $\effexp = \optexp$};
+  \node[res] (b25) at (\xA, {9*\dy}) {\rnum{25_ExponentCombinedClasses} Exponent of combined classes};
 
   % Near field
   \node[res] (b12) at (\xN, {3*\dy}) {\rnum{12_GreenExpansion} Green's function in multipoles};
@@ -47,9 +48,9 @@
   \node[res] (b15) at (\xN, {9*\dy}) {\rnum{15_CoveringNumber} Covering number (heuristic)};
 
   % Approximation
-  \node[res] (b19) at (\xS, 0)       {\rnum{19_CircleInterpolation} Interpolation on the circle};
+  \node[res] (b19) at (\xS, 0)       {\rnum{19_DiscreteOrthogonality} Discrete orthogonality on the circle};
   \node[res] (b20) at (\xS, {1*\dy}) {\rnum{20_SincKernel} Vector sinc kernel};
-  \node[res] (b21) at (\xS, {2*\dy}) {\rnum{21_SphereQuadrature} Exact quadrature on the sphere};
+  \node[res] (b21) at (\xS, {2*\dy}) {\rnum{21_SphereQuadrature} Degrees in $\cos\theta$, exact quadrature};
   \node[res] (b22) at (\xS, {3*\dy}) {\rnum{22_SphereInterpolation} Interpolation formula, discrete inner product};
   \node[res] (b23) at (\xS, {8*\dy}) {\rnum{23_InterpolationError} Interpolation error};
   \node[res] (b24) at (\xS, {9*\dy}) {\rnum{24_SamplingDictionary} Sampling dictionary optimal};
@@ -72,19 +73,20 @@
   \draw[dep] (b4.west) -| (b12.north);
   \draw[dep] (b12) -- (b13);
   \draw[dep] (b13) -- (b14);
+  \draw[dep] (b9) -- (b14);
   \draw[dep] (b5.south) |- (b14.east);
   \draw[dep] (b14) -- (b16);
   \draw[dep] (b9) -- (b16);
   \draw[dep] (b16) -- (b17);
   \draw[dep] (b8) -- (b17);
   \draw[dep] (b17) -- (b18);
-  \draw[dep] (b11) -- (b18);
   \draw[dep] (b14.west) -- ++(-0.15,0) |- (b15.west);
 
   % Approximation dependencies
   \draw[dep] (b19.east) -- ++(0.15,0) |- (b21.east);
-  \draw[dep] (b20) -- (b21);
   \draw[dep] (b21) -- (b22);
+  \draw[dep] (b20.east) -- ++(0.4,0) |- (b22.east);
+  \draw[dep] (b20.east) -- ++(0.4,0) |- (b23.east);
   \draw[dep] (b22) -- (b23);
   \draw[dep] (b7.east) -| ([xshift=-7mm]b23.north);
   \draw[dep] (b23) -- (b24);

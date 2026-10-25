@@ -1,0 +1,86 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
+\usepackage{mathpazo}
+\usepackage[a4paper,margin=1.8cm,top=1.5cm,bottom=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{empty}
+
+\begin{document}
+
+{\Large\bfseries Description Complexity and Sampling of Antenna Far and Near Fields}\\[2pt]
+{\large Vorschlag für die Struktur der Arbeit}
+
+\medskip
+\textbf{Die Geschichte.}
+Wie viele Bits braucht man, um das Feld einer Antenne in einer Kugel vom Radius $a$ bis auf Genauigkeit $\varepsilon$ zu beschreiben, und welche Darstellung erreicht das?
+Im \emph{Fernfeld} ist die Beschreibung billig: die Singulärwerte fallen superexponentiell, der optimale Exponent ist $\gamma^* = \infty$, und die vektoriellen Kugelflächenfunktionen (VSH) sind die optimale Darstellung.
+Dasselbe gilt im \emph{Nahfeld} auf einer Kugel mit Radius $R > a$, mit den Multipolen als optimaler Darstellung.
+Auf der \emph{Antennenoberfläche} $R = a$ kippt es: für TE-Felder ist $\gamma^* = 3/4$, die Komplexität wächst also nur noch polynomial in $1/\varepsilon$, und für TM-Felder ist die Klasse unbeschränkt.
+Zum Schluss die Praxis: mit endlich vielen Messpunkten und Gewichten lässt sich ein Fernfeld exakt bzw.\ mit kontrolliertem Fehler rekonstruieren, und dieses Abtasten ist optimal.
+
+\medskip
+\textbf{Gliederung}
+\begin{enumerate}[label=\textbf{\arabic*}, leftmargin=1.4em, itemsep=3pt]
+  \item \textbf{Introduction} --
+    Motivation (Antennenmessung, Kompression von Feldern);
+    Problem Statement (Beschreibungskomplexität von Fern- und Nahfeldern);
+    Contributions; Thesis Outline.
+
+  \item \textbf{Background}
+  \begin{itemize}
+    \item Setting und Notation; Maxwell-Gleichungen; Kugelkoordinaten
+    \item Kugelflächenfunktionen und VSH; sphärische Bessel- und Hankelfunktionen
+    \item Multipole und Entwicklung ebener Wellen; Fernfeld- und Nahfeldoperator
+    \item Beschreibungskomplexität: minimax code length, Überdeckungszahlen, optimaler und effektiver Exponent
+  \end{itemize}
+
+  \item \textbf{Far Fields}
+  \begin{itemize}
+    \item Singulärwertzerlegung des Fernfeldoperators; Fernfelder als Ellipsoid
+    \item Entropie eines Ellipsoids; Schranken für die Singulärwerte
+    \item Optimaler Exponent $\gamma^* = \infty$; die VSH sind optimal ($\gamma^{*,\mathrm{eff}} = \gamma^*$)
+  \end{itemize}
+
+  \item \textbf{Near Fields}
+  \begin{itemize}
+    \item Multipolentwicklung der Greenschen Funktion; Nahfeldoperator und seine Singulärwertzerlegung
+    \item Asymptotik der Singulärwerte: $R > a$ gegenüber $R = a$, TE gegenüber TM
+    \item Optimaler Exponent: $\infty$ für $R > a$; $3/4$ für $R = a$ (TE); TM unbeschränkt
+    \item Die Multipole sind optimal; Heuristik zur Überdeckungszahl
+    \item Kombinierte Klassen aus Nah- und Fernfeld
+  \end{itemize}
+
+  \item \textbf{Sampling of Far Fields}
+  \begin{itemize}
+    \item Bandbegrenzte Felder und der vektorielle Sinc-Kern
+    \item Exakte Quadratur auf der Kugel: $(L+1)(2L+1)$ Punkte aus Gauss--Legendre in $\cos\theta$ und äquidistanten Azimuten
+    \item Interpolationsformel und diskretes Skalarprodukt
+    \item Interpolationsfehler: Zerlegung in cut-off und aliasing
+    \item Das Sampling-Dictionary ist optimal
+  \end{itemize}
+
+  \item \textbf{Numerical Results} (optional) --
+    Singulärwerte, Wachstum der Überdeckungszahl, Interpolationsfehler in Abhängigkeit von $L$.
+
+  \item \textbf{Conclusion and Future Work} --
+    offen: Beweis, dass $\gamma^* = 3/4$ für $R = a$ exakt gilt; Kompaktheit der Nahfeldklassen; Minimalität der Punktzahl.
+\end{enumerate}
+
+\textbf{Appendix} --
+A: Aufgabenstellung.
+B: Technische Beweise (Schranken für Bessel- und Hankelfunktionen, diskrete Orthogonalität, Gradlemma für die Quadratur); die Hauptsätze stehen in den Kapiteln 3--5.
+
+\medskip
+\textbf{Offene Fragen}
+\begin{itemize}
+  \item Related Work als eigenes Kapitel oder als Abschnitt in der Introduction?
+  \item Reicht die Numerik für ein eigenes Kapitel, oder sollen die Abbildungen direkt in die Kapitel 3--5?
+\end{itemize}
+
+\end{document}

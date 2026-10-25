@@ -36,31 +36,61 @@
 
 \begin{lemma}[Aliasing bound]
 \label[lemma]{lem:AliasingBound}
-For every continuous tangential field $\vect{G}$ on $S^2$, $\norm{\interp_L\vect{G}}_{\farfields}^2 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2$.
+For every continuous tangential field $\vect{G}$ on $S^2$,
+\begin{equation}
+  \norm{\interp_L\vect{G}}_{\farfields}^2 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2.
+  \notag
+\end{equation}
 \end{lemma}
 \begin{proof}
-We compute two sums over the samples.
-First, we insert the definition \eqref{eq:InterpolationOperator} of $\interp_L\vect{G}$ once into $\norm{\interp_L\vect{G}}^2$.
-With $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})$ and the reproducing property for $\interp_L\vect{G} \in \bandlim_L$,
+The idea is to expand the nonnegative sum
+\begin{equation}
+  0 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  \notag
+\end{equation}
+and to express the mixed term and the $\interp_L\vect{G}$-term by $\norm{\interp_L\vect{G}}^2$.
+All norms are in $\farfields$.
+
+\noindent\emph{(i) Mixed term.}
+We start from the mixed sum, write $(\interp_L\vect{G})(\hat{\vect{p}}_q)$ as an integral with the reproducing property, pull the sum into the integral, and recognize the definition of $\interp_L\vect{G}$:
 \begin{align}
-  \norm{\interp_L\vect{G}}^2
-  &= \sum_q w_q \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)\dif\Omega
+  \sum_{q=1}^{Q} w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q)
+  &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q \sbr{\int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,(\interp_L\vect{G})(\hat{\vect{r}})\dif\Omega}\Herm \vect{G}(\hat{\vect{p}}_q)
   \notag \\
-  &= \sum_q w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q).
+  &\overset{(*)}{=} \sum_{q=1}^{Q} w_q \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\dif\Omega\; \vect{G}(\hat{\vect{p}}_q)
+  \notag \\
+  &= \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)\dif\Omega
+  \notag \\
+  &\overset{\eqref{eq:InterpolationOperator}}{=} \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,(\interp_L\vect{G})(\hat{\vect{r}})\dif\Omega
+  \notag \\
+  &= \norm{\interp_L\vect{G}}^2.
+  \label{eq:AliasingMixed}
+\end{align}
+The reproducing property may be used in the first step because $\interp_L\vect{G} \in \bandlim_L$.
+In $(*)$ we used that the kernel is Hermitian, $\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\Herm = \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)$.
+
+\noindent\emph{(ii) $\interp_L\vect{G}$-term.}
+Since $\interp_L\vect{G} \in \bandlim_L$, \cref{cor:DiscreteInnerProduct} with $\vect{X} = \vect{Y} = \interp_L\vect{G}$ gives
+\begin{equation}
+  \sum_{q=1}^{Q} w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2 = \norm{\interp_L\vect{G}}^2.
+  \label{eq:AliasingPure}
+\end{equation}
+
+\noindent\emph{(iii) Expanding the square.}
+With $\abs{\vect{a}-\vect{b}}^2 = \abs{\vect{a}}^2 - 2\operatorname{Re}\vect{b}\Herm\vect{a} + \abs{\vect{b}}^2$,
+\begin{align}
+  0 &\leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  \notag \\
+  &= \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2
+  - 2\operatorname{Re}\sum_{q=1}^{Q} w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)
+  + \sum_{q=1}^{Q} w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  \notag \\
+  &\overset{\eqref{eq:AliasingMixed},\,\eqref{eq:AliasingPure}}{=} \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\norm{\interp_L\vect{G}}^2 + \norm{\interp_L\vect{G}}^2
+  \notag \\
+  &= \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - \norm{\interp_L\vect{G}}^2.
   \notag
 \end{align}
-In particular this sum is real.
-Second, \cref{cor:DiscreteInnerProduct} gives $\sum_q w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2 = \norm{\interp_L\vect{G}}^2$.
-Expanding the square and inserting both sums,
-\begin{align}
-  0 &\leq \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
-  \notag \\
-  &= \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\operatorname{Re}\sum_q w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) + \sum_q w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
-  \notag \\
-  &= \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\norm{\interp_L\vect{G}}^2 + \norm{\interp_L\vect{G}}^2
-  = \sum_q w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - \norm{\interp_L\vect{G}}^2.
-  \qedhere \notag
-\end{align}
+Rearranging gives the claim.
 \end{proof}
 
 \begin{theorem}[Interpolation error]
@@ -73,19 +103,29 @@ With
 \end{equation}
 we have
 \begin{equation}
-  \begin{aligned}
-    \norm{\vect{F} - \interp_L\vect{F}}_{\farfields}^2
-    &= \underbrace{\norm{\vect{F}_{>L}}^2}_{\text{cut-off}} + \underbrace{\norm{\interp_L\vect{F}_{>L}}^2}_{\text{aliasing}} \\
-    &\leq \max_{\ell > L}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 + S_L^2
-    \leq 2S_L^2.
-  \end{aligned}
+  \norm{\vect{F} - \interp_L\vect{F}}_{\farfields}^2
+  \leq \max_{\ell > L}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 + S_L^2
+  \leq 2S_L^2.
   \label{eq:InterpolationError}
 \end{equation}
 \end{theorem}
 \begin{proof}
 \proofstep{Pythagoras.}
-By \cref{thm:SphereInterpolation}, $\interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L}$, so $\vect{F} - \interp_L\vect{F} = \vect{F}_{>L} - \interp_L\vect{F}_{>L}$.
-Since $\vect{F}_{>L} \perp \bandlim_L \ni \interp_L\vect{F}_{>L}$, the squared norm splits into the two terms.
+We split both $\vect{F}$'s into the part up to $L$ and the part above $L$, i.e.\ $\vect{F} = \vect{F}_{\leq L} + \vect{F}_{>L}$, and use that $\interp_L$ is linear:
+\begin{align}
+  \norm{\vect{F} - \interp_L\vect{F}}^2
+  &= \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \del{\interp_L\vect{F}_{\leq L} + \interp_L\vect{F}_{>L}}}^2
+  \notag \\
+  &\overset{(*)}{=} \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \del{\vect{F}_{\leq L} + \interp_L\vect{F}_{>L}}}^2
+  \notag \\
+  &= \norm{\vect{F}_{>L} - \interp_L\vect{F}_{>L}}^2
+  \notag \\
+  &\overset{(**)}{=} \underbrace{\norm{\vect{F}_{>L}}^2}_{\text{cut-off}} + \underbrace{\norm{\interp_L\vect{F}_{>L}}^2}_{\text{aliasing}}.
+  \notag
+\end{align}
+In $(*)$, $\interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L}$ by \cref{thm:SphereInterpolation}, since $\vect{F}_{\leq L} \in \bandlim_L$.
+In $(**)$ we used Pythagoras: $\vect{F}_{>L}$ is orthogonal to $\bandlim_L$, and $\interp_L\vect{F}_{>L} \in \bandlim_L$.
+We now bound the cut-off and the aliasing term separately.
 
 \proofstep{Cut-off.}
 By \cref{thm:FarFieldRepresentation},
@@ -115,12 +155,32 @@ By the triangle and Cauchy--Schwarz inequalities and \cref{cor:SincKernelDiagona
   \notag \\
   &\leq \underbrace{\sum_{\ell>L,\,m}\del{\abs{x_{\ell m}}^2+\abs{y_{\ell m}}^2}}_{\leq 1} \cdot \sum_{\ell>L,\,m}\del{(\sigma\TE_\ell)^2\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
   \notag \\
-  &\leq \sum_{\ell>L}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
-  = \frac{S_L^2}{4\pi}.
+  &\overset{(*)}{\leq} \sum_{\ell>L}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
+  \overset{\eqref{eq:SL}}{=} \frac{S_L^2}{4\pi}.
+  \notag
+\end{align}
+In $(*)$ we bound the first factor by $1$.
+In the second factor, the singular values do not depend on $m$, so we can sum over $m$ first.
+By \cref{cor:SincKernelDiagonal}, this $m$-sum is the same constant at every point $\hat{\vect{r}}$, for $\vPhi$ and $\vPsi$ alike:
+\begin{align}
+  &\sum_{m=-\ell}^{\ell}\del{(\sigma\TE_\ell)^2\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
+  \notag \\
+  &\qquad= (\sigma\TE_\ell)^2 \sum_{m=-\ell}^{\ell}\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2 \sum_{m=-\ell}^{\ell}\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2
+  \notag \\
+  &\qquad\overset{\eqref{eq:SincKernelDiagonal}}{=} \frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}.
   \notag
 \end{align}
 Hence $\norm{\interp_L\vect{F}_{>L}}^2 \leq S_L^2$.
 Finally, $\max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \leq S_L^2$, because every term of \eqref{eq:SL} is nonnegative and $2\ell+1 \geq 1$.
+Together,
+\begin{equation}
+  \norm{\vect{F} - \interp_L\vect{F}}^2
+  = \norm{\vect{F}_{>L}}^2 + \norm{\interp_L\vect{F}_{>L}}^2
+  \leq \max_{\ell > L}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 + S_L^2
+  \leq 2S_L^2.
+  \qedhere
+  \notag
+\end{equation}
 \end{proof}
 
 The far-field singular values decay superexponentially: for $\ell \gg ka$, $\sigma_\ell \propto \norm{\vect{M}\regular_\ell}_{\currents}$ behaves like $(ka)^\ell/(2\ell+1)!!$.
