@@ -1,0 +1,36 @@
+% Shared style of the proof-chain diagrams (same boxes as figures/roadmap.tex).
+% Each diagram is a standalone file in this folder; build all of them with
+%   cd figures/chains && ./build.sh
+% which writes <name>.pdf, <name>.png (300 dpi) and <name>.svg for slides.
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, shadows, positioning, calc, decorations.pathreplacing}
+\definecolor{statusknown}{HTML}{F2A29C}
+\definecolor{statuspartial}{HTML}{F7CA8E}
+\definecolor{statusnew}{HTML}{A9EBA0}
+% No hyphenation inside the boxes
+\AtBeginDocument{\hyphenpenalty=10000 \exhyphenpenalty=10000}
+
+\tikzset{
+  >={Stealth[length=2.2mm]},
+  res/.style={
+    draw, fill=white, align=center, text width=2.75cm, minimum height=1.95cm,
+    inner sep=4pt, font=\small,
+    drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, fill=black!70},
+  },
+  goal/.style={font=\small\bfseries},
+  % Literature status (as in the roadmap with the coloured boxes):
+  % known = result already known, partial = partially known, new = new result
+  known/.style={fill=statusknown},
+  partial/.style={fill=statuspartial},
+  new/.style={fill=statusnew},
+  dep/.style={->, semithick},
+  lab/.style={font=\footnotesize\itshape, fill=white, inner sep=1.5pt},
+  head/.style={font=\bfseries},
+  group/.style={decorate, decoration={brace, amplitude=5pt, raise=4pt}, semithick},
+  grouplab/.style={font=\small\itshape, above=8pt, inner sep=1pt},
+}
+% Horizontal gap between two boxes
+\newcommand{\gap}{7mm}

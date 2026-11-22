@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Far field
+%    Far Fields
+%
+%  Title:
+%    Singular value decomposition of the far-field operator
 %
 %  What is shown:
 %    Singular value decomposition of the far-field operator: regular magnetic multipoles (TE) are mapped to Phi, regular electric multipoles (TM) to Psi, and the singular values are the multipole norms times k sqrt(Z).
@@ -87,7 +90,7 @@ In particular, by \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg},
   (\sigma\TM_\ell)^2 &= \norm{\faradj\vPsi_{\ell m}}_{\currents}^2 = k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents}^2 = Z \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r.
   \notag
 \end{align}
-For TM the factor $1/k^2$ of \eqref{eq:norm_N_reg} cancels the $k^2$.
+For TM the factor $k^2$ cancels against the prefactor of \eqref{eq:norm_N_reg}.
 
 \proofstep{Step 2: Orthonormality.}
 The $\vect{v}$ are normalized by construction and orthogonal by \cref{lem:MultipoleNorms}.
@@ -107,7 +110,11 @@ Using the definition of the adjoint, Step 1 and that the $\sigma$ are real,
   = 0.
   \notag
 \end{align}
-So the only nonzero coefficient is the one of $\vPhi_{\ell m}$, and $\farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\vPhi_{\ell m}$.
+So the only nonzero coefficient is the one of $\vPhi_{\ell m}$, and
+\begin{equation}
+  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m}.
+  \notag
+\end{equation}
 
 For TM we compute the coefficients of $\farop\vect{v}\TM_{\ell m}$ in the same way:
 \begin{align}
@@ -122,7 +129,11 @@ For TM we compute the coefficients of $\farop\vect{v}\TM_{\ell m}$ in the same w
   = \sigma\TM_\ell\,\delta_{\ell\ell'}\delta_{mm'}.
   \notag
 \end{align}
-So the only nonzero coefficient is the one of $\vPsi_{\ell m}$, and $\farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\vPsi_{\ell m}$.
+So the only nonzero coefficient is the one of $\vPsi_{\ell m}$, and
+\begin{equation}
+  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vPsi_{\ell m}.
+  \notag
+\end{equation}
 \end{proof}
 
 \misspar{Interpretation: what does the result mean?}

@@ -10,9 +10,12 @@ iisreport.cls       Dokumentklasse des IIS (nicht anfassen)
 acronyms.tex        Abkürzungen  (\gls{handle} im Text)
 references.bib      Literatur    (\cite{key} im Text)
 frontmatter/        Abstract, Danksagung, Eigenständigkeitserklärung
-chapters/           Ein File pro Kapitel (01_introduction.tex, ...)
-proofs/             Ein File pro Beweis/Rechenblock, Vorlage: proofs/template.tex
-appendix/           Anhänge (Aufgabenstellung, ...)
+chapters/           Ein File pro Kapitel; eingebunden ist zurzeit nur draft_proofs.tex (Roadmap + Resultatkapitel)
+proofs/             Ein File pro Resultat, Vorlage: proofs/template.tex
+proofs/appendix/    Beweise, deren Aussage im Kapitel steht (Anhang „Proofs“)
+proofs/overview/    Overview am Ende eines Kapitels (far_fields.tex, near_fields.tex, sampling_of_far_fields.tex)
+appendix/           Anhänge: proofs.tex (Beweise), throwaway.tex (Ablage)
+throwaway/          Entfernte Beweisteile, eingebunden in appendix/throwaway.tex
 figures/            Abbildungen (\includegraphics{name} ohne Pfad)
 figures/logos/      ETH-Logo und Deckblatt-Bild
 build/              Build-Output inkl. thesis.pdf (nicht versionieren)
@@ -40,8 +43,13 @@ Fehler suchen: in `build/thesis.log` nach Zeilen beginnend mit `! ` suchen.
 - Ein Satz pro Zeile im `.tex`-Code (bessere Diffs)
 - Beweise: `proofs/template.tex` nach `proofs/<NN>_<name>.tex` kopieren, mit
   `\input{proofs/<NN>_<name>}` im Kapitel einbinden; Lemma-Labels als `\label[lemma]{lem:...}`.
-  Das Präfix `<NN>_` legt nur die Reihenfolge im Anhang „Draft Proofs" fest.
-  Das Feld `Part:` im Kopf (Far field, Near field, Approximation) gruppiert die
-  Beweise: jeder Teil ist eine Section, jeder Beweis eine Subsection darin.
-  Die Roadmap am Anfang des Anhangs ist `figures/roadmap.tex` (von Hand gepflegt);
+  Das Präfix `<NN>_` legt nur die Reihenfolge fest, die Überschrift kommt aus dem Feld `Title:`.
+  Das Feld `Part:` im Kopf (Far Fields, Near Fields, Sampling of Far Fields, Description
+  Complexity) gruppiert die Resultate: jeder Teil ist ein Kapitel, jedes Resultat eine Section darin.
+  Die Roadmap am Anfang des Kapitels ist `figures/roadmap.tex` (von Hand gepflegt);
   ein neuer Beweis muss dort als Kasten ergänzt werden.
+  Existiert `proofs/overview/<teil>.tex` (Teil klein, Leerzeichen als `_`), wird es am Ende
+  des Kapitels eingebunden.
+- Bekannte Resultate: Aussage bleibt in `proofs/<NN>_<name>.tex`, der Beweis kommt nach
+  `proofs/appendix/<NN>_<name>.tex` und wird in `appendix/proofs.tex` eingebunden.
+- „Löschen" heißt: in `appendix/throwaway.tex` (letztes Kapitel) verschieben, nicht entfernen.

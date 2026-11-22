@@ -1,0 +1,17 @@
+% Proof chain of the chapter Far Fields, for slides.
+\documentclass[tikz, border=6pt]{standalone}
+\input{chainstyle}
+\begin{document}
+\begin{tikzpicture}
+  \node[res, known] (svd)                    {SVD of the far-field operator};
+  \node[res, right=\gap of svd, partial]  (bes) {Bounds for the spherical Bessel and Hankel functions};
+  \node[res, right=\gap of bes, partial]  (sv)  {Bounds for the singular values};
+  \node[res, right=\gap of sv, new]   (cod) {Code length and covering number};
+  \node[res, right=\gap of cod, new]  (opt) {Optimal exponent\\[2pt] $\gamma^{*} = \infty$};
+  \node[res, right=\gap of opt, new]  (eff) {Effective exponent\\[2pt] $\gamma^{*,\mathrm{eff}} = \infty$};
+  \node[res, goal, right=\gap of eff, new] (fin) {The VSH are optimal};
+
+  \foreach \a/\b in {svd/bes, bes/sv, sv/cod, cod/opt, opt/eff, eff/fin}
+    \draw[dep] (\a) -- (\b);
+\end{tikzpicture}
+\end{document}

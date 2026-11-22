@@ -1,6 +1,6 @@
-% Roadmap of the draft proofs: one box per proof (number = appendix section),
-% arrows point from a result to the proofs that use it.
-% Included from appendix/draft_proofs.tex. A new proof needs a new box here.
+% Roadmap of the draft proofs: one box per proof (number = section in the
+% result chapters), arrows point from a result to the proofs that use it.
+% Included from chapters/draft_proofs.tex (Roadmap). A new proof needs a new box here.
 \def\rnum#1{\fbox{\footnotesize\ref{app:proof_#1}}}
 \begin{tikzpicture}[
   >={Stealth[length=2mm]},
@@ -17,9 +17,9 @@
   \def\dy{-1.7}
 
   % Column headings and separators
-  \node[head] at (\xN, 0.95) {Near field};
-  \node[head] at ({(\xB+\xA)/2}, 0.95) {Far field};
-  \node[head] at (\xS, 0.95) {Approximation};
+  \node[head] at (\xN, 0.95) {Near Fields};
+  \node[head] at ({(\xB+\xA)/2}, 0.95) {Far Fields};
+  \node[head] at (\xS, 0.95) {Sampling};
   \draw[dashed] ({(\xN+\xB)/2}, 1.2) -- ({(\xN+\xB)/2}, {9.5*\dy});
   \draw[dashed] ({(\xA+\xS)/2}, 1.2) -- ({(\xA+\xS)/2}, {9.5*\dy});
 
@@ -33,7 +33,7 @@
   \node[res] (b7)  at (\xA, {5*\dy}) {\rnum{07_FarFieldRepresentation} Far-field representation, ellipsoid};
   % Far field: description complexity
   \node[res] (b9)  at (\xB, {6*\dy}) {\rnum{09_SingularValueBoundsFF} Bessel/Hankel bounds, far-field $\sigma$};
-  \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code length, entropy of an ellipsoid};
+  \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code Length, Entropy of an Ellipsoid};
   \node[res] (b10) at (\xA, {6*\dy}) {\rnum{10_OptimalExponentFF} Optimal exponent $\optexp = \infty$};
   \node[res] (b11) at (\xA, {8*\dy}) {\rnum{11_EffectiveExponentFF} VSH optimal: $\effexp = \optexp$};
   \node[res] (b25) at (\xA, {9*\dy}) {\rnum{25_ExponentCombinedClasses} Exponent of combined classes};

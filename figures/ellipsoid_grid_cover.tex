@@ -1,48 +1,49 @@
-% Sketch for lem:EllipsoidUpper in d = 2 (black and white). The square
-% [-sigma_1, sigma_1]^2 is cut into cells of side h; the grid points are the
-% cell midpoints. f is rounded to the midpoint g of its cell; a grid point
-% outside the ellipse is moved to a point c_g of the ellipse.
+% Sketch for lem:EllipsoidUpper for N = 2. The square [-sigma_1, sigma_1]^2 is
+% partitioned into cells of side h; the grid points are the cell midpoints.
+% f is rounded to the midpoint g of its cell; a grid point outside the ellipse
+% is replaced by an element c_g of the ellipse.
 % Scale: h = 1, so eps/4 = sqrt(2) h/2 and eps/2 = sqrt(2) h.
-% Included from proofs/08_EllipsoidEntropy.tex.
-\begin{tikzpicture}[
-  scale=1.25,
-  >={Stealth[length=1.8mm]},
-  pt/.style={circle, fill=black, inner sep=1.3pt},
-  gp/.style={circle, fill=black, inner sep=0.9pt},
-  lab/.style={font=\small, fill=white, inner sep=1pt},
-]
-  % cells of side h = 1 in the square [-3,3]^2
-  \draw[black!35] (-3,-3) grid (3,3);
-  \draw[thick] (-3,-3) rectangle (3,3);
-  % grid points = cell midpoints
-  \foreach \i in {0,...,5} {
-    \foreach \j in {0,...,5} {
-      \node[gp] at ({-2.5 + \i}, {-2.5 + \j}) {};
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/08_EllipsoidEntropy.tex.
+\tikzset{ellipsoid grid cover/.pic={
+  \begin{scope}[x=12.5mm, y=12.5mm]
+    % cells of side h = 1 in the square [-3,3]^2
+    \draw[td/fine, draw=\tdvalue{grid color}] (-3,-3) grid (3,3);
+    \draw[td/medium] (-3,-3) rectangle (3,3);
+    % grid points = cell midpoints
+    \foreach \i in {0,...,5} {
+      \foreach \j in {0,...,5} {
+        \fill ({-2.5 + \i}, {-2.5 + \j}) circle[radius=\tdvalue{leader dot radius}];
+      }
     }
-  }
-  % the ellipse
-  \draw[very thick] (0,0) ellipse (2.8 and 1.7);
-  \node[lab] at (-1.55,-1.0) {$\mathcal{E}$};
+    % the ellipse
+    \draw[td/wide] (0,0) ellipse[x radius=2.8, y radius=1.7];
+    \node[fill=white, inner sep=1pt] at (-1.55,-1.0) {$\mathcal{E}$};
 
-  % f, its cell and its grid point g
-  \draw[very thick] (0,0) rectangle (1,1);
-  \node[pt] (f) at (0.85,0.82) {};
-  \node[pt] (g) at (0.5,0.5) {};
-  \draw[thick] (f) -- (g);
-  \node[lab, above right=2pt] at (f) {$f$};
-  \node[lab, below left=2pt] at (g) {$g$};
-  \draw[<->] (0,-0.15) -- (1,-0.15) node[lab, right=1pt] {$h$};
+    % f, its cell and its grid point g
+    \coordinate (f) at (0.76,0.55);
+    \coordinate (g) at (0.5,0.5);
+    \draw[td/medium] (0,0) rectangle (1,1);
+    \draw[td/narrow] (f) -- (g);
+    \fill (f) circle[radius=0.6mm];
+    \fill (g) circle[radius=0.6mm];
+    \node[anchor=south, inner sep=1pt] at ($(f)+(0,1mm)$) {$f$};
+    \node[anchor=north east, inner sep=1pt] at ($(g)+(-0.5mm,-0.5mm)$) {$g$};
 
-  % a grid point outside the ellipse, moved into it
-  \coordinate (go) at (2.5,1.5);
-  \coordinate (cg) at (2.2,1.05);
-  \draw[dashed] (go) circle (1.414);
-  \node[pt] at (go) {};
-  \node[pt] at (cg) {};
-  \draw[->, thick] (go) -- (cg);
-  \node[lab, above=3pt] at (go) {$g \notin \mathcal{E}$};
-  \node[lab, left=3pt] at (cg) {$c_g$};
+    % a grid point outside the ellipse, replaced by an element of the ellipse
+    \coordinate (go) at (2.5,1.5);
+    \coordinate (cg) at (1.9,0.9);
+    \draw[td/hidden] (go) circle[radius=1.414];
+    \tdVector{(go)}{(cg)}
+    \fill (go) circle[radius=0.6mm];
+    \fill (cg) circle[radius=0.6mm];
+    \node[anchor=south, fill=white, inner sep=1pt] at ($(go)+(0,1.5mm)$) {$g$};
+    \node[anchor=east, fill=white, inner sep=1pt] at ($(cg)+(-1.5mm,0)$) {$c_g$};
 
-  % side length of the square
-  \draw[<->] (-3.35,-3) -- node[lab, left] {$2\sigma_1$} (-3.35,3);
+    % side of a cell and side of the square
+    \tdDim{(0,3)}{(1,3)}{(0,3.45)}{(1,3.45)}{south}{$h$}
+    \tdDim{(-3,-3)}{(-3,3)}{(-3.5,-3)}{(-3.5,3)}{south}{$2\sigma_1$}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ellipsoid grid cover}
 \end{tikzpicture}

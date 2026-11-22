@@ -5,7 +5,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Far field
+%    Far Fields
+%
+%  Title:
+%    The adjoint far-field operator on the vector spherical harmonics
 %
 %  What is shown:
 %    The adjoint far-field operator maps Phi to a regular magnetic multipole and Psi to a regular electric multipole, i.e. the right singular vectors of the far-field operator are the regular multipoles M and N in the current space.
@@ -25,7 +28,7 @@
 %    4. Combine 1 and 3 with curl M = k N.
 %
 %  Status:
-%    complete, checked numerically (including the ladder coefficients)
+%    complete, checked numerically (including the ladder coefficients); proof in the Appendix
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - convention exp(-i w t): FF* has exp(+ik<r',r>) and the plane wave expansion gives i^l instead of (-i)^l
@@ -45,7 +48,7 @@
 \misspar{Motivation: why do we need this result?}
 
 By \cref{lem:vsh_orthonormal}, $\set{\vPhi_{\ell m}, \vPsi_{\ell m}}$ is an orthonormal basis of the far-field space $\farfields$.
-Hence $\faradj$ is completely determined by its action on $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, which we compute now.
+Hence $\faradj$ is completely determined by its action on $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, which the next lemma gives.
 
 \begin{lemma}[VSH under the adjoint far-field operator]
 \label[lemma]{lem:FFAdjVSH}
@@ -62,211 +65,9 @@ For $\ell \geq 1$, $|m| \leq \ell$ and $\vect{r} \in B_a$,
 \end{equation}
 In particular, $\faradj$ maps the far-field basis onto the regular multipoles in the current space.
 \end{lemma}
-\begin{proof}
-We follow four steps.
-First we use a trick to reduce $\faradj\vPsi_{\ell m}$ to $\faradj\vPhi_{\ell m}$.
-Then we compute $\faradj\vPhi_{\ell m}$ explicitly and identify the result as a magnetic multipole.
-Finally we combine both.
+\noindent The proof is in \cref{app:proof_of_lem:FFAdjVSH}.
 
-\proofstep{Step 1: Reduction to $\faradj\vPhi_{\ell m}$.}
-We take the curl of $\faradj\vPhi_{\ell m}$ from \cref{lem:AdjFFOp} with respect to $\vect{r}$.
-Since the integration domain $S^2$ does not depend on $\vect{r}$, the curl can be moved into the integral.
-By the product rule $\nabla\times(f\vect{A}) = f\,\nabla\times\vect{A} + \nabla f\times\vect{A}$,
-\begin{align}
-  \nabla_{\vect{r}}\times(\faradj\vPhi_{\ell m})(\vect{r})
-  &= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \nabla_{\vect{r}}\times\del{\vPhi_{\ell m}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}}} \dif\Omega'
-  \notag \\
-  &= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \Big[ \del{\nabla_{\vect{r}}\times\vPhi_{\ell m}(\hat{\vect{r}}')} e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}}
-  \notag \\
-  &\hphantom{{}= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \Big[}
-  + \del{\nabla_{\vect{r}}\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}}} \times \vPhi_{\ell m}(\hat{\vect{r}}') \Big] \dif\Omega'
-  \notag \\
-  &= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \del{\nabla_{\vect{r}}\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}}} \times \vPhi_{\ell m}(\hat{\vect{r}}') \dif\Omega'
-  \label{eq:curl_trick_step1} \\
-  &= \mathrm{i}k \del{-\frac{\mathrm{i}k\sqrt{Z}}{4\pi}} \int_{S^2} \sbr{ \hat{\vect{r}}'\times\vPhi_{\ell m}(\hat{\vect{r}}') } e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega'
-  \label{eq:curl_trick_step2} \\
-  &= \mathrm{i}k\, \faradj\sbr{ \hat{\vect{r}}\times\vPhi_{\ell m} }(\vect{r}).
-  \label{eq:curl_trick}
-\end{align}
-In \eqref{eq:curl_trick_step1} the first term vanishes, because $\vPhi_{\ell m}(\hat{\vect{r}}')$ depends only on the integration variable and not on $\vect{r}$.
-In \eqref{eq:curl_trick_step2} we used $\nabla_{\vect{r}}\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} = \mathrm{i}k\,\hat{\vect{r}}'\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}}$.
-The last line is again the adjoint far-field operator, now applied to $\hat{\vect{r}}\times\vPhi_{\ell m}$.
-The same computation works for any $\vect{F}\in\farfields$ in place of $\vPhi_{\ell m}$.
-
-It remains to express $\hat{\vect{r}}\times\vPhi_{\ell m}$ by $\vPsi_{\ell m}$.
-By \cref{def:vsh}, $\vect{\Phi}_{\ell m} = \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m = \hat{\vect{r}}\times\vect{\Psi}_{\ell m}$, and the same holds for the normalized fields.
-With $\vect{a}\times(\vect{a}\times\vect{b}) = \vect{a}\,\ip{\vect{a}}{\vect{b}} - \abs{\vect{a}}^2\vect{b}$ for real $\vect{a}$,
-\begin{align}
-  \mathrm{i}k\, \faradj\sbr{ \hat{\vect{r}}\times\vPhi_{\ell m} }
-  &= \mathrm{i}k\, \faradj\sbr{ \hat{\vect{r}}\times\del{\hat{\vect{r}}\times\vPsi_{\ell m}} }
-  \notag \\
-  &= \mathrm{i}k\, \faradj\sbr{ \del{\hat{\vect{r}}\hat{\vect{r}}\T - \matr{I}}\vPsi_{\ell m} }
-  \notag \\
-  &= -\mathrm{i}k\, \faradj\sbr{ \del{\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T}\vPsi_{\ell m} }
-  \notag \\
-  &= -\mathrm{i}k\, \faradj\vPsi_{\ell m}.
-  \notag
-\end{align}
-In the last step, $\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T$ is the projection onto the tangent plane, and it leaves the tangential field $\vPsi_{\ell m}$ unchanged.
-Dividing by $-\mathrm{i}k$ gives
-\begin{equation}
-  \faradj\vPsi_{\ell m} = \frac{\mathrm{i}}{k}\, \nabla\times\faradj\vPhi_{\ell m}.
-  \label{eq:FFAdjPsi_curl}
-\end{equation}
-This is the key point: the curl relates $\faradj\vPsi_{\ell m}$ to $\faradj\vPhi_{\ell m}$ in the same way as $\vect{N}\regular_{\ell m}$ is related to $\vect{M}\regular_{\ell m}$, since $\nabla\times\vect{M}\regular_{\ell m} = k\,\vect{N}\regular_{\ell m}$.
-Hence the pair $(\faradj\vPhi_{\ell m}, \faradj\vPsi_{\ell m})$ is linked by the curl exactly as the pair $(\vect{M}\regular_{\ell m}, \vect{N}\regular_{\ell m})$ is.
-Therefore it suffices to compute $\faradj\vPhi_{\ell m}$; the result for $\faradj\vPsi_{\ell m}$ follows by taking the curl.
-
-\proofstep{Step 2: Explicit computation of $\faradj\vPhi_{\ell m}$.}
-We insert the plane wave expansion \eqref{eq:plane_wave_scalar} (second form) with wave vector $\vect{k} = k\hat{\vect{r}}'$.
-Then we exchange sum and integral, which is allowed because the series converges uniformly on $S^2$ for fixed $r$.
-To avoid confusion with the fixed indices $\ell, m$ of $\vPhi_{\ell m}$, we call the summation indices $\ell', m'$:
-\begin{align}
-  (\faradj\vPhi_{\ell m})(\vect{r})
-  &= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vPhi_{\ell m}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega'
-  \notag \\
-  &= -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vPhi_{\ell m}(\hat{\vect{r}}')\, 4\pi \sum_{\ell'=0}^{\infty}\sum_{m'=-\ell'}^{\ell'} \mathrm{i}^{\ell'} j_{\ell'}(kr)\, Y_{\ell'}^{m'}(\hat{\vect{r}})\, Y_{\ell'}^{m'*}(\hat{\vect{r}}') \dif\Omega'
-  \notag \\
-  &= -\mathrm{i}k\sqrt{Z} \sum_{\ell'=0}^{\infty}\sum_{m'=-\ell'}^{\ell'} \mathrm{i}^{\ell'} j_{\ell'}(kr)\, Y_{\ell'}^{m'}(\hat{\vect{r}})\, \vect{I}^{\ell,m}_{\ell',m'},
-  \label{eq:FFAdjPhi_sum}
-\end{align}
-where
-\begin{equation}
-  \vect{I}^{\ell,m}_{\ell',m'} \define \int_{S^2} \vPhi_{\ell m}(\hat{\vect{r}}')\, Y_{\ell'}^{m'*}(\hat{\vect{r}}') \dif\Omega'
-  \notag
-\end{equation}
-is the vector of the expansion coefficients of the three Cartesian components of $\vPhi_{\ell m}$ in the spherical harmonics.
-
-To compute $\vect{I}^{\ell,m}_{\ell',m'}$ we write out the definition of $\vPhi_{\ell m}$ (\cref{def:vsh}):
-\begin{equation}
-  \vect{I}^{\ell,m}_{\ell',m'}
-  = \frac{1}{\sqrt{\ell(\ell+1)}} \int_{S^2} \del{\hat{\vect{r}}'\times\nabla_\Omega Y_{\ell}^m(\hat{\vect{r}}')}\, Y_{\ell'}^{m'*}(\hat{\vect{r}}') \dif\Omega'.
-  \notag
-\end{equation}
-The key observation is that $\hat{\vect{r}}\times\nabla_\Omega = \vect{r}\times\nabla$ is, up to a factor, the angular momentum operator of quantum mechanics,
-\begin{equation}
-  \vect{L} = (L_x, L_y, L_z)\T \define -\mathrm{i}\,\vect{r}\times\nabla = -\mathrm{i}\,\hat{\vect{r}}\times\nabla_\Omega,
-  \qquad\text{i.e.}\qquad
-  \hat{\vect{r}}\times\nabla_\Omega = \mathrm{i}\,\vect{L}.
-  \notag
-\end{equation}
-(It is not to be confused with the longitudinal multipoles $\vect{L}^s_{\ell m}$, $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.)
-Its action on spherical harmonics is known explicitly, which makes the integral easy.
-In components,
-\begin{equation}
-  \vPhi_{\ell m}
-  = \frac{\mathrm{i}}{\sqrt{\ell(\ell+1)}}\, \vect{L}Y_{\ell}^m
-  = \frac{\mathrm{i}}{\sqrt{\ell(\ell+1)}} \del{ L_xY_{\ell}^m\,\hat{\vect{e}}_x + L_yY_{\ell}^m\,\hat{\vect{e}}_y + L_zY_{\ell}^m\,\hat{\vect{e}}_z }.
-  \label{eq:Phi_angular_momentum}
-\end{equation}
-The components $L_x$ and $L_y$ do not act nicely on $Y_{\ell}^m$, but the ladder operators $L_\pm \define L_x \pm \mathrm{i}L_y$ and $L_z$ do.
-With the Condon--Shortley phase,
-\begin{equation}
-  \begin{gathered}
-    L_+Y_{\ell}^m = A_\ell^m\, Y_{\ell}^{m+1},
-    \qquad
-    L_-Y_{\ell}^m = B_\ell^m\, Y_{\ell}^{m-1},
-    \qquad
-    L_zY_{\ell}^m = m\, Y_{\ell}^m, \\
-    A_\ell^m \define \sqrt{(\ell-m)(\ell+m+1)},
-    \qquad
-    B_\ell^m \define \sqrt{(\ell+m)(\ell-m+1)}.
-  \end{gathered}
-  \notag
-\end{equation}
-For $m = \ell$ we have $A_\ell^\ell = 0$, and for $m = -\ell$ we have $B_\ell^{-\ell} = 0$, so no harmonics with $|m| > \ell$ appear.
-Solving for $L_x$ and $L_y$ gives $L_x = \tfrac{1}{2}(L_+ + L_-)$ and $L_y = \tfrac{1}{2\mathrm{i}}(L_+ - L_-)$, hence
-\begin{equation}
-  \begin{aligned}
-    \vect{L}Y_{\ell}^m
-    = {}& \tfrac{1}{2}\sbr{ A_\ell^m\, Y_{\ell}^{m+1} + B_\ell^m\, Y_{\ell}^{m-1} } \hat{\vect{e}}_x \\
-    &+ \tfrac{1}{2\mathrm{i}}\sbr{ A_\ell^m\, Y_{\ell}^{m+1} - B_\ell^m\, Y_{\ell}^{m-1} } \hat{\vect{e}}_y
-    + m\, Y_{\ell}^m\, \hat{\vect{e}}_z.
-  \end{aligned}
-  \label{eq:LY_components}
-\end{equation}
-Each Cartesian component of $\vPhi_{\ell m}$ is therefore a combination of $Y_{\ell}^{m-1}$, $Y_{\ell}^m$ and $Y_{\ell}^{m+1}$, all of degree $\ell$.
-
-Now we insert \eqref{eq:Phi_angular_momentum} and \eqref{eq:LY_components} into $\vect{I}^{\ell,m}_{\ell',m'}$ and abbreviate $\kappa_\ell \define \mathrm{i}/\sqrt{\ell(\ell+1)}$.
-The unit vectors $\hat{\vect{e}}_x, \hat{\vect{e}}_y, \hat{\vect{e}}_z$ are constant, so each component is integrated separately.
-By the orthonormality of the spherical harmonics (\cref{lem:Ylm_orthonormal}), $\int_{S^2} Y_{\ell}^{m\pm1}\, Y_{\ell'}^{m'*} \dif\Omega = \delta_{\ell\ell'}\,\delta_{m\pm1,m'}$, so
-\begin{equation}
-  \begin{aligned}
-    \vect{I}^{\ell,m}_{\ell',m'}
-    = \kappa_\ell\, \delta_{\ell\ell'} \Big(
-    &\tfrac{1}{2}\sbr{ A_\ell^m\, \delta_{m+1,m'} + B_\ell^m\, \delta_{m-1,m'} } \hat{\vect{e}}_x \\
-    &+ \tfrac{1}{2\mathrm{i}}\sbr{ A_\ell^m\, \delta_{m+1,m'} - B_\ell^m\, \delta_{m-1,m'} } \hat{\vect{e}}_y \\
-    &+ m\, \delta_{mm'}\, \hat{\vect{e}}_z \Big).
-  \end{aligned}
-  \label{eq:I_deltas}
-\end{equation}
-
-We insert \eqref{eq:I_deltas} into \eqref{eq:FFAdjPhi_sum}.
-Because of $\delta_{\ell\ell'}$, only the term $\ell' = \ell$ of the outer sum survives.
-In the inner sum over $m'$, each Kronecker delta picks out one spherical harmonic, e.g.\ $\sum_{m'} Y_{\ell}^{m'}(\hat{\vect{r}})\,\delta_{m+1,m'} = Y_{\ell}^{m+1}(\hat{\vect{r}})$.
-Hence
-\begin{equation}
-  \begin{aligned}
-    \sum_{\ell'=0}^{\infty}\sum_{m'=-\ell'}^{\ell'} \mathrm{i}^{\ell'} j_{\ell'}(kr)\, Y_{\ell'}^{m'}(\hat{\vect{r}})\, \vect{I}^{\ell,m}_{\ell',m'}
-    = \mathrm{i}^{\ell} j_\ell(kr)\, \kappa_\ell \Big(
-    &\tfrac{1}{2}\sbr{ A_\ell^m\, Y_{\ell}^{m+1}(\hat{\vect{r}}) + B_\ell^m\, Y_{\ell}^{m-1}(\hat{\vect{r}}) } \hat{\vect{e}}_x \\
-    &+ \tfrac{1}{2\mathrm{i}}\sbr{ A_\ell^m\, Y_{\ell}^{m+1}(\hat{\vect{r}}) - B_\ell^m\, Y_{\ell}^{m-1}(\hat{\vect{r}}) } \hat{\vect{e}}_y \\
-    &+ m\, Y_{\ell}^m(\hat{\vect{r}})\, \hat{\vect{e}}_z \Big).
-  \end{aligned}
-  \notag
-\end{equation}
-The bracket is exactly \eqref{eq:LY_components}, read backwards and evaluated at $\hat{\vect{r}}$, i.e.\ it equals $\vect{L}Y_{\ell}^m(\hat{\vect{r}})$.
-With \eqref{eq:Phi_angular_momentum}, $\kappa_\ell\,\vect{L}Y_{\ell}^m = \vPhi_{\ell m}$, and \eqref{eq:FFAdjPhi_sum} becomes
-\begin{equation}
-  (\faradj\vPhi_{\ell m})(\vect{r})
-  = -\mathrm{i}k\sqrt{Z}\, \mathrm{i}^{\ell} j_\ell(kr)\, \kappa_\ell\, \vect{L}Y_{\ell}^m(\hat{\vect{r}})
-  = -k\sqrt{Z}\, \mathrm{i}^{\ell+1} j_\ell(kr)\, \vPhi_{\ell m}(\hat{\vect{r}}).
-  \label{eq:FFAdjPhi_explicit}
-\end{equation}
-So $\faradj$ reproduces the same vector spherical harmonic, multiplied by the radial function $j_\ell(kr)$.
-
-\proofstep{Step 3: Identification as a magnetic multipole.}
-It remains to show that $j_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})$ is a regular magnetic multipole.
-This is \cref{lem:MultipoleCurl} with $s = \mathrm{reg}$.
-For completeness we repeat the computation with $\psi\regular_{\ell m}(\vect{r}) = j_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}})$.
-We use $\nabla\times\vect{r} = \vect{0}$, \eqref{eq:surface_gradient}, and that the radial part of $\nabla\psi\regular_{\ell m}$ drops out of the cross product with $\vect{r} = r\hat{\vect{r}}$:
-\begin{align}
-  \sqrt{\ell(\ell+1)}\, \vect{M}\regular_{\ell m}
-  &= \nabla\times\del{\vect{r}\,\psi\regular_{\ell m}}
-  \notag \\
-  &= \psi\regular_{\ell m}\, \nabla\times\vect{r} + \nabla\psi\regular_{\ell m}\times\vect{r}
-  \notag \\
-  &= -\vect{r}\times\nabla\psi\regular_{\ell m}
-  \notag \\
-  &= -\vect{r}\times\del{ k\, j_\ell'(kr)\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{j_\ell(kr)}{r}\, \nabla_\Omega Y_{\ell}^m }
-  \notag \\
-  &= -j_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
-  = -\sqrt{\ell(\ell+1)}\, j_\ell(kr)\, \vPhi_{\ell m}.
-  \notag
-\end{align}
-Hence $j_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}}) = -\vect{M}\regular_{\ell m}(\vect{r})$, and \eqref{eq:FFAdjPhi_explicit} becomes
-\begin{equation}
-  (\faradj\vPhi_{\ell m})(\vect{r}) = k\sqrt{Z}\, \mathrm{i}^{\ell+1}\, \vect{M}\regular_{\ell m}(\vect{r}).
-  \notag
-\end{equation}
-This is the first line of \eqref{eq:FFAdjVSH}.
-
-\proofstep{Step 4: Electric multipole.}
-We insert Step 3 into \eqref{eq:FFAdjPsi_curl}.
-By \cref{lem:multipole_properties}, $\nabla\times\vect{M}\regular_{\ell m} = k\,\vect{N}\regular_{\ell m}$, so
-\begin{align}
-  \faradj\vPsi_{\ell m}
-  &= \frac{\mathrm{i}}{k}\, \nabla\times\faradj\vPhi_{\ell m}
-  = \frac{\mathrm{i}}{k}\, k\sqrt{Z}\, \mathrm{i}^{\ell+1}\, \nabla\times\vect{M}\regular_{\ell m}
-  \notag \\
-  &= \frac{\mathrm{i}}{k}\, k\sqrt{Z}\, \mathrm{i}^{\ell+1}\, k\, \vect{N}\regular_{\ell m}
-  = k\sqrt{Z}\, \mathrm{i}^{\ell+2}\, \vect{N}\regular_{\ell m}.
-  \notag
-\end{align}
-This is the second line of \eqref{eq:FFAdjVSH}.
-\end{proof}
-
-The computation in Step 2 also gives the following statement, which we use again for the Green's function in \cref{thm:GreenExpansion}.
+The computation in the proof of \cref{lem:FFAdjVSH} also gives the following statement.
 
 \begin{corrolary}[Far-field operator applied to the regular multipoles]
 \label[corrolary]{cor:FFMultipoles}
@@ -281,30 +82,15 @@ For $\ell \geq 1$, $|m| \leq \ell$,
 \end{equation}
 So $\farop$ maps the regular magnetic and electric multipoles onto $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, the forward counterpart of \cref{lem:FFAdjVSH}.
 \end{corrolary}
-\begin{proof}
-We compute the coefficients of $\farop\vect{M}\regular_{\ell m}$ in the orthonormal basis $\set{\vPhi_{\ell'm'}, \vPsi_{\ell'm'}}$ of $\farfields$ (\cref{lem:vsh_orthonormal}).
-By the definition of the adjoint and \cref{lem:FFAdjVSH},
-\begin{align}
-  \ip{\farop\vect{M}\regular_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{M}\regular_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
-  \notag \\
-  &= \ip{\vect{M}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+1}\,\vect{M}\regular_{\ell'm'}}_{\currents}
-  \notag \\
-  &= k\sqrt{Z}\,\mathrm{i}^{-(\ell'+1)}\,\delta_{\ell\ell'}\delta_{mm'}\,\norm{\vect{M}\regular_\ell}_{\currents}^2,
-  \notag \\
-  \ip{\farop\vect{M}\regular_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{M}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+2}\,\vect{N}\regular_{\ell'm'}}_{\currents}
-  = 0.
-  \notag
-\end{align}
-Here we used that the constant $k\sqrt{Z}\,\mathrm{i}^{\ell'+1}$ is conjugated in the second slot, and the orthogonality of \cref{lem:MultipoleNorms}.
-Expanding in the orthonormal basis gives the first identity in \eqref{eq:FFMultipoles}.
-The second identity follows in the same way from $\faradj\vPsi_{\ell'm'} = k\sqrt{Z}\,\mathrm{i}^{\ell'+2}\vect{N}\regular_{\ell'm'}$.
-\end{proof}
+\noindent The proof is in \cref{app:proof_of_cor:FFMultipoles}.
 
 \begin{lemma}[Degree of the components of $\vect{\Phi}_{\ell m}$]
 \label[lemma]{lem:PhiDegree}
-Each Cartesian component of $\vect{\Phi}_{\ell m}$ lies in $\operatorname{span}\set{Y_{\ell}^{m-1}, Y_{\ell}^m, Y_{\ell}^{m+1}}$.
+Each Cartesian component of $\vect{\Phi}_{\ell m}$ lies in
+\begin{equation}
+  \operatorname{span}\set{Y_{\ell}^{m-1}, Y_{\ell}^m, Y_{\ell}^{m+1}}.
+  \notag
+\end{equation}
 Consequently, for every $\hat{\vect{r}} \in S^2$,
 \begin{equation}
   \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'}(\hat{\vect{r}}) \int_{S^2} \vPhi_{\ell m}(\hat{\vect{s}})\, Y_{\ell'}^{m'*}(\hat{\vect{s}}) \dif\Omega(\hat{\vect{s}})
@@ -313,11 +99,6 @@ Consequently, for every $\hat{\vect{r}} \in S^2$,
 \end{equation}
 and the same holds with $\vPhi_{\ell m}$ replaced by $\vPhi_{\ell m}^*$.
 \end{lemma}
-\begin{proof}
-The first claim is \eqref{eq:LY_components} together with \eqref{eq:Phi_angular_momentum}.
-The left-hand side of \eqref{eq:PhiDegree} is $\sum_{m'} Y_{\ell'}^{m'}(\hat{\vect{r}})\,\vect{I}^{\ell,m}_{\ell',m'}$, which was computed in Step 2 of the proof of \cref{lem:FFAdjVSH}.
-It vanishes for $\ell' \neq \ell$ and reproduces $\vPhi_{\ell m}(\hat{\vect{r}})$ for $\ell' = \ell$.
-Since $Y_{\ell}^{m*} = (-1)^m Y_{\ell}^{-m}$, the components of $\vPhi_{\ell m}^*$ also have degree $\ell$, and the same argument applies.
-\end{proof}
+\noindent The proof is in \cref{app:proof_of_lem:PhiDegree}.
 
 \misspar{Interpretation: what does the result mean?}

@@ -1,0 +1,44 @@
+% =============================================================================
+%  Proof of lem:MultipoleCurl (appendix)
+%  Moved out of proofs/02_MultipoleCurl.tex; the statements stay there.
+% =============================================================================
+
+\proofsection{lem:MultipoleCurl}{Magnetic multipoles}
+\begin{proof}
+We use the product rule for the curl and the fact that $\vect{r}$ is curl-free,
+\begin{equation}
+  \nabla\times(f\vect{A}) = f\,\nabla\times\vect{A} + \nabla f\times\vect{A},
+  \qquad
+  \nabla\times\vect{r} = \vect{0}.
+  \notag
+\end{equation}
+This gives
+\begin{equation}
+  \nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  = \psi^s_{\ell m}\, \nabla\times\vect{r} + \nabla\psi^s_{\ell m}\times\vect{r}
+  = -\vect{r}\times\nabla\psi^s_{\ell m}.
+  \notag
+\end{equation}
+By \eqref{eq:surface_gradient},
+\begin{equation}
+  \nabla\psi^s_{\ell m}
+  = k\, {z^s_\ell}'(kr)\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{z^s_\ell(kr)}{r}\, \nabla_\Omega Y_{\ell}^m.
+  \notag
+\end{equation}
+The radial part vanishes in the cross product with $\vect{r} = r\hat{\vect{r}}$, hence
+\begin{equation}
+  \vect{r}\times\nabla\psi^s_{\ell m}
+  = z^s_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
+  = z^s_\ell(kr)\, \vect{\Phi}_{\ell m}
+  = \sqrt{\ell(\ell+1)}\, z^s_\ell(kr)\, \vPhi_{\ell m}.
+  \notag
+\end{equation}
+Putting both computations together,
+\begin{equation}
+  \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  = -\frac{1}{\sqrt{\ell(\ell+1)}}\, \vect{r}\times\nabla\psi^s_{\ell m}
+  = -z^s_\ell(kr)\, \vPhi_{\ell m},
+  \notag
+\end{equation}
+which is \eqref{eq:MultipoleCurl}.
+\end{proof}

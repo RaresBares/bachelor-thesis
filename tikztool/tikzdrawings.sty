@@ -1,0 +1,834 @@
+% ===========================================================================%
+% tikzdrawings.sty                                                           %
+% Reusable TikZ styles, objects and pics for technical drawings.             %
+%                                                                            %
+% Created in IIP group at ETHZ.                                              %
+% ===========================================================================%
+
+\NeedsTeXFormat{LaTeX2e}[2020/10/01]
+\ProvidesPackage{tikzdrawings}
+  [2026/08/03 v1.0 Reusable TikZ macros styles and pics]
+
+
+% ---------------------------------------------------------------------------%
+% -- Required packages ----------------------------------------------------- %
+% ---------------------------------------------------------------------------%
+
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+
+\usetikzlibrary{arrows.meta}
+\usetikzlibrary{calc}
+
+
+% ---------------------------------------------------------------------------%
+% -- Parameters ------------------------------------------------------------ %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% /tikzdrawings -- key family holding every tunable parameter
+%
+% Every length, radius and angle used further down is stored as a pgfkey
+% instead of being hard-coded, so a document can retune the whole package in
+% one place. Keys live in /tikzdrawings; the sub-family /tikzdrawings/fig is
+% addressed with a slash, e.g. \tdvalue{fig/width}.
+%
+% Values are stored unexpanded and evaluated when a style is used, not when
+% it is defined -- retuning a key therefore also affects the styles, objects
+% and pics defined below.
+%
+% Three keys are provided for use directly in drawings and are not read by any
+% macro here: extension length (dimension extension lines), halo color, and
+% grid color (plot grid lines and ticks).
+%
+% Example: \tdset{wide width=0.7mm, medium width=0.5mm, narrow width=0.35mm}
+%          \tdset{halo color=yellow!20}
+%          \begin{axis}[major grid style={draw=\tdvalue{grid color}},
+%                       tick style={draw=\tdvalue{grid color}}]
+\pgfkeys{ 
+  /tikzdrawings/.is family,
+  /tikzdrawings/.cd,
+  % -- line widths (DIN 15 for DIN A4 - DIN A2) ---------------------------- %
+  wide width/.initial       = 0.5mm,   % visible edges and outlines
+  medium width/.initial     = 0.35mm,  % hidden edges, hidden outlines, text
+  narrow width/.initial     = 0.25mm,  % dimension/reference lines, hatching
+  fine width/.initial       = 0.18mm,  % plot axes, grid lines and ticks
+  halo width/.initial       = 1mm,     % mask for crossing lines
+  halo color/.initial       = white,
+  halo shorten/.initial     = 0mm,     % halo inset at both ends of its line
+  % -- plots --------------------------------------------------------------- %
+  grid color/.initial       = black!15,  % grid lines and ticks
+  % -- line patterns (ISO 128-24; lengths are multiples of the narrow width d,
+  %    stated here for the default d = 0.25mm) ------------------------------ %
+  dash on/.initial          = 1.6mm,     % type 02, dashed:   12d dash
+  dash off/.initial         = 0.8mm,  %                     3d gap
+  chain long/.initial       = 6mm,     % type 04, long-dash dotted: 24d dash
+  chain gap/.initial        = 0.75mm,  %                             3d gap
+  chain dot/.initial        = 0.25mm,  %                              d dot
+  % -- dimensioning (ISO 129-1) -------------------------------------------- %
+  dim gap/.initial          = 1mm,     % object -> start of extension line
+  dim overshoot/.initial    = 2mm,     % extension line past the dim line
+  dim text offset/.initial  = 0.8mm,   % dim line -> value placed above it
+  % -- leaders (ISO 128-22) ------------------------------------------------ %
+  leader shoulder/.initial  = 2.5mm,   % minimum landing under the text
+  leader dot radius/.initial= 0.4mm,   % terminator inside an area
+  % -- arrow tips ---------------------------------------------------------- %
+  dim tip length/.initial   = 3mm,     % dimension arrows (both ends)
+  dim tip width/.initial    = 1mm,
+  signal tip length/.initial= 2.5mm,   % voltage / current arrows
+  signal tip width/.initial = 1.5mm,
+  edge tip length/.initial  = 3.6mm,   % graph edges
+  edge tip width/.initial   = 1.8mm,
+  % -- objects ------------------------------------------------------------- %
+  extension length/.initial = 2mm,     % dimension extension lines
+  node radius/.initial      = 1.68mm,
+  node hatch spacing/.initial = 0.6mm, % distance between the lines of \tdNode*
+  port radius/.initial      = 1mm,
+  wave spacing/.initial     = 5mm,     % radial distance between wavefronts
+  label tension/.initial    = 1,       % smoothness of \tdLabelLine
+  edge tension/.initial     = 1,       % smoothness of \tdBentEdge
+  % -- antenna ------------------------------------------------------------- %
+  antenna offset/.initial   = 1.5mm,   % pic origin  -> branching point
+  antenna mast length/.initial = 4mm,  % branching point -> mast bottom
+  antenna arm length/.initial  = 3mm,  % vertical projection of the arms
+  antenna arm angle/.initial   = 30,   % opening angle of the arms [deg]
+  feed length/.initial      = 6mm,     % antenna mast -> port
+  % -- \tdPrintFig (sub-family, read as \tdvalue{fig/width}) --------------- %
+  fig/.is family,
+  fig/width/.initial        = \linewidth,
+  fig/padding/.initial      = 4mm,
+  fig/xshift/.initial       = 0mm,
+}
+
+% ---------------------------------------------------------------------------%
+% \tdset -- set parameters       \tdvalue -- read a parameter back
+%
+% Usage: \tdset{<key>=<value>, ...}
+%        \tdvalue{<key>}
+%
+%   #1   key     relative to /tikzdrawings, so both "wide width" and
+%                "fig/width" are valid
+%
+% \tdset obeys TeX grouping: used inside a scope or tikzpicture it affects
+% that group only, used in the preamble it affects the whole document.
+%
+% Example: \tdset{node radius=2.5mm, wave spacing=8mm}
+%          \draw[line width=\tdvalue{narrow width}] (0,0) -- (10mm,0);
+\newcommand{\tdset}[1]{\pgfkeys{/tikzdrawings/.cd,#1}}
+\newcommand{\tdvalue}[1]{\pgfkeysvalueof{/tikzdrawings/#1}}
+
+
+% ---------------------------------------------------------------------------%
+% -- Line styles -- DIN 15 line group 0.5 (for DIN A4 - DIN A2) ------------ %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% td/line=<width> -- common base for all line styles
+%
+%   #1   width   line width, e.g. 0.4mm
+%
+% Also sets "line cap=round", so every style below shares the same cap.
+%
+% ---------------------------------------------------------------------------%
+% td/wide, td/medium, td/narrow -- the three DIN 15 line widths
+%
+%   td/wide     0.5mm   visible edges and outlines
+%   td/medium   0.35mm  hidden edges, hidden outlines, text
+%   td/narrow   0.25mm  dimension/reference lines, hatching
+%
+% The widths come from the keys wide/medium/narrow width. Only widths from
+% one DIN line group should be mixed within a single drawing.
+%
+% ---------------------------------------------------------------------------%
+% td/fine -- a width below td/narrow, for the frame of a plot
+%
+%   td/fine     0.18mm  plot axes, grid lines, ticks, legend frames
+%
+% Not part of DIN line group 0.5 (0.18mm is the next smaller DIN 15 width);
+% keeps the frame of a plot lighter than its data lines, which use
+% td/narrow. The width comes from the key fine width.
+%
+% Example: \begin{axis}[axis line style={td/fine}, major grid style={td/fine}]
+%
+% ---------------------------------------------------------------------------%
+% td/outline, td/hidden, td/chain, td/hatch -- the ISO 128-24 line types
+%
+%   td/outline  wide continuous (type 01)  visible edges and outlines
+%   td/hidden   medium dashed (type 02)    edges behind material
+%   td/chain    narrow long-dash dotted    axes, centrelines, cutting-plane
+%               (type 04)                  traces
+%   td/hatch    narrow continuous (01)     section faces, at 45 deg
+%
+% A projected drawing (axonometric, section, elevation) carries its meaning
+% in the line *type* and uses only two widths, wide and narrow: use these
+% four styles there and leave td/medium to the schematics.
+%
+% All patterned styles set "line cap=butt", overriding the round cap of
+% td/line: with a round cap the dashes bulge by half a line width at either
+% end, which blurs the dash/gap rhythm the type is recognised by.
+%
+% Example: \draw[td/outline] (0,0) -- (10mm,0) -- (10mm,6mm);
+%          \draw[td/hidden]  (0,0) -- (0,6mm) -- (10mm,6mm);
+%          \draw[td/chain]   (-2mm,3mm) -- (12mm,3mm);
+%
+% ---------------------------------------------------------------------------%
+% td/halo -- extra wide background line, drawn beneath a line that has to
+%            cross another one without touching it visually
+%
+% Draw the halo copy of the path first, the path itself second. Width and
+% colour come from the keys halo width / halo color.
+%
+% Example: \draw[td/wide] (0,0) -- (10mm,0);
+%          \draw[td/halo] (5mm,-5mm) -- (5mm,5mm);
+%          \draw[td/narrow] (5mm,-5mm) -- (5mm,5mm);
+\tikzset{
+  % td/line=<width> -- common base for all line styles
+  td/line/.style        = {line width=#1, line cap=round},
+  td/wide/.style        = {td/line=\tdvalue{wide width}},
+  td/medium/.style      = {td/line=\tdvalue{medium width}},
+  td/narrow/.style      = {td/line=\tdvalue{narrow width}},
+  td/fine/.style        = {td/line=\tdvalue{fine width}},
+  % td/outline, td/hidden, td/chain, td/hatch -- the ISO 128-24 line types
+  td/outline/.style     = {td/wide, line join=miter, line cap=butt},
+  td/hidden/.style      = {td/medium, line cap=butt,
+                           dash pattern=on \tdvalue{dash on}
+                                        off \tdvalue{dash off}},
+  td/chain/.style       = {td/narrow, line cap=butt,
+                           dash pattern=on \tdvalue{chain long}
+                                        off \tdvalue{chain gap}
+                                        on \tdvalue{chain dot}
+                                        off \tdvalue{chain gap}},
+  td/hatch/.style       = {td/narrow, line cap=butt},
+  % td/halo -- extra wide background line, drawn beneath a line that has to
+  %            cross another one without touching it visually
+  td/halo/.style        = {td/line=\tdvalue{halo width},
+                           draw=\tdvalue{halo color}},
+  % halo width, halo color, halo shorten -- the three halo keys, mirrored into
+  % /tikz, so they can be given in the <options> of a macro that draws its own
+  % halo (e.g. \tdLabelLine*) instead of only through \tdset. Obeys TeX
+  % grouping, so an override given on a path affects that path only.
+  halo width/.code      = {\pgfkeyssetvalue{/tikzdrawings/halo width}{#1}},
+  halo color/.code      = {\pgfkeyssetvalue{/tikzdrawings/halo color}{#1}},
+  halo shorten/.code    = {\pgfkeyssetvalue{/tikzdrawings/halo shorten}{#1}},
+}
+
+
+% ---------------------------------------------------------------------------%
+% -- Arrow tips ------------------------------------------------------------ %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% td/dim arrows -- filled triangular heads on both ends, for dimensioning
+%
+% Geometry comes from the keys dim tip length / dim tip width. Combine with
+% td/narrow, the DIN width for dimension lines; the key extension length is
+% available for the extension lines at either end.
+%
+% Example: \draw[td/narrow, td/dim arrows] (0,0) -- (20mm,0);
+%
+% ---------------------------------------------------------------------------%
+% td/signal tip -- single head for voltage/current arrows
+%
+% Geometry comes from the keys signal tip length / signal tip width. Used by
+% \tdVoltageArrow and \tdCurrentArrow.
+%
+% ---------------------------------------------------------------------------%
+% td/edge tip -- single head for graph edges
+%
+% Geometry comes from the keys edge tip length / edge tip width. Wider than
+% td/signal tip. Used by \tdEdge.
+%
+% Example: \draw[td/medium, td/edge tip] (0,0) -- (10mm,0);
+\tikzset{
+  % td/dim arrows -- arrows on both ends, for dimensioning
+  td/dim arrows/.style  = {arrows = {Triangle[
+                             length = \tdvalue{dim tip length},
+                             width  = \tdvalue{dim tip width},
+                             fill   = black, round]
+                           -Triangle[
+                             length = \tdvalue{dim tip length},
+                             width  = \tdvalue{dim tip width},
+                             fill   = black, round]}},
+  % td/signal tip -- single head for voltage/current arrows
+  td/signal tip/.style  = {arrows = {-Triangle[
+                             length = \tdvalue{signal tip length},
+                             width  = \tdvalue{signal tip width},
+                             round]}},
+  % td/edge tip -- single head for graph edges
+  td/edge tip/.style    = {arrows = {-Triangle[
+                             length = \tdvalue{edge tip length},
+                             width  = \tdvalue{edge tip width},
+                             round]}},
+}
+
+
+% ---------------------------------------------------------------------------%
+% -- Internal helpers (not for use in documents) --------------------------- %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% \td@midarrow -- line with a single arrow head centred on its midpoint
+%
+% Usage: \td@midarrow{<line>}{<tip>}{<tip length>}{<start>}{<end>}
+%
+%   #1   line         style(s) for the full line, e.g. td/medium
+%   #2   tip          style carrying the arrow head, e.g. td/signal tip
+%   #3   tip length   length of that head
+%   #4   start        tail of the line
+%   #5   end          head of the line
+%
+% Draws the full line, then redraws its first half carrying the tip. That
+% stub ends half a tip length past the midpoint, so the head sits centred
+% on the midpoint. Used by \tdCurrentArrow and \tdEdge.
+\newcommand{\td@midarrow}[5]{%
+  \pgfmathsetlengthmacro{\td@halftip}{0.5*(#3)}%
+  \draw[#1] #4 -- #5;
+  \draw[#1, #2] #4 -- ($($#4!0.5!#5$)!\td@halftip!#5$);
+}
+
+% ---------------------------------------------------------------------------%
+% \td@labelpath -- path expression for a gently bent label line
+%
+% Usage: \draw[<options>] \td@labelpath{<start>}{<end>}{<bending>};
+%
+%   #1   start     start point (typically at the object)
+%   #2   end       end point (typically at the label)
+%   #3   bending   perpendicular offset of the midpoint, as a fraction of
+%                  the half-distance (e.g. 0.1) or an explicit length
+%
+% Expands to a "plot [smooth] coordinates" path through start, a displaced
+% midpoint and end. Smoothness is left to the caller, via "tension=".
+% Used by \tdLabelLine.
+\newcommand{\td@labelpath}[3]{%
+  plot [smooth] coordinates {%
+    #1
+    ($($#1!0.5!#2$)!#3!90:#2$)
+    #2
+  }%
+}
+
+
+% ---------------------------------------------------------------------------%
+% -- TikZ objects ---------------------------------------------------------- %
+% ---------------------------------------------------------------------------%
+%
+% All macros in this section terminate their own path.
+% -> They must NOT be followed by a semicolon.
+
+% ---------------------------------------------------------------------------%
+% \tdLabelLine -- smooth line connecting an object with its label
+%
+% Usage: \tdLabelLine*[<options>]{<start>}{<end>}{<bending>}
+%
+%   *    (optional) draw a halo line beneath the label line as well, so it
+%        masks any line it crosses
+%   [#2] options   (optional) extra draw options, e.g. shift={(tx)}, red
+%   #3   start     start point (typically at the object)
+%   #4   end       end point (typically at the label)
+%   #5   bending   perpendicular offset of the midpoint, as a fraction of
+%                  the half-distance (e.g. 0.1) or an explicit length
+%
+% Drawn with td/narrow; smoothness comes from the key label tension. The
+% halo, whose width comes from the key halo width, is drawn with a butt line
+% cap: it stops flush with the two end points instead of bulging half its
+% width past them, which would eat into the object and into the label.
+%
+% The halo keys may be given per call in <options>, e.g. halo width=2mm.
+% Since the halo is styled after <options>, its width, colour, butt cap and
+% shortening always win there -- retune it through halo width / halo color /
+% halo shorten, not through line width / draw / shorten <> (those reach the
+% label line itself, which is drawn on top of the halo and keeps them).
+%
+% halo shorten insets the halo at both ends, so the halo can clear a nearby
+% object or label while the label line keeps its full length.
+%
+% Example: \tdLabelLine{(8mm,1mm)}{(10.5mm,-3mm)}{0.1}
+%          \tdLabelLine*[shift={(tx)}]{(8mm,1mm)}{(10.5mm,-3mm)}{0.1}
+%          \tdLabelLine*[halo width=2mm, halo shorten=1mm]{(8mm,1mm)}{(0,0)}{0.1}
+\NewDocumentCommand{\tdLabelLine}{s O{} m m m}{%
+  \IfBooleanT{#1}{%
+    \draw[td/narrow, tension=\tdvalue{label tension}, #2,
+          td/halo, line cap=butt,
+          shorten <=\tdvalue{halo shorten},
+          shorten >=\tdvalue{halo shorten}]
+      \td@labelpath{#3}{#4}{#5};%
+  }%
+  \draw[td/narrow, tension=\tdvalue{label tension}, #2]
+    \td@labelpath{#3}{#4}{#5};%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdDim -- dimension line with extension lines and value (ISO 129-1)
+%
+% Usage: \tdDim[<options>]{<featA>}{<featB>}{<dimA>}{<dimB>}{<side>}{<value>}
+%
+%   [#1] options   (optional) extra draw options, e.g. shift={(tx)}
+%   #2   featA     point on the object the first extension line refers to
+%   #3   featB     point on the object the second extension line refers to
+%   #4   dimA      first end of the dimension line, off <featA>
+%   #5   dimB      second end of the dimension line, off <featB>
+%   #6   side      which side of the dimension line the value sits on,
+%                  south = above the line, north = below it
+%   #7   value     the dimension itself, e.g. $\delta$ or 12
+%
+% Draws, all with td/narrow,
+%   - two extension lines, starting a gap (key dim gap) off <featA>/<featB>,
+%     running through <dimA>/<dimB> and overshooting them by the key
+%     dim overshoot,
+%   - the dimension line <dimA> -- <dimB>, with a td/dim arrows head at both
+%     ends,
+%   - <value>, centred on the dimension line, parallel to it and offset from
+%     it by the key dim text offset -- so it sits beside the line rather than
+%     interrupting or masking it.
+%
+% <featA/B> and <dimA/B> may be any coordinates, 2D or 3D: gap, overshoot and
+% text offset are canvas lengths, so they come out at their stated size in
+% projected drawings too.
+%
+% Example: \tdDim{(0,0)}{(20mm,0)}{(0,8mm)}{(20mm,8mm)}{south}{$\delta$}
+\NewDocumentCommand{\tdDim}{O{} m m m m m m}{%
+  \draw[td/narrow, #1] ($#2!\tdvalue{dim gap}!#4$)
+                    -- ($#4!-\tdvalue{dim overshoot}!#2$);
+  \draw[td/narrow, #1] ($#3!\tdvalue{dim gap}!#5$)
+                    -- ($#5!-\tdvalue{dim overshoot}!#3$);
+  \draw[td/narrow, td/dim arrows, #1] #4 -- #5
+    node[pos=0.5, sloped, anchor=#6,
+         inner sep=\tdvalue{dim text offset}] {#7};
+}
+
+% ---------------------------------------------------------------------------%
+% \tdLeader -- straight leader line with a landing shoulder (ISO 128-22)
+%
+% Usage: \tdLeader*[<options>]{<tip>}{<knee>}{<side>}{<label>}
+%
+%   *    (optional) terminate the leader with a filled dot at <tip>, the
+%        termination for a leader pointing inside an area; without it the tip
+%        is left bare, for a leader pointing at an edge
+%   [#2] options   (optional) extra draw options, e.g. shift={(tx)}
+%   #3   tip       point the leader refers to
+%   #4   knee      point where the sloped leg meets the shoulder
+%   #5   side      direction the shoulder runs in, left or right
+%   #6   label     the text, set above the shoulder
+%
+% Draws the sloped leg <tip> -- <knee> and, from <knee>, a horizontal shoulder
+% running to <side>, then places <label> above that shoulder. The shoulder is
+% as long as the label is wide, or the key leader shoulder, whichever is more.
+% Drawn with td/narrow; the dot radius comes from the key leader dot radius.
+%
+% Aim for a leg at 30-60 deg to the feature it points at, and keep it
+% straight: a leader is read as a reference, not as an object of the drawing.
+% The shoulder is horizontal on the canvas, so this holds inside a projected
+% scope as well.
+%
+% Example: \tdLeader*{(4mm,2mm)}{(-2mm,-6mm)}{left}{$\set{S}$}
+\NewDocumentCommand{\tdLeader}{s O{} m m m m}{%
+  \sbox0{#6}%
+  \pgfmathsetlengthmacro{\td@shoulder}{max(\wd0,\tdvalue{leader shoulder})}%
+  \edef\td@side{#5}%
+  \ifdefstring{\td@side}{left}{\def\td@sign{-}\def\td@anchor{south east}}%
+                              {\def\td@sign{}\def\td@anchor{south west}}%
+  % the shoulder offset is given with a unit, so it is a canvas length and
+  % stays horizontal even inside a projected scope
+  \draw[td/narrow, #2] #3 -- #4 -- ($#4+(\td@sign\td@shoulder,0)$);
+  \node[anchor=\td@anchor, inner sep=\tdvalue{dim text offset}, #2]
+    at #4 {#6};
+  \IfBooleanT{#1}{%
+    \fill[#2] #3 circle[radius=\tdvalue{leader dot radius}];
+  }%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdVoltageArrow -- straight single-headed arrow marking a voltage
+%
+% Usage: \tdVoltageArrow[<options>]{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     tail of the arrow (the "-" / reference terminal)
+%   #3   end       head of the arrow (points toward the "+" terminal)
+%
+% Drawn with td/medium; the single td/signal tip head is added at <end>.
+%
+% Example: \tdVoltageArrow{(0,4mm)}{(0,0)}
+\NewDocumentCommand{\tdVoltageArrow}{O{} m m}{%
+  \draw[td/medium, td/signal tip, #1] #2 -- #3;
+}
+
+% ---------------------------------------------------------------------------%
+% \tdVector -- straight single-headed arrow marking a vector
+%
+% Usage: \tdVector[<options>]{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     tail of the vector
+%   #3   end       head of the vector
+%
+% Drawn with td/medium and the same td/signal tip head as \tdVoltageArrow.
+%
+% Example: \tdVector{(0,0)}{(4mm,3mm)}
+\NewDocumentCommand{\tdVector}{O{} m m}{%
+  \draw[td/medium, td/signal tip, #1] #2 -- #3;
+}
+
+% ---------------------------------------------------------------------------%
+% \tdAxis -- straight single-headed arrow marking a coordinate axis
+%
+% Usage: \tdAxis[<options>]{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     origin end of the axis
+%   #3   end       head of the axis (direction of increasing value)
+%
+% Drawn with td/narrow and the same td/signal tip head as \tdVoltageArrow.
+%
+% Example: \tdAxis{(0,0)}{(20mm,0)}
+\NewDocumentCommand{\tdAxis}{O{} m m}{%
+  \draw[td/narrow, td/signal tip, #1] #2 -- #3;
+}
+
+% ---------------------------------------------------------------------------%
+% \tdCurrentArrow -- conductor with a current arrow on its midpoint
+%
+% Usage: \tdCurrentArrow[<options>]{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     tail of the conductor (upstream)
+%   #3   end       head (points in the direction of current flow)
+%
+% Draws the full conductor with td/medium, then centres one td/signal tip
+% head on its midpoint -- the classic "current on the wire" marker.
+% Distinguish it from a voltage arrow by its label (e.g. i / I).
+%
+% Example: \tdCurrentArrow{(0,0)}{(6mm,0)}
+\NewDocumentCommand{\tdCurrentArrow}{O{} m m}{%
+  \td@midarrow{td/medium, #1}{td/signal tip}{\tdvalue{signal tip length}}%
+              {#2}{#3}%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdArc -- circular arc around a given centre between two angles
+%
+% Usage: \tdArc[<options>]{<centre>}{<radius>}{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. td/medium
+%   #2   centre    centre coordinate of the arc, e.g. (tx)
+%   #3   radius    arc radius, e.g. 14mm
+%   #4   start     start angle in degrees
+%   #5   end       end angle in degrees
+%
+% Drawn with td/narrow unless <options> overrides the width.
+%
+% Example: \tdArc{(tx)}{14mm}{0}{20}
+%          \tdArc[td/medium]{(tx)}{14mm}{0}{20}
+\NewDocumentCommand{\tdArc}{O{} m m m m}{%
+  \draw[td/narrow, #1] ($#2+(#4:#3)$) arc[start angle=#4, end angle=#5,
+                                          radius={#3}];
+}
+
+% ---------------------------------------------------------------------------%
+% \tdSphericalWave -- concentric arcs ("wavefronts") radiating from a common
+%                     origin, e.g. a spherical (in 2D cross-section,
+%                     cylindrical) wave emitted from a point source
+%
+% Usage: \tdSphericalWave[<style>][<spacing>]{<centre>}{<first>}{<last>}
+%                        {<start>}{<end>}
+%
+%   [#1] style     (optional, default td/medium) draw style for the arcs
+%   [#2] spacing   (optional, default key wave spacing) radial distance
+%                  between consecutive wavefronts
+%   #3   centre    centre coordinate of the arcs, e.g. (0,0)
+%   #4   first     index of the innermost arc; start above 1 to leave room
+%                  near the centre for a source symbol
+%   #5   last      index of the outermost arc
+%   #6   start     start angle in degrees
+%   #7   end       end angle in degrees
+%
+% Draws one \tdArc per integer index i from <first> to <last>, at radius
+% i*<spacing>, all spanning <start> to <end> degrees.
+%
+% Example: \tdSphericalWave{(0,0)}{1}{4}{5}{80}
+%          \tdSphericalWave[td/narrow]{(0,0)}{2}{4}{5}{80}
+%          \tdSphericalWave[td/narrow][8mm]{(0,0)}{2}{4}{5}{80}
+\NewDocumentCommand{\tdSphericalWave}{O{td/medium} O{\tdvalue{wave spacing}}
+                                      m m m m m}{%
+  \foreach \td@i in {#4,...,#5} {%
+    \pgfmathsetlengthmacro{\td@r}{\td@i*(#2)}%
+    \tdArc[#1]{#3}{\td@r}{#6}{#7}%
+  }%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdPlaneWave -- parallel straight lines ("wavefronts") stacked along a
+%                 common axis, e.g. a plane wave travelling along that axis
+%
+% Usage: \tdPlaneWave[<style>][<spacing>]{<origin>}{<first>}{<last>}
+%                    {<direction>}{<width>}
+%
+%   [#1] style       (optional, default td/medium) draw style for the fronts
+%   [#2] spacing     (optional, default key wave spacing) distance between
+%                    consecutive wavefronts
+%   #3   origin      reference coordinate the fronts are counted from,
+%                    e.g. (rx)
+%   #4   first       index of the front closest to <origin>; start above 1 to
+%                    leave room near the origin, e.g. for an antenna symbol
+%   #5   last        index of the front furthest from <origin>
+%   #6   direction   angle in degrees from <origin> towards the fronts; the
+%                    wave travels along it, so a wave incident on <origin>
+%                    comes from that direction
+%   #7   width       length of each wavefront, centred on the axis, given as
+%                    a dimension, e.g. 28mm
+%
+% Draws one line per integer index i from <first> to <last>, at distance
+% i*<spacing> from <origin> and perpendicular to <direction>. The plane-wave
+% counterpart of \tdSphericalWave.
+%
+% Example: \tdPlaneWave{(0,0)}{6}{8}{160}{28mm}
+%          \tdPlaneWave[td/narrow][8mm]{(rx)}{4}{6}{160}{28mm}
+\NewDocumentCommand{\tdPlaneWave}{O{td/medium} O{\tdvalue{wave spacing}}
+                                  m m m m m}{%
+  \pgfmathsetlengthmacro{\td@halfwidth}{0.5*(#7)}%
+  \foreach \td@i in {#4,...,#5} {%
+    \pgfmathsetlengthmacro{\td@d}{\td@i*(#2)}%
+    \draw[#1, shift={($#3+(#6:\td@d)$)}, rotate=#6]
+      (0,-\td@halfwidth) -- (0,\td@halfwidth);
+  }%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdNode -- small white-filled circle marking a graph node
+%
+% Usage: \tdNode*[<options>]{<centre>}
+%
+%   *    (optional) hatch the node at 45 deg, e.g. to mark the input nodes of
+%        a signal-flow graph
+%   [#2] options   (optional) extra draw options, e.g. fill=gray!20
+%   #3   centre    centre of the node
+%
+% Drawn with td/medium, the hatching with td/hatch; the radius comes from the
+% key node radius, the distance between the hatch lines from the key
+% node hatch spacing.
+%
+% Example: \tdNode{(0,0)}
+%          \tdNode[fill=gray!20]{(0,0)}
+%          \tdNode*{(0,0)}
+\NewDocumentCommand{\tdNode}{s O{} m}{%
+  \IfBooleanTF{#1}{%
+    \pgfmathtruncatemacro{\td@n}{\tdvalue{node radius}
+                                 /\tdvalue{node hatch spacing}}%
+    \fill[white] #3 circle[radius=\tdvalue{node radius}];
+    \begin{scope}
+      \clip #3 circle[radius=\tdvalue{node radius}];
+      \begin{scope}[shift={#3}, rotate=-45]
+        \foreach \td@i in {-\td@n,...,\td@n} {%
+          \draw[td/hatch]
+            (\td@i*\tdvalue{node hatch spacing},-\tdvalue{node radius}) --
+            (\td@i*\tdvalue{node hatch spacing},\tdvalue{node radius});
+        }%
+      \end{scope}
+    \end{scope}
+    \draw[td/medium, #2] #3 circle[radius=\tdvalue{node radius}];
+  }{%
+    \draw[td/medium, fill=white, #2] #3 circle[radius=\tdvalue{node radius}];
+  }%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdEdge -- straight single-headed arrow marking a graph edge
+%
+% Usage: \tdEdge[<options>]{<start>}{<end>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     tail of the arrow
+%   #3   end       head of the arrow
+%
+% Like \tdCurrentArrow, but with the wider td/edge tip head.
+%
+% Example: \tdEdge{(0,0)}{(6mm,0)}
+%          \tdEdge[red]{(0,0)}{(6mm,0)}
+\NewDocumentCommand{\tdEdge}{O{} m m}{%
+  \td@midarrow{td/medium, #1}{td/edge tip}{\tdvalue{edge tip length}}%
+              {#2}{#3}%
+}
+
+% ---------------------------------------------------------------------------%
+% \tdBentEdge -- gently bent single-headed arrow marking a graph edge
+%
+% Usage: \tdBentEdge[<options>]{<start>}{<end>}{<bending>}
+%
+%   [#1] options   (optional) extra draw options, e.g. red
+%   #2   start     tail of the arrow
+%   #3   end       head of the arrow
+%   #4   bending   perpendicular offset of the midpoint, as a fraction of
+%                  the half-distance (e.g. 0.2) or an explicit length;
+%                  positive values bend the edge to the left of its direction
+%
+% The bent counterpart of \tdEdge: follows the same path as \tdLabelLine,
+% drawn with td/medium, and centres one td/edge tip head on the displaced
+% midpoint. Smoothness comes from the key edge tension.
+%
+% The smooth plot through <start>, the displaced midpoint and <end> is
+% symmetric, so its tangent at the displaced midpoint is parallel to
+% <start> -- <end>; the head is therefore drawn along that direction (a
+% decorations.markings arrow would do the same, but fails with "Dimension too
+% large" for some bendings).
+%
+% Example: \tdBentEdge{(0,0)}{(20mm,0)}{0.2}
+%          \tdBentEdge[red]{(0,0)}{(20mm,0)}{-3mm}
+\NewDocumentCommand{\tdBentEdge}{O{} m m m}{%
+  \pgfmathsetlengthmacro{\td@halftip}{0.5*(\tdvalue{edge tip length})}%
+  \draw[td/medium, tension=\tdvalue{edge tension}, #1]
+    \td@labelpath{#2}{#3}{#4};%
+  \coordinate (td@apex) at ($($#2!0.5!#3$)!#4!90:#3$);
+  \draw[td/medium, td/edge tip, #1]
+    ($(td@apex)!-\td@halftip!($(td@apex)+#3-#2$)$) --
+    ($(td@apex)!\td@halftip!($(td@apex)+#3-#2$)$);
+}
+
+
+% ---------------------------------------------------------------------------%
+% -- Pics ------------------------------------------------------------------ %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% td antenna -- pic: simple dipole-style antenna symbol
+%
+% Usage: \pic (<name>) at (<coord>) {td antenna};
+%        (the pic origin (0,0) sits at <coord>; the symbol extends downward)
+%
+% Coordinates (prefixed with <name> when the pic is named):
+%   -top     branching point of the arms, "antenna offset" below the origin
+%   -base    bottom of the mast, a further "antenna mast length" down
+%   -apex    top of the vertical arm
+%
+% Shape comes from the keys antenna offset, antenna mast length, antenna arm
+% length and antenna arm angle. Drawn with td/wide.
+%
+% Example: \pic at (0,0) {td antenna};
+%          \pic (tx) at (0,0) {td antenna};   % (tx-base), (tx-top), ...
+\tikzset{
+  pics/td antenna/.style = {code = {%
+    \pgfmathsetlengthmacro{\td@drop}{\tdvalue{antenna offset}
+                                     +\tdvalue{antenna mast length}}%
+    % the angled arms are scaled by 1/cos(angle) so that their vertical
+    % projection matches the length of the vertical arm
+    \pgfmathsetlengthmacro{\td@arm}{\tdvalue{antenna arm length}%
+                                    /cos(\tdvalue{antenna arm angle})}%
+    \coordinate (-base) at (0,-\td@drop);
+    \coordinate (-top)  at (0,-\tdvalue{antenna offset});
+    \coordinate (-apex) at ($(-top)+(90:\tdvalue{antenna arm length})$);
+    \draw[td/wide] (-base) -- (-apex);
+    \draw[td/wide] (-top) -- ++({90-\tdvalue{antenna arm angle}}:\td@arm);
+    \draw[td/wide] (-top) -- ++({90+\tdvalue{antenna arm angle}}:\td@arm);
+  }},
+}
+
+% ---------------------------------------------------------------------------%
+% td port -- pic: small white-filled circle marking a signal port
+%
+% Usage: \pic at (<coord>) {td port};
+%        (the circle's centre (0,0) sits at <coord>)
+%
+% Drawn with td/wide; the radius comes from the key port radius.
+%
+% Example: \pic at (0,0) {td port};
+\tikzset{
+  pics/td port/.style = {code = {%
+    \draw[td/wide, fill=white] (0,0) circle[radius=\tdvalue{port radius}];
+  }},
+}
+
+% ---------------------------------------------------------------------------%
+% td antenna with port -- pic: antenna with a port offset sideways and
+%                         connected by a horizontal feed line
+%
+% Usage: \pic (<name>) at (<coord>) {td antenna with port=<side>};
+%
+%   #1   side   "left" (default) or "right" -- puts the port one
+%               "feed length" to that side of the mast; alternatively any
+%               explicit horizontal offset, e.g. -8mm
+%
+% Coordinates: -port, plus -top, -base and -apex from "td antenna".
+%
+% Composes: td antenna + feed line (-port -- -base) + td port.
+%
+% Example: \pic at (0,0) {td antenna with port};
+%          \pic at (0,0) {td antenna with port=right};
+%          \pic at (0,0) {td antenna with port=-8mm};
+\tikzset{
+  pics/td antenna with port/.style = {code = {%
+    \ifstrequal{#1}{left}%
+      {\pgfmathsetlengthmacro{\td@dx}{-\tdvalue{feed length}}}%
+      {\ifstrequal{#1}{right}%
+        {\pgfmathsetlengthmacro{\td@dx}{\tdvalue{feed length}}}%
+        {\pgfmathsetlengthmacro{\td@dx}{#1}}%
+      }%
+    \pgfmathsetlengthmacro{\td@drop}{\tdvalue{antenna offset}
+                                     +\tdvalue{antenna mast length}}%
+    \coordinate (-port) at (\td@dx,-\td@drop);
+    \pic {td antenna};
+    \draw[td/wide] (-port) -- (-base);
+    \pic at (-port) {td port};
+  }},
+  pics/td antenna with port/.default = left,
+}
+
+
+% ---------------------------------------------------------------------------%
+% -- Figure placement ------------------------------------------------------ %
+% ---------------------------------------------------------------------------%
+
+% ---------------------------------------------------------------------------%
+% \tdPrintFig -- centre a pic in a fixed-width, auto-height clip window
+%
+% Usage: \tdPrintFig[<fig keys>]{<pic name>}
+%
+%   [#1] fig keys   (optional) keys of the /tikzdrawings/fig sub-family:
+%                     width     width of the clip window
+%                               (default \linewidth)
+%                     padding   space added above and below the figure
+%                               (default 4mm)
+%                     xshift    horizontal shift within the window,
+%                               positive = right (default 0mm)
+%   #2   pic name    pic to place, e.g. td antenna with port
+%
+% Measures the bounding box of the pic without letting it contribute to the
+% picture's own bounding box, then clips to <width> x (pic height + 2 x
+% <padding>) and places the pic centred in that window. Every figure drawn
+% this way therefore comes out the same width and aligns with the text
+% block. Content wider than <width> is clipped, not scaled.
+%
+% Must be used inside a tikzpicture environment.
+%
+% Example: \begin{tikzpicture}
+%            \tdPrintFig{td antenna with port}
+%          \end{tikzpicture}
+%
+%          \tdPrintFig[width=0.6\linewidth, padding=2mm, xshift=-3mm]%
+%                     {td antenna}
+\NewDocumentCommand{\tdPrintFig}{O{} m}{%
+  \begin{scope}
+    \pgfkeys{/tikzdrawings/fig/.cd,#1}%
+    % -- measure the pic without contributing to the bounding box ---------- %
+    \begin{pgfinterruptboundingbox}
+      \begin{scope}[local bounding box=td@fig, opacity=0]
+        \pic {#2};
+      \end{scope}
+    \end{pgfinterruptboundingbox}
+    \path let \p1 = (td@fig.north east), \p2 = (td@fig.south west) in
+      \pgfextra{%
+        \pgfmathsetlengthmacro{\td@halfh}{(\y1-\y2)/2+\tdvalue{fig/padding}}%
+        \pgfmathsetlengthmacro{\td@midx}{(\x1+\x2)/2}%
+        \pgfmathsetlengthmacro{\td@midy}{(\y1+\y2)/2}%
+        \global\let\td@halfh\td@halfh
+        \global\let\td@midx\td@midx
+        \global\let\td@midy\td@midy
+      };
+    \pgfmathsetlengthmacro{\td@halfw}{0.5*\tdvalue{fig/width}}%
+    % -- place the figure -------------------------------------------------- %
+    \clip (-\td@halfw,-\td@halfh) rectangle (\td@halfw,\td@halfh);
+    \pic at ([xshift=\tdvalue{fig/xshift}]-\td@midx,-\td@midy) {#2};
+  \end{scope}%
+}
+
+\endinput
+%%
+%% End of file `tikzdrawings.sty'.

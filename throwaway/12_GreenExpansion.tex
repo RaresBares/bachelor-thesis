@@ -1,0 +1,332 @@
+% =============================================================================
+%  Old proof of thm:GreenExpansion and cor:GreenExpansionG (throwaway)
+%  Moved out of proofs/12_GreenExpansion.tex; the statements stay there.
+% =============================================================================
+
+We prove the expansion of $\matr{I}g$ (\cref{thm:GreenExpansion}) in two parts.
+We fix the source point $\vect{r}'$ and look at both sides of \eqref{eq:Ig_expansion} as functions of the observation point $\vect{r}$, see \cref{fig:GreenCoordinates}.
+Their difference, applied to a unit vector $\hat{\vect{e}}_j$, is a vector field $\vect{D}_j$ that we want to show to be zero.
+Such a field consists of three kinds of waves: $\vect{M}$-waves, $\vect{N}$-waves and $\vect{L}$-waves.
+First, \cref{lem:GreenTests} shows that three tests, one for each kind of wave, give zero.
+Since $\vect{M}$-, $\vect{N}$- and $\vect{L}$-waves together describe all such fields, \cref{thm:GreenExpansion} then concludes $\vect{D}_j = \vect{0}$, which is the desired expansion.
+
+\begin{figure}[ht]
+  \centering
+  \input{figures/green_expansion_coordinates}
+  \caption{Coordinates in \cref{lem:GreenTests} and \cref{thm:GreenExpansion}.
+    The source point $\vect{r}'$ is fixed; everything is a function of the observation point $\vect{r}$ outside the dashed sphere of radius $\norm{\vect{r}'}$.
+    The Green's function depends only on $\vect{r} - \vect{r}'$.
+    The projection $P_{\ell m}$ integrates over the sphere of radius $r = \norm{\vect{r}}$ (solid), i.e.\ over all directions $\hat{\vect{r}}$ at this fixed radius.}
+  \label{fig:GreenCoordinates}
+\end{figure}
+
+\proofstep{Setup.}
+\emph{Scalar addition theorem.}
+The scalar Green's function is already expanded in scalar waves \misspar{Cite the scalar addition theorem}:
+\begin{equation}
+  \begin{aligned}
+    g(\vect{r},\vect{r}') &= \mathrm{i}k \sum_{\ell\geq0,\,m} h_\ell^{(1)}(kr)\, j_\ell(kr')\, Y_{\ell}^m(\hat{\vect{r}})\, Y_{\ell}^{m*}(\hat{\vect{r}}') \\
+    &= \mathrm{i}k \sum_{\ell\geq0,\,m} \psi\outgoing_{\ell m}(\vect{r})\, \psi\regular_{\ell m}(\vect{r}')^*,
+    \qquad \abs{\vect{r}} > \abs{\vect{r}'}.
+  \end{aligned}
+  \label{eq:scalar_addition}
+\end{equation}
+The series converge uniformly on compact subsets of $\abs{\vect{r}} > \abs{\vect{r}'}$, so we may integrate and differentiate them term by term.
+
+\noindent\emph{The field $\vect{D}_j$.}
+Fix $\vect{r}'$ and a Cartesian unit vector $\hat{\vect{e}}_j$.
+We apply both sides of \eqref{eq:Ig_expansion} to $\hat{\vect{e}}_j$ and move everything to one side:
+\begin{equation}
+  \begin{aligned}
+    \vect{D}_j(\vect{r}) \define\ & \matr{I}\, g(\vect{r},\vect{r}')\,\hat{\vect{e}}_j
+    - \mathrm{i}k \sum_{\ell\geq1,\,m} \sbr{ \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm + \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm } \hat{\vect{e}}_j \\
+    & - \frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j,
+    \qquad \abs{\vect{r}} > \abs{\vect{r}'}.
+  \end{aligned}
+  \notag
+\end{equation}
+If $\vect{D}_j = \vect{0}$ for $j = 1, 2, 3$, the $j$-th columns of both sides of \eqref{eq:Ig_expansion} agree, which proves \cref{thm:GreenExpansion}.
+We split $\vect{D}_j$ into four parts (they also depend on $j$, which we do not write):
+\begin{align}
+  \vect{z}_1 &\define g(\vect{r},\vect{r}')\, \hat{\vect{e}}_j
+  && \text{(the left-hand side)},
+  \notag \\
+  \vect{z}_2 &\define -\mathrm{i}k \sum_{\ell m} \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j
+  && \text{(the $\vect{M}$-terms)},
+  \notag \\
+  \vect{z}_3 &\define -\mathrm{i}k \sum_{\ell m} \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j
+  && \text{(the $\vect{N}$-terms)},
+  \notag \\
+  \vect{z}_4 &\define -\frac{\mathrm{i}}{k} \sum_{\ell m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j
+  && \text{(the $\vect{L}$-terms)}.
+  \notag
+\end{align}
+Note that $\vect{M}\regular_{\ell m}(\vect{r}')\Herm \hat{\vect{e}}_j$ and the similar factors are just numbers, since $\vect{r}'$ and $j$ are fixed.
+
+\noindent\emph{$\vect{D}_j$ is an outgoing wave.}
+The Green's function $g$ is an outgoing spherical wave, and so are all outgoing multipoles (\cref{lem:multipole_properties}).
+Hence each Cartesian component of $\vect{D}_j$ solves the Helmholtz equation
+\begin{equation}
+  (\nabla^2 + k^2)\,\vect{D}_j = \vect{0},
+  \qquad \abs{\vect{r}} > \abs{\vect{r}'},
+  \notag
+\end{equation}
+and $\vect{D}_j$ is outgoing.
+
+\proofstep{Tools.}
+\emph{The projection $P_{\ell m}$.}
+For a field $\vect{F}$ and a radius $r > \abs{\vect{r}'}$ we take the $\vPhi_{\ell m}$-component on the sphere of radius $r$:
+\begin{equation}
+  P_{\ell m}[\vect{F}](r) \define \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}}) \cdot \vect{F}(r\hat{\vect{r}}) \dif\Omega.
+  \notag
+\end{equation}
+
+\noindent\emph{What $P_{\ell m}$ sees.}
+An $\vect{M}$-wave points along $\vPhi$, since $\vect{M}^s_{\ell m} = -z^s_\ell\,\vPhi_{\ell m}$ (\cref{lem:multipole_properties}).
+An $\vect{N}$-wave and an $\vect{L}$-wave only have components along $\vPsi_{\ell m}$ and $\hat{\vect{r}}\,Y_\ell^m$, by \eqref{eq:N_explicit} and
+\begin{equation}
+  \vect{L}^s_{\ell m} = k {z^s_\ell}'(kr)\, Y_{\ell}^m\,\hat{\vect{r}} + \frac{z^s_\ell(kr)}{r}\sqrt{\ell(\ell+1)}\,\vPsi_{\ell m}.
+  \notag
+\end{equation}
+Since the $\vPhi_{\ell m}$ are orthonormal, orthogonal to the $\vPsi_{\ell m}$ (\cref{lem:vsh_orthonormal}) and tangential, i.e.\ orthogonal to $\hat{\vect{r}}$, we get
+\begin{equation}
+  P_{\ell m}[\vect{M}\outgoing_{\ell'm'}] = -h_\ell^{(1)}(kr)\,\delta_{\ell\ell'}\delta_{mm'},
+  \qquad
+  P_{\ell m}[\vect{N}\outgoing_{\ell'm'}] = P_{\ell m}[\vect{L}\outgoing_{\ell'm'}] = 0.
+  \label{eq:P_of_multipoles}
+\end{equation}
+
+\noindent\emph{Curl and divergence of the waves} (\cref{lem:multipole_properties,def:multipoles}):
+\begin{equation}
+  \begin{gathered}
+    \nabla\times\vect{M}\outgoing_{\ell m} = k\,\vect{N}\outgoing_{\ell m},
+    \qquad
+    \nabla\times\vect{N}\outgoing_{\ell m} = k\,\vect{M}\outgoing_{\ell m},
+    \qquad
+    \nabla\times\vect{L}\outgoing_{\ell m} = \vect{0},
+    \\
+    \nabla\cdot\vect{M}\outgoing_{\ell m} = \nabla\cdot\vect{N}\outgoing_{\ell m} = 0,
+    \qquad
+    \nabla\cdot\vect{L}\outgoing_{\ell m} = -k^2\psi\outgoing_{\ell m}.
+  \end{gathered}
+  \label{eq:curl_div_multipoles}
+\end{equation}
+So the curl swaps $\vect{M}$ and $\vect{N}$ and kills $\vect{L}$, and the divergence only sees $\vect{L}$.
+
+\noindent\emph{Swapping the gradient.}
+Since $g(\vect{r},\vect{r}')$ depends only on $\vect{r}-\vect{r}'$, differentiating in $\vect{r}$ or in $\vect{r}'$ only differs by a sign:
+\begin{equation}
+  \nabla g = -\nabla' g,
+  \label{eq:grad_swap}
+\end{equation}
+where $\nabla$ acts on $\vect{r}$ and $\nabla'$ on $\vect{r}'$.
+
+\begin{lemma}[The three tests vanish]
+\label[lemma]{lem:GreenTests}
+Let $\vect{D}_j$ be as in the setup above.
+For all $\ell \geq 1$, $\abs{m} \leq \ell$ and all radii $r > \abs{\vect{r}'}$:
+\begin{enumerate}[label=(\roman*)]
+  \item $P_{\ell m}[\vect{D}_j] = 0$, i.e.\ $\vect{D}_j$ has no $\vect{M}$-part;
+  \item $P_{\ell m}[\nabla\times\vect{D}_j] = 0$, i.e.\ $\vect{D}_j$ has no $\vect{N}$-part;
+  \item $\nabla\cdot\vect{D}_j = 0$, i.e.\ $\vect{D}_j$ has no $\vect{L}$-part.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We prove (i), (ii) and (iii) in Steps 1, 2 and 3.
+
+\proofstep{Step 1: No $\vect{M}$-part, $P_{\ell m}[\vect{D}_j] = 0$.}
+By \eqref{eq:P_of_multipoles}, $P_{\ell m}$ only sees the $\vect{M}$-part.
+We compute it for the four parts.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Left-hand side.} We compute $P_{\ell m}[\vect{z}_1]$ in four small steps.
+
+  \emph{(a) Definition.} By definition of $P_{\ell m}$ and $\vect{z}_1 = g\,\hat{\vect{e}}_j$,
+  \begin{equation}
+    P_{\ell m}[\vect{z}_1] = \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}}) \cdot \hat{\vect{e}}_j\; g(r\hat{\vect{r}},\vect{r}') \dif\Omega.
+    \notag
+  \end{equation}
+
+  \emph{(b) Insert the addition theorem.} We replace $g$ by \eqref{eq:scalar_addition}.
+  On the sphere of integration only $\hat{\vect{r}}$ varies: the radius $r$ is fixed, and $\vect{r}'$ is fixed anyway.
+  So $h_{\ell'}^{(1)}(kr)$, $j_{\ell'}(kr')$ and $Y_{\ell'}^{m'*}(\hat{\vect{r}}')$ are constants and can be pulled out of the integral:
+  \begin{align}
+    P_{\ell m}[\vect{z}_1]
+    &= \mathrm{i}k \sum_{\ell'=0}^{\infty} \sum_{m'=-\ell'}^{\ell'} h_{\ell'}^{(1)}(kr)\, j_{\ell'}(kr')\; Y_{\ell'}^{m'*}(\hat{\vect{r}}')\; \hat{\vect{e}}_j \cdot \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}})\, Y_{\ell'}^{m'}(\hat{\vect{r}}) \dif\Omega
+    \notag \\
+    &= \mathrm{i}k \sum_{\ell'=0}^{\infty} h_{\ell'}^{(1)}(kr)\, j_{\ell'}(kr')\; \hat{\vect{e}}_j \cdot \sbr{ \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'*}(\hat{\vect{r}}') \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}})\, Y_{\ell'}^{m'}(\hat{\vect{r}}) \dif\Omega }.
+    \notag
+  \end{align}
+  In the second line we pulled the factors that do not depend on $m'$ out of the inner sum.
+
+  \emph{(c) Only the degree $\ell' = \ell$ survives.}
+  We look at the bracket. The integral is the coefficient of $\vPhi_{\ell m}^*$ in the expansion in spherical harmonics $Y_{\ell'}^{m'}$.
+  Since $\vPhi_{\ell m}$ is built from spherical harmonics of degree $\ell$ only, these coefficients vanish for $\ell' \neq \ell$, and for $\ell' = \ell$ the sum over $m'$ puts $\vPhi_{\ell m}^*$ back together, now evaluated at $\hat{\vect{r}}'$.
+  This is the complex conjugate of \eqref{eq:PhiDegree} in \cref{lem:PhiDegree}:
+  \begin{equation}
+    \sum_{m'} Y_{\ell'}^{m'*}(\hat{\vect{r}}') \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}})\, Y_{\ell'}^{m'}(\hat{\vect{r}}) \dif\Omega
+    = \delta_{\ell\ell'}\, \vPhi_{\ell m}^*(\hat{\vect{r}}').
+    \notag
+  \end{equation}
+  So of the double sum only the terms with $\ell' = \ell$ remain:
+  \begin{equation}
+    P_{\ell m}[\vect{z}_1] = \mathrm{i}k\, h_\ell^{(1)}(kr)\, j_\ell(kr')\; \hat{\vect{e}}_j\cdot\vPhi_{\ell m}^*(\hat{\vect{r}}').
+    \notag
+  \end{equation}
+
+  \emph{(d) Recognize the regular multipole.}
+  By \cref{lem:multipole_properties}, $\vect{M}\regular_{\ell m}(\vect{r}') = -j_\ell(kr')\,\vPhi_{\ell m}(\hat{\vect{r}}')$, so
+  \begin{equation}
+    \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j = -j_\ell(kr')\; \hat{\vect{e}}_j\cdot\vPhi_{\ell m}^*(\hat{\vect{r}}').
+    \notag
+  \end{equation}
+  Inserting this into (c) gives
+  \begin{equation}
+    P_{\ell m}[\vect{z}_1] = -\mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+  \item \emph{$\vect{M}$-terms.} By \eqref{eq:P_of_multipoles}, only the term $(\ell,m)$ survives:
+  \begin{equation}
+    P_{\ell m}[\vect{z}_2] = -\mathrm{i}k\,\del{-h_\ell^{(1)}(kr)}\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j = \mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+  \item \emph{$\vect{N}$-terms.} $P_{\ell m}[\vect{z}_3] = 0$ by \eqref{eq:P_of_multipoles}.
+  \item \emph{$\vect{L}$-terms.} $P_{\ell m}[\vect{z}_4] = 0$ by \eqref{eq:P_of_multipoles}.
+\end{enumerate}
+The terms (i) and (ii) cancel, so $P_{\ell m}[\vect{D}_j] = 0$ for all $\ell$, $m$ and $r$.
+
+\proofstep{Step 2: No $\vect{N}$-part, $P_{\ell m}[\nabla\times\vect{D}_j] = 0$.}
+By \eqref{eq:curl_div_multipoles}, the curl turns the $\vect{N}$-part into an $\vect{M}$-part, which $P_{\ell m}$ sees.
+So $P_{\ell m}[\nabla\times\,\cdot\,]$ detects the $\vect{N}$-part.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Left-hand side.} We compute $P_{\ell m}[\nabla\times\vect{z}_1]$ in five small steps.
+  The idea is to move the derivative from $\vect{r}$ to $\vect{r}'$, because then it can be pulled out of the integral over the directions $\hat{\vect{r}}$, and the remaining integral is the one from Step 1 (i).
+
+  \emph{(a) The curl.} Since $\hat{\vect{e}}_j$ is constant, the product rule gives $\nabla\times(g\,\hat{\vect{e}}_j) = \nabla g\times\hat{\vect{e}}_j$, and by \eqref{eq:grad_swap}
+  \begin{equation}
+    \nabla\times\vect{z}_1 = \nabla g\times\hat{\vect{e}}_j = -\nabla' g\times\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+
+  \emph{(b) The projection.} By definition of $P_{\ell m}$,
+  \begin{equation}
+    P_{\ell m}[\nabla\times\vect{z}_1] = \int_{S^2} \vPhi_{\ell m}^*(\hat{\vect{r}}) \cdot \del{-\nabla' g\times\hat{\vect{e}}_j} \dif\Omega.
+    \notag
+  \end{equation}
+
+  \emph{(c) Move $\nabla'$ to the front.}
+  We rearrange the integrand with the cyclic rule $\vect{a}\cdot(\vect{b}\times\vect{c}) = \vect{c}\cdot(\vect{a}\times\vect{b})$ and $\vect{a}\times\vect{b} = -\vect{b}\times\vect{a}$:
+  \begin{equation}
+    \vPhi_{\ell m}^* \cdot \del{-\nabla' g\times\hat{\vect{e}}_j}
+    = -\hat{\vect{e}}_j \cdot \del{\vPhi_{\ell m}^* \times \nabla' g}
+    = \hat{\vect{e}}_j \cdot \del{\nabla' g \times \vPhi_{\ell m}^*}
+    = \hat{\vect{e}}_j \cdot \nabla'\times\del{g\,\vPhi_{\ell m}^*}.
+    \notag
+  \end{equation}
+  In the last step we used the product rule again: $\vPhi_{\ell m}^*(\hat{\vect{r}})$ depends on $\vect{r}$ but not on $\vect{r}'$, so for $\nabla'$ it is a constant.
+  The integral is over the directions $\hat{\vect{r}}$, and $\nabla'$ differentiates in $\vect{r}'$, so we may pull $\nabla'$ out of the integral:
+  \begin{align}
+    P_{\ell m}[\nabla\times\vect{z}_1]
+    &= \hat{\vect{e}}_j \cdot \nabla'\times\int_{S^2} g(r\hat{\vect{r}},\vect{r}')\, \vPhi_{\ell m}^*(\hat{\vect{r}}) \dif\Omega
+    \notag \\
+    &= \hat{\vect{e}}_j \cdot \nabla'\times P_{\ell m}\sbr{g(\vect{r},\vect{r}')}.
+    \notag
+  \end{align}
+  Here $P_{\ell m}$ is applied to the scalar function $g$ in the variable $\vect{r}$; without a dot product the result is a vector.
+
+  \emph{(d) The remaining projection.}
+  $P_{\ell m}[g(\vect{r},\vect{r}')]$ is the integral of Step 1 (i), but without the dot product with $\hat{\vect{e}}_j$.
+  Since Step 1 (i) holds for every $j = 1, 2, 3$, it holds for each component, so
+  \begin{equation}
+    P_{\ell m}\sbr{g(\vect{r},\vect{r}')}
+    = \mathrm{i}k\, h_\ell^{(1)}(kr)\, j_\ell(kr')\, \vPhi_{\ell m}^*(\hat{\vect{r}}')
+    = -\mathrm{i}k\, h_\ell^{(1)}(kr)\, \vect{M}\regular_{\ell m}(\vect{r}')^*.
+    \notag
+  \end{equation}
+
+  \emph{(e) The curl in $\vect{r}'$.}
+  The factor $h_\ell^{(1)}(kr)$ does not depend on $\vect{r}'$, and the curl of a regular $\vect{M}$-wave is an $\vect{N}$-wave, $\nabla'\times\vect{M}\regular_{\ell m}(\vect{r}')^* = k\,\vect{N}\regular_{\ell m}(\vect{r}')^*$ (\cref{lem:multipole_properties}, $k$ is real).
+  Hence
+  \begin{equation}
+    P_{\ell m}[\nabla\times\vect{z}_1]
+    = -\mathrm{i}k\, h_\ell^{(1)}(kr)\; \hat{\vect{e}}_j \cdot k\,\vect{N}\regular_{\ell m}(\vect{r}')^*
+    = -\mathrm{i}k^2\, h_\ell^{(1)}(kr)\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+  \item \emph{$\vect{M}$-terms.} The curl turns them into $\vect{N}$-waves, $\nabla\times\vect{z}_2 = -\mathrm{i}k \sum k\,\vect{N}\outgoing_{\ell m}\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$, which $P_{\ell m}$ does not see: $P_{\ell m}[\nabla\times\vect{z}_2] = 0$.
+  \item \emph{$\vect{N}$-terms.} The curl turns them into $\vect{M}$-waves, $\nabla\times\vect{z}_3 = -\mathrm{i}k \sum k\,\vect{M}\outgoing_{\ell m}\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j$, and by \eqref{eq:P_of_multipoles}
+  \begin{equation}
+    P_{\ell m}[\nabla\times\vect{z}_3] = \mathrm{i}k^2\, h_\ell^{(1)}(kr)\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+  \item \emph{$\vect{L}$-terms.} The curl of a gradient vanishes, $\nabla\times\vect{L}\outgoing_{\ell m} = \nabla\times\nabla\psi\outgoing_{\ell m} = \vect{0}$, so $P_{\ell m}[\nabla\times\vect{z}_4] = 0$.
+\end{enumerate}
+The terms (i) and (iii) cancel, so $P_{\ell m}[\nabla\times\vect{D}_j] = 0$ for all $\ell$, $m$ and $r$.
+
+\proofstep{Step 3: No $\vect{L}$-part, $\nabla\cdot\vect{D}_j = 0$.}
+By \eqref{eq:curl_div_multipoles}, the divergence only sees the $\vect{L}$-part.
+\begin{enumerate}[label=(\roman*)]
+  \item \emph{Left-hand side.} Since $\hat{\vect{e}}_j$ is constant, $\nabla\cdot(g\,\hat{\vect{e}}_j) = \partial_j g$, and by \eqref{eq:grad_swap} this is $-\partial_j' g$.
+  We insert \eqref{eq:scalar_addition}; the derivative $\partial_j'$ only acts on the regular waves $\psi\regular_{\ell m}(\vect{r}')^*$.
+  A partial derivative is a component of the gradient, and the gradient of $\psi\regular_{\ell m}$ is by definition the $\vect{L}$-wave, $\vect{L}\regular_{\ell m} = \nabla\psi\regular_{\ell m}$ (\cref{def:multipoles}).
+  Hence
+  \begin{equation}
+    \partial_j'\psi\regular_{\ell m}(\vect{r}')^*
+    = \hat{\vect{e}}_j\cdot\nabla'\psi\regular_{\ell m}(\vect{r}')^*
+    = \hat{\vect{e}}_j\cdot\vect{L}\regular_{\ell m}(\vect{r}')^*
+    = \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j,
+    \notag
+  \end{equation}
+  and
+
+  \begin{equation}
+    \nabla\cdot\vect{z}_1 = -\partial_j' g = -\mathrm{i}k \sum_{\ell m} \psi\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+  \item \emph{$\vect{M}$-terms.} $\nabla\cdot\vect{z}_2 = 0$, since $\vect{M}$-waves are divergence-free.
+  \item \emph{$\vect{N}$-terms.} $\nabla\cdot\vect{z}_3 = 0$, since $\vect{N}$-waves are divergence-free.
+  \item \emph{$\vect{L}$-terms.} By \eqref{eq:curl_div_multipoles}, $\nabla\cdot\vect{L}\outgoing_{\ell m} = -k^2\psi\outgoing_{\ell m}$, so
+  \begin{equation}
+    \nabla\cdot\vect{z}_4 = -\frac{\mathrm{i}}{k} \sum_{\ell m} \del{-k^2\psi\outgoing_{\ell m}(\vect{r})}\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j = \mathrm{i}k \sum_{\ell m} \psi\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm\hat{\vect{e}}_j.
+    \notag
+  \end{equation}
+\end{enumerate}
+The terms (i) and (iv) cancel, so $\nabla\cdot\vect{D}_j = 0$.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{thm:GreenExpansion}]
+By the setup, $\vect{D}_j$ is outgoing and solves the Helmholtz equation for $\abs{\vect{r}} > \abs{\vect{r}'}$.
+The $\vect{M}$-, $\vect{N}$- and $\vect{L}$-waves are complete for such fields \misspar{Cite completeness of $\vect{M}, \vect{N}, \vect{L}$: Morse \& Feshbach 1953, Part II, Ch.~13; Aydin \& Hizal 1986}, so $\vect{D}_j$ is a sum of them.
+By \cref{lem:GreenTests}, $\vect{D}_j$ has no $\vect{M}$-, no $\vect{N}$- and no $\vect{L}$-part, hence $\vect{D}_j = \vect{0}$ for $j = 1, 2, 3$, which is \eqref{eq:Ig_expansion}.
+\end{proof}
+
+
+\begin{proof}[Proof of \cref{cor:GreenExpansionG}]
+Recall $\matr{G} = \matr{I}g + \frac{1}{k^2}\nabla\nabla\T g$ from \eqref{eq:greens_function}.
+We first expand the second term.
+By \eqref{eq:grad_swap} we replace the inner gradient $\nabla\T$ by $-\nabla'^{\mathsf{T}}$, then insert the addition theorem \eqref{eq:scalar_addition}, in which $\nabla$ only acts on the outgoing waves in $\vect{r}$ and $\nabla'$ only on the regular waves in $\vect{r}'$, and finally use $\vect{L} = \nabla\psi$ (\cref{def:multipoles}):
+\begin{align}
+  \frac{1}{k^2}\nabla\nabla\T g
+  &= -\frac{1}{k^2}\nabla\nabla'^{\mathsf{T}} g
+  \notag \\
+  &= -\frac{1}{k^2}\, \mathrm{i}k \sum_{\ell\geq0,\,m} \nabla\psi\outgoing_{\ell m}(\vect{r})\, \del{\nabla'\psi\regular_{\ell m}(\vect{r}')^*}\T
+  \notag \\
+  &= -\frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm.
+  \notag
+\end{align}
+Now we add $\matr{I}g$ from \eqref{eq:Ig_expansion}:
+\begin{align}
+  \matr{G}(\vect{r},\vect{r}')
+  &= \matr{I}g + \frac{1}{k^2}\nabla\nabla\T g
+  \notag \\
+  &= \mathrm{i}k \sum_{\ell\geq1,\,m} \sbr{ \vect{M}\outgoing_{\ell m}\, (\vect{M}\regular_{\ell m})\Herm + \vect{N}\outgoing_{\ell m}\, (\vect{N}\regular_{\ell m})\Herm }
+  \notag \\
+  &\quad + \frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}\, (\vect{L}\regular_{\ell m})\Herm
+  - \frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}\, (\vect{L}\regular_{\ell m})\Herm
+  \notag \\
+  &= \mathrm{i}k \sum_{\ell\geq1,\,m} \sbr{ \vect{M}\outgoing_{\ell m}(\vect{r})\, \vect{M}\regular_{\ell m}(\vect{r}')\Herm + \vect{N}\outgoing_{\ell m}(\vect{r})\, \vect{N}\regular_{\ell m}(\vect{r}')\Herm },
+  \notag
+\end{align}
+since the two $\vect{L}$-sums cancel.
+In the middle lines we dropped the arguments $\vect{r}$ of the outgoing and $\vect{r}'$ of the regular waves.
+\end{proof}

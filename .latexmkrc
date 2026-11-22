@@ -9,9 +9,9 @@ add_cus_dep('acn', 'acr', 0, 'makeglossaries');
 add_cus_dep('glo', 'gls', 0, 'makeglossaries');
 $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
 
-# Draft proofs appendix: collect every proofs/*.tex (except the template and
+# Result chapters: collect every proofs/*.tex (except the template and
 # proofs already \input in a chapter or appendix) into build/proofs_index.tex.
-# Each proof gets a section with "What is shown" and "Status" from its header.
+# Each file gets a section with "What is shown" and "Status" from its header.
 {
   my %esc = ('\\' => '\textbackslash{}', '&' => '\&', '%' => '\%', '$' => '\$',
              '#' => '\#', '_' => '\_', '{' => '\{', '}' => '\}',
@@ -44,8 +44,10 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
     }
     close $fh;
 
-    # A numeric prefix (e.g. 03_) only sets the order and is not printed.
+    # The heading is the "Title" field; without it the file name is used. A
+    # numeric prefix (e.g. 03_) only sets the order and is not printed.
     (my $title = $name) =~ s/^\d+[a-z]?_//;
+    $title = $doc{'Title'} if $doc{'Title'};
     push @proofs, { name => $name, title => $title, doc => \%doc };
   }
 
@@ -54,24 +56,38 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
   my $index = '';
   open(my $out, '>', \$index) or die "proofs_index: $!";
 
-  # Proofs are grouped by the "Part" field of their header (in file order):
-  # each part is a section, each proof a subsection of it.
+  # Files are grouped by the "Part" field of their header (in file order):
+  # each part is a chapter (label ch:<slug>), each file a section of it. A
+  # chapter ends with proofs/overview/<slug>.tex, if present, where the slug is
+  # the part in lower case with "_" for spaces (e.g. far_fields.tex).
+  my $slug = sub { (my $s = lc shift) =~ s/\W+/_/g; $s };
+  my $overview = sub {
+    my $f = "proofs/overview/" . $slug->(shift);
+    print $out "\\clearpage\n\\input{$f}\n\n" if -e "$f.tex";
+  };
   my ($count, $part) = (0, undef);
   for my $p (@proofs) {
     my %doc = %{$p->{doc}};
+    my $new_part = $doc{'Part'} // 'Other';
+    $overview->($part) if defined $part && $new_part ne $part;
     # Each proof after the first starts on a new page.
     print $out "\\clearpage\n" if $count;
-    if (!defined $part || ($doc{'Part'} // 'Other') ne $part) {
-      $part = $doc{'Part'} // 'Other';
-      print $out "\\section{" . $tex->($part) . "}\n";
+    if (!defined $part || $new_part ne $part) {
+      $part = $new_part;
+      print $out "\\chapter{" . $tex->($part) . "}\n\\label{ch:" . $slug->($part) . "}\n";
     }
-    print $out "\\subsection{" . $tex->($p->{title}) . "}\n\\label{app:proof_$p->{name}}\n";
-    for my $k ('What is shown', 'Status') {
-      print $out "\\noindent\\textit{$k:} " . $tex->($doc{$k}) . "\\par\n" if $doc{$k};
+    print $out "\\section{" . $tex->($p->{title}) . "}\n\\label{app:proof_$p->{name}}\n";
+    my @info = grep { $doc{$_} } ('What is shown', 'Status');
+    # Sections marked "Final: yes" are finished text and get no info box.
+    if (@info && !$doc{'Final'}) {
+      print $out "\\begin{resultinfo}\n";
+      print $out join("\\\\[2pt]\n", map { "\\textit{$_:} " . $tex->($doc{$_}) } @info) . "\n";
+      print $out "\\end{resultinfo}\n";
     }
-    print $out "\\medskip\n\\input{proofs/$p->{name}}\n\n";
+    print $out "\\input{proofs/$p->{name}}\n\n";
     $count++;
   }
+  $overview->($part) if defined $part;
   print $out "\\misspar{No draft proofs in proofs/}\n" unless $count;
   close $out;
 

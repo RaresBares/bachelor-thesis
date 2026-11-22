@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Near field
+%    Near Fields
+%
+%  Title:
+%    Singular values of the near-field operator
 %
 %  What is shown:
 %    Singular values of the near-field operator for TE and TM modes (products of multipole norms) and their decay for large l.
@@ -83,7 +86,12 @@ We define the normalized multipoles
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-We insert $\vect{J} = \vect{v}\TE_{\ell m} = \vect{M}\regular_{\ell m}/\norm{\vect{M}\regular_\ell}_{\currents}$ into \eqref{eq:NearFieldOp}.
+We insert
+\begin{equation}
+  \vect{J} = \vect{v}\TE_{\ell m} = \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}}
+  \notag
+\end{equation}
+into \eqref{eq:NearFieldOp}.
 By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, so all inner products vanish except one:
 \begin{equation}
   \ip{\vect{v}\TE_{\ell m}}{\vect{M}\regular_{\ell'm'}}_{\currents} = \norm{\vect{M}\regular_\ell}_{\currents}\,\delta_{\ell\ell'}\delta_{mm'},
@@ -91,7 +99,13 @@ By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\current
   \ip{\vect{v}\TE_{\ell m}}{\vect{N}\regular_{\ell'm'}}_{\currents} = 0.
   \notag
 \end{equation}
-Only the term $(\ell, m)$ of the $\vect{M}$-sum remains, and with $\vect{M}\outgoing_{\ell m} = -\norm{\vect{M}\outgoing_\ell}_{\fields}\,\vect{u}\TE_{\ell m}$,
+Only the term $(\ell, m)$ of the $\vect{M}$-sum remains.
+By the definition of $\vect{u}\TE_{\ell m}$,
+\begin{equation}
+  \vect{M}\outgoing_{\ell m} = -\norm{\vect{M}\outgoing_\ell}_{\fields}\,\vect{u}\TE_{\ell m},
+  \notag
+\end{equation}
+and hence
 \begin{equation}
   \nearop\vect{v}\TE_{\ell m}
   = -k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents}\, \vect{M}\outgoing_{\ell m}
@@ -112,7 +126,12 @@ Statement (iii) is (ii) with the norms of \cref{lem:MultipoleNorms} inserted, an
 
 \begin{lemma}[Spherical Bessel and Hankel functions of large order]
 \label[lemma]{lem:LargeOrder}
-Here $f \simeq g$ means $f/g \to 1$ as $\ell \to \infty$.
+Here $f \simeq g$ means
+\begin{equation}
+  \frac{f}{g} \to 1
+  \qquad \text{as } \ell \to \infty.
+  \notag
+\end{equation}
 \begin{enumerate}[label=(\roman*)]
   \item For every $x > 0$,
   \begin{equation}
@@ -121,15 +140,23 @@ Here $f \simeq g$ means $f/g \to 1$ as $\ell \to \infty$.
     (x j_\ell)'(x) \simeq (\ell+1)\,\frac{x^\ell}{(2\ell+1)!!},
     \label{eq:LargeOrderBessel}
   \end{equation}
-  and the relative error of the first is at most $e^{x^2/(2(2\ell+3))} - 1$.
+  and the relative error of the first is at most
+  \begin{equation}
+    e^{x^2/(2(2\ell+3))} - 1.
+    \notag
+  \end{equation}
   \item For every fixed $x > 0$,
   \begin{equation}
     \abs{h_\ell^{(1)}(x)} \simeq \frac{(2\ell-1)!!}{x^{\ell+1}},
     \qquad
-    \abs{(x h_\ell^{(1)})'(x)} \simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
+    \abs{(x h_\ell^{(1)})'(x)} \simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}},
     \label{eq:LargeOrderHankel}
   \end{equation}
-  and the relative error of $\abs{h_\ell^{(1)}(x)}^2$ is at most $e^{2x^2/\ell} - 1$.
+  and the relative error of $\abs{h_\ell^{(1)}(x)}^2$ is at most
+  \begin{equation}
+    e^{2x^2/\ell} - 1.
+    \notag
+  \end{equation}
 \end{enumerate}
 \end{lemma}
 \begin{proof}
@@ -139,7 +166,7 @@ The power series of the spherical Bessel function reads \misspar{Cite DLMF 10.53
   j_\ell(x) = x^\ell \sum_{k=0}^{\infty} \frac{\del{-\tfrac{1}{2}x^2}^k}{k!\,(2\ell+2k+1)!!}.
   \notag
 \end{equation}
-We multiply both sides by $(2\ell+1)!!/x^\ell$ and write the result as
+We multiply both sides by $(2\ell+1)!!$, divide by $x^\ell$ and write the result as
 \begin{equation}
   \frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) = \sum_{k=0}^{\infty} \frac{(-x^2/2)^k}{k!} \cdot \frac{(2\ell+1)!!}{(2\ell+2k+1)!!}.
   \notag
@@ -162,7 +189,14 @@ The term $k = 0$ is $1$, so subtracting $1$ removes it, and
   \notag
 \end{align}
 In the second line we used the triangle inequality, in the third we cancelled the common factors of the double factorials, in the fourth we bounded each of the $k$ remaining factors from below by $2\ell+3$, and in the last we used the exponential series without its term $k = 0$.
-For the derivative we use $(x j_\ell)'(x) = x\,j_{\ell-1}(x) - \ell\,j_\ell(x)$ from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2}, insert the first statement for $\ell-1$ and $\ell$, and simplify with $(2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!$:
+For the derivative we use the recurrence from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the identity for double factorials,
+\begin{equation}
+  (x j_\ell)'(x) = x\,j_{\ell-1}(x) - \ell\,j_\ell(x),
+  \qquad
+  (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
+  \notag
+\end{equation}
+We insert the first statement for $\ell-1$ and $\ell$ and simplify:
 \begin{equation}
   (x j_\ell)'(x)
   \simeq x\,\frac{x^{\ell-1}}{(2\ell-1)!!} - \ell\,\frac{x^\ell}{(2\ell+1)!!}
@@ -173,7 +207,12 @@ For the derivative we use $(x j_\ell)'(x) = x\,j_{\ell-1}(x) - \ell\,j_\ell(x)$ 
 
 
 \proofstep{(ii)}
-For real $x$, $\abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2$, and the sum formula reads \misspar{Cite DLMF 10.49.18}
+For real $x$,
+\begin{equation}
+  \abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2,
+  \notag
+\end{equation}
+and the sum formula reads \misspar{Cite DLMF 10.49.18}
 \begin{equation}
   j_\ell(x)^2 + y_\ell(x)^2 = \sum_{m=0}^{\ell} \frac{s_m(\ell+\tfrac{1}{2})}{x^{2m+2}},
   \qquad
@@ -220,11 +259,32 @@ Hence
   \notag
 \end{align}
 In the second line we wrote out the factorial fractions.
-In the third line we grouped the $2j$ factors of the first denominator in pairs, $(2\ell-2i)(2\ell-2i-1) \geq 2(\ell-i)^2$ since $2\ell-2i-1 \geq \ell-i$, so the first fraction is at most $1/2^j$; the $j$ factors of the second denominator are all larger than $\ell$.
+In the third line we grouped the $2j$ factors of the first denominator in pairs and used
+\begin{equation}
+  2\ell-2i-1 \geq \ell-i
+  \quad\Longrightarrow\quad
+  (2\ell-2i)(2\ell-2i-1) \geq 2(\ell-i)^2,
+  \notag
+\end{equation}
+so the first fraction is at most $2^{-j}$; the $j$ factors of the second denominator are all larger than $\ell$.
 In the last line we used the exponential series without its term $j = 0$.
 This gives the first statement.
-For the derivative we use $(x h_\ell^{(1)})'(x) = x\,h_{\ell-1}^{(1)}(x) - \ell\,h_\ell^{(1)}(x)$ from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2}.
-By the triangle inequality, $\abs{(x h_\ell^{(1)})'}$ lies between $\ell\abs{h_\ell^{(1)}} - x\abs{h_{\ell-1}^{(1)}}$ and $\ell\abs{h_\ell^{(1)}} + x\abs{h_{\ell-1}^{(1)}}$; inserting the first statement for $\ell$ and $\ell-1$ and simplifying with $(2\ell-1)!! = (2\ell-1)\,(2\ell-3)!!$,
+
+For the derivative we use the recurrence from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the identity for double factorials,
+\begin{equation}
+  (x h_\ell^{(1)})'(x) = x\,h_{\ell-1}^{(1)}(x) - \ell\,h_\ell^{(1)}(x),
+  \qquad
+  (2\ell-1)!! = (2\ell-1)\,(2\ell-3)!!.
+  \notag
+\end{equation}
+By the triangle inequality, the recurrence gives
+\begin{equation}
+  \ell\abs{h_\ell^{(1)}} - x\abs{h_{\ell-1}^{(1)}}
+  \leq \abs{(x h_\ell^{(1)})'}
+  \leq \ell\abs{h_\ell^{(1)}} + x\abs{h_{\ell-1}^{(1)}}.
+  \notag
+\end{equation}
+We insert the first statement for $\ell$ and $\ell-1$ into both bounds and simplify:
 \begin{align}
   \ell\,\abs{h_\ell^{(1)}(x)} \pm x\,\abs{h_{\ell-1}^{(1)}(x)}
   &\simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}} \pm x\,\frac{(2\ell-3)!!}{x^{\ell}}
@@ -251,8 +311,14 @@ For fixed $k$, $a$, $R$ and $\ell \to \infty$,
 \begin{proof}
 We insert \cref{lem:LargeOrder} into \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, with $x = kr$ for $j_\ell$ and $x = kR$ for $h_\ell^{(1)}$.
 Inside the integrals $x = kr$ runs through $(0, ka]$, and the error bound of \cref{lem:LargeOrder} (i) is largest at $x = ka$.
-So on the whole interval the relative error is at most $e^{(ka)^2/(2(2\ell+3))} - 1$, which does not depend on $r$ and tends to $0$.
+So on the whole interval the relative error is at most
+\begin{equation}
+  e^{(ka)^2/(2(2\ell+3))} - 1,
+  \notag
+\end{equation}
+which does not depend on $r$ and tends to $0$.
 Hence we can also insert the approximation into the integrands.
+
 The formula \eqref{eq:NF_sv_TM} contains derivatives in $r$ and $R$, whereas \cref{lem:LargeOrder} is about derivatives in $x$.
 By the chain rule they are the same:
 \begin{equation}
@@ -282,12 +348,22 @@ so we can insert \cref{lem:LargeOrder} also for the derivatives.
   &= \frac{Z \sqrt{a}}{kR} \sqrt{\frac{\ell(\ell+1)}{2\ell+1}} \del{\frac{a}{R}}^{\ell}.
   \notag
 \end{align}
-The second forms in \eqref{eq:NF_sv_TE_asym} and \eqref{eq:NF_sv_TM_asym} follow from $(2\ell+1)\sqrt{2\ell+3} \sim 2\sqrt{2}\,\ell^{3/2}$ and $\ell(\ell+1)/(2\ell+1) \sim \ell/2$.
+The second forms in \eqref{eq:NF_sv_TE_asym} and \eqref{eq:NF_sv_TM_asym} follow from
+\begin{equation}
+  (2\ell+1)\sqrt{2\ell+3} \sim 2\sqrt{2}\,\ell^{3/2},
+  \qquad
+  \frac{\ell(\ell+1)}{2\ell+1} \sim \frac{\ell}{2}.
+  \notag
+\end{equation}
 \end{proof}
 
 \begin{remark}[Measurement sphere on the system boundary]
 \label[remark]{rem:NF_a_eq_R}
-For $a < R$ both families decay geometrically like $(a/R)^\ell$.
+For $a < R$ both families decay geometrically, like
+\begin{equation}
+  \del{\frac{a}{R}}^{\ell}.
+  \notag
+\end{equation}
 For $a = R$ the TE singular values still decay like $\ell^{-3/2}$, but the TM singular values grow like $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
 \misspar{Rethink: why is sigma finite? Measuring the E-field, TE behaves differently}
 \end{remark}

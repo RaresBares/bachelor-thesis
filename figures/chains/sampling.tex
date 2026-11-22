@@ -1,0 +1,16 @@
+% Proof chain of the chapter Sampling of Far Fields, for slides.
+\documentclass[tikz, border=6pt]{standalone}
+\input{chainstyle}
+\begin{document}
+\begin{tikzpicture}
+  \node[res, known] (cir)                    {Sampling on the circle};
+  \node[res, right=\gap of cir, new]  (ker) {Vector spherical kernel function};
+  \node[res, right=\gap of ker, known]  (deg) {Degrees of the individual elements};
+  \node[res, right=\gap of deg, partial]  (gl)  {Substitution to Gauss--Legendre};
+  \node[res, right=\gap of gl, new]   (int) {Interpolation formula};
+  \node[res, goal, right=\gap of int, new] (err) {Interpolation error};
+
+  \foreach \a/\b in {cir/ker, ker/deg, deg/gl, gl/int, int/err}
+    \draw[dep] (\a) -- (\b);
+\end{tikzpicture}
+\end{document}

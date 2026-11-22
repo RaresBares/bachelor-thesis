@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    Interpolation formula and discrete inner product
 %
 %  What is shown:
 %    A band-limited far field is reconstructed exactly from its samples at the (L+1)(2L+1) points via the sinc kernel, and the inner product of two band-limited far fields is a weighted sum over the samples.
@@ -61,7 +64,14 @@ For a continuous tangential field $\vect{G}$ on $S^2$ let
   (\interp_L\vect{G})(\hat{\vect{r}}) \define \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q).
   \label{eq:InterpolationOperator}
 \end{equation}
-Then $\interp_L\vect{G} \in \bandlim_L$, and $\interp_L\vect{F} = \vect{F}$ for $\vect{F} \in \bandlim_L$ by \cref{thm:SphereInterpolation}.
+Then
+\begin{equation}
+  \interp_L\vect{G} \in \bandlim_L,
+  \qquad
+  \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L,
+  \notag
+\end{equation}
+where the second statement is \cref{thm:SphereInterpolation}.
 \end{definition}
 
 \begin{corrolary}[Discrete inner product]
@@ -73,7 +83,12 @@ For all $\vect{X}, \vect{Y} \in \bandlim_L$,
 \end{equation}
 \end{corrolary}
 \begin{proof}
-Insert \eqref{eq:SphereInterpolation} for $\vect{X}$ and use $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})$:
+Insert \eqref{eq:SphereInterpolation} for $\vect{X}$ and use
+\begin{equation}
+  \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}}).
+  \notag
+\end{equation}
+This gives
 \begin{align}
   \ip{\vect{X}}{\vect{Y}}_{\farfields}
   &= \int_{S^2}\vect{Y}(\hat{\vect{r}})\Herm \sum_q w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{X}(\hat{\vect{p}}_q)\dif\Omega

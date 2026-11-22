@@ -5,7 +5,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    Exact quadrature on the sphere
 %
 %  What is shown:
 %    (L+1) Gauss-Legendre nodes in cos(theta) times 2L+1 equispaced azimuths integrate all products of two band-limited far fields exactly.
@@ -54,7 +57,13 @@ For $i = 1, \dots, L+1$ and $k = 0, \dots, 2L$ define the points $\hat{\vect{p}}
   w_{ik} \define \mathrm{weight}^{\mathrm{Gauss}}_i\,\frac{2\pi}{2L+1}.
   \label{eq:SpherePoints}
 \end{equation}
-These are $Q \define (L+1)(2L+1)$ points, and $\sum_{i,k} w_{ik} = 4\pi$.
+This gives
+\begin{equation}
+  Q \define (L+1)(2L+1)
+  \quad\text{points, with}\quad
+  \sum_{i,k} w_{ik} = 4\pi.
+  \notag
+\end{equation}
 We also index them by a single index $q = 1, \dots, Q$.
 \end{definition}
 
@@ -76,7 +85,12 @@ respectively.
 \end{lemma}
 \begin{proof}
 We first look at the degree of the associated Legendre functions.
-By definition, $P_\ell^m$ is $(1-t^2)^{\abs{m}/2}$ times the $\abs{m}$-th derivative of the Legendre polynomial $P_\ell$ (up to a constant factor), and $P_\ell$ has degree $\ell$ \misspar{Cite DLMF 14.6.1, 14.9.3}.
+By definition, $P_\ell^m$ is, up to a constant factor, the function
+\begin{equation}
+  (1-t^2)^{\abs{m}/2}\,\frac{\mathrm{d}^{\abs{m}}P_\ell}{\mathrm{d}t^{\abs{m}}}(t),
+  \notag
+\end{equation}
+where the Legendre polynomial $P_\ell$ has degree $\ell$ \misspar{Cite DLMF 14.6.1, 14.9.3}.
 Each derivative lowers the degree by one, so
 \begin{equation}
   P_\ell^m(t) = (1-t^2)^{\abs{m}/2}\,u_{\ell m}(t),
@@ -117,7 +131,12 @@ of degree at most
   2(\abs{m}-1) + (\ell-\abs{m}+1) + (\ell'-\abs{m}+1) = \ell+\ell'.
   \notag
 \end{equation}
-For $m = 0$ the first term is $(1-t^2)\,u_{\ell 0}'\,u_{\ell'0}'$, of degree at most
+For $m = 0$ the first term is
+\begin{equation}
+  (1-t^2)\,u_{\ell 0}'\,u_{\ell'0}',
+  \notag
+\end{equation}
+of degree at most
 \begin{equation}
   2 + (\ell-1) + (\ell'-1) = \ell+\ell'.
   \notag
@@ -159,15 +178,44 @@ For all $\vect{F}, \vect{G} \in \bandlim_L$,
   \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q) = \int_{S^2}\vect{G}\Herm\vect{F}\dif\Omega = \ip{\vect{F}}{\vect{G}}_{\farfields}.
   \label{eq:SphereQuadrature}
 \end{equation}
-In particular, the quadrature computes the four integrals $\int\vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$, $\int\vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$, $\int\vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega$ and $\int\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega$ exactly for all $\ell, \ell' \leq L$.
+In particular, for all $\ell, \ell' \leq L$ the quadrature computes the four integrals
+\begin{equation}
+  \int\vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega,
+  \qquad
+  \int\vect{\Psi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega,
+  \qquad
+  \int\vect{\Phi}_{\ell m}\Herm\vect{\Psi}_{\ell'm'}\dif\Omega,
+  \qquad
+  \int\vect{\Psi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}\dif\Omega
+  \notag
+\end{equation}
+exactly.
 \end{lemma}
 \begin{proof}
-We first show the formula in particular for the four products $\vect{\Phi}\Herm\vect{\Phi}$, $\vect{\Psi}\Herm\vect{\Psi}$, $\vect{\Phi}\Herm\vect{\Psi}$ and $\vect{\Psi}\Herm\vect{\Phi}$ of two harmonics of degree $\ell, \ell' \leq L$.
+We first show the formula in particular for the four products
+\begin{equation}
+  \vect{\Phi}\Herm\vect{\Phi},
+  \qquad
+  \vect{\Psi}\Herm\vect{\Psi},
+  \qquad
+  \vect{\Phi}\Herm\vect{\Psi},
+  \qquad
+  \vect{\Psi}\Herm\vect{\Phi}
+  \notag
+\end{equation}
+of two harmonics of degree $\ell, \ell' \leq L$.
 For this we write each product with the associated Legendre functions $P_\ell^m$, split each integral into a $\phi$-part and a $\theta$-part, and show that the quadrature computes both parts exactly.
 At the end we conclude the formula for all $\vect{F}, \vect{G} \in \bandlim_L$.
 
 \proofstep{The four products.}
-With $Y_\ell^m(\theta,\phi) = N_{\ell m}\, e^{\mathrm{i}m\phi}\, P_\ell^m(\cos\theta)$ and the surface gradient in spherical coordinates, $\vect{\Psi}_{\ell m} = \nabla_\Omega Y_\ell^m$ has the components
+We use
+\begin{equation}
+  Y_\ell^m(\theta,\phi) = N_{\ell m}\, e^{\mathrm{i}m\phi}\, P_\ell^m(\cos\theta),
+  \qquad
+  \vect{\Psi}_{\ell m} = \nabla_\Omega Y_\ell^m.
+  \notag
+\end{equation}
+With the surface gradient in spherical coordinates, $\vect{\Psi}_{\ell m}$ has the components
 \begin{equation}
   \vect{\Psi}_{\ell m} = a_{\ell m}\,\hat{\boldsymbol{\theta}} + b_{\ell m}\,\hat{\boldsymbol{\phi}},
   \notag
@@ -178,13 +226,33 @@ With $Y_\ell^m(\theta,\phi) = N_{\ell m}\, e^{\mathrm{i}m\phi}\, P_\ell^m(\cos\t
   b_{\ell m} = N_{\ell m}\, e^{\mathrm{i}m\phi}\, \frac{\mathrm{i}m}{\sin\theta}\, P_\ell^m(\cos\theta).
   \notag
 \end{equation}
-Since $\hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$ and $\hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}}$, the field $\vect{\Phi}_{\ell m} = \hat{\vect{r}}\times\vect{\Psi}_{\ell m}$ is $\vect{\Psi}_{\ell m}$ turned by a right angle in the tangent plane:
+Since
+\begin{equation}
+  \hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}},
+  \qquad
+  \hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}},
+  \qquad
+  \vect{\Phi}_{\ell m} = \hat{\vect{r}}\times\vect{\Psi}_{\ell m},
+  \notag
+\end{equation}
+the field $\vect{\Phi}_{\ell m}$ is $\vect{\Psi}_{\ell m}$ turned by a right angle in the tangent plane:
 \begin{equation}
   \vect{\Phi}_{\ell m} = -b_{\ell m}\,\hat{\boldsymbol{\theta}} + a_{\ell m}\,\hat{\boldsymbol{\phi}}.
   \notag
 \end{equation}
-A rotation by a right angle does not change inner products, which is why $\vect{\Phi}\Herm\vect{\Phi} = \vect{\Psi}\Herm\vect{\Psi}$.
-Explicitly, with $a = a_{\ell m}$, $b = b_{\ell m}$, $a' = a_{\ell'm'}$, $b' = b_{\ell'm'}$,
+A rotation by a right angle does not change inner products, which is why the product of two $\vect{\Phi}$'s equals the product of the corresponding two $\vect{\Psi}$'s.
+Explicitly, with the short notation
+\begin{equation}
+  a = a_{\ell m},
+  \qquad
+  b = b_{\ell m},
+  \qquad
+  a' = a_{\ell'm'},
+  \qquad
+  b' = b_{\ell'm'},
+  \notag
+\end{equation}
+we get
 \begin{align}
   \vect{\Phi}_{\ell m}\Herm\vect{\Phi}_{\ell'm'}
   &= (-b)^*(-b') + a^* a'
@@ -212,13 +280,20 @@ Inserting $a, b, a', b'$ gives
 \end{align}
 
 \proofstep{Splitting into $\phi$-part and $\theta$-part.}
-All four products have the form $e^{\mathrm{i}p\phi}A(\theta)$ with the frequency $p \define m'-m$ and a function $A$ of $\theta$ alone.
-With $\dif\Omega = \sin\theta\dif\theta\dif\phi$, the integral splits into a $\phi$-part and a $\theta$-part,
+All four products have the form
+\begin{equation}
+  e^{\mathrm{i}p\phi}A(\theta),
+  \qquad
+  p \define m'-m,
+  \notag
+\end{equation}
+with the frequency $p$ and a function $A$ of $\theta$ alone.
+With the surface element in spherical coordinates, the integral splits into a $\phi$-part and a $\theta$-part,
 \begin{equation}
   \int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega = \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_0^{\pi}A(\theta)\,\sin\theta\dif\theta.
   \label{eq:QuadSplitIntegral}
 \end{equation}
-Since the points form a product grid and $w_{ik} = \mathrm{weight}^{\mathrm{Gauss}}_i \cdot 2\pi/(2L+1)$, the quadrature splits in the same way,
+Since the points form a product grid and each weight $w_{ik}$ in \eqref{eq:SpherePoints} is a Gauss--Legendre weight times a constant, the quadrature splits in the same way,
 \begin{equation}
   \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, e^{\mathrm{i}p\phi_k}A(\theta_i) = \sbr{\frac{2\pi}{2L+1}\sum_{k=0}^{2L}e^{\mathrm{i}p\phi_k}} \cdot \sbr{\sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i\,A(\theta_i)}.
   \label{eq:QuadSplitSum}
@@ -234,14 +309,19 @@ Since $\abs{m} \leq \ell \leq L$ and $\abs{m'} \leq \ell' \leq L$, the frequency
 \end{equation}
 
 \noindent\emph{The integral.}
-For $p \neq 0$, the function $e^{\mathrm{i}p\phi}$ runs through whole periods on $[0, 2\pi]$ and integrates to zero, while $p = 0$ gives the length $2\pi$:
+For $p \neq 0$, the integrand runs through whole periods on $[0, 2\pi]$ and integrates to zero, while $p = 0$ gives the length $2\pi$:
 \begin{equation}
   \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\,\delta_{p0}.
   \notag
 \end{equation}
 
 \noindent\emph{How many points we need.}
-For $n$ equispaced azimuths $\phi_k = 2\pi k/n$, \cref{lem:DiscreteOrthogonality} gives
+For $n$ equispaced azimuths
+\begin{equation}
+  \phi_k = \frac{2\pi k}{n},
+  \notag
+\end{equation}
+\cref{lem:DiscreteOrthogonality} gives
 \begin{equation}
   \frac{2\pi}{n}\sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k}
   = \begin{cases}
@@ -295,8 +375,10 @@ so the $\theta$-factors become
   \vect{\Phi}\Herm\vect{\Psi} = -\vect{\Psi}\Herm\vect{\Phi}:\quad & -\mathrm{i}\,m\,\frac{\mathrm{d}}{\mathrm{d}t}\del{P_\ell^m\,P_{\ell'}^m}, \notag
 \end{align}
 i.e.\ first term plus second term, and $-\mathrm{i}$ times the cross term of \cref{lem:ThetaDegrees}.
-By that lemma, $A(\arccos t)$ is a polynomial in $t$ of degree at most
+By that lemma,
 \begin{equation}
+  t \mapsto A(\arccos t)
+  \quad\text{is a polynomial of degree at most}\quad
   \ell+\ell' \leq 2L,
   \notag
 \end{equation}
@@ -325,7 +407,7 @@ In $(*)$, the integrand is a polynomial of degree at most $2L \leq 2L+1$, so Gau
 \end{equation}
 
 \proofstep{The four products.}
-Putting the two parts together, for each of the four products $e^{\mathrm{i}p\phi}A(\theta)$,
+Putting the two parts together, we get for each of the four products
 \begin{align}
   \int_{S^2}e^{\mathrm{i}p\phi}A(\theta)\dif\Omega
   &\overset{\eqref{eq:QuadSplitIntegral}}{=} \int_0^{2\pi}e^{\mathrm{i}p\phi}\dif\phi\cdot\int_0^{\pi}A(\theta)\,\sin\theta\dif\theta

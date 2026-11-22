@@ -1,0 +1,21 @@
+% Ellipse with semi axes 4 and 1 covered by discs of radius eps = 1.5:
+% the short direction (1 < eps) is covered automatically.
+% Included from proofs/08_EllipsoidEntropy.tex.
+\begin{tikzpicture}[
+  scale=0.75,
+  >={Stealth[length=1.7mm]},
+  disc/.style={draw=black, dashed},
+  ctr/.style={circle, fill=black, inner sep=0.9pt},
+  lab/.style={font=\footnotesize},
+]
+  \foreach \x in {-3.3, -1.1, 1.1, 3.3} {
+    \draw[disc] (\x,0) circle (1.5);
+    \node[ctr] at (\x,0) {};
+  }
+  \draw[very thick] (0,0) ellipse (4 and 1);
+  % semi axes
+  \draw[->, thick] (0,0) -- node[lab, below, fill=white, inner sep=1pt, pos=0.5] {$\sigma_1 = 4$} (4,0);
+  \draw[->, thick] (0,0) -- node[lab, left, fill=white, inner sep=1pt, pos=0.55] {$\sigma_2 = 1$} (0,1);
+  % radius of one disc
+  \draw[<->] (-3.3,0) -- node[lab, left] {$\varepsilon = 1.5$} (-3.3,-1.5);
+\end{tikzpicture}

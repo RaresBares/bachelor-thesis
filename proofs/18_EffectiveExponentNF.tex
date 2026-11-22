@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Near field
+%    Near Fields
+%
+%  Title:
+%    Effective rate of the near fields
 %
 %  What is shown:
 %    In the dictionary of the normalized outgoing multipoles on the measurement sphere (the left singular vectors of the near-field operator), linear truncation reaches the optimal exponent: infinity for R > a and 3/4 for the TE near fields on the boundary R = a. So the multipoles represent the near-field classes optimally.
@@ -37,9 +40,11 @@
 For $R \geq a$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$ let $\dict^s_R$ consist of the left singular vectors $\vect{u}^s_{\ell m}$ of \cref{thm:NFSingularValues} on $S_R$, i.e.\ the normalized outgoing multipoles of type $s$, ordered by increasing degree $\ell$.
 \end{definition}
 
-On $S_R$ we have $\vect{M}\outgoing_{\ell m} = -h_\ell^{(1)}(kR)\,\vPhi_{\ell m}$ by \cref{lem:MultipoleCurl}, so
+On $S_R$ the first identity below holds by \cref{lem:MultipoleCurl}, and the second follows from it:
 \begin{equation}
-  \vect{u}\TE_{\ell m} = \frac{h_\ell^{(1)}(kR)}{R\,\abs{h_\ell^{(1)}(kR)}}\,\vPhi_{\ell m}.
+  \vect{M}\outgoing_{\ell m} = -h_\ell^{(1)}(kR)\,\vPhi_{\ell m},
+  \qquad
+  \vect{u}\TE_{\ell m} = \frac{h_\ell^{(1)}(kR)}{R\,\abs*{h_\ell^{(1)}(kR)}}\,\vPhi_{\ell m}.
   \notag
 \end{equation}
 Up to a constant phase and the factor $1/R$, $\dict\TE_R$ is the VSH dictionary on the sphere of radius $R$.
@@ -53,7 +58,7 @@ By \cref{def:NearFieldClasses} and \cref{thm:NFSingularValues}, every $f$ in the
   \notag
 \end{equation}
 where $n$ runs through the dictionary in its order.
-Let $\sigma_{\max}$ be the largest semi-axis and
+Let $\sigma_{\max}$ be the largest semi axis and
 \begin{equation}
   \pi(M) \define M + \lceil\sigma_{\max}\rceil.
   \notag
@@ -66,7 +71,7 @@ If the kept elements are among the first $M$, the truncation is admissible in \c
   \notag
 \end{equation}
 Missing indices are filled up with coefficient zero.
-By orthonormality of the $\vect{u}_n$, the error of the truncation is at most the largest discarded semi-axis:
+By orthonormality of the $\vect{u}_n$, the error of the truncation is at most the largest discarded semi axis:
 \begin{equation}
   \norm*{f - \sum_{\deg n \leq L} \sigma_n x_n\vect{u}_n}^2
   = \sum_{\deg n > L} \sigma_n^2 \abs{x_n}^2
@@ -109,8 +114,14 @@ Inserting this into the truncation error,
   \leq C\,q^{\sqrt{M}/2}.
   \notag
 \end{equation}
-The right-hand side decays faster than every power of $M$, so $\effexp(\mathcal{K}^s_R,\dict^s_R) = \infty$.
-On the other hand, $\optexp(\mathcal{K}^s_R) = \infty$ by \cref{thm:OptimalExponentNF} (i) for TE and \cref{thm:OptimalExponentNFTM} (i) for TM.
+The right-hand side decays faster than every power of $M$, so the effective exponent is infinite.
+On the other hand, the optimal exponent is infinite by \cref{thm:OptimalExponentNF} (i) for TE and \cref{thm:OptimalExponentNFTM} (i) for TM:
+\begin{equation}
+  \effexp(\mathcal{K}^s_R,\dict^s_R) = \infty,
+  \qquad
+  \optexp(\mathcal{K}^s_R) = \infty.
+  \notag
+\end{equation}
 Both exponents agree, which proves \eqref{eq:EffectiveExponentNF_out} and the optimality.
 \end{proof}
 
@@ -140,7 +151,7 @@ hence, for $M \geq 4$,
   L_M + 1 > \sqrt{M} - 1 \geq \tfrac{1}{2}\sqrt{M}.
   \notag
 \end{equation}
-Inserting the upper bound \eqref{eq:NF_boundary_twosided} for the semi-axes into the truncation error,
+Inserting the upper bound \eqref{eq:NF_boundary_twosided} for the semi axes into the truncation error,
 \begin{equation}
   \varepsilon^\pi_{\mathcal{K}\TE_a,\dict\TE_a}(M)
   \overset{\eqref{eq:NF_truncation_error}}{\leq} \max_{\ell > L_M} c_2\,\ell^{-3/2}
@@ -148,7 +159,7 @@ Inserting the upper bound \eqref{eq:NF_boundary_twosided} for the semi-axes into
   \leq 2^{3/2}\, c_2\, M^{-3/4}.
   \notag
 \end{equation}
-So the error lies in $O(M^{-3/4})$, and by \cref{def:effective_exponent} the effective rate is at least $\tfrac{3}{4}$.
+So the error decays at least like $M^{-3/4}$, and by \cref{def:effective_exponent} the effective rate is at least $\tfrac{3}{4}$.
 The effective rate can never beat the optimal exponent (\cref{thm:effexp_le_optexp}), so
 \begin{equation}
   \optexp(\mathcal{K}\TE_a)
@@ -170,7 +181,14 @@ so $\mathcal{K}\TE_a$ is optimally representable by $\dict\TE_a$ (\cref{def:opti
 \end{corrolary}
 \begin{proof}
 Assume $\optexp \neq \effexp$.
-Since $\optexp \geq \effexp \geq \tfrac{3}{4}$ by \eqref{eq:EffectiveExponentNF_boundary}, this means $\optexp > \tfrac{3}{4}$, and we can choose
+By \eqref{eq:EffectiveExponentNF_boundary} the first relation below holds, so the assumption means the second one:
+\begin{equation}
+  \optexp \geq \effexp \geq \frac{3}{4},
+  \qquad
+  \optexp > \frac{3}{4}.
+  \notag
+\end{equation}
+So we can choose
 \begin{equation}
   \eta \define \frac{1}{2}\del{\optexp - \frac{3}{4}} > 0.
   \notag

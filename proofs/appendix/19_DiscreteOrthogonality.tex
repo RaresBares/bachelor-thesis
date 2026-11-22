@@ -1,0 +1,31 @@
+% =============================================================================
+%  Proof of lem:DiscreteOrthogonality (appendix)
+%  Moved out of proofs/19_DiscreteOrthogonality.tex; the statements stay there.
+% =============================================================================
+
+\proofsection{lem:DiscreteOrthogonality}{Discrete orthogonality}
+\begin{proof}
+All terms of the sum are powers of one number,
+\begin{equation}
+  e^{\mathrm{i}p\phi_k} = q^k,
+  \qquad
+  q \define e^{2\pi\mathrm{i}p/n},
+  \qquad
+  q^n = e^{2\pi\mathrm{i}p} = 1.
+  \notag
+\end{equation}
+If $p$ is a multiple of $n$, then $q = 1$, every term is $1$, and the sum is $n$.
+Otherwise $q \neq 1$, and the geometric sum vanishes:
+\begin{equation}
+  \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} = \frac{1-1}{1-q} = 0.
+  \notag
+\end{equation}
+For \eqref{eq:TrapezoidExact} we insert $g$ and apply \eqref{eq:DiscreteOrthogonality} to each frequency.
+For $\abs{p} \leq n-1$ the only multiple of $n$ is $p = 0$, so only $g_0$ survives on the left.
+It is also the only coefficient that survives on the right, where
+\begin{equation}
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}.
+  \notag
+\end{equation}
+Hence both sides equal $2\pi g_0$.
+\end{proof}

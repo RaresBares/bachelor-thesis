@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    Band-limited far fields and the vector sinc kernel
 %
 %  What is shown:
 %    Derivation of the vector sinc kernel: it reproduces band-limited far fields. On the diagonal, the squared VSH of each degree sum to a constant.
@@ -56,7 +59,12 @@ By \cref{lem:vsh_orthonormal}, every $\vect{F} \in \bandlim_L$ has the expansion
   \end{aligned}
   \label{eq:BandLimitedCoefficients}
 \end{equation}
-With the unnormalized VSH this reads $a_{\ell m} = \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega$ etc.
+With the unnormalized VSH this reads
+\begin{equation}
+  a_{\ell m} = \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega,
+  \notag
+\end{equation}
+and likewise for $b_{\ell m}$.
 
 \begin{definition}[Vector sinc kernel]
 \label{def:SincKernel}
@@ -71,11 +79,24 @@ For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$ let
 \end{align}
 \end{definition}
 
-The kernel is Hermitian, $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\Herm = \kernel_L(\hat{\vect{s}},\hat{\vect{r}})$, and tangential, $\hat{\vect{r}}\T\kernel_L(\hat{\vect{r}},\hat{\vect{s}}) = \vect{0}\T$ and $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\hat{\vect{s}} = \vect{0}$.
+The kernel is Hermitian and tangential, that is,
+\begin{equation}
+  \kernel_L(\hat{\vect{r}},\hat{\vect{s}})\Herm = \kernel_L(\hat{\vect{s}},\hat{\vect{r}}),
+  \qquad
+  \hat{\vect{r}}\T\kernel_L(\hat{\vect{r}},\hat{\vect{s}}) = \vect{0}\T,
+  \qquad
+  \kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\hat{\vect{s}} = \vect{0}.
+  \notag
+\end{equation}
 
 \begin{lemma}[Reproducing property]
 \label[lemma]{lem:SincKernelReproducing}
-For every $\vect{F} \in \farfields$, $\int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})$ is the orthogonal projection of $\vect{F}$ onto $\bandlim_L$.
+For every $\vect{F} \in \farfields$, the integral
+\begin{equation}
+  \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})
+  \notag
+\end{equation}
+is, as a function of $\hat{\vect{r}}$, the orthogonal projection of $\vect{F}$ onto $\bandlim_L$.
 In particular, for $\vect{F} \in \bandlim_L$,
 \begin{equation}
   \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
@@ -88,7 +109,7 @@ Insert the coefficients \eqref{eq:BandLimitedCoefficients} into the expansion:
   a_{\ell m}\vPhi_{\ell m}(\hat{\vect{r}}) = \int_{S^2}\vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}),
   \notag
 \end{equation}
-where $\vPhi_{\ell m}(\hat{\vect{r}})\vPhi_{\ell m}(\hat{\vect{s}})\Herm$ is a $3\times3$ matrix, and likewise for $b_{\ell m}\vPsi_{\ell m}$.
+where the product of $\vPhi_{\ell m}(\hat{\vect{r}})$ and $\vPhi_{\ell m}(\hat{\vect{s}})\Herm$ in the integrand is a $3\times3$ matrix, and likewise for $b_{\ell m}\vPsi_{\ell m}$.
 Summing over $\ell \leq L$ and all $m$ gives
 \begin{equation}
   \int_{S^2}\kernel_L(\cdot,\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}) = \sum_{\ell\leq L,\,m}\del{\ip{\vect{F}}{\vPhi_{\ell m}}\vPhi_{\ell m} + \ip{\vect{F}}{\vPsi_{\ell m}}\vPsi_{\ell m}},
@@ -120,7 +141,14 @@ The addition theorem for spherical harmonics \misspar{Cite addition theorem, e.g
   \notag
 \end{equation}
 We set $\hat{\vect{s}} = \hat{\vect{r}}$.
-Then $\ip{\hat{\vect{r}}}{\hat{\vect{r}}} = 1$ and $P_\ell(1) = 1$, so the sum is the same constant at every point:
+Then
+\begin{equation}
+  \ip{\hat{\vect{r}}}{\hat{\vect{r}}} = 1,
+  \qquad
+  P_\ell(1) = 1,
+  \notag
+\end{equation}
+so the sum is the same constant at every point:
 \begin{equation}
   \sum_{m=-\ell}^{\ell} \abs{Y_\ell^m(\hat{\vect{r}})}^2
   = \sum_{m=-\ell}^{\ell} Y_\ell^m(\hat{\vect{r}})\, Y_\ell^{m*}(\hat{\vect{r}})
@@ -139,7 +167,13 @@ For any function $u$ on the sphere the product rule gives
 \end{equation}
 We apply this to $u = Y_\ell^m$ and sum over $m$.
 The left-hand side is the Laplacian of the constant from (i), which is zero.
-On the right-hand side we insert \eqref{eq:LaplaceBeltramiY}; since $\Delta_\Omega$ has real coefficients, also $\Delta_\Omega Y_\ell^{m*} = -\ell(\ell+1)\,Y_\ell^{m*}$:
+On the right-hand side we insert \eqref{eq:LaplaceBeltramiY}.
+Since $\Delta_\Omega$ has real coefficients, the same holds for the complex conjugate,
+\begin{equation}
+  \Delta_\Omega Y_\ell^{m*} = -\ell(\ell+1)\,Y_\ell^{m*},
+  \notag
+\end{equation}
+and we get
 \begin{equation}
   0
   = \Delta_\Omega \sum_{m}\abs{Y_\ell^m}^2
@@ -167,7 +201,14 @@ so dividing (ii) by $\ell(\ell+1)$ gives
   = \frac{2\ell+1}{4\pi}.
   \notag
 \end{equation}
-Finally $\vPhi_{\ell m} = \hat{\vect{r}}\times\vPsi_{\ell m}$, and since $\vPsi_{\ell m}$ is tangential, i.e.\ orthogonal to $\hat{\vect{r}}$, the cross product with the unit vector $\hat{\vect{r}}$ does not change its length.
-So $\abs{\vPhi_{\ell m}} = \abs{\vPsi_{\ell m}}$ termwise, and the $\vPhi$-sum has the same value.
+Finally, $\vPhi_{\ell m}$ is the cross product of the unit vector $\hat{\vect{r}}$ with $\vPsi_{\ell m}$.
+Since $\vPsi_{\ell m}$ is tangential, i.e.\ orthogonal to $\hat{\vect{r}}$, this cross product does not change its length:
+\begin{equation}
+  \vPhi_{\ell m} = \hat{\vect{r}}\times\vPsi_{\ell m},
+  \qquad
+  \abs{\vPhi_{\ell m}} = \abs{\vPsi_{\ell m}}.
+  \notag
+\end{equation}
+So the terms agree one by one, and the $\vPhi$-sum has the same value.
 \end{proof}
 

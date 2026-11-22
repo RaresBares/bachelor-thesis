@@ -1,0 +1,146 @@
+# How To Write
+
+Schreibregeln für die Thesis, nach dem Feedback des Supervisors (22.11.2026).
+Referenzumsetzung: Abschnitt 1.8, `proofs/08_EllipsoidEntropy.tex`.
+Die alte, informelle Fassung von 1.8 liegt zum Vergleich in `throwaway/08_EllipsoidEntropy_informal.tex`.
+
+## 1. Titel in Title Case
+
+Alle Titel stehen in Title Case: Kapitel, Abschnitte, Unterabschnitte, die Namen von Definitionen, Lemmas, Sätzen und Korollaren, die Zwischenüberschriften in Beweisen (`\proofstep`) und die Kästen im Roadmap-Bild.
+Bei den automatisch erzeugten Abschnitten steht der Titel im Feld `Title:` im Kopf der Datei.
+
+Groß geschrieben werden das erste und das letzte Wort sowie alle Substantive, Verben, Adjektive, Adverbien und Pronomen.
+Klein bleiben Artikel (a, an, the), kurze Präpositionen (of, in, on, for, to, by, at, from, with) und Konjunktionen (and, or, but, nor).
+Bei Bindestrichwörtern werden beide Teile groß geschrieben.
+
+| Falsch | Richtig |
+| --- | --- |
+| Bits and balls | Bits and Balls |
+| Code length and metric entropy of an ellipsoid | Code Length and Metric Entropy of an Ellipsoid |
+| Bounds for the far-field singular values | Bounds for the Far-Field Singular Values |
+| `\begin{lemma}[Upper bound on the code length]` | `\begin{lemma}[Upper Bound on the Code Length]` |
+
+Bildunterschriften sind Sätze und keine Titel, sie bleiben in normaler Schreibweise.
+
+## 2. Lesen wie ein Computer: erst definieren, dann benutzen
+
+Der Text wird von oben nach unten gelesen, und an jeder Stelle darf nur vorkommen, was vorher eingeführt wurde.
+
+- Jedes Symbol wird bei seinem ersten Auftreten eingeführt, mit Quantor und Menge.
+  Also `For $\ell \in \mathbb{N}$` und `Let $\varepsilon \in \mathbb{R}_{>0}$`, nie ein nacktes `$\ell$` oder `$\varepsilon$`.
+  Eine Ungleichung allein reicht nicht: `Let $\varepsilon > 0$` sagt nicht, aus welcher Menge `$\varepsilon$` kommt.
+  Bei zweiseitigen Schranken: `Let $\varepsilon \in \mathbb{R}$ with $0 < \varepsilon < \sigma_1$`.
+- Jeder Fachbegriff wird definiert, bevor er benutzt wird, und zwar in einer `definition`-Umgebung oder in einem eigenen Satz.
+  Ein Begriff wird nicht nebenbei in einem Nebensatz getauft.
+- Jeder Abschnitt beginnt mit einem Absatz, der die stehenden Objekte und Konventionen festlegt (Raum, Norm, Teilmenge, `$\mathbb{N}$`, `$\log$`).
+- Ein Lemma oder Satz nennt alle seine Voraussetzungen selbst: `Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\varepsilon \in \mathbb{R}_{>0}$. Then ...`.
+- Randfälle werden festgelegt (leere Menge, kein Minimum, unendlich), zum Beispiel `and $L(\varepsilon,\mathcal{C}) \define \infty$ if no such pair exists`.
+- Jede Behauptung bekommt ihren Grund im selben oder im nächsten Satz, auch wenn sie klein ist (`The minimum exists, because ...`).
+
+| Falsch | Warum | Richtig |
+| --- | --- | --- |
+| describe every point of an ellipsoid up to an error ε | ε ist nicht eingeführt, und es ist unklar, worauf sich der Fehler bezieht | Erst die Definition des gleichmäßigen Fehlers, davor nur in Worten: "up to a prescribed error" |
+| a subset C ⊆ H, which we call a class | Begriff wird nebenbei getauft und ist unscharf | `$\mathcal{C} \subseteq \mathcal{H}$ denotes a nonempty subset of $\mathcal{H}$` |
+| An encoder turns an element f into a string of ℓ bits | f und ℓ sind nicht eingeführt | `An element $f \in \mathcal{C}$ is described by $\ell \in \mathbb{N}$ bits as follows.` |
+| The bounds for ellipsoids were first shown in [2] | Welche Schranken? Sie kommen erst später | Den Satz dorthin stellen, wo die Schranken stehen, und sie benennen |
+
+## 3. Nicht vorgreifen, nicht zu weit zurückgreifen
+
+- Kein Ergebnis und kein Begriff wird benutzt, bevor er dasteht.
+  Erlaubt ist ein reiner Wegweiser, der nichts voraussetzt (`Semi-axes with geometric decay occur for the far fields in Theorem 1.10`).
+- Die Einleitung eines Abschnitts sagt in Worten, was definiert und was bewiesen wird, ohne Symbole und ohne Begriffe, die erst später kommen.
+  Das gilt auch dann, wenn ein Verweis auf die spätere Definition dahinter steht: `the covering number (Definition 1.2)` vor Definition 1.2 ist Vorgreifen.
+  Stattdessen wird der Inhalt in gewöhnlichen Worten umschrieben (`the number of balls of a given radius that are needed to cover the subset`).
+- Auch der Satz direkt vor einer Definition benutzt die Begriffe nicht, die sie erst einführt.
+- Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt (`By Corollary 1.12, ...`, `the ellipsoid $\mathcal{E}$ of Definition 1.3`).
+- Wörter wie "this", "these bounds", "such a threshold", "the above" müssen sich auf etwas beziehen, das im selben oder im vorigen Satz steht.
+  Sonst wird das Objekt beim Namen genannt oder mit `\cref` und `\eqref` referenziert.
+- Der Text muss sich trotzdem flüssig lesen lassen.
+  Zwischen zwei Definitionen oder Lemmas steht ein kurzer Übergang, der sagt, was als Nächstes kommt und wozu.
+
+## 4. Schlüsselbegriffe mit Verweis auf ihre Definition
+
+Jeder Fachbegriff mit einer Schlüsselrolle hat eine Definition, und wo er fern von dieser Definition benutzt wird, steht dahinter in Klammern, wo sie zu finden ist.
+
+- Beim ersten Auftreten in einem Abschnitt, und wieder am Anfang eines neuen Unterabschnitts oder einer Diskussion: `the minimax code length (\cref{def:CodeLength})`.
+- Bei Begriffen aus einem anderen Abschnitt immer: `The set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) is an ellipsoid ...`.
+- Nicht bei jedem Vorkommen wiederholen.
+  Direkt nach der Definition und innerhalb desselben Gedankengangs reicht der Begriff allein.
+- Gibt es für einen Schlüsselbegriff noch keine Definition, auf die man verweisen kann, dann fehlt die Definition und muss geschrieben werden.
+
+## 5. Formale Sprache
+
+Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine Kommentare über den Text selbst.
+
+| Sloppy | Formal |
+| --- | --- |
+| This section does not use anything about antennas. | streichen, oder: `Throughout this section, $\mathcal{H}$ denotes a Hilbert space ...` |
+| The decoder only sees the bits, so it usually cannot return f itself. | `A decoder maps this string to an element of $\mathcal{H}$.` |
+| counting bits is the same as counting balls | `the minimax code length is bounded from below and from above by the metric entropy` |
+| every ball can get its own name | `there exists an injective map $b : \{1, \dots, K\} \to \{0,1\}^\ell$` |
+| We would like to use these outputs as centers. But ... | `The elements $d_1, \dots, d_m$ lie in $\mathcal{H}$ but not necessarily in $\mathcal{C}$, whereas Definition 1.2 requires ...` |
+| dropping these directions costs at most ε/4 | Die Ungleichung hinschreiben und mit `Hence` einleiten |
+| A direction with a small semi-axis costs nothing. | `Both bounds depend only on the semi-axes larger than a constant multiple of $\varepsilon$.` |
+| the upper bound is of order k² as well | Die Schranke ausrechnen: `$\leq 2(k+1)^2$` |
+| it may return anything, for example c₁ | `$D(s) \define c_1$ for every binary string $s$ that is not in the image of $b$` |
+
+Weitere Regeln:
+
+- Präzise Verben: denotes, is defined by, satisfies, exists, holds, follows from, implies, is at most, is bounded by.
+- Zu vermeiden: get, look at, go the other way, turn into, matter, for a reason, anyway, usually, basically, just, of course, obviously, "it is easy to see".
+- Kein "about", "roughly", "≈" und kein "grows like" ohne eine Ungleichung oder eine `$O$`-Aussage, die das belegt.
+- Mengen sind Mengen: `the set $\{c_1, \dots, c_K\}$`, `has $K$ elements`, nicht "the points c_i" ohne Menge.
+- Ein Begriff, ein Wort.
+  Wer "encoder" und "decoder" definiert hat, schreibt danach nicht "code", "name" oder "output" für dasselbe Objekt.
+- Schreibweise: `semi axis` und `semi axes`, ohne Bindestrich.
+- "We" sparsam.
+  Besser ist das Objekt als Subjekt (`The proof constructs ...`, `This subsection bounds ...`) oder `Let ...`.
+- Erklärungen und Beispiele sind erlaubt, wenn sie als solche markiert sind (`For example, ...`) und selbst exakt sind.
+
+## 6. Zitieren
+
+Nie nur die Nummer als Satzteil ("in [2]", "shown in [3]").
+Die Autoren werden mit Namen genannt, die Nummer folgt.
+
+| Falsch | Richtig |
+| --- | --- |
+| The definitions are taken from [1]. | `The following definition is taken from Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite{Elbrachter2021}.` |
+| The bounds for ellipsoids were first shown in [2]. | `Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.` |
+| ... is compact [3, Theorem 45.1]. | `By Munkres \cite[Theorem~45.1]{Munkres2000}, ...` |
+
+- Wenn möglich wird die Originalquelle zitiert, also die Arbeit, die den Begriff oder das Resultat eingeführt hat, und nicht nur eine spätere Arbeit, die ihn übernimmt.
+  Wird die Formulierung einer späteren Arbeit benutzt, stehen beide da: `It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter, ... \cite[Definition~IV.1]{Elbrachter2021}.`
+- Alle Autoren werden ausgeschrieben.
+- Die Stelle wird genau angegeben (`\cite[Theorem~45.1]{...}`), wenn ein bestimmtes Resultat benutzt wird.
+- Das Zitat steht an der Stelle, an der das Zitierte vorkommt, und nicht gesammelt in der Einleitung.
+
+## 7. Gleichungen nummerieren
+
+Jede abgesetzte Formel bekommt eine Nummer, auch Definitionen und Zwischenschritte in Beweisen.
+Also kein `\notag`, kein `equation*` und kein `\[ ... \]`.
+Geht eine Kette in `align` über mehrere Zeilen, bekommt nur die letzte Zeile die Nummer.
+
+## 8. Bilder
+
+Alle Bilder werden mit der Vorlage `tikztool/tikzdrawings.sty` gezeichnet (in `thesis.tex` geladen), Referenz sind die drei Bilder von Abschnitt 1.8 in `figures/`.
+
+- Aufbau wie in den Beispielen der Vorlage: das Bild als `pic` definieren und mit `\tdPrintFig` ausgeben.
+- Linien nur mit den Stilen der Vorlage: `td/wide` für Umrisse, `td/narrow` für Hilfs- und Maßlinien, `td/hidden` für gestrichelte Linien, `td/fine` für Gitter. Nur Schwarz und Grau.
+- Maße mit `\tdDim`, Pfeile mit `\tdAxis` oder `\tdVector`, Beschriftungen in vollen Bereichen nach außen ziehen mit `\tdLabelLine*`.
+- Die Geometrie muss stimmen und wird nachgerechnet: eine Überdeckung überdeckt die Menge wirklich, Punkte liegen in der Menge, in der sie laut Text liegen, Abstände halten die behaupteten Schranken ein. Das Ergebnis der Prüfung steht als Kommentar im Kopf der Bilddatei.
+- Keine Beschriftung überlappt eine Linie, einen Punkt oder eine andere Beschriftung. Nach jeder Änderung das Bild im PDF ansehen.
+- Im Bild stehen nur Symbole, die im Text definiert sind. Erklärender Text gehört in die Bildunterschrift.
+
+## 9. Checkliste vor der Abgabe eines Abschnitts
+
+1. Stehen alle Titel in Title Case?
+2. Den Abschnitt von oben nach unten lesen und bei jedem Symbol und jedem Fachbegriff fragen: Wo wurde das eingeführt? Steht die Stelle davor?
+3. Hat jedes Symbol beim ersten Auftreten Quantor und Menge?
+4. Bezieht sich jedes "this", "these", "such" und "the bound" auf etwas im selben oder im vorigen Satz?
+5. Gibt es Sätze, die man so nur sagen, aber nicht in ein Paper schreiben würde?
+6. Steht bei jedem Zitat der Name der Autoren?
+7. Nennt jedes Lemma alle seine Voraussetzungen?
+8. Liest sich der Text ohne Sprünge, mit einem Übergang zwischen den Blöcken?
+8. Hat jede abgesetzte Formel eine Nummer?
+9. Steht hinter jedem Schlüsselbegriff, der fern von seiner Definition benutzt wird, der Verweis auf die Definition?
+10. Sind die Bilder mit der Vorlage gezeichnet, geometrisch nachgerechnet und frei von Überlappungen?

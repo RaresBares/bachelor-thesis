@@ -5,7 +5,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Near field
+%    Near Fields
+%
+%  Title:
+%    Bounds for the near-field singular values
 %
 %  What is shown:
 %    The near-field singular values decay like (a/R)^l times a polynomial in l; on the boundary R = a the TE singular values behave exactly like l^(-3/2) up to constants.
@@ -42,7 +45,7 @@ All three proofs start from the products of \cref{thm:NFSingularValues} (ii), in
 \end{equation}
 \end{proposition}
 \begin{proof}
-Over each relation sign we note the equation that is inserted there; the last step only sorts the powers of $k$, $a$, $R$ and uses $(2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!$.
+Over each relation sign we note the equation that is inserted there.
 \begin{align}
   \sigma\TE_\ell(R)
   &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
@@ -54,9 +57,14 @@ Over each relation sign we note the equation that is inserted there; the last st
   &\overset{\eqref{eq:HankelBound}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &= \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
-  \qedhere
   \notag
 \end{align}
+The last step only sorts the powers of $k$, $a$, $R$ and uses
+\begin{equation}
+  (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
+  \qedhere
+  \notag
+\end{equation}
 \end{proof}
 
 \begin{proposition}[Upper bound for the TM singular values]
@@ -68,7 +76,12 @@ Over each relation sign we note the equation that is inserted there; the last st
 \end{proposition}
 \begin{proof}
 Over each relation sign we note the equation that is inserted there.
-The derivative in \eqref{eq:norm_N_out} is the derivative $(x h_\ell^{(1)})'$ at $x = kR$ (chain rule, as for the far field), so \eqref{eq:HankelDerivBound} applies to it.
+By the chain rule, as for the far field, the derivative in \eqref{eq:norm_N_out} is
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
+  \notag
+\end{equation}
+so \eqref{eq:HankelDerivBound} applies to it.
 \begin{align}
   \sigma\TM_\ell(R)
   &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}

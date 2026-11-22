@@ -6,17 +6,20 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Far field
+%    Far Fields
+%
+%  Title:
+%    Code Length and Metric Entropy of an Ellipsoid
 %
 %  What is shown:
-%    The minimax code length is sandwiched by the metric entropy, and the metric entropy of an ellipsoid is bounded from below and above by its semi-axes larger than epsilon.
+%    The minimax code length is sandwiched by the metric entropy, and the metric entropy of an ellipsoid is bounded from below and above by its semi axes larger than epsilon.
 %
 %  Assumptions:
 %    - real coefficients, log = log_2
-%    - semi-axes sigma_1 >= sigma_2 >= ... > 0, sigma_n -> 0
+%    - semi axes sigma_1 >= sigma_2 >= ... > 0, sigma_n -> 0
 %
 %  Builds on:
-%    - def:optimal_exponent, def:covering_number
+%    - nothing; the definitions (def:CodeLength, def:CoveringNumber) are stated in this section
 %
 %  Idea of the proof:
 %    Code length: send the index of the nearest ball center; conversely, the 2^l decoder outputs give a cover.
@@ -24,7 +27,10 @@
 %    Upper bound: cut off the axes <= eps/4 and cover the rest by a grid.
 %
 %  Status:
-%    complete; constants are not sharp (only exponents matter)
+%    final text
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - the notes use the volume heuristic N(eps) ~ prod 2 sigma_n/eps; here both directions are proved
@@ -33,15 +39,78 @@
 %    - cite Kolmogorov-Tikhomirov / Lorentz-Golitschek-Makovoz for sharp constants
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+The set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) is an ellipsoid in the far-field space $\farfields$ whose semi axes are the singular values of the far-field operator (\cref{thm:FFSingularValues}).
+This section quantifies the number of bits that are required to describe every element of such a set up to a prescribed error.
+It first makes this number precise for subsets of a Hilbert space and relates it to the number of balls of a given radius that are needed to cover the subset.
+It then bounds the number of such balls for an ellipsoid in terms of its semi axes.
 
-The optimal exponent is defined through the minimax code length $\codelen(\varepsilon,\mathcal{C})$, a number of bits, whereas the geometry of a class is described by its covering number $\covnum(\varepsilon;\mathcal{C})$, a number of balls.
-The following two lemmas connect the two quantities, one for each direction, and \cref{cor:CodeLengthCovering} combines them: up to a factor $2$ in $\varepsilon$, the minimax code length is the logarithm of the covering number.
-\Cref{fig:CodeLengthCovering} illustrates both directions.
+\subsection*{Conventions}
 
-\begin{lemma}[Upper bound on the code length]
+Throughout this section, $\mathcal{H}$ denotes a Hilbert space with inner product $\ip{\cdot}{\cdot}$ and induced norm $\norm{\cdot}$, and $\mathcal{C} \subseteq \mathcal{H}$ denotes a nonempty subset of $\mathcal{H}$.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+The logarithm to base $2$ is denoted by $\log$.
+For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted by $\set{0,1}^\ell$.
+
+\subsection*{Bits and Balls}
+
+The following definition makes precise how the elements of $\mathcal{C}$ are described by binary strings of a fixed length.
+It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite[Definition~IV.1]{Elbrachter2021}.
+
+\begin{definition}[Minimax Code Length and Optimal Exponent]
+\label{def:CodeLength}
+For $\ell \in \mathbb{N}$, the sets of binary encoders and binary decoders of length $\ell$ are
+\begin{equation}
+  \mathfrak{E}^\ell \define \set{E : \mathcal{C} \to \set{0,1}^\ell}
+  \qquad\text{and}\qquad
+  \mathfrak{D}^\ell \define \set{D : \set{0,1}^\ell \to \mathcal{H}}.
+\end{equation}
+For $\varepsilon \in \reals_{>0}$, a pair $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ if
+\begin{equation}
+  \sup_{f\in\mathcal{C}} \norm{D(E(f)) - f} \leq \varepsilon.
+  \label{eq:UniformError}
+\end{equation}
+For $\varepsilon \in \reals_{>0}$, the minimax code length of $\mathcal{C}$ is the smallest length for which such a pair exists,
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}) \define \min\set*{\ell \in \mathbb{N} : \exists\,(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell \text{ that achieves uniform error } \varepsilon \text{ over } \mathcal{C}},
+  \label{eq:CodeLength}
+\end{equation}
+and $\codelen(\varepsilon,\mathcal{C}) \define \infty$ if no such pair exists for any $\ell \in \mathbb{N}$.
+The optimal exponent of $\mathcal{C}$ is
+\begin{equation}
+  \optexp(\mathcal{C}) \define \sup\set{\gamma \in \reals_{>0} : \codelen(\varepsilon,\mathcal{C}) \in O\del{\varepsilon^{-1/\gamma}},\ \varepsilon \to 0}.
+  \label{eq:OptimalExponent}
+\end{equation}
+\end{definition}
+
+The supremum in \eqref{eq:UniformError} is taken over all elements of $\mathcal{C}$, so a single length $\ell$ must suffice for every $f \in \mathcal{C}$.
+The optimal exponent $\optexp(\mathcal{C})$ measures the growth of $\codelen(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$, and a larger exponent corresponds to a slower growth.
+The minimum in \eqref{eq:CodeLength} ranges over all pairs of encoders and decoders, which makes the minimax code length difficult to determine directly.
+The following definition introduces a geometric quantity that is easier to bound.
+It goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959} and is stated in the form given by Wainwright \cite[Chapter~5]{Wainwright2019} and by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite[Definition~IV.3]{Elbrachter2021}.
+
+\begin{definition}[Covering Number and Metric Entropy]
+\label{def:CoveringNumber}
+Let $\varepsilon \in \reals_{>0}$ and $K \in \mathbb{N}$.
+A set $\set{c_1, \dots, c_K} \subseteq \mathcal{C}$ is an $\varepsilon$-covering of $\mathcal{C}$ if
+\begin{equation}
+  \text{for every } f \in \mathcal{C} \text{ there exists an } i \in \set{1, \dots, K} \text{ with } \norm{f - c_i} \leq \varepsilon.
+\end{equation}
+Equivalently, the closed balls of radius $\varepsilon$ centered at $c_1, \dots, c_K$ cover $\mathcal{C}$.
+The covering number $\covnum(\varepsilon;\mathcal{C})$ is the smallest $K \in \mathbb{N}$ for which an $\varepsilon$-covering of $\mathcal{C}$ with $K$ elements exists, and $\covnum(\varepsilon;\mathcal{C}) \define \infty$ if no $\varepsilon$-covering of $\mathcal{C}$ exists.
+The metric entropy of $\mathcal{C}$ is the logarithm of the covering number,
+\begin{equation}
+  \log\covnum(\varepsilon;\mathcal{C}).
+\end{equation}
+\end{definition}
+
+If $\mathcal{C}$ is compact, then $\covnum(\varepsilon;\mathcal{C})$ is finite for every $\varepsilon \in \reals_{>0}$.
+Indeed, the open balls of radius $\varepsilon$ centered at the elements of $\mathcal{C}$ form an open cover of $\mathcal{C}$, and the centers of a finite subcover form an $\varepsilon$-covering of $\mathcal{C}$.
+The following two lemmas bound the minimax code length from above and from below by the metric entropy.
+
+\begin{lemma}[Upper Bound on the Code Length]
 \label[lemma]{lem:CodeLengthUpper}
-For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
+Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\varepsilon \in \reals_{>0}$.
+Then
 \begin{equation}
   \codelen(\varepsilon,\mathcal{C})
   \leq \max\set*{1, \lceil\log\covnum(\varepsilon;\mathcal{C})\rceil}.
@@ -49,80 +118,53 @@ For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-Since $\mathcal{C}$ is compact, it is covered by finitely many balls of radius $\varepsilon$ around points of $\mathcal{C}$, so $K \define \covnum(\varepsilon;\mathcal{C})$ is finite.
-We construct an encoder-decoder pair of length $\max\set{1, \lceil\log K\rceil}$ with uniform error $\varepsilon$, see \cref{fig:CodeLengthCovering}\,(a).
-
-\proofstep{Step 1: Number the balls in binary.}
-The idea is simple: cover $\mathcal{C}$ by balls, give every ball a name made of bits, and let the encoder send the name of a ball that contains $f$.
-In this step we only prepare the names.
-
-Let $\set{c_1, \dots, c_K} \subseteq \mathcal{C}$ be an $\varepsilon$-covering of $\mathcal{C}$ (\cref{def:covering_number}), i.e.\ every $f \in \mathcal{C}$ lies in at least one of the balls of radius $\varepsilon$ around $c_1, \dots, c_K$.
-With $\ell$ bits there are $2^\ell$ different bit strings, so we need $2^\ell \geq K$ to give every ball its own name.
-The smallest such $\ell$ is $\lceil\log K\rceil$; we take
-\begin{equation}
-  \ell \define \max\set{1, \lceil\log K\rceil},
-  \notag
-\end{equation}
-where the maximum only ensures $\ell \geq 1$, as required by $\ell \in \mathbb{N}$.
-The names are given by the labelling map
-\begin{equation}
-  b : \set{1, \dots, K} \to \set{0,1}^\ell,
-  \qquad
-  b(i) \define \text{the number } i - 1 \text{ written in binary with } \ell \text{ digits},
-  \notag
-\end{equation}
-so ball number $i$ gets the name $b(i)$.
-Different balls get different names, i.e.\ $b$ is injective, so the decoder can tell them apart.
-
-For example, for $K = 5$ balls, $2$ bits give only $4$ names, which is not enough, while $3$ bits give $8$; so $\ell = \lceil\log 5\rceil = 3$ and
-\begin{equation}
-  \begin{array}{c|ccccc}
-    \text{ball } i & 1 & 2 & 3 & 4 & 5 \\
-    \hline
-    \text{name } b(i) & 000 & 001 & 010 & 011 & 100
-  \end{array}
-  \notag
-\end{equation}
-The strings $101$, $110$ and $111$ are not used.
-If $f$ lies in ball $4$, the encoder sends $b(4) = 011$, and the decoder returns $c_4$, which is at distance at most $\varepsilon$ from $f$.
-
-\proofstep{Step 2: Encoder and decoder.}
-First we decide for every $f$ which ball it belongs to.
+The proof constructs an encoder and a decoder from an $\varepsilon$-covering of $\mathcal{C}$, see \cref{fig:CodeLengthCovering}\,(a).
+Since $\mathcal{C}$ is compact, the covering number is finite.
 Let
 \begin{equation}
-  q : \mathcal{C} \to \set{1, \dots, K},
+  K \define \covnum(\varepsilon;\mathcal{C}),
   \qquad
-  q(f) \define \min\set{i : \norm{f - c_i} \leq \varepsilon},
-  \notag
+  \ell \define \max\set{1, \lceil\log K\rceil},
 \end{equation}
-be the number of the first ball that contains $f$; the set is nonempty because $\set{c_1, \dots, c_K}$ is an $\varepsilon$-covering.
-So $q$ quantizes $f$ to a ball number, and $b$ turns this number into bits.
-The encoder is the composition of both, and the decoder undoes $b$ and returns the center:
+and let $\set{c_1, \dots, c_K}$ be an $\varepsilon$-covering of $\mathcal{C}$ with $K$ elements.
+The number of binary strings of length $\ell$ is $2^\ell \geq K$, so there exists an injective map
 \begin{equation}
-  E(f) \define b\del{q(f)},
-  \qquad
-  D\del{b(i)} \define c_i \quad (i = 1, \dots, K),
-  \qquad
-  D(s) \define c_1 \quad \text{for } s \notin b\del{\set{1, \dots, K}}.
-  \notag
+  b : \set{1, \dots, K} \to \set{0,1}^\ell.
 \end{equation}
-The decoder is well defined because $b$ is injective, and the last rule only assigns some output to the unused bit strings.
-In the example above, $q(f) = 4$, $E(f) = b(4) = 011$ and $D(011) = c_4$.
-
-\proofstep{Step 3: Error.}
-For every $f \in \mathcal{C}$ we have $D(E(f)) = D\del{b(q(f))} = c_{q(f)}$, and $\norm{f - c_{q(f)}} \leq \varepsilon$ by the definition of $q$. Hence
+One such map assigns to $i$ the binary representation of $i - 1$ with $\ell$ digits.
+For $f \in \mathcal{C}$, let
 \begin{equation}
-  \sup_{f\in\mathcal{C}} \norm{D(E(f)) - f}
-  = \sup_{f\in\mathcal{C}} \norm{c_{q(f)} - f}
+  i_f \define \min\set{i \in \set{1, \dots, K} : \norm{f - c_i} \leq \varepsilon}.
+\end{equation}
+The minimum exists, because $\set{c_1, \dots, c_K}$ is an $\varepsilon$-covering of $\mathcal{C}$.
+The encoder $E \in \mathfrak{E}^\ell$ and the decoder $D \in \mathfrak{D}^\ell$ are defined by
+\begin{equation}
+  E(f) \define b(i_f) \quad \text{for } f \in \mathcal{C},
+  \qquad
+  D\del{b(i)} \define c_i \quad \text{for } i \in \set{1, \dots, K},
+\end{equation}
+and $D(s) \define c_1$ for every binary string $s$ that is not in the image of $b$.
+The decoder is well defined, because $b$ is injective.
+For every $f \in \mathcal{C}$,
+\begin{equation}
+  \norm{D(E(f)) - f}
+  = \norm{c_{i_f} - f}
   \leq \varepsilon.
-  \notag
 \end{equation}
-So $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieves uniform error $\varepsilon$, and by the minimality in \cref{def:optimal_exponent}, $\codelen(\varepsilon,\mathcal{C}) \leq \ell = \max\set{1, \lceil\log K\rceil}$.
+Hence the pair $(E,D)$ has length $\ell$ and achieves uniform error $\varepsilon$ over $\mathcal{C}$.
+By \eqref{eq:CodeLength}, the minimax code length is at most $\ell$.
 \end{proof}
 
-\begin{lemma}[Lower bound on the code length]
+For example, a covering number of $K = 5$ gives the length $\ell = 3$ in the proof of \cref{lem:CodeLengthUpper}, and the binary representations of $0, \dots, 4$ with three digits are
+\begin{equation}
+  b(1) = 000, \quad b(2) = 001, \quad b(3) = 010, \quad b(4) = 011, \quad b(5) = 100.
+\end{equation}
+An element $f \in \mathcal{C}$ with $i_f = 4$ is encoded as $011$ and decoded as $c_4$.
+
+\begin{lemma}[Lower Bound on the Code Length]
 \label[lemma]{lem:CodeLengthLower}
-For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
+Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\varepsilon \in \reals_{>0}$.
+Then
 \begin{equation}
   \log\covnum(2\varepsilon;\mathcal{C})
   \leq \codelen(\varepsilon,\mathcal{C}).
@@ -130,56 +172,58 @@ For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-We turn an optimal code into a $2\varepsilon$-covering with at most $2^{\codelen(\varepsilon,\mathcal{C})}$ points, see \cref{fig:CodeLengthCovering}\,(b).
-
-\proofstep{Step 1: The outputs of an optimal code.}
-Let $\ell \define \codelen(\varepsilon,\mathcal{C})$, which is finite by \cref{lem:CodeLengthUpper}, and let $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieve uniform error $\varepsilon$.
-The decoder is only evaluated at the $2^\ell$ bit strings of length $\ell$, so the set of outputs that actually occur,
+The proof constructs a $2\varepsilon$-covering of $\mathcal{C}$ from an encoder and a decoder, see \cref{fig:CodeLengthCovering}\,(b).
+Let
 \begin{equation}
-  \set{D(E(f)) : f \in \mathcal{C}} \eqdef \set{d_1, \dots, d_m},
-  \notag
+  \ell \define \codelen(\varepsilon,\mathcal{C}),
 \end{equation}
-has $m \leq 2^\ell$ elements.
-These outputs are elements of $\mathcal{H}$ and need not lie in $\mathcal{C}$.
-
-\proofstep{Step 2: Moving the outputs into $\mathcal{C}$.}
-Every $d_j$ occurs as an output, so there is a $c_j \in \mathcal{C}$ with $D(E(c_j)) = d_j$.
-Since the pair has uniform error $\varepsilon$,
+which is finite by \cref{lem:CodeLengthUpper}, and let $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ be a pair that achieves uniform error $\varepsilon$ over $\mathcal{C}$.
+There are $2^\ell$ binary strings of length $\ell$, so the decoder takes at most $2^\ell$ different values.
+Let $d_1, \dots, d_m$ be the distinct values that the decoder takes on the encoded elements of $\mathcal{C}$,
 \begin{equation}
-  \norm{d_j - c_j} = \norm{D(E(c_j)) - c_j} \leq \varepsilon,
-  \qquad j = 1, \dots, m.
-  \notag
+  \set{d_1, \dots, d_m} \define \set{D(E(f)) : f \in \mathcal{C}},
+  \qquad
+  m \leq 2^\ell.
 \end{equation}
-
-\proofstep{Step 3: A $2\varepsilon$-covering.}
-Let $f \in \mathcal{C}$ and let $j$ be the index with $D(E(f)) = d_j$.
-By the triangle inequality and Step 2,
+The elements $d_1, \dots, d_m$ lie in $\mathcal{H}$ but not necessarily in $\mathcal{C}$, whereas \cref{def:CoveringNumber} requires the elements of a covering to lie in $\mathcal{C}$.
+For every $j \in \set{1, \dots, m}$ there exists, by the definition of $d_j$, an element $c_j \in \mathcal{C}$ with
+\begin{equation}
+  D(E(c_j)) = d_j,
+  \qquad\text{and hence}\qquad
+  \norm{d_j - c_j} \overset{\eqref{eq:UniformError}}{\leq} \varepsilon.
+\end{equation}
+Let $f \in \mathcal{C}$ and let $j \in \set{1, \dots, m}$ be the index with $D(E(f)) = d_j$.
+By the triangle inequality,
 \begin{equation}
   \norm{f - c_j}
   \leq \norm{f - d_j} + \norm{d_j - c_j}
-  = \norm{f - D(E(f))} + \norm{d_j - c_j}
   \leq \varepsilon + \varepsilon
   = 2\varepsilon.
-  \notag
 \end{equation}
-So $\set{c_1, \dots, c_m} \subseteq \mathcal{C}$ is a $2\varepsilon$-covering of $\mathcal{C}$.
-
-\proofstep{Step 4: Counting.}
-We found a $2\varepsilon$-covering with $m$ elements.
-Hence $\covnum(2\varepsilon;\mathcal{C})$, the smallest number of elements of a $2\varepsilon$-covering (\cref{def:covering_number}), satisfies $\covnum(2\varepsilon;\mathcal{C}) \leq m$.
-By Step 1, the decoder has at most $2^\ell$ different outputs, one for each bit string of length $\ell$, so $m \leq 2^\ell$.
-Finally, $\ell = \codelen(\varepsilon,\mathcal{C})$ by the choice in Step 1.
-Together,
+Hence $\set{c_1, \dots, c_m}$ is a $2\varepsilon$-covering of $\mathcal{C}$ with at most $m$ elements.
+Since the covering number is the smallest number of elements of a $2\varepsilon$-covering,
 \begin{equation}
-  \covnum(2\varepsilon;\mathcal{C}) \leq m \leq 2^\ell = 2^{\codelen(\varepsilon,\mathcal{C})},
-  \notag
+  \covnum(2\varepsilon;\mathcal{C}) \leq m \leq 2^\ell = 2^{\codelen(\varepsilon,\mathcal{C})}.
 \end{equation}
-and taking the logarithm gives \eqref{eq:CodeLengthLower}.
+Taking the logarithm gives \eqref{eq:CodeLengthLower}.
 \end{proof}
 
-\begin{corrolary}[Code length and metric entropy]
+\begin{figure}[ht]
+  \centering
+  \input{figures/code_length_covering}
+  \caption{The constructions in the proofs of \cref{lem:CodeLengthUpper,lem:CodeLengthLower}.
+    (a) Upper bound: the set $\mathcal{C}$ is covered by balls of radius $\varepsilon$ whose centers $c_i$ lie in $\mathcal{C}$.
+    The encoder maps $f$ to the binary string of a ball that contains $f$, and the decoder returns the center of that ball.
+    (b) Lower bound: a value $d_j$ of the decoder may lie outside $\mathcal{C}$.
+    All $f \in \mathcal{C}$ that are decoded to $d_j$, among them the element $c_j$, lie in the ball of radius $\varepsilon$ centered at $d_j$.
+    Hence the ball of radius $2\varepsilon$ centered at $c_j$ contains all these $f$.}
+  \label{fig:CodeLengthCovering}
+\end{figure}
+
+\begin{corrolary}[Code Length and Metric Entropy]
 \label[corrolary]{cor:CodeLengthCovering}
-For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
+Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\varepsilon \in \reals_{>0}$.
+Then
 \begin{equation}
   \log\covnum(2\varepsilon;\mathcal{C})
   \leq \codelen(\varepsilon,\mathcal{C})
@@ -189,133 +233,157 @@ For every compact $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon > 0$,
 \end{corrolary}
 \begin{proof}
 The lower bound is \cref{lem:CodeLengthLower}.
-For the upper bound, \cref{lem:CodeLengthUpper} gives
+The upper bound follows from \cref{lem:CodeLengthUpper}, because both arguments of the maximum in \eqref{eq:CodeLengthUpper} are at most
 \begin{equation}
-  \codelen(\varepsilon,\mathcal{C}) \leq \max\set{1, \lceil\log\covnum(\varepsilon;\mathcal{C})\rceil},
-  \notag
+  1 + \log\covnum(\varepsilon;\mathcal{C}).
 \end{equation}
-and both entries of the maximum are at most $1 + \log\covnum(\varepsilon;\mathcal{C})$, because $\covnum(\varepsilon;\mathcal{C}) \geq 1$ and $\lceil x\rceil \leq 1 + x$.
+For the first argument this holds because the covering number is at least $1$, and for the second argument because rounding up increases a number by less than $1$.
 \end{proof}
 
-\begin{remark}[Where the factor $2$ comes from]
-\label[remark]{rem:CodeLengthCovering}
-The factor $2$ appears only in Step 2 of the proof of \cref{lem:CodeLengthLower}.
-A covering requires centers in $\mathcal{C}$ (\cref{def:covering_number}), whereas the decoder may output arbitrary elements of $\mathcal{H}$; replacing $d_j$ by a point $c_j \in \mathcal{C}$ costs at most $\varepsilon$.
-If the decoder outputs already lie in $\mathcal{C}$, one can take $c_j = d_j$, the outputs form an $\varepsilon$-covering, and both bounds give $\codelen(\varepsilon,\mathcal{C}) = \max\set{1, \lceil\log\covnum(\varepsilon;\mathcal{C})\rceil}$.
-For the optimal exponent the factor $2$ is irrelevant, since replacing $\varepsilon$ by $2\varepsilon$ only changes the constant in $O(\varepsilon^{-1/\gamma})$.
-\end{remark}
+% Page break: the part up to here is the snippet for the supervisor.
+\clearpage
+\subsection*{Counting Balls for an Ellipsoid}
 
-\begin{figure}[ht]
-  \centering
-  \input{figures/code_length_covering}
-  \caption{The two directions of \cref{cor:CodeLengthCovering}.
-    (a) Upper bound (\cref{lem:CodeLengthUpper}): $\mathcal{C}$ is covered by $K = \covnum(\varepsilon;\mathcal{C})$ balls of radius $\varepsilon$ with centers $c_i \in \mathcal{C}$.
-    The encoder sends the label of a ball that contains $f$, which needs $\lceil\log K\rceil$ bits, and the decoder returns the center of that ball.
-    (b) Lower bound (\cref{lem:CodeLengthLower}): an output $d_j$ of an arbitrary decoder may lie outside $\mathcal{C}$.
-    All $f$ that are decoded to $d_j$, among them a point $c_j \in \mathcal{C}$, lie in the ball of radius $\varepsilon$ around $d_j$.
-    Hence the ball of radius $2\varepsilon$ around $c_j$ contains all these $f$, and the at most $2^\ell$ points $c_j$ form a $2\varepsilon$-covering of $\mathcal{C}$.}
-  \label{fig:CodeLengthCovering}
-\end{figure}
+By \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
+The following definition introduces ellipsoids in $\mathcal{H}$, and the remainder of this subsection bounds their metric entropy.
+Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.
 
-We now consider ellipsoids.
-Let $(\vect{e}_n)_{n\in\mathbb{N}}$ be an orthonormal system in $\mathcal{H}$ and let $\sigma_1 \geq \sigma_2 \geq \dots > 0$ with $\sigma_n \to 0$.
-The ellipsoid with semi-axes $\sigma_n$ along $\vect{e}_n$ is
+\begin{definition}[Ellipsoid and Counting Function]
+\label{def:Ellipsoid}
+Let $(\vect{e}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in $\mathcal{H}$ and let $(\sigma_n)_{n\in\mathbb{N}}$ be a sequence of real numbers with
 \begin{equation}
-  \mathcal{E} \define \set*{ \sum_n \alpha_n \vect{e}_n : \alpha_n \in \reals,\ \sum_n \frac{\alpha_n^2}{\sigma_n^2} \leq 1 }.
+  \sigma_1 \geq \sigma_2 \geq \dots > 0,
+  \qquad
+  \lim_{n\to\infty} \sigma_n = 0.
+  \label{eq:SemiAxes}
+\end{equation}
+The ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$ is the set
+\begin{equation}
+  \mathcal{E} \define \set*{ \sum_{n=1}^{\infty} \alpha_n \vect{e}_n : \alpha_n \in \reals,\ \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2} \leq 1 }.
   \label{eq:ellipsoid}
 \end{equation}
-Both bounds below depend on how many semi-axes are larger than a given threshold $\delta > 0$.
-We count them with the counting function
+For $f \in \mathcal{E}$, the numbers
 \begin{equation}
-  n(\delta) \define \#\set{n : \sigma_n > \delta}.
+  \alpha_n = \ip{f}{\vect{e}_n}, \qquad n \in \mathbb{N},
+\end{equation}
+are the coefficients of $f$.
+For $\delta \in \reals_{>0}$, the counting function $n(\delta)$ is the number of semi axes larger than $\delta$,
+\begin{equation}
+  n(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta}.
   \label{eq:counting_function}
 \end{equation}
-For example, for the semi-axes $4, 1, 0.5, 0.1, \dots$ we get $n(0.5) = 2$.
-Since $\sigma_n \to 0$, $n(\delta)$ is finite.
-Since the $\sigma_n$ are sorted decreasingly, the semi-axes larger than $\delta$ are exactly $\sigma_1, \dots, \sigma_{n(\delta)}$.
+\end{definition}
 
-Both bounds below only look at the first few directions.
-For $m \in \mathbb{N}$ let $P_m$ be the orthogonal projection onto $\operatorname{span}\set{\vect{e}_1, \dots, \vect{e}_m}$, i.e.\ $P_m\del{\sum_n \alpha_n\vect{e}_n} = \sum_{n\leq m} \alpha_n\vect{e}_n$.
+The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because the sequence $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and
+\begin{equation}
+  \sum_{n=1}^{\infty} \alpha_n^2
+  \leq \sigma_1^2 \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2}
+  \leq \sigma_1^2.
+  \label{eq:EllipsoidBounded}
+\end{equation}
+The counting function is finite, because the semi axes tend to zero.
+Since the semi axes are nonincreasing, the semi axes larger than $\delta$ are exactly $\sigma_1, \dots, \sigma_{n(\delta)}$.
+For example, the semi axes $4, 1, 0.5, 0.1, \dots$ give $n(0.5) = 2$, because only $4$ and $1$ are larger than $0.5$.
+In the remainder of this section, $\mathcal{E}$ denotes the ellipsoid of \cref{def:Ellipsoid}.
+
+The following two lemmas bound the covering number $\covnum(\varepsilon;\mathcal{E})$ in terms of the semi axes that exceed a threshold proportional to $\varepsilon$.
+\Cref{fig:ThinEllipseCover} illustrates the role of this threshold for an ellipse in the plane.
+In a direction in which the semi axis is smaller than $\varepsilon$, the balls that cover the remaining directions cover this direction as well.
 
 \begin{figure}[ht]
   \centering
   \input{figures/thin_ellipse_cover}
-  \caption{An ellipse with semi-axes $\sigma_1 = 4$ and $\sigma_2 = 1$, covered by discs of radius $\varepsilon = 1.5$.
-    Here one sees that as soon as one semi-axis is smaller than the radius of the discs, this direction is automatically covered by the discs: four discs along the long axis suffice, and the short direction needs no extra discs.
-    This is why only the semi-axes $\sigma_n > \varepsilon$ count in \cref{lem:EllipsoidLower}.}
+  \caption{An ellipse with semi axes $\sigma_1 = 4$ and $\sigma_2 = 1$, covered by discs of radius $\varepsilon = 1.5$.
+    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so four discs centered on the first axis cover the ellipse.
+    Accordingly, only the semi axes larger than $\varepsilon$ appear in \cref{lem:EllipsoidLower}.}
   \label{fig:ThinEllipseCover}
 \end{figure}
 
-\begin{lemma}[Lower bound for the covering number of an ellipsoid]
+\begin{lemma}[Lower Bound on the Covering Number of an Ellipsoid]
 \label[lemma]{lem:EllipsoidLower}
-For $0 < \varepsilon < \sigma_1$,
+Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$.
+Then
 \begin{equation}
   \covnum(\varepsilon;\mathcal{E})
-  \geq \prod_{n:\,\sigma_n > \varepsilon} \frac{\sigma_n}{\varepsilon},
-  \qquad\text{i.e.}\qquad
+  \geq \prod_{n=1}^{n(\varepsilon)} \frac{\sigma_n}{\varepsilon}
+  = \prod_{n:\,\sigma_n > \varepsilon} \frac{\sigma_n}{\varepsilon},
+  \qquad\text{and hence}\qquad
   \log\covnum(\varepsilon;\mathcal{E})
   \geq \sum_{n:\,\sigma_n > \varepsilon} \log\frac{\sigma_n}{\varepsilon}.
   \label{eq:EllipsoidEntropyLower}
 \end{equation}
 \end{lemma}
 \begin{proof}
-\proofstep{Step 1: Keep only the long directions.}
-Recall that $n(\varepsilon)$ is the number of semi-axes larger than $\varepsilon$, see \eqref{eq:counting_function}.
-We forget all coefficients except the first $n(\varepsilon)$, i.e.\ we look at $f = \sum_n \alpha_n\vect{e}_n$ only through $(\alpha_1, \dots, \alpha_{n(\varepsilon)}) \in \reals^{n(\varepsilon)}$.
-For $f = \sum_n \alpha_n\vect{e}_n$ and $c = \sum_n \gamma_n\vect{e}_n$, the orthonormality of the $\vect{e}_n$ gives
+The proof compares volumes in the directions of the semi axes larger than $\varepsilon$.
+Let
 \begin{equation}
-  \sum_{n=1}^{n(\varepsilon)} (\alpha_n - \gamma_n)^2
+  N \define n(\varepsilon),
+\end{equation}
+which is at least $1$ because $\sigma_1 > \varepsilon$.
+If $\mathcal{E}$ has no $\varepsilon$-covering, then the covering number is infinite and \eqref{eq:EllipsoidEntropyLower} holds.
+Otherwise, let $\set{c_1, \dots, c_K}$ be an $\varepsilon$-covering of $\mathcal{E}$ with $K = \covnum(\varepsilon;\mathcal{E})$ elements.
+
+\proofstep{Projection.}
+Let $\pi_N$ be the map that assigns to an element of $\mathcal{E}$ the vector of its first $N$ coefficients,
+\begin{equation}
+  \pi_N : \mathcal{E} \to \reals^N,
+  \qquad
+  \pi_N(f) \define \del{\ip{f}{\vect{e}_1}, \dots, \ip{f}{\vect{e}_N}},
+\end{equation}
+and let $\norm{\cdot}_2$ be the Euclidean norm on $\reals^N$.
+The map $\pi_N$ does not increase distances.
+Indeed, for $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, the orthonormality of $(\vect{e}_n)_{n\in\mathbb{N}}$ gives
+\begin{equation}
+  \norm{\pi_N(f) - \pi_N(c)}_2^2
+  = \sum_{n=1}^{N} (\alpha_n - \gamma_n)^2
   \leq \sum_{n=1}^{\infty} (\alpha_n - \gamma_n)^2
-  = \norm{f - c}^2,
-  \notag
-\end{equation}
-because the right-hand side only has more nonnegative terms.
-So if $\norm{f - c} \leq \varepsilon$, the first $n(\varepsilon)$ coefficients of $f$ and $c$ are also at distance at most $\varepsilon$.
-Now consider the ellipsoid
-\begin{equation}
-  \mathcal{E}_{n(\varepsilon)} = \set*{ (t_1, \dots, t_{n(\varepsilon)}) \in \reals^{n(\varepsilon)} : \sum_{n=1}^{n(\varepsilon)} \frac{t_n^2}{\sigma_n^2} \leq 1 }
-  \notag
-\end{equation}
-with semi-axes $\sigma_1, \dots, \sigma_{n(\varepsilon)}$.
-Every point $(t_1, \dots, t_{n(\varepsilon)}) \in \mathcal{E}_{n(\varepsilon)}$ is the vector of the first $n(\varepsilon)$ coefficients of $f \define \sum_{n=1}^{n(\varepsilon)} t_n\vect{e}_n$, and $f \in \mathcal{E}$.
-This $f$ lies within $\varepsilon$ of some center $c$, so $(t_1, \dots, t_{n(\varepsilon)})$ lies within $\varepsilon$ of the first $n(\varepsilon)$ coefficients of $c$.
-
-So if balls cover a set in infinitely many dimensions, their projections cover the projected set in the first $n(\varepsilon)$ dimensions: every $\varepsilon$-covering of $\mathcal{E}$ gives an $\varepsilon$-covering of $\mathcal{E}_{n(\varepsilon)}$ with the same number of points.
-The projected centers lie in $\mathcal{E}_{n(\varepsilon)}$, because dropping coefficients does not increase $\sum_n \gamma_n^2/\sigma_n^2$.
-With $\covnum(\varepsilon;\mathcal{E}_{n(\varepsilon)})$, the covering number of $\mathcal{E}_{n(\varepsilon)}$ in the first $n(\varepsilon)$ dimensions, this means
-\begin{equation}
-  \covnum(\varepsilon;\mathcal{E}_{n(\varepsilon)}) \leq \covnum(\varepsilon;\mathcal{E}).
-  \notag
+  = \norm{f - c}^2.
+  \label{eq:ProjectionContraction}
 \end{equation}
 
-\proofstep{Step 2: Compare volumes.}
-In $\reals^{n(\varepsilon)}$, an ellipsoid with semi-axes $\sigma_1, \dots, \sigma_{n(\varepsilon)}$ has volume $\beta_{n(\varepsilon)}\,\sigma_1 \cdots \sigma_{n(\varepsilon)}$, and a ball of radius $\varepsilon$ has volume $\beta_{n(\varepsilon)}\,\varepsilon^{n(\varepsilon)}$, where $\beta_{n(\varepsilon)}$ is the volume of the unit ball.
-For example, in $\reals^2$ an ellipse has area $\pi\sigma_1\sigma_2$ and a disc has area $\pi\varepsilon^2$.
-The $\covnum(\varepsilon;\mathcal{E})$ balls cover $\mathcal{E}_{n(\varepsilon)}$, so together they have at least its volume:
+\proofstep{Covering in $\reals^N$.}
+Let
 \begin{equation}
-  \beta_{n(\varepsilon)}\,\sigma_1 \cdots \sigma_{n(\varepsilon)} \leq \covnum(\varepsilon;\mathcal{E})\,\beta_{n(\varepsilon)}\,\varepsilon^{n(\varepsilon)}
-  \qquad\Longrightarrow\qquad
-  \covnum(\varepsilon;\mathcal{E}) \geq \frac{\sigma_1}{\varepsilon} \cdots \frac{\sigma_{n(\varepsilon)}}{\varepsilon} = \prod_{n:\,\sigma_n > \varepsilon} \frac{\sigma_n}{\varepsilon}.
-  \notag
+  \mathcal{E}_N \define \set*{ (t_1, \dots, t_N) \in \reals^N : \sum_{n=1}^{N} \frac{t_n^2}{\sigma_n^2} \leq 1 }
 \end{equation}
-In $\reals^2$ this says: to cover an ellipse with semi-axes $\sigma_1, \sigma_2$ one needs at least $(\sigma_1/\varepsilon)(\sigma_2/\varepsilon)$ discs of radius $\varepsilon$.
+and let $t = (t_1, \dots, t_N) \in \mathcal{E}_N$.
+The element
+\begin{equation}
+  f \define \sum_{n=1}^{N} t_n\vect{e}_n
+\end{equation}
+lies in $\mathcal{E}$ and satisfies $\pi_N(f) = t$.
+Since $\set{c_1, \dots, c_K}$ is an $\varepsilon$-covering of $\mathcal{E}$, there exists an $i \in \set{1, \dots, K}$ with
+\begin{equation}
+  \norm{t - \pi_N(c_i)}_2
+  \overset{\eqref{eq:ProjectionContraction}}{\leq} \norm{f - c_i}
+  \leq \varepsilon.
+\end{equation}
+Hence the $K$ closed balls of radius $\varepsilon$ in $\reals^N$ centered at $\pi_N(c_1), \dots, \pi_N(c_K)$ cover $\mathcal{E}_N$.
 
-\proofstep{Step 3: Take the logarithm.}
+\proofstep{Volume Comparison.}
+Let $\beta_N$ be the volume of the closed unit ball of $\reals^N$.
+A ball of radius $\varepsilon$ in $\reals^N$ has the volume $\beta_N\,\varepsilon^N$.
+The set $\mathcal{E}_N$ is the image of the closed unit ball under the linear map that multiplies the $n$-th coordinate by $\sigma_n$, so it has the volume $\beta_N\,\sigma_1 \cdots \sigma_N$.
+The volume of $\mathcal{E}_N$ is at most the sum of the volumes of the $K$ balls that cover it, so
 \begin{equation}
-  \log\covnum(\varepsilon;\mathcal{E})
-  \geq \log\del{\frac{\sigma_1}{\varepsilon} \cdots \frac{\sigma_{n(\varepsilon)}}{\varepsilon}}
-  = \sum_{n=1}^{n(\varepsilon)} \log\frac{\sigma_n}{\varepsilon}
-  = \sum_{n:\,\sigma_n > \varepsilon} \log\frac{\sigma_n}{\varepsilon}.
-  \qedhere
-  \notag
+  \beta_N\,\sigma_1 \cdots \sigma_N \leq K\,\beta_N\,\varepsilon^N
+  \qquad\text{and hence}\qquad
+  K \geq \frac{\sigma_1}{\varepsilon} \cdots \frac{\sigma_N}{\varepsilon}
+  = \prod_{n=1}^{n(\varepsilon)} \frac{\sigma_n}{\varepsilon}.
 \end{equation}
+This is the first inequality in \eqref{eq:EllipsoidEntropyLower}, and the second one follows by taking the logarithm.
 \end{proof}
 
-The directions with $\sigma_n \leq \varepsilon$ are left out on purpose: they would contribute factors $\sigma_n/\varepsilon \leq 1$ and only weaken the bound.
+The proof of \cref{lem:EllipsoidLower} remains valid if $n(\varepsilon)$ is replaced by an arbitrary $N \in \mathbb{N}$, and it then gives the lower bound
+\begin{equation}
+  \covnum(\varepsilon;\mathcal{E}) \geq \prod_{n=1}^{N} \frac{\sigma_n}{\varepsilon}.
+\end{equation}
+The choice $N = n(\varepsilon)$ gives the largest of these bounds, because the factors with $n \leq n(\varepsilon)$ are larger than $1$ and the factors with $n > n(\varepsilon)$ are at most $1$.
 
-\begin{lemma}[Upper bound for the covering number of an ellipsoid]
+\begin{lemma}[Upper Bound on the Covering Number of an Ellipsoid]
 \label[lemma]{lem:EllipsoidUpper}
-For $0 < \varepsilon < \sigma_1$,
+Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$.
+Then
 \begin{equation}
   \log\covnum(\varepsilon;\mathcal{E})
   \leq n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\;\sigma_1}{\varepsilon} + 1 }.
@@ -323,87 +391,119 @@ For $0 < \varepsilon < \sigma_1$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-The idea is to drop the thin directions and to cover the remaining ones by a grid, see \cref{fig:EllipsoidGridCover}.
-Recall that $n(\varepsilon/4)$ is the number of semi-axes larger than $\varepsilon/4$, see \eqref{eq:counting_function}. It is at least one because $\varepsilon/4 < \sigma_1$, and $\sigma_{n(\varepsilon/4)+1} \leq \varepsilon/4$.
-
-\proofstep{Step 1: Drop the thin directions.}
-For $f = \sum_n \alpha_n\vect{e}_n \in \mathcal{E}$,
+The proof constructs an $\varepsilon$-covering of $\mathcal{E}$ from a grid in the directions of the semi axes larger than $\varepsilon/4$, see \cref{fig:EllipsoidGridCover}.
+Let
 \begin{equation}
-  \norm{f - P_{n(\varepsilon/4)} f}^2
-  = \sum_{n > n(\varepsilon/4)} \alpha_n^2
-  \leq \sigma_{n(\varepsilon/4)+1}^2 \sum_{n > n(\varepsilon/4)} \frac{\alpha_n^2}{\sigma_n^2}
-  \leq \sigma_{n(\varepsilon/4)+1}^2
-  \leq \del{\frac{\varepsilon}{4}}^2.
-  \notag
+  N \define n(\varepsilon/4),
+\end{equation}
+which is at least $1$ because $\sigma_1 > \varepsilon/4$.
+Let $f \in \mathcal{E}$ have the coefficients $\alpha_n$, and let
+\begin{equation}
+  f_N \define \sum_{n=1}^{N} \alpha_n\vect{e}_n.
 \end{equation}
 
-\proofstep{Step 2: Grid values on one interval.}
-Every coefficient of $f \in \mathcal{E}$ satisfies $\abs{\alpha_n} \leq \sigma_n \leq \sigma_1$, so it lies in the interval $[-\sigma_1, \sigma_1]$.
-We split this interval into $T$ pieces of length
+\proofstep{Truncation.}
+By the definition of $N$, the semi axes $\sigma_n$ with $n > N$ are at most $\varepsilon/4$.
+Hence
 \begin{equation}
-  h \define \frac{\varepsilon}{2\sqrt{n(\varepsilon/4)}},
+  \norm{f - f_N}^2
+  = \sum_{n > N} \alpha_n^2
+  \leq \sigma_{N+1}^2 \sum_{n > N} \frac{\alpha_n^2}{\sigma_n^2}
+  \leq \sigma_{N+1}^2
+  \leq \del{\frac{\varepsilon}{4}}^2.
+  \label{eq:EllipsoidTruncation}
+\end{equation}
+
+\proofstep{Grid.}
+By \eqref{eq:ellipsoid}, every coefficient of $f$ satisfies
+\begin{equation}
+  \abs{\alpha_n} \leq \sigma_n \leq \sigma_1.
+\end{equation}
+Let
+\begin{equation}
+  h \define \frac{\varepsilon}{2\sqrt{N}},
   \qquad
   T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil,
-  \notag
+  \qquad
+  \tau_j \define -\sigma_1 + (2j - 1)\,\frac{\sigma_1}{T}
+  \quad \text{for } j \in \set{1, \dots, T}.
 \end{equation}
-and call the midpoints of the pieces the grid values.
-Every number in $[-\sigma_1, \sigma_1]$ lies in one of the pieces and is therefore at most $h/2$ away from a grid value.
-
-\proofstep{Step 3: Rounding $f$ to a grid point.}
-A grid point is a vector $g = \sum_{n=1}^{n(\varepsilon/4)} t_n\vect{e}_n$ whose $n(\varepsilon/4)$ coefficients $t_1, \dots, t_{n(\varepsilon/4)}$ are grid values; let $G$ be the set of all grid points.
-Given $f \in \mathcal{E}$, round each of its first $n(\varepsilon/4)$ coefficients to the nearest grid value.
-This gives a grid point $g$ with $\abs{\alpha_n - t_n} \leq h/2$ for $n \leq n(\varepsilon/4)$, so
+The grid values $\tau_1, \dots, \tau_T$ are the midpoints of $T$ intervals of length $2\sigma_1/T$ that partition the interval $[-\sigma_1, \sigma_1]$.
+The length of these intervals is at most $h$, so every number in $[-\sigma_1, \sigma_1]$ has distance at most $h/2$ to a grid value.
+The set of grid points is
 \begin{equation}
-  \norm{P_{n(\varepsilon/4)} f - g}^2
-  = \sum_{n=1}^{n(\varepsilon/4)} (\alpha_n - t_n)^2
-  \leq n(\varepsilon/4)\,\del{\frac{h}{2}}^2
-  = n(\varepsilon/4) \cdot \frac{\varepsilon^2}{16\,n(\varepsilon/4)}
+  G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : t_1, \dots, t_N \in \set{\tau_1, \dots, \tau_T} },
+\end{equation}
+and it has $T^N$ elements.
+
+\proofstep{Rounding.}
+For every $n \in \set{1, \dots, N}$, let $t_n$ be a grid value with distance at most $h/2$ to $\alpha_n$.
+The grid point
+\begin{equation}
+  g \define \sum_{n=1}^{N} t_n\vect{e}_n
+\end{equation}
+satisfies
+\begin{equation}
+  \norm{f_N - g}^2
+  = \sum_{n=1}^{N} (\alpha_n - t_n)^2
+  \leq N\,\del{\frac{h}{2}}^2
   = \del{\frac{\varepsilon}{4}}^2.
-  \notag
 \end{equation}
-Together with Step 1, $\norm{f - g} \leq \norm{f - P_{n(\varepsilon/4)} f} + \norm{P_{n(\varepsilon/4)} f - g} \leq \varepsilon/4 + \varepsilon/4 = \varepsilon/2$.
-
-\proofstep{Step 4: Counting the grid points.}
-Each of the $n(\varepsilon/4)$ coefficients of a grid point is one of the $T$ grid values, so there are $T^{n(\varepsilon/4)}$ grid points.
-Since $T \leq 2\sigma_1/h + 1 = 4\sqrt{n(\varepsilon/4)}\,\sigma_1/\varepsilon + 1$,
+Together with the triangle inequality,
 \begin{equation}
-  \# G = T^{n(\varepsilon/4)} \leq \del{\frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1}^{n(\varepsilon/4)}.
-  \notag
+  \norm{f - g}
+  \leq \norm{f - f_N} + \norm{f_N - g}
+  \overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \frac{\varepsilon}{4}
+  = \frac{\varepsilon}{2}.
+  \label{eq:EllipsoidRounding}
 \end{equation}
 
-\proofstep{Step 5: Moving the centers into $\mathcal{E}$.}
-The grid points need not lie in $\mathcal{E}$, but the centers of a covering must (\cref{def:covering_number}).
-For every grid point $g$ that is within $\varepsilon/2$ of some point of $\mathcal{E}$, pick such a point $c_g \in \mathcal{E}$.
-By Step 3, every $f \in \mathcal{E}$ has a grid point $g$ with $\norm{f - g} \leq \varepsilon/2$, and then
+\proofstep{Centers in the Ellipsoid.}
+The grid points do not necessarily lie in $\mathcal{E}$, whereas \cref{def:CoveringNumber} requires the elements of a covering to lie in $\mathcal{E}$.
+Let $G' \subseteq G$ be the set of grid points that have distance at most $\varepsilon/2$ to some element of $\mathcal{E}$, and choose for every $g \in G'$ an element $c_g \in \mathcal{E}$ with
 \begin{equation}
-  \norm{f - c_g} \leq \norm{f - g} + \norm{g - c_g} \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
-  \notag
+  \norm{g - c_g} \leq \frac{\varepsilon}{2}.
 \end{equation}
-So the points $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$ with at most $\#G$ points, and
+By \eqref{eq:EllipsoidRounding}, the grid point $g$ constructed from $f$ lies in $G'$, and
+\begin{equation}
+  \norm{f - c_g}
+  \leq \norm{f - g} + \norm{g - c_g}
+  \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2}
+  = \varepsilon.
+\end{equation}
+Since $f \in \mathcal{E}$ was arbitrary, the set $\set{c_g : g \in G'}$ is an $\varepsilon$-covering of $\mathcal{E}$ with at most $T^N$ elements.
+
+\proofstep{Counting.}
+Rounding up increases a number by less than $1$, so
+\begin{equation}
+  T
+  \leq \frac{2\sigma_1}{h} + 1
+  = \frac{4\sqrt{N}\,\sigma_1}{\varepsilon} + 1,
+\end{equation}
+and therefore
 \begin{equation}
   \log\covnum(\varepsilon;\mathcal{E})
-  \leq \log \# G
-  \leq n(\varepsilon/4) \log\del{\frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1}.
-  \notag
+  \leq \log T^N
+  = N \log T
+  \leq N \log\del{\frac{4\sqrt{N}\,\sigma_1}{\varepsilon} + 1}.
 \end{equation}
-This is \eqref{eq:EllipsoidEntropyUpper}.
+With $N = n(\varepsilon/4)$ this is \eqref{eq:EllipsoidEntropyUpper}.
 \end{proof}
 
 \begin{figure}[ht]
   \centering
   \input{figures/ellipsoid_grid_cover}
-  \caption{The proof of \cref{lem:EllipsoidUpper} for $n(\varepsilon/4) = 2$ thick directions.
-    Every coefficient lies in $[-\sigma_1, \sigma_1]$, so the ellipse $\mathcal{E}$ lies in the square $[-\sigma_1, \sigma_1]^2$.
-    The square is cut into cells of side $h$, and the grid points are the midpoints of the cells (dots).
-    A point $f$ is rounded to the midpoint $g$ of its cell; each coordinate moves by at most $h/2$, so $\norm{f - g} \leq \sqrt{2}\,h/2 = \varepsilon/4$.
-    A grid point outside $\mathcal{E}$ whose ball of radius $\varepsilon/2$ (dashed) meets $\mathcal{E}$ is replaced by a point $c_g \in \mathcal{E}$ in this ball.
-    The number of grid points is $T^2$, here $6^2 = 36$.}
+  \caption{The construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$.
+    The ellipse lies in the square with side $2\sigma_1$.
+    The square is partitioned into cells of side at most $h$, and the grid points are the midpoints of the cells (dots).
+    An element $f$ is rounded to the midpoint $g$ of its cell.
+    A grid point $g$ outside the ellipse whose ball of radius $\varepsilon/2$ (dashed) intersects the ellipse is replaced by an element $c_g$ of the ellipse in this ball.}
   \label{fig:EllipsoidGridCover}
 \end{figure}
 
-\begin{corrolary}[Metric entropy of an ellipsoid]
+\begin{corrolary}[Metric Entropy of an Ellipsoid]
 \label[corrolary]{cor:EllipsoidEntropy}
-The ellipsoid $\mathcal{E}$ is compact, and for $0 < \varepsilon < \sigma_1$,
+The ellipsoid $\mathcal{E}$ is compact, and for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
 \begin{equation}
   \sum_{n:\,\sigma_n > \varepsilon} \log\frac{\sigma_n}{\varepsilon}
   \leq \log\covnum(\varepsilon;\mathcal{E})
@@ -413,7 +513,129 @@ The ellipsoid $\mathcal{E}$ is compact, and for $0 < \varepsilon < \sigma_1$,
 \end{corrolary}
 \begin{proof}
 The two inequalities are \cref{lem:EllipsoidLower,lem:EllipsoidUpper}.
-That an ellipsoid with semi-axes tending to zero is compact is a standard result \misspar{Cite compactness}.
+It remains to show that $\mathcal{E}$ is compact.
+By Munkres \cite[Theorem~45.1]{Munkres2000}, a closed subset of a Hilbert space is compact if it has an $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$.
+Both properties are verified below.
+
+\proofstep{Existence of Coverings.}
+For $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs an $\varepsilon$-covering of $\mathcal{E}$.
+For $\varepsilon \in \reals$ with $\varepsilon \geq \sigma_1$, the set $\set{0}$ is an $\varepsilon$-covering of $\mathcal{E}$, because $0 \in \mathcal{E}$ and every $f \in \mathcal{E}$ with coefficients $\alpha_n$ satisfies
+\begin{equation}
+  \norm{f}^2
+  = \sum_{n=1}^{\infty} \alpha_n^2
+  \overset{\eqref{eq:EllipsoidBounded}}{\leq} \sigma_1^2
+  \leq \varepsilon^2.
+\end{equation}
+
+\proofstep{Closedness.}
+Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to some $f \in \mathcal{H}$, and let $\alpha^{(k)}_n$ be the coefficients of $f_k$.
+It has to be shown that $f \in \mathcal{E}$.
+Every $f_k$ lies in the closure of the linear span of $\set{\vect{e}_n : n \in \mathbb{N}}$.
+This closure is a closed subspace of $\mathcal{H}$, so it contains $f$ as well, and therefore
+\begin{equation}
+  f = \sum_{n=1}^{\infty} \alpha_n \vect{e}_n
+  \qquad\text{with}\qquad
+  \alpha_n \define \ip{f}{\vect{e}_n}.
+\end{equation}
+By the Cauchy--Schwarz inequality,
+\begin{equation}
+  \abs{\alpha^{(k)}_n - \alpha_n}
+  = \abs{\ip{f_k - f}{\vect{e}_n}}
+  \leq \norm{f_k - f},
+  \qquad\text{and hence}\qquad
+  \alpha_n = \lim_{k\to\infty} \alpha^{(k)}_n \in \reals.
+\end{equation}
+For every $N \in \mathbb{N}$, the limit can be exchanged with the finite sum, so
+\begin{equation}
+  \sum_{n=1}^{N} \frac{\alpha_n^2}{\sigma_n^2}
+  = \lim_{k\to\infty} \sum_{n=1}^{N} \frac{(\alpha^{(k)}_n)^2}{\sigma_n^2}
+  \leq 1.
+\end{equation}
+Since this holds for every $N \in \mathbb{N}$, the infinite sum is at most $1$ as well, and hence $f \in \mathcal{E}$.
 \end{proof}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection*{Discussion}
+
+\Cref{cor:CodeLengthCovering,cor:EllipsoidEntropy} together bound the minimax code length (\cref{def:CodeLength}) of the ellipsoid $\mathcal{E}$ (\cref{def:Ellipsoid}) in terms of its semi axes.
+For every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1/2$,
+\begin{equation}
+  \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
+  \leq \codelen(\varepsilon,\mathcal{E})
+  \leq 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\;\sigma_1}{\varepsilon} + 1 }.
+  \label{eq:EllipsoidCodeLength}
+\end{equation}
+Both bounds depend only on the semi axes larger than a constant multiple of $\varepsilon$.
+Hence a faster decay of the semi axes leads to a smaller minimax code length.
+The following two examples evaluate the bounds for a geometric and for a polynomial decay of the semi axes.
+
+\proofstep{Geometric Decay.}
+Let $k \in \mathbb{N}$ with $k \geq 2$, and let
+\begin{equation}
+  \sigma_n = 2^{-n} \quad \text{for } n \in \mathbb{N},
+  \qquad
+  \varepsilon = 2^{-k}.
+\end{equation}
+The semi axes larger than $\varepsilon$ are those with $n \leq k - 1$, so the lower bound in \eqref{eq:EllipsoidEntropy} is
+\begin{equation}
+  \sum_{n=1}^{k-1} \log\frac{2^{-n}}{2^{-k}}
+  = \sum_{n=1}^{k-1} (k - n)
+  = \frac{k(k-1)}{2}.
+\end{equation}
+The semi axes larger than $\varepsilon/4$ are those with $n \leq k + 1$, so the upper bound in \eqref{eq:EllipsoidEntropy} is
+\begin{equation}
+  (k+1) \log\del{2^{k+1}\sqrt{k+1} + 1}
+  \leq (k+1) \log\del{2^{2k+2}}
+  = 2(k+1)^2.
+\end{equation}
+Hence the metric entropy at $\varepsilon = 2^{-k}$ satisfies
+\begin{equation}
+  \frac{k(k-1)}{2}
+  \leq \log\covnum\del{2^{-k};\mathcal{E}}
+  \leq 2(k+1)^2,
+  \qquad\text{where}\qquad
+  k = \log\frac{1}{\varepsilon}.
+\end{equation}
+The covering number is nonincreasing in its first argument, because an $\varepsilon$-covering is also an $\varepsilon'$-covering for every $\varepsilon' \in \reals$ with $\varepsilon' \geq \varepsilon$.
+Therefore, for every $\varepsilon' \in \reals$ with $2^{-(k+1)} < \varepsilon' \leq 2^{-k}$,
+\begin{align}
+  \codelen(\varepsilon',\mathcal{E})
+  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon';\mathcal{E})
+  \leq 1 + \log\covnum\del{2^{-(k+1)};\mathcal{E}}
+  \notag\\
+  &\leq 1 + 2(k+2)^2
+  \leq 1 + 2\del{\log\frac{1}{\varepsilon'} + 2}^2.
+\end{align}
+Every $\varepsilon' \in \reals$ with $0 < \varepsilon' \leq 1/4$ satisfies these inequalities for some $k \in \mathbb{N}$ with $k \geq 2$.
+As a function of $\varepsilon'$, the right-hand side is in $O\del{(\varepsilon')^{-1/\gamma}}$ for every $\gamma \in \reals_{>0}$, so the optimal exponent (\cref{def:CodeLength}) is $\optexp(\mathcal{E}) = \infty$ by \eqref{eq:OptimalExponent}.
+Semi axes with geometric decay occur for the far fields in \cref{thm:OptimalExponentFF}.
+
+\proofstep{Polynomial Decay.}
+Let $s \in \reals_{>0}$, and let
+\begin{equation}
+  \sigma_n = n^{-s} \quad \text{for } n \in \mathbb{N},
+  \qquad
+  \varepsilon \in \reals \text{ with } 0 < \varepsilon < \frac{1}{2}.
+\end{equation}
+For $\delta \in \reals_{>0}$, the semi axes larger than $\delta$ are those with $n < \delta^{-1/s}$, so
+\begin{equation}
+  \delta^{-1/s} - 1 \leq n(\delta) < \delta^{-1/s}.
+\end{equation}
+Every $n \in \mathbb{N}$ with $n \leq \varepsilon^{-1/s}/2$ satisfies
+\begin{equation}
+  \log\frac{\sigma_n}{\varepsilon}
+  = s \log\frac{\varepsilon^{-1/s}}{n}
+  \geq s,
+\end{equation}
+and there are at least $\varepsilon^{-1/s}/2 - 1$ such $n$.
+Since all terms of the sum in \eqref{eq:EllipsoidEntropy} are positive, both bounds in \eqref{eq:EllipsoidEntropy} give
+\begin{equation}
+  s \del{\frac{\varepsilon^{-1/s}}{2} - 1}
+  \leq \log\covnum(\varepsilon;\mathcal{E})
+  \leq \del{\frac{4}{\varepsilon}}^{1/s} \log\del{ \frac{4}{\varepsilon} \del{\frac{4}{\varepsilon}}^{1/(2s)} + 1 }.
+\end{equation}
+As $\varepsilon \to 0$, the upper bound is in $O\del{\varepsilon^{-1/s}\log(1/\varepsilon)}$, and the lower bound is not in $O\del{\varepsilon^{-1/\gamma}}$ for any $\gamma \in \reals_{>0}$ with $\gamma > s$.
+By \cref{cor:CodeLengthCovering}, the minimax code length $\codelen(\varepsilon,\mathcal{E})$ is therefore in $O\del{\varepsilon^{-1/\gamma}}$ for every $\gamma \in \reals_{>0}$ with $\gamma < s$ and for no $\gamma \in \reals_{>0}$ with $\gamma > s$, so \eqref{eq:OptimalExponent} gives $\optexp(\mathcal{E}) = s$.
+Semi axes with polynomial decay occur for the near fields on the boundary of the source ball in \cref{thm:OptimalExponentNF}.
+
+The two bounds in \eqref{eq:EllipsoidEntropy} use different thresholds: the lower bound counts the semi axes larger than $\varepsilon$ and the upper bound those larger than $\varepsilon/4$.
+This does not affect the optimal exponent, because replacing $\varepsilon$ by a constant multiple of $\varepsilon$ changes only the constant in the $O$-notation in \eqref{eq:OptimalExponent}.

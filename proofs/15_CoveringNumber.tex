@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Near field
+%    Near Fields
+%
+%  Title:
+%    Covering numbers of the near fields (heuristic)
 %
 %  What is shown:
 %    Heuristic estimate of the covering numbers of the TE and TM near fields as a function of a/R: for R > a the logarithm grows like log^3(1/eps)/log^2(R/a); for R = a it grows like eps^(-4/3) for TE and is infinite for TM.
@@ -20,7 +23,7 @@
 %    - cor:NFSingularValuesAsymptotic
 %
 %  Idea of the proof:
-%    Count the semi-axes above epsilon (with multiplicity 2l+1) and replace the sum by an integral.
+%    Count the semi axes above epsilon (with multiplicity 2l+1) and replace the sum by an integral.
 %
 %  Status:
 %    heuristic, not a rigorous proof; superseded by thm:OptimalExponentNF (rigorous)
@@ -43,7 +46,7 @@
   \notag
 \end{equation}
 $N(\varepsilon)$ is the minimal number of balls of radius $\varepsilon$ that cover the TE or the TM near fields of the unit ball on $S_R$.
-Both derivations use the volume heuristic for an ellipsoid with semi-axes $\sigma_n$,
+Both derivations use the volume heuristic for an ellipsoid with semi axes $\sigma_n$,
 \begin{equation}
   N(\varepsilon) \approx \prod_{n:\,\sigma_n > \varepsilon} \frac{2\sigma_n}{\varepsilon},
   \qquad\text{i.e.}\qquad
@@ -71,28 +74,32 @@ Then the volume heuristic \eqref{eq:VolumeHeuristic} gives, to leading order as 
 with a constant $c > 0$.
 \end{proposition}
 \begin{proof}[Derivation]
-As in \cref{cor:FarFieldEllipsoid}, the TE near fields form an ellipsoid whose semi-axes are the singular values.
-The degree $\ell$ contributes $2\ell+1$ semi-axes of length $\sigma\TE_\ell$.
+As in \cref{cor:FarFieldEllipsoid}, the TE near fields form an ellipsoid whose semi axes are the singular values.
+The degree $\ell$ contributes $2\ell+1$ semi axes of length $\sigma\TE_\ell$.
 
 \proofstep{Case 1: $R > a$.}
-\emph{(a) Which semi-axes count.}
+\emph{(a) Which semi axes count.}
 For $\rho < 1$ the geometric factor $\rho^\ell$ dominates.
-To keep the computation simple, we replace the semi-axes by the more slowly decaying sequence $C\TE\rho^\ell$, i.e.\ we drop the factor $\ell^{-3/2} \leq 1$:
+To keep the computation simple, we replace the semi axes by the more slowly decaying sequence $C\TE\rho^\ell$, i.e.\ we drop the factor $\ell^{-3/2} \leq 1$:
 \begin{equation}
   \sigma\TE_\ell = C\TE\,\ell^{-3/2}\rho^\ell \leq C\TE\rho^\ell.
   \notag
 \end{equation}
-Larger semi-axes give a larger ellipsoid, so the result is an approximate upper bound.
+Larger semi axes give a larger ellipsoid, so the result is an approximate upper bound.
 Keep in mind that the true $\ell_\varepsilon$ is smaller than the one below, so the true covering number is smaller than the computed one.
-With the larger semi-axes, a semi-axis counts if
+With the larger semi axes, a semi axis counts if
 \begin{equation}
   C\TE\rho^\ell > \varepsilon
   \quad\Longleftrightarrow\quad
   \ell < \ell_\varepsilon \define \frac{\log(C\TE/\varepsilon)}{\log(1/\rho)}.
   \notag
 \end{equation}
-For the terms of \eqref{eq:VolumeHeuristic} we write $\varepsilon$ in the same form as the semi-axes.
-By the definition of $\ell_\varepsilon$, the threshold is exactly the semi-axis at degree $\ell_\varepsilon$, i.e.\ $\varepsilon = C\TE\rho^{\ell_\varepsilon}$.
+For the terms of \eqref{eq:VolumeHeuristic} we write $\varepsilon$ in the same form as the semi axes.
+By the definition of $\ell_\varepsilon$, the threshold is exactly the semi axis at degree $\ell_\varepsilon$,
+\begin{equation}
+  \varepsilon = C\TE\rho^{\ell_\varepsilon}.
+  \notag
+\end{equation}
 So the constant $C\TE$ cancels in the ratio, and only a power of $\rho$ remains:
 \begin{equation}
   \frac{2\sigma\TE_\ell}{\varepsilon}
@@ -122,7 +129,12 @@ Both terms are positive for $\ell < \ell_\varepsilon$, and the second one is lar
 
 \noindent\emph{(c) Leading order.}
 For $\varepsilon \to 0$ the cubic term dominates.
-Inserting $\ell_\varepsilon$ and $\log(1/\rho) = \log(R/a)$, and recalling that we used the larger semi-axes,
+We insert $\ell_\varepsilon$ and use
+\begin{equation}
+  \log\frac{1}{\rho} = \log\frac{R}{a}.
+  \notag
+\end{equation}
+Recalling that we used the larger semi axes, this gives
 \begin{equation}
   \log N(\varepsilon)
   \lesssim \frac{1}{3}\log\frac{1}{\rho} \cdot \frac{\log^3(C\TE/\varepsilon)}{\log^3(1/\rho)}
@@ -131,18 +143,25 @@ Inserting $\ell_\varepsilon$ and $\log(1/\rho) = \log(R/a)$, and recalling that 
 \end{equation}
 
 \proofstep{Case 2: $R = a$.}
-\emph{(a) Which semi-axes count.}
+\emph{(a) Which semi axes count.}
 Now $\rho = 1$, and only the polynomial factor is left.
-A semi-axis counts if
+A semi axis counts if
 \begin{equation}
   C\TE\,\ell^{-3/2} > \varepsilon
   \quad\Longleftrightarrow\quad
   \ell < \ell_\varepsilon \define \del{\frac{C\TE}{\varepsilon}}^{2/3}.
   \notag
 \end{equation}
-For the terms of \eqref{eq:VolumeHeuristic} we again write $\varepsilon$ in the same form as the semi-axes.
-By the definition of $\ell_\varepsilon$, the threshold is the semi-axis at degree $\ell_\varepsilon$, i.e.\ $\varepsilon = C\TE\,\ell_\varepsilon^{-3/2}$.
-We insert $\sigma\TE_\ell = C\TE\,\ell^{-3/2}$ in the numerator and this form of $\varepsilon$ in the denominator; the constant $C\TE$ cancels:
+For the terms of \eqref{eq:VolumeHeuristic} we again write $\varepsilon$ in the same form as the semi axes.
+By the definition of $\ell_\varepsilon$, the threshold is the semi axis at degree $\ell_\varepsilon$.
+We insert the semi axis in the numerator and this form of the threshold in the denominator,
+\begin{equation}
+  \sigma\TE_\ell = C\TE\,\ell^{-3/2},
+  \qquad
+  \varepsilon = C\TE\,\ell_\varepsilon^{-3/2},
+  \notag
+\end{equation}
+and the constant $C\TE$ cancels:
 \begin{equation}
   \frac{2\sigma\TE_\ell}{\varepsilon}
   = \frac{2\,C\TE\,\ell^{-3/2}}{C\TE\,\ell_\varepsilon^{-3/2}}
@@ -168,7 +187,7 @@ Taking the logarithm turns the product into a sum and the power into a factor:
 
 \noindent\emph{(c) Result.}
 For the asymptotic behaviour only the growth in $\varepsilon$ matters, not the exact constant.
-The integral is finite, because $s\log(1/s)$ is bounded on $(0, 1]$, so we collect everything in front of $\ell_\varepsilon^2$ into one constant and insert $\ell_\varepsilon$:
+The integral is finite, because its integrand is bounded on $(0, 1]$, so we collect everything in front of $\ell_\varepsilon^2$ into one constant and insert $\ell_\varepsilon$:
 \begin{equation}
   \log N(\varepsilon)
   \approx c\,\ell_\varepsilon^2
@@ -216,14 +235,20 @@ Then the volume heuristic \eqref{eq:VolumeHeuristic} gives, to leading order as 
 where for $R > a$ the number $q \in (a/R, 1)$ can be chosen freely and $C_q$ is a constant depending on $q$.
 \end{proposition}
 \begin{proof}[Derivation]
-As for TE, the TM near fields form an ellipsoid whose semi-axes are the singular values, the degree $\ell$ with $2\ell+1$ semi-axes of length $\sigma\TM_\ell$.
+As for TE, the TM near fields form an ellipsoid whose semi axes are the singular values, the degree $\ell$ with $2\ell+1$ semi axes of length $\sigma\TM_\ell$.
 
 \proofstep{Case 1: $R > a$.}
-As for TE we want larger, geometrically decaying semi-axes, so that the result is an approximate upper bound.
-Simply dropping the polynomial factor does not work here, because $\ell^{1/2} \geq 1$ would make the semi-axes smaller.
+As for TE we want larger, geometrically decaying semi axes, so that the result is an approximate upper bound.
+Simply dropping the polynomial factor does not work here, because $\ell^{1/2} \geq 1$ would make the semi axes smaller.
 Instead we give up a little of the geometric decay.
 Fix $q \in (\rho, 1)$.
-Since $\rho/q < 1$, the sequence $\ell^{1/2}(\rho/q)^\ell$ tends to $0$ and is therefore bounded, so
+Since $\rho < q$, the sequence
+\begin{equation}
+  \ell^{1/2}\del{\frac{\rho}{q}}^\ell,
+  \qquad \ell \geq 1,
+  \notag
+\end{equation}
+tends to $0$ and is therefore bounded, so
 \begin{equation}
   \sigma\TM_\ell
   = C\TM\,\ell^{1/2}\del{\frac{\rho}{q}}^\ell q^\ell
@@ -233,12 +258,12 @@ Since $\rho/q < 1$, the sequence $\ell^{1/2}(\rho/q)^\ell$ tends to $0$ and is t
   \notag
 \end{equation}
 With $C_q\, q^\ell$ in place of $\sigma\TM_\ell$, Case 1 of the TE derivation applies word for word with $C_q$ in place of $C\TE$ and $q$ in place of $\rho$.
-Larger semi-axes give a larger ellipsoid, so the result is again an approximate upper bound.
+Larger semi axes give a larger ellipsoid, so the result is again an approximate upper bound.
 
 \proofstep{Case 2: $R = a$.}
-\emph{(a) Which semi-axes count.}
-Now $\rho = 1$, and the semi-axes grow with $\ell$ instead of decaying.
-A semi-axis counts if
+\emph{(a) Which semi axes count.}
+Now $\rho = 1$, and the semi axes grow with $\ell$ instead of decaying.
+A semi axis counts if
 \begin{equation}
   C\TM\,\ell^{1/2} > \varepsilon
   \quad\Longleftrightarrow\quad
@@ -246,8 +271,15 @@ A semi-axis counts if
   \notag
 \end{equation}
 So not the small degrees count, as for TE, but all large degrees.
-As for TE, the threshold is the semi-axis at degree $\ell_\varepsilon$, i.e.\ $\varepsilon = C\TM\,\ell_\varepsilon^{1/2}$.
-We insert $\sigma\TM_\ell = C\TM\,\ell^{1/2}$ in the numerator and this form of $\varepsilon$ in the denominator; the constant $C\TM$ cancels:
+As for TE, the threshold is the semi axis at degree $\ell_\varepsilon$.
+We insert the semi axis in the numerator and this form of the threshold in the denominator,
+\begin{equation}
+  \sigma\TM_\ell = C\TM\,\ell^{1/2},
+  \qquad
+  \varepsilon = C\TM\,\ell_\varepsilon^{1/2},
+  \notag
+\end{equation}
+and the constant $C\TM$ cancels:
 \begin{equation}
   \frac{2\sigma\TM_\ell}{\varepsilon}
   = \frac{2\,C\TM\,\ell^{1/2}}{C\TM\,\ell_\varepsilon^{1/2}}

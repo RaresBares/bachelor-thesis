@@ -1,0 +1,31 @@
+% =============================================================================
+%  Old proof of cor:NearFieldOp (throwaway)
+%  Moved out of proofs/13_NearFieldOp.tex; the statements stay there.
+% =============================================================================
+
+\begin{proof}[Proof of \cref{cor:NearFieldOp}]
+\proofstep{(i) The operator.}
+By \cref{def:near_field_operator}, $\nearop$ is defined through the Green's function $\matr{G}(\vect{r},\vect{r}')$.
+For $\vect{r} \in S_R$ and $\vect{r}' \in B_a$ we have $\abs{\vect{r}} > \abs{\vect{r}'}$, so we can replace $\matr{G}$ by its expansion \eqref{eq:G_expansion} and exchange sum and integral \misspar{Justify exchanging sum and integral (uniform convergence for $r' \leq a < R$)}.
+With $\mathrm{i}\omega\mu\,\mathrm{i}k = -k^2Z$ this gives
+\begin{align}
+  (\nearop\vect{J})(\vect{r})
+  &= \mathrm{i}\omega\mu \int_{B_a} \matr{G}(\vect{r},\vect{r}')\,\vect{J}(\vect{r}') \dif V'
+  \notag \\
+  &= -k^2Z \sum_{\ell m} \sbr{ \vect{M}\outgoing_{\ell m}(\vect{r}) \int_{B_a} \vect{M}\regular_{\ell m}(\vect{r}')\Herm \vect{J}(\vect{r}') \dif V' + \vect{N}\outgoing_{\ell m}(\vect{r}) \int_{B_a} \vect{N}\regular_{\ell m}(\vect{r}')\Herm \vect{J}(\vect{r}') \dif V' }
+  \notag \\
+  &= -k^2Z \sum_{\ell m} \sbr{ \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \vect{M}\outgoing_{\ell m}(\vect{r}) + \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} \vect{N}\outgoing_{\ell m}(\vect{r}) }.
+  \notag
+\end{align}
+
+\proofstep{(ii) The adjoint.}
+We can simply check that $\nearop^*$ is the adjoint operator of $\nearop$ by plugging both into the definition:
+\begin{align}
+  \ip{\nearop\vect{J}}{\vect{f}}_{\fields}
+  &= -k^2Z \sum_{\ell m} \sbr{ \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \ip{\vect{M}\outgoing_{\ell m}}{\vect{f}}_{\fields} + \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} \ip{\vect{N}\outgoing_{\ell m}}{\vect{f}}_{\fields} }
+  \notag \\
+  &= \ip{\vect{J}}{\nearop^*\vect{f}}_{\currents}.
+  \qedhere
+  \notag
+\end{align}
+\end{proof}

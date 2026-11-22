@@ -1,0 +1,22 @@
+\chapter*{Roadmap}
+\addcontentsline{toc}{chapter}{Roadmap}
+\markboth{Roadmap}{Roadmap}
+\label{ch:roadmap}
+
+% The result chapters (Far Fields, Near Fields, Sampling of Far Fields,
+% Description Complexity) are generated from proofs/*.tex by .latexmkrc on
+% every build (build/proofs_index.tex), grouped by the "Part" field.
+The results of the thesis are in four chapters.
+\Cref{ch:far_fields} treats the far fields, \cref{ch:near_fields} the near fields, \cref{ch:sampling_of_far_fields} the sampling of far fields, and \cref{ch:description_complexity} combined classes.
+Each result is a section and starts on a new page.
+Known results are only stated in these chapters.
+Their proofs are either in \cref{app:proofs} or cited.
+The first three chapters each end with an overview of what was shown.
+The figure below shows how the results build on each other.
+Each box is one result, and its number is the section with this result.
+An arrow points from a result to a result that uses it.
+\begin{center}
+  \input{figures/roadmap}
+\end{center}
+
+\InputIfFileExists{build/proofs_index.tex}{}{\misspar{Proof index missing, build with latexmk}}

@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Far field
+%    Far Fields
+%
+%  Title:
+%    Effective rate of the far fields
 %
 %  What is shown:
 %    With the VSH ordered by degree, linear truncation already approximates every far field of the unit ball with an error that decays faster than any power of M. Hence the effective rate is infinite, equal to the optimal exponent, and the VSH represent the far-field class optimally.
@@ -35,7 +38,12 @@
 \begin{definition}[VSH dictionary]
 \label{def:VSHDictionary}
 The VSH dictionary $\dict_{\mathrm{VSH}}$ consists of $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, $\ell \geq 1$, $\abs{m} \leq \ell$, ordered by increasing degree $\ell$ (within one degree in any fixed order).
-Its first $2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)$ elements are exactly those of degree $\ell \leq L$.
+Its first
+\begin{equation}
+  2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)
+  \notag
+\end{equation}
+elements are exactly those of degree $\ell \leq L$.
 \end{definition}
 
 \begin{theorem}[Effective rate of the far fields and optimality of the VSH]
@@ -55,12 +63,13 @@ Recall from \cref{def:effective_exponent} that
 \end{equation}
 
 \proofstep{Step 1: Choice of the approximation.}
-Let $\sigma_{\max}$ be the largest singular value,
+Let $\sigma_{\max}$ be the largest singular value and $\pi$ the polynomial
 \begin{equation}
   \sigma_{\max} \define \max_{\ell \geq 1}\, \max\set{\sigma\TE_\ell, \sigma\TM_\ell},
+  \qquad
+  \pi(M) \define M + \lceil\sigma_{\max}\rceil.
   \notag
 \end{equation}
-and let $\pi(M) \define M + \lceil\sigma_{\max}\rceil$, a polynomial.
 For $M \geq 6$ let $L_M$ be the largest degree such that all VSH up to this degree fit into $M$ terms,
 \begin{equation}
   L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}.
@@ -75,8 +84,19 @@ By \cref{thm:FarFieldRepresentation},
   \notag
 \end{equation}
 As approximation we keep the terms of degree $\ell \leq L_M$ with their exact coefficients.
-These are the first $2L_M(L_M+2) \leq M$ dictionary elements; to have exactly $M$ indices we add further indices from $\set{1,\dots,M}$ with coefficient $0$.
-All indices lie in $\set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)}$, and all coefficients satisfy $\abs{\sigma\TE_\ell x_{\ell m}}, \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \leq \pi(M)$.
+These dictionary elements come first, and their number satisfies
+\begin{equation}
+  2L_M(L_M+2) \leq M.
+  \notag
+\end{equation}
+To have exactly $M$ indices we add further indices from $\set{1,\dots,M}$ with coefficient $0$.
+All indices lie in $\set{1,\dots,M}$, and for the indices and the coefficients we have
+\begin{equation}
+  \set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)},
+  \qquad
+  \abs{\sigma\TE_\ell x_{\ell m}},\ \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \leq \pi(M).
+  \notag
+\end{equation}
 So the approximation is admissible in \cref{def:effective_exponent}.
 
 \proofstep{Step 2: Error.}
@@ -114,7 +134,14 @@ With $q = \tfrac{1}{2}$, Step 2 gives
   \notag
 \end{equation}
 This is in $O(M^{-\gamma})$ for every $\gamma \geq 0$.
-Indeed, with $s \define \sqrt{M/2}$, i.e.\ $M = 2s^2$,
+Indeed, set
+\begin{equation}
+  s \define \sqrt{M/2},
+  \qquad\text{i.e.}\qquad
+  M = 2s^2.
+  \notag
+\end{equation}
+Then
 \begin{equation}
   \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}} = \frac{(2s^2)^\gamma}{2^s} \to 0
   \qquad (M \to \infty,\ s \to \infty),

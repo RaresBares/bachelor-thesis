@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    The sampling dictionary
 %
 %  What is shown:
 %    The dictionary made of the columns of the kernel matrix at all grid points of all levels represents the far fields optimally: the interpolation formula itself is an admissible M-term approximation whose error decays faster than any power of M, so the effective rate is infinite.
@@ -30,62 +33,52 @@
 %    - same argument for the near field: the near field on the measurement sphere has a radial component, so the tangential interpolation formula does not apply directly
 % =============================================================================
 
+
 \misspar{Motivation: why do we need this result?}
 
-The kernel $\kernel_L(\hat{\vect{r}},\hat{\vect{p}})$ of \cref{def:SincKernel} is a matrix.
-The elements of the dictionary are therefore not the kernels themselves but their columns in the two tangential directions at the grid points.
-For a grid point $\hat{\vect{p}}_q$ of \cref{def:SpherePoints} let $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ be the unit vectors in $\theta$- and $\phi$-direction at $\hat{\vect{p}}_q$.
-They are well defined, because the Gauss--Legendre nodes satisfy $\mathrm{node}^{\mathrm{Gauss}}_i \in (-1,1)$, so no grid point is a pole.
+The interpolation formula of \cref{thm:SphereInterpolation} reconstructs a far field from its samples alone.
+Here we show that, written in a fixed dictionary, it is also an optimal approximation of the far-field class.
+At a grid point $\hat{\vect{p}}_q$ of \cref{def:SpherePoints} let $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ be the unit vectors in $\theta$- and $\phi$-direction.
+They are well defined, since the Gauss--Legendre nodes lie in $(-1,1)$ and no grid point is a pole, and they form a real orthonormal basis of the tangent plane at $\hat{\vect{p}}_q$.
 
 \begin{definition}[Sampling dictionary]
 \label{def:SamplingDictionary}
-For a level $L \geq 1$ and a grid point $\hat{\vect{p}}_q$ of level $L$, $q = 1, \dots, Q_L$ with $Q_L \define (L+1)(2L+1)$, let
+For a level $L \geq 1$ let
+\begin{equation}
+  Q_L \define (L+1)(2L+1)
+  \notag
+\end{equation}
+be the number of grid points, and for $q = 1, \dots, Q_L$ let
 \begin{equation}
   \vect{d}^\theta_{L,q}(\hat{\vect{r}}) \define \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\hat{\boldsymbol{\theta}}_q,
   \qquad
-  \vect{d}^\phi_{L,q}(\hat{\vect{r}}) \define \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\hat{\boldsymbol{\phi}}_q.
+  \vect{d}^\phi_{L,q}(\hat{\vect{r}}) \define \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\hat{\boldsymbol{\phi}}_q
   \label{eq:SamplingDictionary}
 \end{equation}
+be the two tangential columns of the kernel matrix of \cref{def:SincKernel}.
 The sampling dictionary $\dict_{\mathrm{samp}}$ consists of all these fields, ordered by increasing level $L$ (within one level in any fixed order).
 Level $L$ contributes $2Q_L$ elements.
 \end{definition}
 
-Written out with $\vPhi_{\ell m,\theta}(\hat{\vect{p}}) \define \hat{\boldsymbol{\theta}}(\hat{\vect{p}})\cdot\vPhi_{\ell m}(\hat{\vect{p}})$ and $\vPsi_{\ell m,\theta}(\hat{\vect{p}}) \define \hat{\boldsymbol{\theta}}(\hat{\vect{p}})\cdot\vPsi_{\ell m}(\hat{\vect{p}})$, the first column is
-\begin{align}
-  \vect{d}^\theta_{L,q}(\hat{\vect{r}})
-  &= \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \vPhi_{\ell m}(\hat{\vect{r}})\,\overline{\vPhi_{\ell m,\theta}(\hat{\vect{p}}_q)} + \vPsi_{\ell m}(\hat{\vect{r}})\,\overline{\vPsi_{\ell m,\theta}(\hat{\vect{p}}_q)} }
-  \notag \\
-  &= \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \frac{1}{\ell(\ell+1)} \sbr{ \vect{\Phi}_{\ell m}(\hat{\vect{r}})\,\overline{\vect{\Phi}_{\ell m,\theta}(\hat{\vect{p}}_q)} + \vect{\Psi}_{\ell m}(\hat{\vect{r}})\,\overline{\vect{\Psi}_{\ell m,\theta}(\hat{\vect{p}}_q)} },
-  \notag
-\end{align}
-because $\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\hat{\boldsymbol{\theta}}_q = \overline{\hat{\boldsymbol{\theta}}_q\cdot\vPhi_{\ell m}(\hat{\vect{p}}_q)}$ for the real vector $\hat{\boldsymbol{\theta}}_q$.
-This is an ordinary tangential vector field on the sphere and lies in $\bandlim_L$.
-The second column is the same with the $\phi$-components.
-Intuitively, $\vect{d}^\theta_{L,q}$ is the field that the interpolation formula reconstructs from the samples ``$\hat{\boldsymbol{\theta}}_q$ at $\hat{\vect{p}}_q$ and $\vect{0}$ at all other grid points'', i.e.\ the impulse response of the sampling, a vector sinc function.
-The same principle appears in the dyadic Green's function: the dyad is a matrix, but each of its columns is the field of a dipole in a fixed direction.
+The dictionary is fixed once and for all: it depends neither on the far field nor on the number of terms.
 
 \begin{lemma}[Interpolation formula in the sampling dictionary]
 \label[lemma]{lem:InterpolationDictionary}
 For every continuous tangential field $\vect{F}$ on $S^2$ and every level $L \geq 1$,
 \begin{equation}
   \interp_L\vect{F}
-  = \sum_{q=1}^{Q_L} \sbr{ w_q F_\theta(\hat{\vect{p}}_q)\, \vect{d}^\theta_{L,q} + w_q F_\phi(\hat{\vect{p}}_q)\, \vect{d}^\phi_{L,q} },
+  = \sum_{q=1}^{Q_L} \sbr{ c^\theta_q\, \vect{d}^\theta_{L,q} + c^\phi_q\, \vect{d}^\phi_{L,q} },
+  \qquad
+  c^\theta_q \define w_q\,\hat{\boldsymbol{\theta}}_q\cdot\vect{F}(\hat{\vect{p}}_q),
+  \quad
+  c^\phi_q \define w_q\,\hat{\boldsymbol{\phi}}_q\cdot\vect{F}(\hat{\vect{p}}_q).
   \label{eq:InterpolationDictionary}
 \end{equation}
-with $F_\theta(\hat{\vect{p}}_q) \define \hat{\boldsymbol{\theta}}_q\cdot\vect{F}(\hat{\vect{p}}_q)$ and $F_\phi(\hat{\vect{p}}_q) \define \hat{\boldsymbol{\phi}}_q\cdot\vect{F}(\hat{\vect{p}}_q)$.
-So $\interp_L\vect{F}$ is a linear combination of the $2Q_L$ dictionary elements of level $L$, and its coefficients are the weighted samples.
+So the coefficients are the weighted samples, and only the $2Q_L$ elements of level $L$ are used.
 \end{lemma}
 \begin{proof}
-Since $\vect{F}(\hat{\vect{p}}_q)$ is tangential, it is $\vect{F}(\hat{\vect{p}}_q) = F_\theta(\hat{\vect{p}}_q)\,\hat{\boldsymbol{\theta}}_q + F_\phi(\hat{\vect{p}}_q)\,\hat{\boldsymbol{\phi}}_q$.
-Hence, by linearity of the matrix-vector product,
-\begin{align}
-  \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{F}(\hat{\vect{p}}_q)
-  &= F_\theta(\hat{\vect{p}}_q)\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\hat{\boldsymbol{\theta}}_q + F_\phi(\hat{\vect{p}}_q)\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\hat{\boldsymbol{\phi}}_q
-  \notag \\
-  &= F_\theta(\hat{\vect{p}}_q)\,\vect{d}^\theta_{L,q}(\hat{\vect{r}}) + F_\phi(\hat{\vect{p}}_q)\,\vect{d}^\phi_{L,q}(\hat{\vect{r}}).
-  \notag
-\end{align}
-Multiplying by $w_q$ and summing over $q$ gives \eqref{eq:InterpolationDictionary} by the definition \eqref{eq:InterpolationOperator} of $\interp_L$.
+Since $\vect{F}(\hat{\vect{p}}_q)$ is tangential, it is the sum of its components in the two tangential directions.
+Inserting this into \eqref{eq:InterpolationOperator} and using linearity of the matrix-vector product gives \eqref{eq:InterpolationDictionary}.
 \end{proof}
 
 \begin{theorem}[Optimality of the sampling dictionary]
@@ -95,97 +88,100 @@ For the far-field class $\farset = \farop(\unitball)$,
   \effexp(\farset, \dict_{\mathrm{samp}}) = \infty = \optexp(\farset).
   \label{eq:SamplingDictionaryOptimal}
 \end{equation}
-Hence $\farset$ is optimally representable by the sampling dictionary (\cref{def:optimal_dictionary}), and an optimal approximation is obtained from the samples of the far field alone.
+Hence $\farset$ is optimally representable by the sampling dictionary.
 \end{theorem}
 \begin{proof}
-\proofstep{Step 1: Geometric bounds.}
-Let $C \define C_{1/2}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = \tfrac{1}{2}$, so $\sigma\TE_\ell, \sigma\TM_\ell \leq C\,2^{-\ell}$ for all $\ell \geq 1$.
-For $L \geq 0$ let $S_L^2 \define \sum_{\ell > L}(2\ell+1)\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}$ as in \eqref{eq:SL}.
-With $2\ell+1 \leq 3\cdot 2^{\ell-1}$ for $\ell \geq 1$,
+We need a polynomial $\pi$ and, for every $M$ and every $\vect{F} \in \farset$, an approximation with $M$ dictionary elements whose indices lie in $\set{1,\dots,\pi(M)}$ and whose coefficients are bounded by $\pi(M)$.
+Its worst-case error over $\farset$ has to lie in $O(M^{-\gamma})$ for every $\gamma \geq 0$.
+The candidate is $\interp_{L}\vect{F}$ in the form \eqref{eq:InterpolationDictionary}, for a suitable level $L = L_M$.
+
+In \cref{cor:FFSingularValuesGeometric} we showed that for every $q \in (0,1)$ there is a constant $C_q$ with
+\begin{equation}
+  \sigma\TE_\ell,\ \sigma\TM_\ell \leq C_q\, q^\ell
+  \qquad \text{for all } \ell \geq 1.
+  \notag
+\end{equation}
+We pick $q = \tfrac{1}{2}$ and set $C \define C_{1/2}$, hence
+\begin{equation}
+  \sigma\TE_\ell,\ \sigma\TM_\ell \leq C\, 2^{-\ell}
+  \qquad \text{for all } \ell \geq 1.
+  \label{eq:SamplingSVHalf}
+\end{equation}
+
+\proofstep{(i) Tail.}
+With $2\ell+1 \leq 3\cdot 2^{\ell-1}$ for $\ell \geq 1$, for every $L \geq 0$
 \begin{equation}
   S_L^2
-  \leq \sum_{\ell > L} (2\ell+1)\cdot 2C^2\, 4^{-\ell}
-  \leq \sum_{\ell > L} 3\cdot 2^{\ell-1}\cdot 2C^2\, 4^{-\ell}
-  = 3C^2 \sum_{\ell > L} 2^{-\ell}
+  \overset{\eqref{eq:SL}}{=} \sum_{\ell > L} (2\ell+1)\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
+  \overset{\eqref{eq:SamplingSVHalf}}{\leq} \sum_{\ell > L} 3\cdot 2^{\ell-1}\cdot 2C^2\, 4^{-\ell}
   = 3C^2\, 2^{-L}.
   \label{eq:SamplingSL}
 \end{equation}
 
-\proofstep{Step 2: Bounded coefficients.}
-Let $\vect{F} \in \farset$.
-The pointwise bound in the proof of \cref{thm:InterpolationError}, applied to all degrees $\ell \geq 1$ instead of $\ell > L$, gives
+\proofstep{(ii) Bounded coefficients.}
+The pointwise bound in the proof of \cref{thm:InterpolationError}, summed over all $\ell \geq 1$ instead of $\ell > L$, gives
 \begin{equation}
-  \abs{\vect{F}(\hat{\vect{r}})}^2
-  \leq \sum_{\ell\geq1}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
-  = \frac{S_0^2}{4\pi}
-  \leq \frac{3C^2}{4\pi}
+  \abs{\vect{F}(\hat{\vect{r}})}^2 \leq \frac{S_0^2}{4\pi} \overset{\eqref{eq:SamplingSL}}{\leq} \frac{3C^2}{4\pi}
   \qquad \text{for all } \hat{\vect{r}} \in S^2.
   \notag
 \end{equation}
-The weights are positive with $\sum_q w_q = 4\pi$, so $w_q \leq 4\pi$.
-Hence the coefficients in \eqref{eq:InterpolationDictionary} satisfy
+The weights are positive and sum to $4\pi$, so $w_q \leq 4\pi$, and for every $L$, $q$ and $\vect{F} \in \farset$
 \begin{equation}
-  \abs{w_q F_\theta(\hat{\vect{p}}_q)}, \ \abs{w_q F_\phi(\hat{\vect{p}}_q)}
+  \abs{c^\theta_q},\ \abs{c^\phi_q}
   \leq w_q\,\abs{\vect{F}(\hat{\vect{p}}_q)}
   \leq 4\pi\sqrt{\frac{3C^2}{4\pi}}
   = \sqrt{12\pi}\,C.
   \notag
 \end{equation}
 
-\proofstep{Step 3: Choice of the approximation.}
-Let $\pi(M) \define M^2 + \lceil\sqrt{12\pi}\,C\rceil$, a polynomial.
-For $M \geq 12 = 2Q_1$ let $L_M \define \max\set{L \geq 1 : 2Q_L \leq M}$.
-As approximation of $\vect{F}$ we take $\interp_{L_M}\vect{F}$, written as in \eqref{eq:InterpolationDictionary}.
-It uses the $2Q_{L_M} \leq M$ elements of level $L_M$; to have exactly $M$ indices we add further indices from $\set{1,\dots,\pi(M)}$ with coefficient $0$.
-The elements of level $L_M$ come after those of the levels $1, \dots, L_M - 1$, so their indices are at most
+\proofstep{(iii) Admissibility.}
+Let
 \begin{equation}
-  \sum_{L=1}^{L_M} 2Q_L
-  \leq L_M\cdot 2Q_{L_M}
-  \leq M\cdot M
-  \leq \pi(M),
+  \pi(M) \define M^2 + \lceil\sqrt{12\pi}\,C\rceil,
+  \qquad
+  L_M \define \max\set{L \geq 1 : 2Q_L \leq M}
+  \qquad (M \geq 2Q_1 = 12).
   \notag
 \end{equation}
-where we used that $2Q_L$ increases in $L$, $2Q_{L_M} \leq M$ and $L_M \leq 2Q_{L_M} \leq M$.
-By Step 2 all coefficients are bounded by $\sqrt{12\pi}\,C \leq \pi(M)$.
-So the approximation is admissible in \cref{def:effective_exponent}.
+The approximation $\interp_{L_M}\vect{F}$ uses $2Q_{L_M} \leq M$ elements; we fill up to exactly $M$ indices with coefficient $0$.
+The elements of level $L_M$ come after those of the lower levels, and $2Q_L$ increases in $L$, so all indices are at most
+\begin{equation}
+  \sum_{L=1}^{L_M} 2Q_L \leq L_M\cdot 2Q_{L_M} \leq M\cdot M \leq \pi(M).
+  \notag
+\end{equation}
+By (ii) all coefficients are bounded by $\sqrt{12\pi}\,C \leq \pi(M)$.
+The index set is the same for every $\vect{F}$: plain truncation by level, no search.
 
-\proofstep{Step 4: Error.}
-By \cref{thm:InterpolationError} and \eqref{eq:SamplingSL},
+\proofstep{(iv) Error and rate.}
+By maximality of $L_M$ the next level does not fit,
 \begin{equation}
-  \norm{\vect{F} - \interp_{L_M}\vect{F}}_{\farfields}^2
-  \leq 2S_{L_M}^2
-  \leq 6C^2\, 2^{-L_M}.
+  M < 2Q_{L_M+1} = 2(L_M+2)(2L_M+3) \leq 4(L_M+2)^2
+  \quad\Longrightarrow\quad
+  L_M > \tfrac{1}{2}\sqrt{M} - 2.
   \notag
 \end{equation}
-The bound does not depend on $\vect{F}$, so $\varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \leq \sqrt{6}\,C\, 2^{-L_M/2}$.
-
-\proofstep{Step 5: Rate.}
-By maximality of $L_M$,
+Since the bound of \cref{thm:InterpolationError} does not depend on $\vect{F}$,
 \begin{equation}
-  M < 2Q_{L_M+1} = 2(L_M+2)(2L_M+3) \leq 4(L_M+2)^2,
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M)
+  \leq \sup_{\vect{F}\in\farset}\norm{\vect{F} - \interp_{L_M}\vect{F}}_{\farfields}
+  \overset{\eqref{eq:InterpolationError}}{\leq} \sqrt{2}\,S_{L_M}
+  \overset{\eqref{eq:SamplingSL}}{\leq} \sqrt{6}\,C\, 2^{-L_M/2}
+  \leq \sqrt{6}\,C\, 2^{1-\sqrt{M}/4}.
   \notag
 \end{equation}
-hence $L_M > \tfrac{1}{2}\sqrt{M} - 2$.
-So
+An exponential in $\sqrt{M}$ beats every power of $M$, so the error lies in $O(M^{-\gamma})$ for every $\gamma \geq 0$, and
 \begin{equation}
-  \varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \leq \sqrt{6}\,C\, 2^{1 - \sqrt{M}/4}.
+  \effexp(\farset,\dict_{\mathrm{samp}}) = \infty.
   \notag
 \end{equation}
-This decays faster than any power of $M$: for every $\gamma \geq 0$, $M^\gamma\, 2^{-\sqrt{M}/4} \to 0$.
-Hence $\varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \in O(M^{-\gamma})$ for every $\gamma$, and $\effexp(\farset,\dict_{\mathrm{samp}}) = \infty$.
-
-\proofstep{Step 6: Optimality.}
-By \cref{thm:OptimalExponentFF}, $\optexp(\farset) = \infty$ as well, which gives \eqref{eq:SamplingDictionaryOptimal}.
-By \cref{def:optimal_dictionary}, $\farset$ is optimally representable by $\dict_{\mathrm{samp}}$.
+By \cref{thm:OptimalExponentFF} also $\optexp(\farset) = \infty$, which gives \eqref{eq:SamplingDictionaryOptimal}.
 \end{proof}
 
 \begin{remark}[Samples as coefficients]
 \label[remark]{rem:SamplingDictionary}
-In the VSH dictionary (\cref{thm:EffectiveExponentFF}) the coefficients are integrals of the far field over the whole sphere.
-In the sampling dictionary they are the weighted samples $w_q F_\theta(\hat{\vect{p}}_q)$, $w_q F_\phi(\hat{\vect{p}}_q)$, i.e.\ exactly what a measurement delivers, and no integral has to be computed.
-The proof uses only the geometric decay $\sigma\TE_\ell, \sigma\TM_\ell \leq C\,2^{-\ell}$.
-So the same statement holds for every class of tangential fields that is an ellipsoid in the VSH with geometrically decaying semi-axes.
-Unlike the VSH, the sampling dictionary is redundant: elements of different levels are not orthogonal, and only one level is used per approximation.
+In the VSH dictionary (\cref{thm:EffectiveExponentFF}) the coefficients are integrals over the whole sphere.
+In the sampling dictionary they are the weighted samples, i.e.\ exactly what a measurement delivers.
+The proof only uses the geometric decay of the singular values, so it holds for every ellipsoid class in the VSH with geometrically decaying semi axes.
 \end{remark}
 
 \misspar{Interpretation: what does the result mean?}

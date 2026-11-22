@@ -1,0 +1,11 @@
+% Removed from proofs/08_EllipsoidEntropy.tex (after cor:CodeLengthCovering).
+\begin{remark}[Where the factor $2$ comes from]
+\label[remark]{rem:CodeLengthCovering}
+The two sides of \eqref{eq:CodeLengthCovering} differ by a factor $2$ in the accuracy.
+It comes from the proof of \cref{lem:CodeLengthLower}: the centers of a covering must lie in $\mathcal{C}$, but a decoder may return any element of $\mathcal{H}$, and moving an output into $\mathcal{C}$ costs up to $\varepsilon$.
+For the optimal exponent the factor does not matter, since replacing $\varepsilon$ by $2\varepsilon$ only changes the constant in
+\begin{equation}
+  O\del{\varepsilon^{-1/\gamma}}.
+  \notag
+\end{equation}
+\end{remark}

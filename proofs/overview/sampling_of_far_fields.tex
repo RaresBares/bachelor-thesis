@@ -1,0 +1,21 @@
+% Overview at the end of the chapter Sampling of Far Fields (input by .latexmkrc after the
+% last file with "Part: Sampling of Far Fields").
+\section{Overview}
+\label{sec:overview_sampling_of_far_fields}
+
+This chapter showed the following results.
+For each result we say where its proof is.
+\begin{itemize}[leftmargin=*]
+  \item \Cref{lem:DiscreteOrthogonality}: the exponentials at equispaced points on the circle are discretely orthogonal, so the trapezoidal rule is exact for trigonometric polynomials of low degree.
+  Proof in \cref{app:proof_of_lem:DiscreteOrthogonality}.
+  \item \Cref{lem:SincKernelReproducing,cor:SincKernelDiagonal}: the vector sinc kernel reproduces band-limited far fields, and on the diagonal the squared VSH of each degree sum to a constant.
+  Proved in this chapter.
+  \item \Cref{lem:ThetaDegrees,lem:SphereQuadrature}: a product grid of Gauss--Legendre nodes in the polar angle and equispaced azimuths integrates all products of two band-limited far fields exactly.
+  Proved in this chapter.
+  \item \Cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}: a band-limited far field is reconstructed exactly from its samples on this grid, and the inner product of two band-limited far fields is a weighted sum over the samples.
+  Proved in this chapter.
+  \item \Cref{lem:AliasingBound,thm:InterpolationError}: for far fields that are not band-limited the interpolation error splits into cut-off and aliasing, and both are bounded by the tail of the squared singular values.
+  Proved in this chapter.
+  \item \Cref{lem:InterpolationDictionary,thm:SamplingDictionary}: the sampling dictionary reaches an infinite effective rate, so it represents the far-field class optimally.
+  Proved in this chapter.
+\end{itemize}

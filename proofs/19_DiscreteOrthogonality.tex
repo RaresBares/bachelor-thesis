@@ -5,7 +5,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    Discrete orthogonality on the circle
 %
 %  What is shown:
 %    The exponentials at n equispaced points on the circle are discretely orthogonal, so the trapezoidal rule with n points is exact for trigonometric polynomials of degree <= n-1.
@@ -20,7 +23,7 @@
 %    Discrete orthogonality of e^{ip phi_k}: the geometric sum vanishes unless n divides p.
 %
 %  Status:
-%    complete, checked numerically
+%    complete, checked numerically; proof in the Appendix
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - the sum runs over the sample index k, sum_k e^{ip phi_k} = n if n | p, and 0 otherwise (notes: sum over m, always 0)
@@ -59,25 +62,6 @@ Consequently, the trapezoidal rule with these $n$ points is exact for trigonomet
   \label{eq:TrapezoidExact}
 \end{equation}
 \end{lemma}
-\begin{proof}
-All terms of the sum are powers of one number,
-\begin{equation}
-  e^{\mathrm{i}p\phi_k} = q^k,
-  \qquad
-  q \define e^{2\pi\mathrm{i}p/n},
-  \qquad
-  q^n = e^{2\pi\mathrm{i}p} = 1.
-  \notag
-\end{equation}
-If $p$ is a multiple of $n$, then $q = 1$, every term is $1$, and the sum is $n$.
-Otherwise $q \neq 1$, and the geometric sum vanishes:
-\begin{equation}
-  \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} = \frac{1-1}{1-q} = 0.
-  \notag
-\end{equation}
-For \eqref{eq:TrapezoidExact} we insert $g$ and apply \eqref{eq:DiscreteOrthogonality} to each frequency.
-For $\abs{p} \leq n-1$ the only multiple of $n$ is $p = 0$, so only $g_0$ survives on the left, and also on the right, where $\int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}$.
-Hence both sides equal $2\pi g_0$.
-\end{proof}
+\noindent The proof is in \cref{app:proof_of_lem:DiscreteOrthogonality}.
 
 \misspar{Interpretation: what does the result mean?}

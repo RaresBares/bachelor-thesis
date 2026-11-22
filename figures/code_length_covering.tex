@@ -1,59 +1,63 @@
-% Sketch for lem:CodeLengthUpper and lem:CodeLengthLower: left the encoder built from an
-% eps-covering, right a decoder output outside C moved into C (2 eps).
-% Included from proofs/08_EllipsoidEntropy.tex.
-\begin{tikzpicture}[
-  scale=1.2,
-  >={Stealth[length=1.6mm]},
-  class/.style={draw, thick, fill=black!6},
-  ball/.style={draw=black!70, fill=black!20, fill opacity=0.35},
-  pt/.style={circle, fill, inner sep=1.2pt},
-  lab/.style={font=\footnotesize},
-]
-  % Left: upper bound, eps-balls with centers in C
-  \begin{scope}
-    \def\blob{plot[smooth cycle, tension=0.8] coordinates
-      {(0,0.2) (1.0,-0.25) (2.2,-0.1) (3.0,0.6) (2.9,1.6) (1.9,2.0) (0.8,1.8) (0.05,1.2)}}
-    \def\r{0.72}
-    \fill[class] \blob;
-    \foreach \x/\y in {0.55/0.5, 1.55/0.35, 2.45/0.65, 2.35/1.5, 1.35/1.4, 0.45/1.35} {
-      \draw[ball] (\x,\y) circle (\r);
-      \node[pt] at (\x,\y) {};
+% Sketch for lem:CodeLengthUpper and lem:CodeLengthLower: (a) the encoder
+% built from an eps-covering, (b) a decoder value d_j outside C and an element
+% c_j of C that is decoded to d_j (ball of radius 2 eps).
+% The geometry is checked numerically: in (a) the six centres lie in C and
+% every point of C has distance at most 0.86 < 0.9 to a centre; in (b) the
+% points c_j and f lie in C and have distance at most 1.24 < 1.5 to d_j.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/08_EllipsoidEntropy.tex.
+\tikzset{code length covering/.pic={
+  % outline of the set C (polar curve, angles in degrees)
+  \def\blob{plot[domain=0:358, samples=180, smooth cycle, variable=\t]
+    ({1.2*(1.55+0.20*cos(3*\t+34.38)+0.10*sin(2*\t))*cos(\t)},
+     {0.85*(1.55+0.20*cos(3*\t+34.38)+0.10*sin(2*\t))*sin(\t)})}
+
+  % (a) upper bound: balls of radius eps with centres in C
+  \begin{scope}[x=9.5mm, y=9.5mm]
+    \fill[black!8] \blob;
+    \foreach \x/\y in {-1.13/0.4, -1.14/-0.76, 0.11/-0.72, 1.37/-0.2, 0.98/0.59, -0.2/0.87} {
+      \draw[td/narrow] (\x,\y) circle[radius=0.9];
+      \fill (\x,\y) circle[radius=\tdvalue{leader dot radius}];
     }
-    \draw[thick] \blob;
-    \node[lab, below] at (1.55,0.35) {$c_i$};
-    \draw[<->] (2.35,1.5) -- ++(60:\r) node[lab, right, pos=0.6] {$\varepsilon$};
-    \node[pt, fill=black!60] (f) at (1.9,0.75) {};
-    \node[lab, right] at (f) {$f$};
-    \node at (0.1,-0.35) {$\mathcal{C}$};
-    \node[lab, align=center] at (1.5,-1.05) {encoder: index $i$ of a ball containing $f$\\[-1pt]($\lceil\log K\rceil$ bits); decoder: center $c_i$};
-    \node[font=\small\bfseries] at (-0.5,2.4) {(a)};
+    \draw[td/wide] \blob;
+    % one centre, one element f, one radius
+    \node[anchor=north west, inner sep=1pt] at (0.5,-1.95) {$c_i$};
+    \tdLabelLine*{(0.5,-2.0)}{(0.11,-0.72)}{0.1}
+    \fill (-1.3,0.6) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=south east, inner sep=1pt] at (-2.15,1.5) {$f$};
+    \tdLabelLine*{(-2.15,1.55)}{(-1.3,0.6)}{0.1}
+    \draw[td/narrow] (0.98,0.59) -- ++(25:0.9);
+    \node[anchor=west, inner sep=2pt] at ($(0.98,0.59)+(25:0.9)$) {$\varepsilon$};
+    % label of the set
+    \node[anchor=north east, inner sep=1pt] at (-2.25,-1.6) {$\mathcal{C}$};
+    \tdLabelLine*{(-2.25,-1.65)}{(-1.567,-1.110)}{0.1}
+    \node[anchor=north west, inner sep=0pt] at (-2.6,2.3) {(a)};
   \end{scope}
 
-  % Right: lower bound, decoder output d_j outside C
-  \begin{scope}[xshift=5.4cm]
-    \def\blob{plot[smooth cycle, tension=0.8] coordinates
-      {(0,0.2) (1.0,-0.25) (2.2,-0.1) (3.1,0.5) (3.3,1.3) (2.8,1.95) (1.9,2.1) (0.8,1.8) (0.05,1.2)}}
-    \coordinate (d) at (3.55,2.3);
-    \coordinate (c) at (2.7,1.7);
-    \coordinate (f) at (2.95,1.4);
-    \fill[class] \blob;
-    % 2 eps-ball around c_j, eps-ball around d_j
-    \draw[densely dotted, thick] (c) circle (2.1);
-    \draw[dashed, thick, fill=black!25, fill opacity=0.3] (d) circle (1.15);
-    \draw[thick] \blob;
-    \node[pt] at (d) {};
-    \node[lab, above=1pt] at (d) {$d_j \notin \mathcal{C}$};
-    \node[pt] at (c) {};
-    \node[lab, left] at (c) {$c_j$};
-    \node[pt, fill=black!60] at (f) {};
-    \node[lab, below right=-2pt] at (f) {$f$};
-    \draw[->] (d) -- node[lab, above left=-2pt] {$\varepsilon$} (c);
-    \draw[->] (d) -- node[lab, right] {$\varepsilon$} (f);
-    \node at (0.1,-0.35) {$\mathcal{C}$};
+  % (b) lower bound: decoder value d_j outside C
+  \begin{scope}[shift={(52mm,0)}, x=9.5mm, y=9.5mm]
+    \coordinate (d) at (2.1,1.05);
+    \coordinate (c) at (1.0,0.5);
+    \coordinate (f) at (1.55,0);
+    \fill[black!8] \blob;
+    % ball of radius eps around d_j, ball of radius 2 eps around c_j
+    \draw[td/narrow] (d) circle[radius=1.5];
+    \draw[td/hidden] (c) circle[radius=3];
+    \draw[td/wide] \blob;
+    \fill (d) circle[radius=\tdvalue{leader dot radius}];
+    \fill (c) circle[radius=\tdvalue{leader dot radius}];
+    \fill (f) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=south west, inner sep=2pt] at (d) {$d_j$};
+    \node[anchor=north west, inner sep=2pt] at (c) {$c_j$};
+    \node[anchor=west, inner sep=3pt] at (f) {$f$};
     % radii of the two balls
-    \draw[<->, black!70] (c) -- node[lab, above, sloped, pos=0.55] {$2\varepsilon$} ++(205:2.1);
-    \draw[<->, black!70] (d) -- node[lab, below left=-2pt, pos=0.6] {$\varepsilon$} ++(-25:1.15);
-    \node[lab, align=center] at (1.6,-1.05) {output $d_j$ moved to $c_j \in \mathcal{C}$:\\[-1pt]$\norm{f - c_j} \leq \norm{f - d_j} + \norm{d_j - c_j} \leq 2\varepsilon$};
-    \node[font=\small\bfseries] at (-0.5,2.4) {(b)};
+    \draw[td/narrow] (d) -- node[pos=0.6, anchor=west, inner sep=3pt] {$\varepsilon$} ++(-50:1.5);
+    \draw[td/narrow] (c) -- node[pos=0.72, anchor=east, inner sep=3pt] {$2\varepsilon$} ++(112:3);
+    % label of the set
+    \node[anchor=north east, inner sep=1pt] at (-2.25,-1.6) {$\mathcal{C}$};
+    \tdLabelLine*{(-2.25,-1.65)}{(-1.567,-1.110)}{0.1}
+    \node[anchor=north west, inner sep=0pt] at (-2.6,2.3) {(b)};
   \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{code length covering}
 \end{tikzpicture}

@@ -6,7 +6,10 @@
 %  Documentation (for me only, not printed)
 % -----------------------------------------------------------------------------
 %  Part:
-%    Approximation
+%    Sampling of Far Fields
+%
+%  Title:
+%    Interpolation error
 %
 %  What is shown:
 %    For a far field of a current in the unit ball, the interpolation error splits into cut-off and aliasing, and both are bounded by the tail sum of the squared singular values.
@@ -48,11 +51,11 @@ The idea is to expand the nonnegative sum
   0 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
   \notag
 \end{equation}
-and to express the mixed term and the $\interp_L\vect{G}$-term by $\norm{\interp_L\vect{G}}^2$.
+and to express the mixed term and the $\interp_L\vect{G}$-term by the squared norm of $\interp_L\vect{G}$.
 All norms are in $\farfields$.
 
 \noindent\emph{(i) Mixed term.}
-We start from the mixed sum, write $(\interp_L\vect{G})(\hat{\vect{p}}_q)$ as an integral with the reproducing property, pull the sum into the integral, and recognize the definition of $\interp_L\vect{G}$:
+We start from the mixed sum, write the value of $\interp_L\vect{G}$ at $\hat{\vect{p}}_q$ as an integral with the reproducing property, pull the sum into the integral, and recognize the definition of $\interp_L\vect{G}$:
 \begin{align}
   \sum_{q=1}^{Q} w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q)
   &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q \sbr{\int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,(\interp_L\vect{G})(\hat{\vect{r}})\dif\Omega}\Herm \vect{G}(\hat{\vect{p}}_q)
@@ -67,7 +70,11 @@ We start from the mixed sum, write $(\interp_L\vect{G})(\hat{\vect{p}}_q)$ as an
   \label{eq:AliasingMixed}
 \end{align}
 The reproducing property may be used in the first step because $\interp_L\vect{G} \in \bandlim_L$.
-In $(*)$ we used that the kernel is Hermitian, $\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\Herm = \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)$.
+In $(*)$ we used that the kernel is Hermitian,
+\begin{equation}
+  \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\Herm = \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q).
+  \notag
+\end{equation}
 
 \noindent\emph{(ii) $\interp_L\vect{G}$-term.}
 Since $\interp_L\vect{G} \in \bandlim_L$, \cref{cor:DiscreteInnerProduct} with $\vect{X} = \vect{Y} = \interp_L\vect{G}$ gives
@@ -77,7 +84,12 @@ Since $\interp_L\vect{G} \in \bandlim_L$, \cref{cor:DiscreteInnerProduct} with $
 \end{equation}
 
 \noindent\emph{(iii) Expanding the square.}
-With $\abs{\vect{a}-\vect{b}}^2 = \abs{\vect{a}}^2 - 2\operatorname{Re}\vect{b}\Herm\vect{a} + \abs{\vect{b}}^2$,
+With
+\begin{equation}
+  \abs{\vect{a}-\vect{b}}^2 = \abs{\vect{a}}^2 - 2\operatorname{Re}\vect{b}\Herm\vect{a} + \abs{\vect{b}}^2,
+  \notag
+\end{equation}
+we get
 \begin{align}
   0 &\leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
   \notag \\
@@ -95,7 +107,11 @@ Rearranging gives the claim.
 
 \begin{theorem}[Interpolation error]
 \label{thm:InterpolationError}
-Let $\vect{F} = \farop\vect{J}$ with $\vect{J} \in \unitball$, let $\vect{F}_{\leq L}$ be its orthogonal projection onto $\bandlim_L$ and $\vect{F}_{>L} \define \vect{F} - \vect{F}_{\leq L}$.
+Let $\vect{F} = \farop\vect{J}$ with $\vect{J} \in \unitball$, let $\vect{F}_{\leq L}$ be its orthogonal projection onto $\bandlim_L$, and let
+\begin{equation}
+  \vect{F}_{>L} \define \vect{F} - \vect{F}_{\leq L}.
+  \notag
+\end{equation}
 With
 \begin{equation}
   S_L^2 \define \sum_{\ell > L} (2\ell+1)\del{ (\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2 },
@@ -111,7 +127,12 @@ we have
 \end{theorem}
 \begin{proof}
 \proofstep{Pythagoras.}
-We split both $\vect{F}$'s into the part up to $L$ and the part above $L$, i.e.\ $\vect{F} = \vect{F}_{\leq L} + \vect{F}_{>L}$, and use that $\interp_L$ is linear:
+We split both $\vect{F}$'s into the part up to $L$ and the part above $L$,
+\begin{equation}
+  \vect{F} = \vect{F}_{\leq L} + \vect{F}_{>L},
+  \notag
+\end{equation}
+and use that $\interp_L$ is linear:
 \begin{align}
   \norm{\vect{F} - \interp_L\vect{F}}^2
   &= \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \del{\interp_L\vect{F}_{\leq L} + \interp_L\vect{F}_{>L}}}^2
@@ -123,7 +144,12 @@ We split both $\vect{F}$'s into the part up to $L$ and the part above $L$, i.e.\
   &\overset{(**)}{=} \underbrace{\norm{\vect{F}_{>L}}^2}_{\text{cut-off}} + \underbrace{\norm{\interp_L\vect{F}_{>L}}^2}_{\text{aliasing}}.
   \notag
 \end{align}
-In $(*)$, $\interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L}$ by \cref{thm:SphereInterpolation}, since $\vect{F}_{\leq L} \in \bandlim_L$.
+In $(*)$ we used
+\begin{equation}
+  \interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L},
+  \notag
+\end{equation}
+which holds by \cref{thm:SphereInterpolation}, since $\vect{F}_{\leq L} \in \bandlim_L$.
 In $(**)$ we used Pythagoras: $\vect{F}_{>L}$ is orthogonal to $\bandlim_L$, and $\interp_L\vect{F}_{>L} \in \bandlim_L$.
 We now bound the cut-off and the aliasing term separately.
 
@@ -142,7 +168,7 @@ Hence
 \end{equation}
 
 \proofstep{Aliasing.}
-By \cref{lem:AliasingBound}, the positivity of the weights and $\sum_q w_q = 4\pi$,
+By \cref{lem:AliasingBound}, the positivity of the weights and the fact that the weights sum to $4\pi$,
 \begin{equation}
   \norm{\interp_L\vect{F}_{>L}}^2 \leq \sum_q w_q\abs{\vect{F}_{>L}(\hat{\vect{p}}_q)}^2 \leq 4\pi\max_{\hat{\vect{r}}}\abs{\vect{F}_{>L}(\hat{\vect{r}})}^2.
   \notag
@@ -170,8 +196,17 @@ By \cref{cor:SincKernelDiagonal}, this $m$-sum is the same constant at every poi
   &\qquad\overset{\eqref{eq:SincKernelDiagonal}}{=} \frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}.
   \notag
 \end{align}
-Hence $\norm{\interp_L\vect{F}_{>L}}^2 \leq S_L^2$.
-Finally, $\max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \leq S_L^2$, because every term of \eqref{eq:SL} is nonnegative and $2\ell+1 \geq 1$.
+Hence
+\begin{equation}
+  \norm{\interp_L\vect{F}_{>L}}^2 \leq S_L^2.
+  \notag
+\end{equation}
+Finally,
+\begin{equation}
+  \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \leq S_L^2,
+  \notag
+\end{equation}
+because every term of \eqref{eq:SL} is nonnegative and $2\ell+1 \geq 1$.
 Together,
 \begin{equation}
   \norm{\vect{F} - \interp_L\vect{F}}^2
@@ -183,7 +218,13 @@ Together,
 \end{equation}
 \end{proof}
 
-The far-field singular values decay superexponentially: for $\ell \gg ka$, $\sigma_\ell \propto \norm{\vect{M}\regular_\ell}_{\currents}$ behaves like $(ka)^\ell/(2\ell+1)!!$.
+The far-field singular values decay superexponentially: for $\ell \gg ka$,
+\begin{equation}
+  \sigma_\ell \propto \norm{\vect{M}\regular_\ell}_{\currents}
+  \quad\text{behaves like}\quad
+  \frac{(ka)^\ell}{(2\ell+1)!!}.
+  \notag
+\end{equation}
 Hence $S_L$ falls quickly with $L$ once $L > ka$.
 
 \misspar{Interpretation: what does the result mean?}
