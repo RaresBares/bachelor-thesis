@@ -9,7 +9,7 @@
 %    Sampling of Far Fields
 %
 %  Title:
-%    Interpolation formula and discrete inner product
+%    Interpolation Formula and Discrete Inner Product
 %
 %  What is shown:
 %    A band-limited far field is reconstructed exactly from its samples at the (L+1)(2L+1) points via the sinc kernel, and the inner product of two band-limited far fields is a weighted sum over the samples.
@@ -37,10 +37,26 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{theorem}[Interpolation formula]
+This section shows that a band-limited far field (\cref{def:BandLimited}) is determined by its values at the sampling points (\cref{def:SpherePoints}), and it gives a formula for the far field in terms of these values.
+It then expresses the inner product of two band-limited far fields by their values at the same points.
+
+\subsection*{Conventions}
+
+The set of positive integers is denoted by $\mathbb{N}$, the unit sphere in $\reals^3$ by $S^2$, and the surface element of $S^2$ by $\dif\Omega$ (\cref{sec:spherical_coords}).
+The far-field space is $\farfields$ with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{sec:setting}).
+A continuous tangential field on $S^2$ is a continuous function $\vect{G} : S^2 \to \complexset^3$ with $\vect{G}(\hat{\vect{r}})$ orthogonal to $\hat{\vect{r}}$ for every $\hat{\vect{r}} \in S^2$.
+For $L \in \mathbb{N}$, the space of band-limited far fields with band limit $L$ is denoted by $\bandlim_L$ (\cref{def:BandLimited}), and $\kernel_L$ denotes the vector sinc kernel (\cref{def:SincKernel}).
+In this section, the symbol $k$ denotes an integer index and not the wavenumber.
+The $Q$ sampling points and weights of \cref{def:SpherePoints} for this $L$ are denoted by $\hat{\vect{p}}_{ik}$ and $w_{ik}$ with $i \in \set{1, \dots, L+1}$ and $k \in \set{0, \dots, 2L}$, or with a single index by $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$.
+
+\subsection*{Interpolation}
+
+The following theorem replaces the integral in the reproducing property (\cref{lem:SincKernelReproducing}) by a sum over the sampling points.
+
+\begin{theorem}[Interpolation Formula]
 \label{thm:SphereInterpolation}
-Let $\hat{\vect{p}}_q$ and $w_q$ be the points and weights of \cref{def:SpherePoints}.
-For every $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$,
+Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the points and weights of \cref{def:SpherePoints}.
+Then, for every $\vect{F} \in \bandlim_L$ and every $\hat{\vect{r}} \in S^2$,
 \begin{equation}
   \vect{F}(\hat{\vect{r}}) = \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q)
   = \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_{ik})\, \vect{F}(\hat{\vect{p}}_{ik}).
@@ -48,58 +64,72 @@ For every $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$,
 \end{equation}
 \end{theorem}
 \begin{proof}
+Let $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$.
 By the reproducing property \eqref{eq:SincKernelReproducing},
 \begin{equation}
   \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
-  \notag
+  \label{eq:InterpolationIntegral}
 \end{equation}
-For fixed $\hat{\vect{r}}$, the kernel \eqref{eq:SincKernel} contains as functions of $\hat{\vect{s}}$ only $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ up to degree $L$, so it lies in $\bandlim_L$, and so does $\vect{F}$.
-Hence \cref{lem:SphereQuadrature} computes the integral exactly, which is \eqref{eq:SphereInterpolation}.
+For fixed $\hat{\vect{r}}$, the kernel \eqref{eq:SincKernel}, as a function of $\hat{\vect{s}}$, contains only the vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of degree at most $L$, so it lies in $\bandlim_L$, and so does $\vect{F}$.
+Hence the quadrature of \cref{lem:SphereQuadrature} computes the integral in \eqref{eq:InterpolationIntegral} exactly, which gives the first equality in \eqref{eq:SphereInterpolation}.
+The second equality holds, because the index $q$ enumerates the pairs $(i,k)$.
 \end{proof}
 
-\begin{definition}[Interpolation operator]
+The sum in \eqref{eq:SphereInterpolation} is also defined if $\vect{F}$ is replaced by a continuous tangential field that is not band-limited.
+The following definition assigns this sum to every such field.
+
+\begin{definition}[Interpolation Operator]
 \label{def:InterpolationOperator}
-For a continuous tangential field $\vect{G}$ on $S^2$ let
+Let $L \in \mathbb{N}$.
+For a continuous tangential field $\vect{G}$ on $S^2$ and for $\hat{\vect{r}} \in S^2$, the interpolation operator $\interp_L$ is defined by
 \begin{equation}
   (\interp_L\vect{G})(\hat{\vect{r}}) \define \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q).
   \label{eq:InterpolationOperator}
 \end{equation}
-Then
+\end{definition}
+
+The interpolation operator is linear.
+For every $L \in \mathbb{N}$ and every continuous tangential field $\vect{G}$ on $S^2$,
 \begin{equation}
   \interp_L\vect{G} \in \bandlim_L,
   \qquad
-  \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L,
-  \notag
+  \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L.
+  \label{eq:InterpolationProjection}
 \end{equation}
-where the second statement is \cref{thm:SphereInterpolation}.
-\end{definition}
+The second statement is \cref{thm:SphereInterpolation}.
 
-\begin{corrolary}[Discrete inner product]
+\subsection*{Discrete Inner Product}
+
+The interpolation formula (\cref{thm:SphereInterpolation}) also turns the inner product of two band-limited far fields (\cref{def:BandLimited}) into a finite sum.
+
+\begin{corrolary}[Discrete Inner Product]
 \label[corrolary]{cor:DiscreteInnerProduct}
-For all $\vect{X}, \vect{Y} \in \bandlim_L$,
+Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the points and weights of \cref{def:SpherePoints}.
+Then, for all $\vect{X}, \vect{Y} \in \bandlim_L$,
 \begin{equation}
   \ip{\vect{X}}{\vect{Y}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
   \label{eq:DiscreteInnerProduct}
 \end{equation}
 \end{corrolary}
 \begin{proof}
-Insert \eqref{eq:SphereInterpolation} for $\vect{X}$ and use
+Let $\vect{X}, \vect{Y} \in \bandlim_L$.
+By \eqref{eq:SincKernelProperties}, for every $\hat{\vect{r}} \in S^2$ and every $q \in \set{1, \dots, Q}$,
 \begin{equation}
   \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}}).
-  \notag
+  \label{eq:KernelAtSampleHermitian}
 \end{equation}
-This gives
+Since the weights are real and the sum is finite,
 \begin{align}
   \ip{\vect{X}}{\vect{Y}}_{\farfields}
-  &= \int_{S^2}\vect{Y}(\hat{\vect{r}})\Herm \sum_q w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{X}(\hat{\vect{p}}_q)\dif\Omega
+  &\overset{\eqref{eq:SphereInterpolation}}{=} \int_{S^2}\vect{Y}(\hat{\vect{r}})\Herm \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{X}(\hat{\vect{p}}_q)\dif\Omega(\hat{\vect{r}})
   \notag \\
-  &= \sum_q w_q \sbr{ \int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,\vect{Y}(\hat{\vect{r}})\dif\Omega }\Herm \vect{X}(\hat{\vect{p}}_q)
+  &\overset{\eqref{eq:KernelAtSampleHermitian}}{=} \sum_{q=1}^{Q} w_q \sbr{ \int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,\vect{Y}(\hat{\vect{r}})\dif\Omega(\hat{\vect{r}}) }\Herm \vect{X}(\hat{\vect{p}}_q)
   \notag \\
-  &= \sum_q w_q\,\vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q),
-  \notag
+  &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q\,\vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
+  \label{eq:DiscreteInnerProductChain}
 \end{align}
-where the last step is the reproducing property \eqref{eq:SincKernelReproducing} for $\vect{Y} \in \bandlim_L$.
-(This is also \cref{lem:SphereQuadrature} directly.)
+The last equality uses the reproducing property for $\vect{Y} \in \bandlim_L$, and \eqref{eq:DiscreteInnerProductChain} is \eqref{eq:DiscreteInnerProduct}.
+Alternatively, \eqref{eq:DiscreteInnerProduct} follows directly from \cref{lem:SphereQuadrature} with $\vect{F} = \vect{X}$ and $\vect{G} = \vect{Y}$.
 \end{proof}
 
 \misspar{Interpretation: what does the result mean?}

@@ -3,28 +3,19 @@
 \section{Overview}
 \label{sec:overview_far_fields}
 
-This chapter showed the following results.
-For each result we say where its proof is.
+The following list states the results of this chapter and, in parentheses, the location or the status of their proofs.
 \begin{itemize}[leftmargin=*]
-  \item \Cref{lem:AdjFFOp}: the adjoint far-field operator integrates a far field against plane waves.
-  Proof in \cref{app:proof_of_lem:AdjFFOp}.
-  \item \Cref{lem:MultipoleCurl,lem:ElectricMultipoles}: the magnetic multipoles point along the VSH of the first kind, the electric multipoles have a tangential part along the VSH of the second kind and a radial part.
-  Proofs in \cref{app:proof_of_lem:MultipoleCurl,app:proof_of_lem:ElectricMultipoles}.
-  \item \Cref{lem:FFAdjVSH,cor:FFMultipoles,lem:PhiDegree}: the adjoint far-field operator maps the VSH onto the regular multipoles, and the far-field operator maps the regular multipoles back onto the VSH.
-  Proofs in \cref{app:proof_of_lem:FFAdjVSH,app:proof_of_cor:FFMultipoles,app:proof_of_lem:PhiDegree}.
-  \item \Cref{lem:MultipoleNorms}: norms and orthogonality of the multipoles in the ball and on the measurement sphere.
-  Proved in this chapter.
-  \item \Cref{thm:FFSingularValues}: singular value decomposition of the far-field operator.
-  The right singular vectors are the normalized regular multipoles, the left singular vectors are the VSH, and the singular values are the multipole norms times a constant.
-  Proved in this chapter.
-  \item \Cref{thm:FarFieldRepresentation,cor:FarFieldEllipsoid}: every far field is a VSH series weighted by the singular values, and the far fields of the unit ball form an ellipsoid whose semi axes are the singular values.
-  Proved in this chapter.
-  \item \Cref{cor:CodeLengthCovering,cor:EllipsoidEntropy}: the minimax code length lies between two metric entropies, and the metric entropy of an ellipsoid is controlled by its semi axes larger than the accuracy.
-  Proved in this chapter.
-  \item \Cref{lem:BesselBounds,lem:HankelBounds,prop:FFSingularValueBounds,cor:FFSingularValuesGeometric}: explicit bounds for the spherical Bessel and Hankel functions, and as a consequence the far-field singular values decay faster than any geometric sequence.
-  Proofs in \cref{app:proof_of_lem:BesselBounds,app:proof_of_lem:HankelBounds,app:proof_of_prop:FFSingularValueBounds,app:proof_of_cor:FFSingularValuesGeometric}.
-  \item \Cref{thm:OptimalExponentFF}: the code length of the far-field class grows only polylogarithmically in the inverse accuracy, so its optimal exponent is infinite.
-  Proved in this chapter; the formal proof is still open.
-  \item \Cref{thm:EffectiveExponentFF}: linear truncation in the VSH dictionary reaches an infinite effective rate, so the VSH represent the far-field class optimally.
-  Proved in this chapter.
+  \item \Cref{lem:AdjFFOp} (proof in \cref{app:proof_of_lem:AdjFFOp}) states that the adjoint of the far-field operator (\cref{def:far_field_operator}) maps a far field to a constant multiple of its integral against plane waves over the unit sphere.
+  \item \Cref{lem:MultipoleCurl,lem:ElectricMultipoles} (proofs in \cref{app:proof_of_lem:MultipoleCurl,app:proof_of_lem:ElectricMultipoles}) state that each magnetic multipole (\cref{def:multipoles}) is a radial function times a normalized vector spherical harmonic of the type $\vPhi_{\ell m}$ (\cref{def:vsh}), and that each electric multipole is the sum of a radial function times one of the type $\vPsi_{\ell m}$ and a radial vector field.
+  \item \Cref{lem:FFAdjVSH,cor:FFMultipoles} (proofs in \cref{app:proof_of_lem:FFAdjVSH,app:proof_of_cor:FFMultipoles}) state that the adjoint far-field operator maps each normalized vector spherical harmonic to a multiple of a regular multipole, and that the far-field operator maps each regular multipole to a multiple of the corresponding normalized vector spherical harmonic.
+  \item \Cref{lem:PhiDegree} (proof in \cref{app:proof_of_lem:PhiDegree}) states that each Cartesian component of $\vect{\Phi}_{\ell m}$ is a linear combination of scalar spherical harmonics of the same degree.
+  \item \Cref{lem:MultipoleNorms} (proved in this chapter) gives the norms of the regular multipoles in the space of currents and of the outgoing and incoming multipoles in the space of fields on the measurement sphere (\cref{sec:setting}), and states that the multipoles of each of these three kinds are mutually orthogonal.
+  \item \Cref{thm:FFSingularValues} (proved in this chapter) states that the normalized regular multipoles, multiplied by phase factors, are right singular vectors of the far-field operator, that the far-field operator maps them to multiples of the normalized vector spherical harmonics, and that the factors are the singular values, which are equal to the norms of the regular multipoles times the wavenumber and the square root of the wave impedance.
+  \item \Cref{thm:FarFieldRepresentation,cor:FarFieldEllipsoid} (proved in this chapter) state that every far field is a series of normalized vector spherical harmonics weighted by the singular values, and that the set of far fields of the unit ball is an ellipsoid whose semi axes are the singular values.
+  \item \Cref{cor:CodeLengthCovering} (proved in this chapter) states that the minimax code length (\cref{def:CodeLength}) of a compact set at a given error is at least its metric entropy (\cref{def:CoveringNumber}) at twice this error and at most one plus its metric entropy at this error.
+  \item \Cref{cor:EllipsoidEntropy} (proved in this chapter) states that an ellipsoid (\cref{def:Ellipsoid}) is compact and, for every radius smaller than its largest semi axis, bounds its metric entropy from below in terms of the semi axes larger than the radius and from above in terms of the largest semi axis and the number of semi axes larger than one quarter of the radius.
+  \item \Cref{lem:BesselBounds,lem:HankelBounds} (proofs in \cref{app:proof_of_lem:BesselBounds,app:proof_of_lem:HankelBounds}) give explicit bounds for the spherical Bessel and Hankel functions (\cref{sec:bessel_hankel}) and for the derivatives of their products with the argument.
+  \item \Cref{prop:FFSingularValueBounds,cor:FFSingularValuesGeometric} (proofs in \cref{app:proof_of_prop:FFSingularValueBounds,app:proof_of_cor:FFSingularValuesGeometric}) give explicit bounds for the norms of the regular multipoles and for the far-field singular values, and state that, for every ratio between zero and one, the singular values are bounded by a constant multiple of the geometric sequence with this ratio.
+  \item \Cref{thm:OptimalExponentFF} (proved in this chapter, the formal proof is still open) states that the set of far fields of the unit ball is compact, that its minimax code length is bounded by a constant multiple of the third power of the logarithm of the inverse error as the error tends to zero, and that its optimal exponent (\cref{def:CodeLength}) is infinite.
+  \item \Cref{thm:EffectiveExponentFF} (proved in this chapter) states that the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set of far fields of the unit ball in the VSH dictionary (\cref{def:VSHDictionary}) is infinite, so that this set is optimally representable by this dictionary (\cref{def:optimal_dictionary}).
 \end{itemize}

@@ -9,7 +9,7 @@
 %    Far Fields
 %
 %  Title:
-%    Optimal exponent of the far fields
+%    Optimal Exponent of the Far Fields
 %
 %  What is shown:
 %    The far fields of all currents in the unit ball form a compact class whose code length grows only polylogarithmically in 1/eps, so the optimal exponent is infinite.
@@ -18,7 +18,7 @@
 %    - class K = FF(unit ball), Hilbert space H_inf
 %
 %  Builds on:
-%    - cor:FarFieldEllipsoid, cor:FFSingularValuesGeometric, cor:CodeLengthCovering, cor:EllipsoidEntropy, def:optimal_exponent
+%    - cor:FarFieldEllipsoid, cor:FFSingularValuesGeometric, cor:CodeLengthCovering, lem:EllipsoidUpper, cor:EllipsoidEntropy, def:CodeLength
 %
 %  Idea of the proof:
 %    K is an ellipsoid whose semi axes are the singular values (SVD of FF). They decay faster than geometrically, so only O(log^2(1/eps)) semi axes exceed eps. The entropy bound then gives a code length O(log^3(1/eps)), which is O(eps^(-1/gamma)) for every gamma.
@@ -35,102 +35,183 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{theorem}[Optimal exponent of the far fields]
+This section determines the optimal exponent (\cref{def:CodeLength}) of the set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}).
+It bounds the minimax code length (\cref{def:CodeLength}) of this set from above by applying the bound on the metric entropy (\cref{def:CoveringNumber}) of an ellipsoid (\cref{def:Ellipsoid}) to the singular values of the far-field operator (\cref{thm:FFSingularValues}).
+
+\subsection*{Conventions}
+
+Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber, $Z \in \reals_{>0}$ the wave impedance, $a \in \reals_{>0}$ the radius of the ball $B_a$, $\currents$ the space of currents with unit ball $\unitball$, and $\farfields$ the Hilbert space of far fields (\cref{sec:setting}).
+The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and for $\ell \in \mathbb{N}$ its singular values (\cref{thm:FFSingularValues}) are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the logarithm to base $2$ by $\log$.
+
+\subsection*{Compactness and Code Length}
+
+The following theorem states that the set of far fields of the unit ball is compact, bounds its minimax code length, and gives its optimal exponent.
+
+\begin{theorem}[Optimal Exponent of the Far Fields]
 \label{thm:OptimalExponentFF}
-The class of the far fields of all currents in the unit ball,
+Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}.
+Then the set of far fields of all currents in the unit ball $\unitball$,
 \begin{equation}
   \farset = \farop(\unitball) \subseteq \farfields,
-  \notag
 \end{equation}
-is compact, and
+is compact, and its minimax code length satisfies
 \begin{equation}
   \codelen(\varepsilon,\farset) \in O\del{\log^3(1/\varepsilon)},
   \qquad \varepsilon \to 0.
   \label{eq:OptimalExponentFF_length}
 \end{equation}
-In particular,
+In particular, its optimal exponent is
 \begin{equation}
   \optexp(\farset) = \infty.
   \label{eq:OptimalExponentFF}
 \end{equation}
 \end{theorem}
 \begin{proof}
-By \cref{cor:FarFieldEllipsoid}, $\farset$ is an ellipsoid as in \eqref{eq:ellipsoid}.
-Its semi axes are the singular values $\sigma\TE_\ell, \sigma\TM_\ell$, each $2\ell+1$ times, and they tend to zero by \cref{cor:FFSingularValuesGeometric}.
-So $\farset$ is compact by \cref{cor:EllipsoidEntropy}.
+The proof counts the semi axes of $\farset$ that are larger than a threshold and inserts this number into the bound of \cref{lem:EllipsoidUpper}.
 
-By \cref{cor:FFSingularValuesGeometric} with $q = \tfrac{1}{2}$ and $C \define C_{1/2}$, every semi axis of degree $\ell$ is at most $C\,2^{-\ell}$, and in particular
+\proofstep{Semi Axes and Compactness.}
+By \cref{cor:FarFieldEllipsoid}, the set $\farset$ is an ellipsoid as in \eqref{eq:ellipsoid}.
+Its semi axes are the singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ with $\ell \in \mathbb{N}$, each repeated $2\ell+1$ times.
+The semi axes are positive by \cref{thm:FFSingularValues}, and they tend to zero by \cref{cor:FFSingularValuesGeometric}.
+Hence there exists a numbering of the modes (\cref{app:proof_07_FarFieldRepresentation}) for which the sequence $(\sigma_n)_{n\in\mathbb{N}}$ of semi axes is nonincreasing and tends to zero, as required in \eqref{eq:SemiAxes}.
+The set in \eqref{eq:FarFieldEllipsoid} does not depend on the numbering, because its sum has nonnegative terms and its series has orthogonal terms.
+By \cref{cor:EllipsoidEntropy}, the set $\farset$ is compact.
+
+\proofstep{Bound on the Semi Axes.}
+For $n \in \mathbb{N}$ and $\ell \in \mathbb{N}$, the semi axis $\sigma_n$ is said to have degree $\ell$ if the $n$-th mode has degree $\ell$, in which case $\sigma_n$ is equal to $\sigma\TE_\ell$ or to $\sigma\TM_\ell$.
+Let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$, and let
+\begin{equation}
+  C \define C_{1/2}.
+\end{equation}
+For every $n \in \mathbb{N}$, the degree $\ell$ of $\sigma_n$ satisfies
+\begin{equation}
+  \sigma_n \overset{\eqref{eq:FFSVGeometric}}{\leq} C\,2^{-\ell}.
+  \label{eq:FFSemiAxisBound}
+\end{equation}
+Since every degree is at least $1$, the largest semi axis satisfies in particular
 \begin{equation}
   \sigma_1 \leq \frac{C}{2}.
-  \notag
+  \label{eq:FFLargestSemiAxis}
 \end{equation}
 
-\Cref{lem:EllipsoidUpper} bounds the covering number in terms of $n(\varepsilon/4)$, so we count the semi axes larger than $\varepsilon/4$.
-If a semi axis of degree $\ell$ is larger than $\varepsilon/4$, then
+\proofstep{Counting.}
+Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$.
+By \cref{lem:EllipsoidUpper}, the covering number (\cref{def:CoveringNumber}) is bounded in terms of the number $n(\varepsilon/4)$ of semi axes larger than $\varepsilon/4$ (\cref{def:Ellipsoid}).
+If a semi axis of degree $\ell \in \mathbb{N}$ is larger than $\varepsilon/4$, then \eqref{eq:FFSemiAxisBound} gives
 \begin{equation}
   \frac{\varepsilon}{4} < C\,2^{-\ell}
   \quad\Longleftrightarrow\quad
   2^\ell < \frac{4C}{\varepsilon}
   \quad\Longleftrightarrow\quad
-  \ell < \log\frac{4C}{\varepsilon},
-  \notag
+  \ell < \log\frac{4C}{\varepsilon}.
+  \label{eq:FFDegreeBound}
 \end{equation}
-where we multiplied by $2^\ell$ and by $4/\varepsilon$ and took the logarithm to base $2$.
-Let $\ell_{\max}$ be the largest such degree, so
+The first equivalence follows by multiplying with $2^\ell$ and with $4/\varepsilon$, and the second one by taking the logarithm, which is strictly increasing.
+At least one semi axis, namely $\sigma_1$, is larger than $\varepsilon/4$, and by \eqref{eq:FFDegreeBound} the degrees of all these semi axes are bounded.
+Hence the largest degree $\ell_{\max} \in \mathbb{N}$ of a semi axis larger than $\varepsilon/4$ exists, and it satisfies
 \begin{equation}
-  \ell_{\max} < \log\frac{4C}{\varepsilon}.
-  \notag
+  \ell_{\max} \overset{\eqref{eq:FFDegreeBound}}{<} \log\frac{4C}{\varepsilon}.
+  \label{eq:FFMaxDegree}
 \end{equation}
-
-Each degree has $2(2\ell+1)$ semi axes, and the odd numbers sum to a square,
+For every $\ell \in \mathbb{N}$, there are $2(2\ell+1)$ semi axes of degree $\ell$.
+The sum of consecutive odd numbers starting at $1$ is a square,
 \begin{equation}
-  1 + 3 + \dots + (2\ell_{\max}+1) = (\ell_{\max}+1)^2,
-  \notag
+  1 + 3 + \dots + (2\ell_{\max}+1) = (\ell_{\max}+1)^2.
+  \label{eq:FFOddSum}
 \end{equation}
-so
+Hence
 \begin{align}
   n(\varepsilon/4)
   &\leq \sum_{\ell=1}^{\ell_{\max}} 2(2\ell+1)
   = 2\del{3 + 5 + \dots + (2\ell_{\max}+1)}
-  = 2\del{(\ell_{\max}+1)^2 - 1}
+  \overset{\eqref{eq:FFOddSum}}{=} 2\del{(\ell_{\max}+1)^2 - 1}
   \notag \\
   &\leq 2\,(\ell_{\max}+1)^2
-  \leq 2\del{\log\frac{4C}{\varepsilon} + 1}^2.
-  \notag
+  \overset{\eqref{eq:FFMaxDegree}}{\leq} 2\del{\log\frac{4C}{\varepsilon} + 1}^2.
+  \label{eq:FFCountBound}
 \end{align}
-Now \cref{lem:CodeLengthUpper}, then \cref{lem:EllipsoidUpper}, and then the bounds on $n(\varepsilon/4)$ and $\sigma_1$ give
+
+\proofstep{Code Length.}
+The upper bound in \eqref{eq:EllipsoidEntropyUpper} is nondecreasing in $n(\varepsilon/4)$ and in $\sigma_1$.
+Since $\farset$ is compact, inserting the bounds on these two numbers gives
 \begin{align}
   \codelen(\varepsilon,\farset)
-  &\leq 1 + \log\covnum(\varepsilon;\farset)
+  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\farset)
   \notag \\
-  &\leq 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
-  &\leq 1 + 2\del{\log\frac{4C}{\varepsilon} + 1}^2 \log\del{ \frac{2\sqrt{2}\,C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }
-  \notag \\
-  &\approx 2\log^2\frac{1}{\varepsilon} \cdot \log\del{\frac{1}{\varepsilon}\log\frac{1}{\varepsilon}}
-  \notag \\
-  &\approx 2\log^3\frac{1}{\varepsilon}.
-  \notag
+  &\overset{\eqref{eq:FFLargestSemiAxis},\,\eqref{eq:FFCountBound}}{\leq} 1 + 2\del{\log\frac{4C}{\varepsilon} + 1}^2 \log\del{ \frac{2\sqrt{2}\,C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }.
+  \label{eq:FFCodeLengthBound}
 \end{align}
-So
+
+\proofstep{Growth of the Bound.}
+The behavior of the two logarithmic factors in \eqref{eq:FFCodeLengthBound} as $\varepsilon \to 0$ is determined separately.
+Since the logarithm of a product is the sum of the logarithms, the first factor satisfies
+\begin{equation}
+  \lim_{\varepsilon\to0} \frac{\log\frac{4C}{\varepsilon} + 1}{\log\frac{1}{\varepsilon}}
+  = \lim_{\varepsilon\to0} \frac{\log\frac{1}{\varepsilon} + \log(4C) + 1}{\log\frac{1}{\varepsilon}}
+  = 1,
+  \label{eq:FFFirstLogLimit}
+\end{equation}
+and the second factor is equal to
+\begin{equation}
+  \log\del{ \frac{2\sqrt{2}\,C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }
+  = \log\frac{1}{\varepsilon} + \log\del{ 2\sqrt{2}\,C\del{\log\frac{4C}{\varepsilon} + 1} + \varepsilon }.
+  \label{eq:FFSecondLogSplit}
+\end{equation}
+By \eqref{eq:FFFirstLogLimit}, the argument of the last logarithm in \eqref{eq:FFSecondLogSplit} tends to infinity, and its quotient with $\log(1/\varepsilon)$ has a finite limit.
+For $t \in \reals_{>0}$, the logarithm satisfies
+\begin{equation}
+  \lim_{t\to\infty} \frac{\log t}{t} = 0.
+  \label{eq:FFLogOverLinear}
+\end{equation}
+By \eqref{eq:FFLogOverLinear}, the quotient of the last logarithm in \eqref{eq:FFSecondLogSplit} and $\log(1/\varepsilon)$ tends to zero, and hence
+\begin{equation}
+  \lim_{\varepsilon\to0} \frac{1}{\log\frac{1}{\varepsilon}} \log\del{ \frac{2\sqrt{2}\,C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }
+  = 1.
+  \label{eq:FFSecondLogLimit}
+\end{equation}
+By \eqref{eq:FFFirstLogLimit} and \eqref{eq:FFSecondLogLimit}, the right-hand side of \eqref{eq:FFCodeLengthBound} satisfies
+\begin{equation}
+  \lim_{\varepsilon\to0} \frac{1 + 2\del{\log\frac{4C}{\varepsilon} + 1}^2 \log\del{ \frac{2\sqrt{2}\,C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }}{\log^3\frac{1}{\varepsilon}}
+  = 2.
+  \label{eq:FFCodeLengthGrowth}
+\end{equation}
+By \eqref{eq:FFCodeLengthBound} and \eqref{eq:FFCodeLengthGrowth}, the minimax code length satisfies \eqref{eq:OptimalExponentFF_length}.
+
+\proofstep{Optimal Exponent.}
+Let $\gamma \in \reals_{>0}$.
+With the substitution $t = \log(1/\varepsilon)$,
+\begin{equation}
+  \lim_{\varepsilon\to0} \frac{\log^3(1/\varepsilon)}{\varepsilon^{-1/\gamma}}
+  = \lim_{t\to\infty} t^3\, 2^{-t/\gamma}
+  = 0.
+  \label{eq:FFLogAgainstPower}
+\end{equation}
+By \eqref{eq:OptimalExponentFF_length} and \eqref{eq:FFLogAgainstPower}, the minimax code length is in $O\del{\varepsilon^{-1/\gamma}}$.
+Since $\gamma \in \reals_{>0}$ was arbitrary, the supremum in \eqref{eq:OptimalExponent} is infinite, that is,
 \begin{equation}
   \codelen(\varepsilon,\farset) \in O\del{\log^3(1/\varepsilon)}
   \quad\Longrightarrow\quad
   \optexp(\farset) = \infty.
-  \notag
 \end{equation}
+This is \eqref{eq:OptimalExponentFF}.
 \misspar{Formal proof?}
 \end{proof}
 
-\begin{remark}[What $\optexp = \infty$ means]
+\begin{remark}[Meaning of an Infinite Optimal Exponent]
 \label[remark]{rem:OptimalExponentFF}
-The far-field class is effectively finite-dimensional: at accuracy $\varepsilon$ only
+Let $\varepsilon \in \reals_{>0}$ be smaller than the largest semi axis of $\farset$.
+By \eqref{eq:FFCountBound}, the number of semi axes of $\farset$ larger than $\varepsilon/4$ satisfies
 \begin{equation}
-  O\del{\log^2(1/\varepsilon)}
-  \notag
+  n(\varepsilon/4) \in O\del{\log^2(1/\varepsilon)},
+  \qquad \varepsilon \to 0.
 \end{equation}
-directions matter.
-The exponent $\optexp$ is designed for classes whose code length grows polynomially in $1/\varepsilon$, and for such a small class it only records $\infty$.
+By the truncation step in the proof of \cref{lem:EllipsoidUpper}, every element of $\farset$ has distance at most $\varepsilon/4$ to the linear span of the $n(\varepsilon/4)$ directions of these semi axes.
+The optimal exponent compares the minimax code length only with powers of $1/\varepsilon$.
+It is infinite whenever the minimax code length is bounded by a constant multiple of every positive power of $1/\varepsilon$ as $\varepsilon \to 0$.
+Hence the identity \eqref{eq:OptimalExponentFF} does not determine the power of the logarithm in \eqref{eq:OptimalExponentFF_length}.
 \misspar{Heuristic explanation: bits vs.\ directions}
 \end{remark}
 

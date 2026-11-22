@@ -3,29 +3,48 @@
 %  Moved out of proofs/19_DiscreteOrthogonality.tex; the statements stay there.
 % =============================================================================
 
-\proofsection{lem:DiscreteOrthogonality}{Discrete orthogonality}
+\proofsection{lem:DiscreteOrthogonality}{Discrete Orthogonality}
 \begin{proof}
-All terms of the sum are powers of one number,
+Let $n \in \mathbb{N}$ and $p \in \mathbb{Z}$, and let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points \eqref{eq:EquispacedPoints}.
+For every $k \in \set{0, \dots, n-1}$, the term with the index $k$ in \eqref{eq:DiscreteOrthogonality} is the $k$-th power of one complex number $q$,
 \begin{equation}
   e^{\mathrm{i}p\phi_k} = q^k,
   \qquad
   q \define e^{2\pi\mathrm{i}p/n},
   \qquad
   q^n = e^{2\pi\mathrm{i}p} = 1.
-  \notag
+  \label{eq:DO_powers}
 \end{equation}
-If $p$ is a multiple of $n$, then $q = 1$, every term is $1$, and the sum is $n$.
-Otherwise $q \neq 1$, and the geometric sum vanishes:
+The number $q$ is equal to $1$ if and only if $p$ is a multiple of $n$.
+If $p$ is a multiple of $n$, then every term of the sum is $1$, and the sum is $n$.
+Otherwise $q \neq 1$, and the formula for the geometric sum gives
 \begin{equation}
-  \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} = \frac{1-1}{1-q} = 0.
-  \notag
+  \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} \overset{\eqref{eq:DO_powers}}{=} \frac{1-1}{1-q} = 0.
+  \label{eq:DO_geometric}
 \end{equation}
-For \eqref{eq:TrapezoidExact} we insert $g$ and apply \eqref{eq:DiscreteOrthogonality} to each frequency.
-For $\abs{p} \leq n-1$ the only multiple of $n$ is $p = 0$, so only $g_0$ survives on the left.
-It is also the only coefficient that survives on the right, where
+This proves \eqref{eq:DiscreteOrthogonality}.
+
+To prove \eqref{eq:TrapezoidExact}, let $g$ be a trigonometric polynomial \eqref{eq:TrigonometricPolynomial} of degree at most $n-1$ with the coefficients $g_p \in \complexset$.
+The only multiple of $n$ among the frequencies $p \in \set{-(n-1), \dots, n-1}$ is $p = 0$, and hence
+\begin{align}
+  \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k)
+  &\overset{\eqref{eq:TrigonometricPolynomial}}{=} \frac{2\pi}{n}\sum_{p=-(n-1)}^{n-1} g_p \sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k}
+  \notag \\
+  &\overset{\eqref{eq:DiscreteOrthogonality}}{=} 2\pi g_0.
+  \label{eq:DO_quadrature}
+\end{align}
+For every $p \in \mathbb{Z}$, with $\delta_{p0}$ denoting the Kronecker delta,
 \begin{equation}
-  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0}.
-  \notag
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0},
+  \label{eq:DO_integral}
 \end{equation}
-Hence both sides equal $2\pi g_0$.
+because the integrand is $1$ for $p = 0$ and has an antiderivative with period $2\pi$ otherwise.
+Consequently,
+\begin{equation}
+  \int_0^{2\pi} g(\phi)\dif\phi
+  \overset{\eqref{eq:TrigonometricPolynomial}}{=} \sum_{p=-(n-1)}^{n-1} g_p \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi
+  \overset{\eqref{eq:DO_integral}}{=} 2\pi g_0.
+  \label{eq:DO_integral_g}
+\end{equation}
+The right-hand sides of \eqref{eq:DO_quadrature} and \eqref{eq:DO_integral_g} are equal, which proves \eqref{eq:TrapezoidExact}.
 \end{proof}

@@ -10,13 +10,13 @@
 %    Far Fields | Near Fields | Sampling of Far Fields | Description Complexity
 %
 %  Title:
-%    Heading of the section, e.g. Norms of the multipoles
+%    Heading of the section in Title Case, e.g. Norms of the Multipoles
 %
 %  What is shown:
-%    In my own words, one or two sentences.
+%    One or two formal sentences (printed below the heading until the section is final).
 %
 %  Assumptions:
-%    - e.g. dipole currents only (eq:dipole_assumption)
+%    - every hypothesis, as stated in the result, e.g. dipole currents only (eq:dipole_assumption)
 %
 %  Builds on:
 %    - labels of results used here, e.g. lem:multipole_far_field
@@ -33,19 +33,43 @@
 
 \misspar{Motivation: why do we need this result?}
 
-% Use lemma, theorem or corrolary (sic). Lemmas and corollaries need the
-% optional argument in \label so that \cref names them correctly.
-\begin{lemma}[Name of the result]
+% The rules are in HowToWrite.md, the reference is proofs/08_EllipsoidEntropy.tex.
+% Write formally, one sentence per source line.
+% Read from top to bottom: no symbol or term is used before it is introduced.
+% Where a key term is used away from its definition, add \cref to the definition.
+% Citations name all authors: "By Munkres \cite[Theorem~45.1]{Munkres2000}, ...".
+\misspar{Introduction in words: what this section defines and what it proves}
+
+\subsection*{Conventions}
+
+\misspar{Standing objects, each with its set and the reference to its definition}
+
+\subsection*{Subsection Name in Title Case}
+
+\misspar{Transition: what follows and for which purpose}
+
+% Every new term gets a definition (environment definition) before its first use.
+% Use lemma, proposition, theorem or corrolary (sic). Lemmas, propositions and
+% corollaries need the optional argument in \label so that \cref names them correctly.
+\begin{lemma}[Name of the Result in Title Case]
 \label[lemma]{lem:CHANGE_ME}
-\misspar{Statement with all assumptions}
+\misspar{Let ..., with quantifier and set for every symbol and with all hypotheses}
+
+\misspar{Then ...}
 \end{lemma}
 \begin{proof}
-\misspar{Proof}
-% Multi-line calculation: label only the lines you refer to, \notag the rest.
+\misspar{Summary of the construction in one sentence}
+
+\proofstep{Step Name in Title Case.}
+\misspar{Proof, with a reason for every claim}
+% Every displayed formula has a number, so there is no equation* and no \[ \].
+% In a multi-line chain only the last line carries the number (\notag on the others).
+% The reference to a used equation stands over the relation sign.
+% Nontrivial math is displayed, the text says in words what happens.
 % \begin{align}
-%   A &= B \label{eq:CHANGE_ME_step1} \\
-%     &= C \notag \\
-%     &= D. \qedhere
+%   A &= B \notag \\
+%     &\overset{\eqref{eq:CHANGE_ME_used}}{\leq} C \notag \\
+%     &= D. \label{eq:CHANGE_ME}
 % \end{align}
 \end{proof}
 

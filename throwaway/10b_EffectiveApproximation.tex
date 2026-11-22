@@ -1,0 +1,108 @@
+% =============================================================================
+%  Effective best M-term approximation in a dictionary and Kolmogorov-Donoho optimality
+%  (moved here from the former section "Description Complexity" of chapters/02_background.tex)
+% =============================================================================
+%
+%  Documentation (for me only, not printed)
+% -----------------------------------------------------------------------------
+%  Part:
+%    Far Fields
+%
+%  Title:
+%    Effective Best M-Term Approximation
+%
+%  What is shown:
+%    The effective best M-term approximation rate of a compact set in a dictionary is defined, it is at most the optimal exponent (cited, not proved here), and a set is called optimally representable by a dictionary if both agree.
+%
+%  Assumptions:
+%    - Hilbert space H, nonempty subset C, log = log_2 as in the section on code length (def:CodeLength)
+%    - C compact in the theorem
+%
+%  Builds on:
+%    - def:CodeLength
+%
+%  Idea of the proof:
+%    No proof in this section; the theorem is cited. In the cited proof, the restriction to the first pi(M) dictionary elements and to coefficients bounded by pi(M) allows an M-term approximation to be encoded with O(M log M) bits.
+%
+%  Status:
+%    final text
+%
+%  Final:
+%    yes
+%
+%  Open questions:
+%    - exact citation for the definitions and for the theorem (Boelcskei, lecture notes, Sec. 2.4-2.5, Thm. 2.26)
+% =============================================================================
+
+The optimal exponent of a subset of a Hilbert space (\cref{def:CodeLength}) refers to arbitrary binary encoders and decoders.
+This section considers a more restricted way of describing the elements of such a subset, namely by linear combinations of a bounded number of elements of a fixed sequence in the Hilbert space.
+It defines the rate at which the error of these linear combinations decays, and it states that this rate is at most the optimal exponent.
+
+\subsection*{Conventions}
+
+The conventions of \cref{app:proof_08_EllipsoidEntropy} remain in force.
+In particular, $\mathcal{H}$ denotes a Hilbert space with norm $\norm{\cdot}$, and $\mathcal{C} \subseteq \mathcal{H}$ denotes a nonempty subset of $\mathcal{H}$.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the logarithm to base $2$ by $\log$.
+For $\varepsilon \in \reals_{>0}$, the minimax code length of $\mathcal{C}$ is denoted by $\codelen(\varepsilon,\mathcal{C})$, and the optimal exponent of $\mathcal{C}$ by $\optexp(\mathcal{C})$ (\cref{def:CodeLength}).
+A polynomial is a polynomial in one variable with real coefficients.
+The infimum of the empty set is $\infty$.
+
+\subsection*{Approximation in a Dictionary}
+
+The following definition follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite{Elbrachter2021}.
+\misspar{Cite: H.~B\"olcskei, lecture notes, Sec.~2.4--2.5 (Def.~2.18, 2.20, 2.24, 2.25, 2.27, Thm.~2.26)}
+
+\begin{definition}[Effective Best $M$-Term Approximation]
+\label{def:effective_exponent}
+A dictionary is a sequence $\dict = (\varphi_i)_{i\in\mathbb{N}}$ of elements of $\mathcal{H}$.
+Let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary, let $\pi$ be a polynomial, and let $M \in \mathbb{N}$.
+For $f \in \mathcal{C}$, a linear combination
+\begin{equation}
+  \sum_{i\in I_{f,M}} c_i\varphi_i
+  \label{eq:AdmissibleApproximation}
+\end{equation}
+is admissible if the index set $I_{f,M} \subseteq \mathbb{N}$ has $M$ elements, every $i \in I_{f,M}$ satisfies $i \leq \pi(M)$, and every coefficient $c_i$ is a scalar of $\mathcal{H}$ with $\abs{c_i} \leq \pi(M)$.
+The largest error of the best admissible linear combinations over $\mathcal{C}$ is
+\begin{equation}
+  \varepsilon^\pi_{\mathcal{C},\dict}(M)
+  \define \sup_{f\in\mathcal{C}}\
+  \inf_{\substack{I_{f,M} \subseteq \set{1,\dots,\pi(M)},\\ \abs{I_{f,M}} = M,\ \abs{c_i} \leq \pi(M)}}
+  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}.
+  \label{eq:EffectiveError}
+\end{equation}
+The effective best $M$-term approximation rate of $\mathcal{C}$ in the dictionary $\dict$ is
+\begin{equation}
+  \effexp(\mathcal{C},\dict) \define \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ s.t. } \varepsilon^\pi_{\mathcal{C},\dict}(M) \in O(M^{-\gamma}),\ M \to \infty}.
+  \label{eq:effective_exponent}
+\end{equation}
+\end{definition}
+
+The infimum in \eqref{eq:EffectiveError} is taken over all admissible linear combinations for the given $f \in \mathcal{C}$, and the supremum in \eqref{eq:effective_exponent} is taken over $\gamma \in \reals$.
+An admissible linear combination uses only dictionary elements with index at most $\pi(M)$ and only coefficients of modulus at most $\pi(M)$.
+In the proof of the following theorem, these two restrictions allow the index set and the coefficients of an admissible linear combination to be encoded by a binary string whose length is in $O(M \log M)$.
+The theorem is stated by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite{Elbrachter2021}, who attribute it to Grohs \cite{Grohs2015}.
+
+\begin{theorem}[Effective Rate and Optimal Exponent]
+\label{thm:effexp_le_optexp}
+Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
+Then the effective best $M$-term approximation rate of $\mathcal{C}$ in $\dict$ is at most the optimal exponent of $\mathcal{C}$,
+\begin{equation}
+  \effexp(\mathcal{C},\dict) \leq \optexp(\mathcal{C}).
+  \label{eq:effexp_le_optexp}
+\end{equation}
+\end{theorem}
+\misspar{Cite: B\"olcskei, lecture notes, Thm.~2.26 (proof there)}
+
+By \cref{thm:effexp_le_optexp}, no dictionary has an effective best $M$-term approximation rate larger than the optimal exponent.
+The following definition names the dictionaries that attain the optimal exponent.
+The notion goes back to Donoho \cite{Donoho1993} and is stated in the form given by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite{Elbrachter2021}.
+
+\begin{definition}[Kolmogorov--Donoho Optimality]
+\label{def:optimal_dictionary}
+Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
+The set $\mathcal{C}$ is optimally representable by $\dict$ if
+\begin{equation}
+  \effexp(\mathcal{C},\dict) = \optexp(\mathcal{C}).
+  \label{eq:OptimalDictionary}
+\end{equation}
+\end{definition}

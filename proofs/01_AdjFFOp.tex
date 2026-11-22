@@ -8,7 +8,7 @@
 %    Far Fields
 %
 %  Title:
-%    Adjoint of the far-field operator
+%    Adjoint of the Far-Field Operator
 %
 %  What is shown:
 %    The adjoint far-field operator maps a far field back to a current in the ball by integrating it against plane waves.
@@ -37,9 +37,17 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{lemma}[Adjoint far-field operator]
+This section states an integral formula for the adjoint of the far-field operator (\cref{def:far_field_operator}).
+Throughout this section, $\currents$ denotes the space of currents in the ball $B_a$ and $\farfields$ the space of far fields on the unit sphere $S^2$ (\cref{sec:setting}).
+The radius $a$, the wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers.
+The far-field operator $\farop : \currents \to \farfields$ is linear and bounded, because it is an integral operator with a bounded kernel on the bounded set $S^2 \times B_a$.
+Its adjoint (\cref{sec:notation}) is denoted by $\faradj$.
+The integration variable on $S^2$ is denoted by $\hat{\vect{r}}'$ and the corresponding surface element (\cref{sec:spherical_coords}) by $\dif\Omega'$.
+
+\begin{lemma}[Adjoint Far-Field Operator]
 \label[lemma]{lem:AdjFFOp}
-The adjoint $\faradj : \farfields \to \currents$ of the far-field operator is
+Let $\vect{F} \in \farfields$.
+Then the adjoint $\faradj : \farfields \to \currents$ of the far-field operator $\farop$ satisfies
 \begin{equation}
   (\faradj \vect{F})(\vect{r})
   = -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega',

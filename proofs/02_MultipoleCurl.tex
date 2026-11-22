@@ -8,7 +8,7 @@
 %    Far Fields
 %
 %  Title:
-%    Magnetic multipoles
+%    Magnetic Multipoles
 %
 %  What is shown:
 %    The magnetic multipoles are the radial function times the normalized VSH Phi, with a minus sign.
@@ -36,28 +36,35 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{lemma}[Magnetic multipoles]
+This section expresses the magnetic multipoles (\cref{def:multipoles}) in terms of the normalized vector spherical harmonics (\cref{def:vsh}).
+Throughout this section, $\reals$ denotes the set of real numbers, $\mathbb{N}$ denotes the set of positive integers, and $k$ denotes the wavenumber (\cref{sec:setting}), which is a positive real number.
+For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$ (\cref{sec:notation}).
+
+\begin{lemma}[Magnetic Multipoles]
 \label[lemma]{lem:MultipoleCurl}
-Let $\ell \geq 1$, $|m| \leq \ell$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
-With the radial function $z^s_\ell$ from \cref{eq:radial_functions}, let
+Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let $z^s_\ell$ be the radial function of \eqref{eq:radial_functions}, let $Y_{\ell}^m$ be the scalar spherical harmonic of \eqref{eq:Ylm}, and let $\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
 \begin{equation}
-  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}).
-  \notag
+  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}),
+  \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
 \end{equation}
-Then
+Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ of \eqref{eq:multipoles} satisfies
 \begin{equation}
   \vect{M}^s_{\ell m}(\vect{r})
   = \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})}
   = -z^s_\ell(kr)\, \vPhi_{\ell m}(\hat{\vect{r}}).
   \label{eq:MultipoleCurl}
 \end{equation}
-The electric multipoles
-\begin{equation}
-  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}
-  \notag
-\end{equation}
-have no comparably compact form.\footnote{Taking the curl of \eqref{eq:MultipoleCurl} gives a sum of a $\vPsi_{\ell m}$ term and a radial $Y_{\ell}^m\hat{\vect{r}}$ term, see \cref{lem:ElectricMultipoles}.}
 \end{lemma}
 \noindent The proof is in \cref{app:proof_of_lem:MultipoleCurl}.
+
+By \eqref{eq:MultipoleCurl}, the magnetic multipole $\vect{M}^s_{\ell m}$ is the product of a function of the radius and a single normalized vector spherical harmonic.
+The electric multipoles of \eqref{eq:multipoles},
+\begin{equation}
+  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m},
+\end{equation}
+are not of this product form.
+The curl of the right-hand side of \eqref{eq:MultipoleCurl} is the sum of a term along $\vPsi_{\ell m}$ and a term along the radial field $Y_{\ell}^m\,\hat{\vect{r}}$, and the coefficients of both terms depend on the radius.
+This sum is stated in \cref{lem:ElectricMultipoles}.
 
 \misspar{Interpretation: what does the result mean?}

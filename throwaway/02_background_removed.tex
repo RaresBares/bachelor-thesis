@@ -1,0 +1,62 @@
+% Removed from chapters/02_background.tex (section "Description Complexity", label sec:description_complexity) during the formal rewrite; superseded by proofs/08_EllipsoidEntropy.tex (def:CodeLength, def:CoveringNumber). Not compiled.
+
+\section{Description Complexity}
+\label{sec:description_complexity}
+
+How many parameters does one need to describe every far field or near field of a given class up to an accuracy $\varepsilon$?
+We use the notions of \misspar{Cite: H.~B\"olcskei, lecture notes, Sec.~2.4--2.5 (Def.~2.18, 2.20, 2.24, 2.25, 2.27, Thm.~2.26)}, which only require a Hilbert space $\mathcal{H}$ and a compact class $\mathcal{C} \subseteq \mathcal{H}$.
+Throughout this section $\log$ denotes the logarithm to base $2$.
+
+\begin{definition}[Minimax code length and optimal exponent]
+\label{def:optimal_exponent}
+For $\ell \in \mathbb{N}$ let
+\begin{equation}
+  \mathfrak{E}^\ell \define \set{E : \mathcal{C} \to \set{0,1}^\ell}
+  \qquad\text{and}\qquad
+  \mathfrak{D}^\ell \define \set{D : \set{0,1}^\ell \to \mathcal{H}}
+  \notag
+\end{equation}
+be the sets of binary encoders and decoders of length $\ell$.
+An encoder-decoder pair $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ if $\sup_{f\in\mathcal{C}} \norm{D(E(f)) - f} \leq \varepsilon$.
+For $\varepsilon > 0$, the minimax code length is
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}) \define \min\set*{\ell \in \mathbb{N} : \exists\,(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell : \sup_{f\in\mathcal{C}} \norm{D(E(f)) - f} \leq \varepsilon},
+  \notag
+\end{equation}
+and the optimal exponent of $\mathcal{C}$ is
+\begin{equation}
+  \optexp(\mathcal{C}) \define \sup\set{\gamma \in \reals : \codelen(\varepsilon,\mathcal{C}) \in O\del{\varepsilon^{-1/\gamma}},\ \varepsilon \to 0}.
+  \label{eq:optimal_exponent}
+\end{equation}
+\end{definition}
+
+A large $\optexp$ means that the code length grows slowly when the accuracy increases, i.e.\ the class is small.
+
+\begin{definition}[Covering number]
+\label{def:covering_number}
+An $\varepsilon$-covering of $\mathcal{C}$ is a set $\set{x_1, \dots, x_N} \subseteq \mathcal{C}$ such that for each $x \in \mathcal{C}$ there is an $i \in \set{1,\dots,N}$ with $\norm{x - x_i} \leq \varepsilon$.
+The $\varepsilon$-covering number $\covnum(\varepsilon;\mathcal{C})$ is the cardinality of the smallest $\varepsilon$-covering.
+Its logarithm $\log\covnum(\varepsilon;\mathcal{C})$ is the metric entropy of $\mathcal{C}$.
+\end{definition}
+
+% -----------------------------------------------------------------------------
+% Connecting text of the same section that was removed when the rest of the section
+% (def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary) moved to
+% proofs/10b_EffectiveApproximation.tex:
+% -----------------------------------------------------------------------------
+
+This is why the effective rate can never beat the optimal exponent.
+
+% -----------------------------------------------------------------------------
+% Informal clauses removed from the rest of chapters/02_background.tex (not reworded but dropped):
+% -----------------------------------------------------------------------------
+
+% sec:setting, after eq:radiation_condition:
+i.e.\ it behaves like $e^{\mathrm{i}kr}/r$ for large $r$ and carries energy away from the system.
+% sec:setting, incoming fields:
+i.e.\ it behaves like $e^{-\mathrm{i}kr}/r$.
+% sec:bessel_hankel, before eq:bessel_small:
+Their behaviour for small and large arguments determines their role:
+% sec:near_far_operators, after thm:near_far:
+For fixed $R$, however, $\abs{h_\ell^{(1)}(kR)}$ grows rapidly once $\ell > kR$.
+Recovering the far field from the near field ($\mathcal{T}_R^{-1}$) damps high orders and is stable, whereas computing the near field from the far field ($\mathcal{T}_R$) amplifies them.

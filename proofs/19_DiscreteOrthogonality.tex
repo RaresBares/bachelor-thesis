@@ -8,7 +8,7 @@
 %    Sampling of Far Fields
 %
 %  Title:
-%    Discrete orthogonality on the circle
+%    Discrete Orthogonality on the Circle
 %
 %  What is shown:
 %    The exponentials at n equispaced points on the circle are discretely orthogonal, so the trapezoidal rule with n points is exact for trigonometric polynomials of degree <= n-1.
@@ -36,16 +36,33 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{lemma}[Discrete orthogonality]
-\label[lemma]{lem:DiscreteOrthogonality}
-Let $n \geq 1$ be the number of points and let
+This section evaluates the sum of a complex exponential with integer frequency over equispaced points of the interval $[0, 2\pi)$.
+It then shows that the quadrature rule with these points and equal weights integrates trigonometric polynomials of bounded degree exactly.
+This quadrature rule is applied to the azimuth (\cref{sec:spherical_coords}) in \cref{lem:SphereQuadrature}.
+
+\subsection*{Conventions}
+
+The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of integers by $\mathbb{Z}$, the set of real numbers by $\reals$, and the set of complex numbers by $\complexset$.
+The imaginary unit is denoted by $\mathrm{i}$ (\cref{sec:notation}).
+In this section, the symbol $k$ denotes an integer index and not the wavenumber.
+For $d \in \mathbb{N}_0$, a trigonometric polynomial of degree at most $d$ is a function $g : \reals \to \complexset$ of the form
 \begin{equation}
-  \phi_k \define \frac{2\pi k}{n},
-  \qquad k = 0, \dots, n-1,
-  \notag
+  g(\phi) = \sum_{p=-d}^{d} g_p\, e^{\mathrm{i}p\phi}
+  \qquad\text{with coefficients } g_p \in \complexset.
+  \label{eq:TrigonometricPolynomial}
 \end{equation}
-be $n$ equispaced points on $[0, 2\pi)$.
-Then for every integer frequency $p \in \mathbb{Z}$,
+
+\subsection*{Statement}
+
+\begin{lemma}[Discrete Orthogonality]
+\label[lemma]{lem:DiscreteOrthogonality}
+Let $n \in \mathbb{N}$, and let
+\begin{equation}
+  \phi_k \define \frac{2\pi k}{n}
+  \qquad\text{for } k \in \set{0, \dots, n-1}.
+  \label{eq:EquispacedPoints}
+\end{equation}
+Then, for every $p \in \mathbb{Z}$,
 \begin{equation}
   \sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k} =
   \begin{cases}
@@ -54,14 +71,16 @@ Then for every integer frequency $p \in \mathbb{Z}$,
   \end{cases}
   \label{eq:DiscreteOrthogonality}
 \end{equation}
-Consequently, the trapezoidal rule with these $n$ points is exact for trigonometric polynomials of degree at most $n-1$:
+Moreover, for every trigonometric polynomial $g$ of degree at most $n-1$,
 \begin{equation}
-  \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k) = \int_0^{2\pi} g(\phi)\dif\phi
-  \qquad\text{for}\qquad
-  g(\phi) = \sum_{|p| \leq n-1} g_p\, e^{\mathrm{i}p\phi}.
+  \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k) = \int_0^{2\pi} g(\phi)\dif\phi.
   \label{eq:TrapezoidExact}
 \end{equation}
 \end{lemma}
-\noindent The proof is in \cref{app:proof_of_lem:DiscreteOrthogonality}.
+\noindent The proof is given in \cref{app:proof_of_lem:DiscreteOrthogonality}.
+
+The points $\phi_0, \dots, \phi_{n-1}$ of \eqref{eq:EquispacedPoints} are $n$ equispaced points of the interval $[0, 2\pi)$.
+The left-hand side of \eqref{eq:TrapezoidExact} is the trapezoidal rule with $n$ subintervals of $[0, 2\pi]$ for a function with period $2\pi$.
+Hence \eqref{eq:TrapezoidExact} states that the trapezoidal rule with $n$ subintervals is exact for trigonometric polynomials of degree at most $n-1$.
 
 \misspar{Interpretation: what does the result mean?}

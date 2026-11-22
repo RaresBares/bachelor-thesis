@@ -3,168 +3,184 @@
 %  Moved out of proofs/03_ElectricMultipoles.tex; the statements stay there.
 % =============================================================================
 
-\proofsection{lem:ElectricMultipoles}{Electric multipoles}
+\proofsection{lem:ElectricMultipoles}{Electric Multipoles}
 \begin{proof}
-We follow the same idea as in \cref{lem:MultipoleCurl}: write $\vect{N}^s_{\ell m}$ as a derivative of $\vect{r}\,\psi^s_{\ell m}$, expand with vector identities and insert the gradient \eqref{eq:surface_gradient}.
+Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let $\psi^s_{\ell m}$ be the scalar spherical wave function and $z^s_\ell$ its radial function (\cref{def:multipoles}).
+Let $\vect{r} = (x_1, x_2, x_3)\T \in \reals^3 \setminus \set{\vect{0}}$, and let $r$ and $\hat{\vect{r}}$ denote its radius and its direction.
+All fields in the proof are evaluated at $\vect{r}$, the partial derivative with respect to $r$ at a fixed direction is denoted by $\partial_r$, and the partial derivative with respect to $x_i$, for $i \in \set{1,2,3}$, by $\partial_i$.
+As in the proof of \cref{lem:MultipoleCurl}, the electric multipole $\vect{N}^s_{\ell m}$ is expressed by derivatives of $\vect{r}\,\psi^s_{\ell m}$, which are expanded with vector identities and with the decomposition \eqref{eq:surface_gradient} of the gradient.
 
-\proofstep{Step 1: Curl of the curl.}
-We use \cref{lem:MultipoleCurl} and the identity for the curl of a curl,
+\proofstep{Curl of the Curl.}
+By \cref{lem:MultipoleCurl}, and by the identity for the curl of a curl of a twice continuously differentiable vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$,
 \begin{equation}
   \vect{M}^s_{\ell m} = \frac{1}{\sqrt{\ell(\ell+1)}}\,\nabla\times\del{\vect{r}\,\psi^s_{\ell m}},
   \qquad
   \nabla\times\nabla\times\vect{A} = \nabla\del{\nabla\cdot\vect{A}} - \nabla^2\vect{A}.
-  \notag
+  \label{eq:EM_identity}
 \end{equation}
-This gives
+By the definition of the electric multipole (\cref{def:multipoles}) and by \eqref{eq:EM_identity} with the field $\vect{r}\,\psi^s_{\ell m}$ as $\vect{A}$,
 \begin{align}
   \vect{N}^s_{\ell m}
   &= \frac{1}{k}\nabla\times\vect{M}^s_{\ell m}
-  = \frac{1}{k\sqrt{\ell(\ell+1)}}\, \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  \overset{\eqref{eq:EM_identity}}{=} \frac{1}{k\sqrt{\ell(\ell+1)}}\, \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
   \notag \\
-  &= \frac{1}{k\sqrt{\ell(\ell+1)}} \sbr{ \nabla\del{\nabla\cdot(\vect{r}\,\psi^s_{\ell m})} - \nabla^2\del{\vect{r}\,\psi^s_{\ell m}} }.
+  &\overset{\eqref{eq:EM_identity}}{=} \frac{1}{k\sqrt{\ell(\ell+1)}} \sbr{ \nabla\del{\nabla\cdot(\vect{r}\,\psi^s_{\ell m})} - \nabla^2\del{\vect{r}\,\psi^s_{\ell m}} }.
   \label{eq:EM_curlcurl}
 \end{align}
-We compute the two terms in Steps 2 and 3.
+The following two steps compute the divergence and the Laplacian in \eqref{eq:EM_curlcurl}.
 
-\proofstep{Step 2: Divergence term.}
-We use the product rule for the divergence and two facts about $\vect{r}$,
+\proofstep{Divergence Term.}
+For every continuously differentiable scalar function $f$ and vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$, the product rule for the divergence holds, and the position vector satisfies two identities,
 \begin{equation}
   \nabla\cdot(f\vect{A}) = f\,\nabla\cdot\vect{A} + \vect{A}\cdot\nabla f,
   \qquad
   \nabla\cdot\vect{r} = 3,
   \qquad
   \vect{r}\cdot\nabla = r\,\partial_r.
-  \notag
+  \label{eq:EM_divergence_rules}
 \end{equation}
-This gives
+With $f = \psi^s_{\ell m}$ and the position vector as $\vect{A}$,
 \begin{equation}
   \nabla\cdot\del{\vect{r}\,\psi^s_{\ell m}}
-  = 3\,\psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}.
-  \notag
+  \overset{\eqref{eq:EM_divergence_rules}}{=} 3\,\psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}.
+  \label{eq:EM_divergence}
 \end{equation}
 
-\proofstep{Step 3: Laplace term.}
-For a scalar function $f$,
+\proofstep{Laplace Term.}
+Every twice continuously differentiable scalar function $f$ on $\reals^3 \setminus \set{\vect{0}}$ satisfies
 \begin{equation}
   \nabla^2\del{\vect{r}\, f} = \vect{r}\,\nabla^2 f + 2\,\nabla f.
   \label{eq:laplace_rf}
 \end{equation}
-To see this, take the $i$-th Cartesian component $x_i f$.
-We use the product rule for the Laplacian and two facts about $x_i$,
+Indeed, let $i \in \set{1,2,3}$, let $\hat{\vect{e}}_i$ be the $i$-th Cartesian unit vector, and let $g$ be a twice continuously differentiable scalar function on $\reals^3 \setminus \set{\vect{0}}$.
+The product rule for the Laplacian and the derivatives of the coordinate $x_i$ are
 \begin{equation}
   \nabla^2(gf) = g\,\nabla^2 f + 2\,\nabla g\cdot\nabla f + f\,\nabla^2 g,
   \qquad
   \nabla^2 x_i = 0,
   \qquad
   \nabla x_i = \hat{\vect{e}}_i.
-  \notag
+  \label{eq:EM_laplace_rules}
 \end{equation}
-With $g = x_i$ this gives
+With $g = x_i$, the $i$-th Cartesian component of the left-hand side of \eqref{eq:laplace_rf} is
 \begin{equation}
-  \nabla^2(x_i f) = x_i\,\nabla^2 f + 2\,\partial_i f.
-  \notag
+  \nabla^2(x_i f) \overset{\eqref{eq:EM_laplace_rules}}{=} x_i\,\nabla^2 f + 2\,\partial_i f,
+  \label{eq:EM_laplace_component}
 \end{equation}
-Now we take $f = \psi^s_{\ell m}$ and use the Helmholtz equation
+which is the $i$-th component of the right-hand side of \eqref{eq:laplace_rf}.
+The function $\psi^s_{\ell m}$ satisfies the Helmholtz equation \misspar{Cite Helmholtz equation for the scalar spherical wave functions}
 \begin{equation}
   \nabla^2\psi^s_{\ell m} = -k^2\,\psi^s_{\ell m}.
-  \notag
+  \label{eq:EM_helmholtz}
 \end{equation}
-Then \eqref{eq:laplace_rf} becomes
+Inserting \eqref{eq:EM_helmholtz} into \eqref{eq:laplace_rf} with $f = \psi^s_{\ell m}$ gives
 \begin{equation}
   \nabla^2\del{\vect{r}\,\psi^s_{\ell m}}
   = -k^2\,\vect{r}\,\psi^s_{\ell m} + 2\,\nabla\psi^s_{\ell m}.
-  \notag
+  \label{eq:EM_laplace}
 \end{equation}
 
-\proofstep{Step 4: Combination.}
-We insert Steps 2 and 3 into \eqref{eq:EM_curlcurl}.
-The two gradient terms of $\psi^s_{\ell m}$ partly cancel, and one gradient term remains:
+\proofstep{Combination of Both Terms.}
+By the product rule,
+\begin{equation}
+  \partial_r\del{r\,\psi^s_{\ell m}} = \psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}.
+  \label{eq:EM_radial_product}
+\end{equation}
+Inserting the divergence \eqref{eq:EM_divergence} and the Laplacian \eqref{eq:EM_laplace} into the second identity of \eqref{eq:EM_identity} gives
 \begin{align}
   \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
   &= \nabla\del{3\,\psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}} + k^2\,\vect{r}\,\psi^s_{\ell m} - 2\,\nabla\psi^s_{\ell m}
   \notag \\
   &= \nabla\del{\psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}} + k^2\,\vect{r}\,\psi^s_{\ell m}
   \notag \\
-  &= \nabla\,\partial_r\del{r\,\psi^s_{\ell m}} + k^2\,\vect{r}\,\psi^s_{\ell m}.
-  \notag
+  &\overset{\eqref{eq:EM_radial_product}}{=} \nabla\,\partial_r\del{r\,\psi^s_{\ell m}} + k^2\,\vect{r}\,\psi^s_{\ell m}.
+  \label{eq:EM_combination}
 \end{align}
-In the last step we used the product rule
-\begin{equation}
-  \partial_r\del{r\,\psi^s_{\ell m}} = \psi^s_{\ell m} + r\,\partial_r\psi^s_{\ell m}.
-  \notag
-\end{equation}
 
-\proofstep{Step 5: Inserting $\psi^s_{\ell m}$.}
-We define $u$ and write the two terms from Step 4 with it:
+\proofstep{Separation of the Radial and the Angular Part.}
+Let the function $u$ on the positive real numbers be defined by the first equation in
 \begin{equation}
   u(r) \define r\,z^s_\ell(kr),
   \qquad
   \partial_r\del{r\,\psi^s_{\ell m}} = u'(r)\,Y_{\ell}^m,
   \qquad
-  \vect{r}\,\psi^s_{\ell m} = u(r)\,Y_{\ell}^m\,\hat{\vect{r}}.
-  \notag
+  \vect{r}\,\psi^s_{\ell m} = u(r)\,Y_{\ell}^m\,\hat{\vect{r}},
+  \label{eq:EM_substitution}
 \end{equation}
+where $u'$ and $u''$ denote the first and the second derivative of $u$.
+The second and the third equation in \eqref{eq:EM_substitution} follow from the definition of $\psi^s_{\ell m}$.
+Let $\nabla_\Omega$ denote the surface gradient on the unit sphere (\cref{sec:spherical_coords}).
 By \eqref{eq:surface_gradient},
 \begin{equation}
-  \nabla\del{u'\,Y_{\ell}^m} = u''\,Y_{\ell}^m\,\hat{\vect{r}} + \frac{u'}{r}\,\nabla_\Omega Y_{\ell}^m,
-  \notag
+  \nabla\del{u'\,Y_{\ell}^m} = u''\,Y_{\ell}^m\,\hat{\vect{r}} + \frac{u'}{r}\,\nabla_\Omega Y_{\ell}^m.
+  \label{eq:EM_gradient}
 \end{equation}
-so
-\begin{equation}
+Hence
+\begin{align}
   \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
-  = \del{u'' + k^2 u}\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{u'}{r}\, \nabla_\Omega Y_{\ell}^m.
+  &\overset{\eqref{eq:EM_combination}}{=} \nabla\,\partial_r\del{r\,\psi^s_{\ell m}} + k^2\,\vect{r}\,\psi^s_{\ell m}
+  \notag \\
+  &\overset{\eqref{eq:EM_substitution}}{=} \nabla\del{u'\,Y_{\ell}^m} + k^2 u\,Y_{\ell}^m\,\hat{\vect{r}}
+  \notag \\
+  &\overset{\eqref{eq:EM_gradient}}{=} \del{u'' + k^2 u}\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{u'}{r}\, \nabla_\Omega Y_{\ell}^m.
   \label{eq:EM_u}
-\end{equation}
+\end{align}
 
-\proofstep{Step 6: Radial part.}
-It remains to simplify the radial factor in \eqref{eq:EM_u}.
-For this we use the only property of $z^s_\ell$ that we need: it solves the spherical Bessel equation
+\proofstep{Simplification of the Radial Factor.}
+For every $x \in \reals_{>0}$, the radial function $z^s_\ell$ satisfies the spherical Bessel equation
 \begin{equation}
   x^2 {z^s_\ell}''(x) + 2x\, {z^s_\ell}'(x) + x^2 z^s_\ell(x) = \ell(\ell+1)\, z^s_\ell(x),
   \label{eq:spherical_bessel}
 \end{equation}
-which arises as the radial part of the Helmholtz equation (\cref{sec:bessel_hankel}).
-We differentiate $u$ twice; all derivatives of $z^s_\ell$ are taken at $x = kr$:
+which is the radial part of the Helmholtz equation (\cref{sec:bessel_hankel}).
+With $z^s_\ell$ and its derivatives ${z^s_\ell}'$, ${z^s_\ell}''$ evaluated at $x = kr$, the derivatives of $u$ are
 \begin{equation}
   u' = z^s_\ell + kr\, {z^s_\ell}',
   \qquad
   u'' = 2k\, {z^s_\ell}' + k^2 r\, {z^s_\ell}''.
-  \notag
+  \label{eq:EM_u_derivatives}
 \end{equation}
-Multiplying the radial factor by $r$ and writing $x = kr$,
-\begin{equation}
+Multiplying the radial factor in \eqref{eq:EM_u} by $r$ and substituting $x = kr$ gives
+\begin{align}
   r\,(u'' + k^2 u)
-  = 2kr\, {z^s_\ell}' + k^2 r^2\, {z^s_\ell}'' + k^2 r^2\, z^s_\ell
-  = x^2 {z^s_\ell}'' + 2x\, {z^s_\ell}' + x^2 z^s_\ell
-  = \ell(\ell+1)\, z^s_\ell,
-  \notag
-\end{equation}
-where the last step is \eqref{eq:spherical_bessel}.
-Hence
+  &\overset{\eqref{eq:EM_u_derivatives}}{=} 2kr\, {z^s_\ell}' + k^2 r^2\, {z^s_\ell}'' + k^2 r^2\, z^s_\ell
+  \notag \\
+  &= x^2 {z^s_\ell}'' + 2x\, {z^s_\ell}' + x^2 z^s_\ell
+  \overset{\eqref{eq:spherical_bessel}}{=} \ell(\ell+1)\, z^s_\ell.
+  \label{eq:EM_radial_times_r}
+\end{align}
+Division of \eqref{eq:EM_radial_times_r} by $r$ gives
 \begin{equation}
   u'' + k^2 u = \ell(\ell+1)\,\frac{z^s_\ell(kr)}{r}.
   \label{eq:EM_radial}
 \end{equation}
 
-\proofstep{Step 7: Result.}
-We insert \eqref{eq:EM_radial} into \eqref{eq:EM_u}.
-In the angular part we use the definition of $u$ and \cref{def:vsh}:
+\proofstep{Normalization.}
+By the definition of $u$ and by the definition of the normalized vector spherical harmonics (\cref{def:vsh}),
 \begin{equation}
   u' = \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\,z^s_\ell(kr)},
   \qquad
   \nabla_\Omega Y_{\ell}^m = \sqrt{\ell(\ell+1)}\,\vPsi_{\ell m}.
-  \notag
+  \label{eq:EM_angular}
 \end{equation}
-Then both parts contain a factor $\sqrt{\ell(\ell+1)}$:
+Inserting \eqref{eq:EM_radial} and \eqref{eq:EM_angular} into \eqref{eq:EM_u} gives
 \begin{align}
-  \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  \MoveEqLeft \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  \notag \\
   &= \ell(\ell+1)\,\frac{z^s_\ell(kr)}{r}\, Y_{\ell}^m\, \hat{\vect{r}}
   + \frac{1}{r}\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\,z^s_\ell(kr)}\, \sqrt{\ell(\ell+1)}\,\vPsi_{\ell m}
   \notag \\
   &= \sqrt{\ell(\ell+1)} \sbr{ \frac{1}{r}\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\,z^s_\ell(kr)}\, \vPsi_{\ell m} + \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(kr)}{r}\, Y_{\ell}^m\, \hat{\vect{r}} }.
-  \notag
+  \label{eq:EM_factorized}
 \end{align}
-By \eqref{eq:EM_curlcurl}, we get $\vect{N}^s_{\ell m}$ by multiplying this expression with the prefactor from \eqref{eq:EM_curlcurl}.
-The square roots cancel, and the remaining factor $k$ joins the $r$ in the denominators.
-This gives \eqref{eq:ElectricMultipoles}.
+Consequently,
+\begin{align}
+  \vect{N}^s_{\ell m}
+  &\overset{\eqref{eq:EM_curlcurl}}{=} \frac{1}{k\sqrt{\ell(\ell+1)}}\, \nabla\times\nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
+  \notag \\
+  &\overset{\eqref{eq:EM_factorized}}{=} \frac{1}{kr}\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\,z^s_\ell(kr)}\, \vPsi_{\ell m} + \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(kr)}{kr}\, Y_{\ell}^m\, \hat{\vect{r}},
+  \label{eq:EM_result}
+\end{align}
+which is \eqref{eq:ElectricMultipoles}.
 \end{proof}

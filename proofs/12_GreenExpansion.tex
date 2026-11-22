@@ -8,7 +8,7 @@
 %    Near Fields
 %
 %  Title:
-%    Multipole expansion of the Green's function
+%    Multipole Expansion of the Green's Function
 %
 %  What is shown:
 %    Outside the source radius the dyadic Green's function is a sum of products of outgoing and conjugated regular multipoles. The gradient (L) terms cancel.
@@ -40,9 +40,22 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{theorem}[Multipole expansion of $\matr{I}g$]
+This section states two series expansions in terms of the multipoles and the gradients of the scalar spherical wave functions (\cref{def:multipoles}).
+The first one expands the product of the identity matrix and the scalar Green's function $g$, and the second one expands the dyadic Green's function $\matr{G}$, see \eqref{eq:greens_function}.
+Both expansions are classical and are stated without proof.
+\misspar{Cite: e.g.\ Tai, Dyadic Green Functions in Electromagnetic Theory, 1994; Chew, Waves and Fields in Inhomogeneous Media, 1990, Ch.~7; Kuang, Miller \& Miller, IEEE TAP 2025, Eq.~(8)}
+
+\subsection*{Conventions}
+
+The wavenumber $k$ (\cref{sec:setting}) is a positive real number, $\matr{I}$ denotes the $3\times3$ identity matrix, and $\Herm$ denotes the Hermitian transpose (\cref{sec:notation}).
+The set of positive integers is denoted by $\mathbb{N}$, and the set of nonnegative integers by $\mathbb{N}_0$.
+A sum with the index $\ell\geq1,\,m$ extends over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and a sum with the index $\ell\geq0,\,m$ over all $\ell \in \mathbb{N}_0$ and $m \in \set{-\ell, \dots, \ell}$.
+
+\subsection*{Expansions}
+
+\begin{theorem}[Multipole Expansion of $\matr{I}g$]
 \label{thm:GreenExpansion}
-Let $\abs{\vect{r}} > \abs{\vect{r}'}$.
+Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
 Then
 \begin{equation}
   \begin{aligned}
@@ -53,9 +66,13 @@ Then
   \label{eq:Ig_expansion}
 \end{equation}
 \end{theorem}
-\begin{corrolary}[Multipole expansion of the dyadic Green's function]
+
+By \eqref{eq:greens_function}, the dyadic Green's function is the sum of $\matr{I}g$ and a term with second derivatives of $g$.
+The latter term cancels the series of the gradients in \eqref{eq:Ig_expansion}, as the following corollary states.
+
+\begin{corrolary}[Multipole Expansion of the Dyadic Green's Function]
 \label[corrolary]{cor:GreenExpansionG}
-Let $\abs{\vect{r}} > \abs{\vect{r}'}$.
+Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
 Then
 \begin{equation}
   \matr{G}(\vect{r},\vect{r}')
@@ -63,8 +80,5 @@ Then
   \label{eq:G_expansion}
 \end{equation}
 \end{corrolary}
-
-\noindent Both expansions are classical, so we state them without proof.
-\misspar{Cite: e.g.\ Tai, Dyadic Green Functions in Electromagnetic Theory, 1994; Chew, Waves and Fields in Inhomogeneous Media, 1990, Ch.~7; Kuang, Miller \& Miller, IEEE TAP 2025, Eq.~(8)}
 
 \misspar{Interpretation: what does the result mean?}

@@ -3,19 +3,14 @@
 \section{Overview}
 \label{sec:overview_sampling_of_far_fields}
 
-This chapter showed the following results.
-For each result we say where its proof is.
+The following list states the results of this chapter and, in parentheses, the location or the status of their proofs.
 \begin{itemize}[leftmargin=*]
-  \item \Cref{lem:DiscreteOrthogonality}: the exponentials at equispaced points on the circle are discretely orthogonal, so the trapezoidal rule is exact for trigonometric polynomials of low degree.
-  Proof in \cref{app:proof_of_lem:DiscreteOrthogonality}.
-  \item \Cref{lem:SincKernelReproducing,cor:SincKernelDiagonal}: the vector sinc kernel reproduces band-limited far fields, and on the diagonal the squared VSH of each degree sum to a constant.
-  Proved in this chapter.
-  \item \Cref{lem:ThetaDegrees,lem:SphereQuadrature}: a product grid of Gauss--Legendre nodes in the polar angle and equispaced azimuths integrates all products of two band-limited far fields exactly.
-  Proved in this chapter.
-  \item \Cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}: a band-limited far field is reconstructed exactly from its samples on this grid, and the inner product of two band-limited far fields is a weighted sum over the samples.
-  Proved in this chapter.
-  \item \Cref{lem:AliasingBound,thm:InterpolationError}: for far fields that are not band-limited the interpolation error splits into cut-off and aliasing, and both are bounded by the tail of the squared singular values.
-  Proved in this chapter.
-  \item \Cref{lem:InterpolationDictionary,thm:SamplingDictionary}: the sampling dictionary reaches an infinite effective rate, so it represents the far-field class optimally.
-  Proved in this chapter.
+  \item \Cref{lem:DiscreteOrthogonality} (proof in \cref{app:proof_of_lem:DiscreteOrthogonality}) states that the complex exponentials with integer frequency are discretely orthogonal on equispaced points of the circle, and that the trapezoidal rule with these points is exact for trigonometric polynomials whose degree is smaller than the number of points.
+  \item \Cref{lem:SincKernelReproducing} (proved in this chapter) states that the integral operator with the vector sinc kernel (\cref{def:SincKernel}) is the orthogonal projection onto the space of band-limited far fields (\cref{def:BandLimited}) and, in particular, reproduces every band-limited far field.
+  \item \Cref{cor:SincKernelDiagonal} (proved in this chapter) states that, for each of the two types of normalized vector spherical harmonics (\cref{def:vsh}) and for each degree, the sum of the squared moduli over all orders is a constant on the unit sphere.
+  \item \Cref{lem:ThetaDegrees} (proved in this chapter) bounds the polynomial degree, in the cosine of the polar angle, of three functions that are formed from two associated Legendre functions of the same order and their derivatives.
+  \item \Cref{lem:SphereQuadrature} (proved in this chapter) states that the sampling points and weights (\cref{def:SpherePoints}), which combine Gauss--Legendre nodes in the cosine of the polar angle with equispaced azimuths, integrate the pointwise inner product of any two band-limited far fields exactly.
+  \item \Cref{thm:SphereInterpolation,cor:DiscreteInnerProduct} (proved in this chapter) state that every band-limited far field is equal to the interpolation formula evaluated with its samples at the sampling points, and that the inner product of two band-limited far fields is a weighted sum over their samples.
+  \item \Cref{lem:AliasingBound,thm:InterpolationError} (proved in this chapter) state that the squared norm of the interpolant of a continuous tangential field is at most the weighted sum of its squared samples, and that, for a far field of the unit ball, the squared interpolation error is at most twice the sum of the squared far-field singular values of the degrees above the band limit, counted with their multiplicities.
+  \item \Cref{lem:InterpolationDictionary,thm:SamplingDictionary} (proved in this chapter) state that the interpolation operator (\cref{def:InterpolationOperator}) is a linear combination of elements of the sampling dictionary (\cref{def:SamplingDictionary}) with the weighted samples as coefficients, and that the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set of far fields of the unit ball in this dictionary is infinite, so that this set is optimally representable by this dictionary (\cref{def:optimal_dictionary}).
 \end{itemize}

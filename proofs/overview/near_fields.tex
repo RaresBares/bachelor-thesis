@@ -3,23 +3,16 @@
 \section{Overview}
 \label{sec:overview_near_fields}
 
-This chapter showed the following results.
-For each result we say where its proof is.
+The following list states the results of this chapter and, in parentheses, the location or the status of their proofs.
 \begin{itemize}[leftmargin=*]
-  \item \Cref{thm:GreenExpansion,cor:GreenExpansionG}: outside the source radius the dyadic Green's function is a sum of products of outgoing and conjugated regular multipoles.
-  Known result, cited without proof.
-  \item \Cref{cor:NearFieldOp}: the near-field operator maps each regular multipole in the source ball to the corresponding outgoing multipole on the measurement sphere.
-  Known result, cited without proof.
-  \item \Cref{thm:NFSingularValues,lem:LargeOrder,cor:NFSingularValuesAsymptotic}: singular value decomposition of the near-field operator for TE and TM modes, and the decay of the singular values for large degree.
-  On the boundary of the source ball the TE singular values still decay, while the TM singular values grow.
-  Proved in this chapter; the proof is still to be improved.
-  \item \Cref{prop:CoveringNumber,prop:CoveringNumberTM}: estimate of the covering numbers of the TE and TM near fields in terms of the ratio of the radii.
-  Heuristic only, superseded by \cref{thm:OptimalExponentNF}.
-  \item \Cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}: explicit upper and lower bounds for the near-field singular values.
-  Proved in this chapter.
-  \item \Cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}: outside the source ball the near-field classes have infinite optimal exponent, as in the far field.
-  On the boundary of the source ball the TE near fields have optimal exponent three quarters, and the TM near fields are unbounded.
-  Proved in this chapter; the exact value three quarters, the compactness and the limit to the boundary are still open.
-  \item \Cref{thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary,cor:EffectiveExponentNFBoundary}: linear truncation in the dictionary of normalized outgoing multipoles reaches the optimal exponent, so the multipoles represent the near-field classes optimally.
-  Proved in this chapter.
+  \item \Cref{thm:GreenExpansion,cor:GreenExpansionG} (known results, cited without proof) state that, if the observation point has a larger norm than the source point, the scalar Green's function times the identity matrix is a series of products of outgoing and conjugated regular multipoles (\cref{def:multipoles}) and of the gradients of the scalar spherical wave functions, and that the series of the dyadic Green's function contains no such gradients.
+  \item \Cref{cor:NearFieldOp} (known result, cited without proof) expands the near-field operator (\cref{def:near_field_operator}) and its adjoint in the regular multipoles on the source ball and the outgoing multipoles on the measurement sphere.
+  \item \Cref{thm:NFSingularValues} (proved in this chapter, the proof is still to be improved) gives the singular value decomposition of the near-field operator, with the normalized regular multipoles as right singular vectors, the negatives of the normalized outgoing multipoles as left singular vectors, and the products of the norms of both multipoles times the squared wavenumber and the wave impedance as singular values.
+  \item \Cref{lem:LargeOrder,cor:NFSingularValuesAsymptotic} (proved in this chapter, the proof is still to be improved) give the asymptotic behavior of the spherical Bessel and Hankel functions and of the near-field singular values for large degree, by which, on the boundary of the source ball, the TE singular values tend to zero and the TM singular values tend to infinity.
+  \item \Cref{prop:CoveringNumber,prop:CoveringNumberTM} (heuristic only, superseded by \cref{thm:OptimalExponentNF}) give an estimate of the covering numbers (\cref{def:CoveringNumber}) of the TE and TM near fields in terms of the ratio of the radii of the source ball and the measurement sphere.
+  \item \Cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE} (proved in this chapter) give explicit upper bounds for the TE and TM near-field singular values and, for all sufficiently large degrees, an explicit lower bound for the TE near-field singular values.
+  \item \Cref{thm:OptimalExponentNF} (proved in this chapter, the exact value $3/4$, the compactness and the limit to the boundary are still open) states that the TE near-field class (\cref{def:NearFieldClasses}) is compact, and that its optimal exponent (\cref{def:CodeLength}) is infinite outside the source ball and equal to $3/4$ on the boundary of the source ball.
+  \item \Cref{thm:OptimalExponentNFTM} (proved in this chapter, the compactness and the limit to the boundary are still open) states that the TM near-field class is compact with infinite optimal exponent outside the source ball, and that it is unbounded with infinite minimax code length (\cref{def:CodeLength}) on the boundary of the source ball.
+  \item \Cref{thm:EffectiveExponentNF} (proved in this chapter) states that, outside the source ball, the effective best $M$-term approximation rates (\cref{def:effective_exponent}) of the TE and TM near-field classes in their multipole dictionaries (\cref{def:NFDictionary}) are infinite, so that both classes are optimally representable by these dictionaries (\cref{def:optimal_dictionary}).
+  \item \Cref{thm:EffectiveExponentNFBoundary,cor:EffectiveExponentNFBoundary} (proved in this chapter) state that, on the boundary of the source ball, the effective best $M$-term approximation rate of the TE near-field class in its multipole dictionary is equal to its optimal exponent, so that this class is optimally representable by this dictionary.
 \end{itemize}

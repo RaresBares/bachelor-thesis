@@ -9,7 +9,7 @@
 %    Far Fields
 %
 %  Title:
-%    Effective rate of the far fields
+%    Effective Rate of the Far Fields
 %
 %  What is shown:
 %    With the VSH ordered by degree, linear truncation already approximates every far field of the unit ball with an error that decays faster than any power of M. Hence the effective rate is infinite, equal to the optimal exponent, and the VSH represent the far-field class optimally.
@@ -18,7 +18,7 @@
 %    - dictionary D_VSH ordered by increasing degree
 %
 %  Builds on:
-%    - thm:OptimalExponentFF, cor:FFSingularValuesGeometric, thm:FarFieldRepresentation, def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary
+%    - thm:OptimalExponentFF, cor:FFSingularValuesGeometric, thm:FarFieldRepresentation, lem:vsh_orthonormal, def:effective_exponent, def:optimal_dictionary
 %
 %  Idea of the proof:
 %    Keep all VSH up to degree L with the exact coefficients; the error is the largest discarded singular value, which decays geometrically in L, and L ~ sqrt(M/2).
@@ -35,130 +35,170 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{definition}[VSH dictionary]
+This section considers the approximation of the far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) by normalized vector spherical harmonics (\cref{def:vsh}) that are ordered by their degree.
+It determines the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set of these far fields and compares it with the optimal exponent (\cref{def:CodeLength}) of this set.
+
+\subsection*{Conventions}
+
+Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber, $Z \in \reals_{>0}$ the wave impedance, $a \in \reals_{>0}$ the radius of the ball $B_a$, $\currents$ the space of currents with unit ball $\unitball$, and $\farfields$ the Hilbert space of far fields with norm $\norm{\cdot}_{\farfields}$ (\cref{sec:setting}).
+The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and for $\ell \in \mathbb{N}$ its singular values (\cref{thm:FFSingularValues}) are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+
+\subsection*{Dictionary of Vector Spherical Harmonics}
+
+The following definition arranges the normalized vector spherical harmonics in a sequence and thereby defines a dictionary (\cref{def:effective_exponent}).
+
+\begin{definition}[VSH Dictionary]
 \label{def:VSHDictionary}
-The VSH dictionary $\dict_{\mathrm{VSH}}$ consists of $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, $\ell \geq 1$, $\abs{m} \leq \ell$, ordered by increasing degree $\ell$ (within one degree in any fixed order).
-Its first
-\begin{equation}
-  2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)
-  \notag
-\end{equation}
-elements are exactly those of degree $\ell \leq L$.
+The VSH dictionary $\dict_{\mathrm{VSH}} = (\varphi_i)_{i\in\mathbb{N}}$ is the sequence in $\farfields$ that contains each of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ with $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ exactly once, ordered by increasing degree $\ell$ and, within one degree, in a fixed order.
+For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector spherical harmonic.
 \end{definition}
 
-\begin{theorem}[Effective rate of the far fields and optimality of the VSH]
+For every $\ell \in \mathbb{N}$, the VSH dictionary contains $2(2\ell+1)$ elements of degree $\ell$.
+Hence, for every $L \in \mathbb{N}$, its first
+\begin{equation}
+  2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)
+  \label{eq:VSHDictionaryCount}
+\end{equation}
+elements are exactly those of degree at most $L$.
+
+\subsection*{Effective Rate and Optimality}
+
+The following theorem states that the VSH dictionary attains the optimal exponent of the set of far fields of the unit ball.
+
+\begin{theorem}[Effective Rate of the Far Fields and Optimality of the VSH]
 \label{thm:EffectiveExponentFF}
-For the far-field class $\farset = \farop(\unitball)$,
+Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $\farset = \farop(\unitball)$ be the set of far fields of all currents in the unit ball, and let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}).
+Then
 \begin{equation}
   \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).
   \label{eq:EffectiveExponentFF}
 \end{equation}
-Hence $\farset$ is optimally representable by the vector spherical harmonics (\cref{def:optimal_dictionary}).
+Hence $\farset$ is optimally representable by the VSH dictionary (\cref{def:optimal_dictionary}).
 \end{theorem}
 \begin{proof}
-Recall from \cref{def:effective_exponent} that
+By \cref{def:effective_exponent}, the effective best $M$-term approximation rate is
 \begin{equation}
   \effexp(\farset,\dict_{\mathrm{VSH}}) = \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ s.t. } \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \in O(M^{-\gamma}),\ M \to \infty}.
-  \notag
+  \label{eq:FFRateRecalled}
 \end{equation}
+The proof constructs one polynomial $\pi$ for which the condition in \eqref{eq:FFRateRecalled} holds for every $\gamma \in \reals$ with $\gamma \geq 0$.
 
-\proofstep{Step 1: Choice of the approximation.}
-Let $\sigma_{\max}$ be the largest singular value and $\pi$ the polynomial
+\proofstep{Choice of the Approximation.}
+The singular values are positive by \cref{thm:FFSingularValues} and tend to zero by \cref{cor:FFSingularValuesGeometric}, so a largest singular value exists.
+The largest singular value $\sigma_{\max}$ and the polynomial $\pi$ are defined by
 \begin{equation}
-  \sigma_{\max} \define \max_{\ell \geq 1}\, \max\set{\sigma\TE_\ell, \sigma\TM_\ell},
+  \sigma_{\max} \define \max_{\ell \in \mathbb{N}}\, \max\set{\sigma\TE_\ell, \sigma\TM_\ell},
   \qquad
   \pi(M) \define M + \lceil\sigma_{\max}\rceil.
-  \notag
+  \label{eq:FFPolynomial}
 \end{equation}
-For $M \geq 6$ let $L_M$ be the largest degree such that all VSH up to this degree fit into $M$ terms,
+Let $M \in \mathbb{N}$ with $M \geq 6$, and let $L_M$ be the largest degree up to which all elements of the VSH dictionary have an index of at most $M$,
 \begin{equation}
-  L_M \define \max\set{L \geq 1 : 2L(L+2) \leq M}.
-  \notag
+  L_M \define \max\set{L \in \mathbb{N} : 2L(L+2) \leq M}.
+  \label{eq:FFTruncationDegreeDef}
 \end{equation}
-Let $f \in \farset$.
-By \cref{thm:FarFieldRepresentation},
+The maximum exists, because the set in \eqref{eq:FFTruncationDegreeDef} is finite and contains $1$.
+In this proof, a linear combination of dictionary elements is called admissible if it occurs in the infimum that defines $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ in \cref{def:effective_exponent}, that is, if it has $M$ indices, every index is at most $\pi(M)$, and the modulus of every coefficient is at most $\pi(M)$.
+Let $f \in \farset$, and choose a current $\vect{J} \in \unitball$ with $f = \farop\vect{J}$.
+By \cref{thm:FarFieldRepresentation}, there exist coefficients $x_{\ell m}, y_{\ell m} \in \complexset$ for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ with
 \begin{equation}
-  f = \sum_{\ell\geq1,\,m} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m} + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m} },
-  \qquad
-  \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2} \leq 1.
-  \notag
+  \begin{gathered}
+    f = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m} + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m} }, \\
+    \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2} \leq \norm{\vect{J}}_{\currents}^2 \leq 1.
+  \end{gathered}
+  \label{eq:FFElementExpansion}
 \end{equation}
-As approximation we keep the terms of degree $\ell \leq L_M$ with their exact coefficients.
-These dictionary elements come first, and their number satisfies
+The approximation $f_M$ of $f$ consists of the terms of degree at most $L_M$ with their exact coefficients,
 \begin{equation}
-  2L_M(L_M+2) \leq M.
-  \notag
+  f_M \define \sum_{\ell=1}^{L_M}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m} + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m} }.
+  \label{eq:FFTruncation}
 \end{equation}
-To have exactly $M$ indices we add further indices from $\set{1,\dots,M}$ with coefficient $0$.
-All indices lie in $\set{1,\dots,M}$, and for the indices and the coefficients we have
+By \eqref{eq:VSHDictionaryCount}, the dictionary elements in \eqref{eq:FFTruncation} are the first elements of the VSH dictionary, and their number satisfies
+\begin{equation}
+  2L_M(L_M+2) \overset{\eqref{eq:FFTruncationDegreeDef}}{\leq} M.
+  \label{eq:FFTruncationSize}
+\end{equation}
+By \eqref{eq:FFTruncationSize}, adding the remaining indices in $\set{1,\dots,M}$ with coefficient $0$ expresses $f_M$ as a linear combination with the index set $\set{1,\dots,M}$, which has $M$ elements.
+Since the absolute values of $x_{\ell m}$ and $y_{\ell m}$ are at most $1$ by \eqref{eq:FFElementExpansion}, the indices and the coefficients satisfy
 \begin{equation}
   \set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)},
   \qquad
-  \abs{\sigma\TE_\ell x_{\ell m}},\ \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \leq \pi(M).
-  \notag
+  \abs{\sigma\TE_\ell x_{\ell m}},\ \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \overset{\eqref{eq:FFPolynomial}}{\leq} \pi(M).
+  \label{eq:FFAdmissibility}
 \end{equation}
-So the approximation is admissible in \cref{def:effective_exponent}.
+By \eqref{eq:FFAdmissibility}, this linear combination is admissible.
 
-\proofstep{Step 2: Error.}
-By \cref{def:effective_exponent}, $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ is the worst case over $f$ of the best admissible $M$-term error.
-Our approximation from Step 1 is admissible, so the best error is at most its error.
-The error consists of the discarded degrees $\ell > L_M$, and by orthonormality of the VSH
+\proofstep{Error.}
+Let $q \in \reals$ with $0 < q < 1$, and let $C_q \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric}.
+By \cref{def:effective_exponent}, the error $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ is the supremum over $f \in \farset$ of the infimum of the errors of all admissible linear combinations.
+For every $f \in \farset$, this infimum is at most the error of $f_M$, because $f_M$ is admissible.
+The difference of $f$ and $f_M$ consists of the terms of degree larger than $L_M$.
+Since the normalized vector spherical harmonics (\cref{def:vsh}) form an orthonormal basis of $\farfields$ and the powers of $q$ decrease with increasing exponent,
 \begin{align}
   \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)^2
   &= \sup_{f\in\farset}\
   \inf_{\substack{I_{f,M} \subseteq \set{1,\dots,\pi(M)},\\ \abs{I_{f,M}} = M,\ \abs{c_i} \leq \pi(M)}}
-  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}^2
+  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}_{\farfields}^2
   \notag \\
-  &\leq \sup_{f\in\farset} \norm*{f - \sum_{\ell\leq L_M,\,m} \sbr{\dots}}^2
+  &\leq \sup_{f\in\farset} \norm{f - f_M}_{\farfields}^2
   \notag \\
-  &= \sup_{f\in\farset} \sum_{\ell > L_M,\,m} \sbr{ (\sigma\TE_\ell)^2 \abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2 \abs{y_{\ell m}}^2 }
+  &\overset{\eqref{eq:FFElementExpansion},\,\eqref{eq:FFTruncation}}{=} \sup_{f\in\farset} \sum_{\ell > L_M}\sum_{m=-\ell}^{\ell} \sbr{ (\sigma\TE_\ell)^2 \abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2 \abs{y_{\ell m}}^2 }
   \notag \\
-  &\leq \max_{\ell > L_M} \max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 \cdot \sup_{f\in\farset} \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
+  &\leq \max_{\ell > L_M} \max\set{\sigma\TE_\ell, \sigma\TM_\ell}^2 \cdot \sup_{f\in\farset} \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
   \notag \\
-  &\leq \del{C_q\, q^{L_M+1}}^2,
-  \notag
+  &\overset{\eqref{eq:FFSVGeometric},\,\eqref{eq:FFElementExpansion}}{\leq} \del{C_q\, q^{L_M+1}}^2.
+  \label{eq:FFTruncationError}
 \end{align}
-for any $q \in (0,1)$, by \cref{cor:FFSingularValuesGeometric}.
 
-\proofstep{Step 3: Rate.}
-By maximality of $L_M$, the degree $L_M + 1$ no longer fits into $M$ terms:
+\proofstep{Rate.}
+By the maximality of $L_M$ in \eqref{eq:FFTruncationDegreeDef}, the number of dictionary elements of degree at most $L_M+1$ exceeds $M$, so
 \begin{equation}
   M < 2(L_M+1)(L_M+3) \leq 2(L_M+2)^2
   \quad\Longrightarrow\quad
   L_M + 1 > \sqrt{M/2} - 1.
-  \notag
+  \label{eq:FFTruncationDegree}
 \end{equation}
-With $q = \tfrac{1}{2}$, Step 2 gives
+Taking the square root in \eqref{eq:FFTruncationError} with $q = 1/2$ gives
 \begin{equation}
-  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq C_{1/2}\, 2^{-(L_M+1)} \leq 2\,C_{1/2}\, 2^{-\sqrt{M/2}}.
-  \notag
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)
+  \overset{\eqref{eq:FFTruncationError}}{\leq} C_{1/2}\, 2^{-(L_M+1)}
+  \overset{\eqref{eq:FFTruncationDegree}}{\leq} 2\,C_{1/2}\, 2^{-\sqrt{M/2}}.
+  \label{eq:FFErrorDecay}
 \end{equation}
-This is in $O(M^{-\gamma})$ for every $\gamma \geq 0$.
-Indeed, set
+Let $\gamma \in \reals$ with $\gamma \geq 0$, and let
 \begin{equation}
   s \define \sqrt{M/2},
-  \qquad\text{i.e.}\qquad
+  \qquad\text{so that}\qquad
   M = 2s^2.
-  \notag
+  \label{eq:FFSubstitution}
 \end{equation}
-Then
+As $M$ tends to infinity, $s$ tends to infinity.
+For every fixed exponent, the corresponding power of $s$ divided by $2^s$ tends to zero, and hence
 \begin{equation}
-  \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}} = \frac{(2s^2)^\gamma}{2^s} \to 0
-  \qquad (M \to \infty,\ s \to \infty),
-  \notag
+  \lim_{M\to\infty} \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}}
+  \overset{\eqref{eq:FFSubstitution}}{=} \lim_{s\to\infty} \frac{(2s^2)^\gamma}{2^s}
+  = 0.
+  \label{eq:FFDecayAgainstPower}
 \end{equation}
-because an exponential grows faster than any polynomial.
-Hence $\effexp(\farset,\dict_{\mathrm{VSH}}) = \infty$.
+By \eqref{eq:FFErrorDecay} and \eqref{eq:FFDecayAgainstPower}, the error is in $O(M^{-\gamma})$ as $M \to \infty$.
+Since $\gamma$ was arbitrary and $\pi$ does not depend on $\gamma$, the supremum in \eqref{eq:FFRateRecalled} is infinite,
+\begin{equation}
+  \effexp(\farset,\dict_{\mathrm{VSH}}) = \infty.
+  \label{eq:FFEffectiveRate}
+\end{equation}
 
-\proofstep{Step 4: Optimality.}
-By \cref{thm:OptimalExponentFF}, $\optexp(\farset) = \infty$ as well, which gives \eqref{eq:EffectiveExponentFF}.
+\proofstep{Optimality.}
+By \cref{thm:OptimalExponentFF}, the set $\farset$ is compact and its optimal exponent is infinite.
+Together with \eqref{eq:FFEffectiveRate}, this proves \eqref{eq:EffectiveExponentFF}.
 By \cref{def:optimal_dictionary}, $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
 \end{proof}
 
-\begin{remark}[Linear truncation suffices]
+\begin{remark}[Linear Truncation Suffices]
 \label[remark]{rem:EffectiveExponentFF}
-The proof uses only the first $M$ dictionary elements with the exact coefficients, i.e.\ linear truncation.
-No search over the dictionary is needed, which is the best case for an interface.
+A linear truncation is an approximation by the first $M$ dictionary elements whose coefficients depend linearly on the approximated element.
+The approximation in the proof of \cref{thm:EffectiveExponentFF} is a linear truncation, because the dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
+In particular, its index set does not depend on $f$, so no search over the dictionary is required.
 \end{remark}
 
 \misspar{Interpretation: what does the result mean?}

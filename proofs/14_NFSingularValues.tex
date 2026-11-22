@@ -9,7 +9,7 @@
 %    Near Fields
 %
 %  Title:
-%    Singular values of the near-field operator
+%    Singular Values of the Near-Field Operator
 %
 %  What is shown:
 %    Singular values of the near-field operator for TE and TM modes (products of multipole norms) and their decay for large l.
@@ -39,36 +39,57 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{theorem}[Singular values of the near-field operator]
+This section derives the singular value decomposition of the near-field operator (\cref{def:near_field_operator}) from its expansion in multipoles (\cref{cor:NearFieldOp}).
+It then determines the asymptotic behavior of the singular values for large degrees.
+
+\subsection*{Conventions}
+
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+The radius $a$ of the ball $B_a$, the wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers.
+The space of currents in $B_a$ is denoted by $\currents$, and, for $R \in \reals$ with $R > a$, the space of fields on the sphere $S_R$ by $\fields$ (\cref{sec:setting}).
+The symbol $s$ denotes one of the two types $\mathrm{TE}$ and $\mathrm{TM}$.
+
+For $\ell \in \mathbb{N}$, the norms of the regular and of the outgoing multipoles (\cref{def:multipoles}) without the index $m$ are those of \cref{lem:MultipoleNorms}.
+
+\subsection*{Singular Value Decomposition}
+
+The following theorem normalizes the multipoles and shows that the near-field operator maps each normalized regular multipole to a multiple of the normalized outgoing multipole with the same indices.
+
+\begin{theorem}[Singular Values of the Near-Field Operator]
 \label{thm:NFSingularValues}
-Let $R > a$, $\ell \geq 1$ and $\abs{m} \leq \ell$.
-We define the normalized multipoles
+Let $R \in \reals$ with $R > a$.
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized multipoles are
 \begin{align}
   \vect{v}\TE_{\ell m} &\define \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
   &
   \vect{u}\TE_{\ell m} &\define -\frac{\vect{M}\outgoing_{\ell m}}{\norm{\vect{M}\outgoing_\ell}_{\fields}},
-  \notag \\
+  \label{eq:NF_vectors_TE} \\
   \vect{v}\TM_{\ell m} &\define \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}},
   &
-  \vect{u}\TM_{\ell m} &\define -\frac{\vect{N}\outgoing_{\ell m}}{\norm{\vect{N}\outgoing_\ell}_{\fields}}.
-  \notag
+  \vect{u}\TM_{\ell m} &\define -\frac{\vect{N}\outgoing_{\ell m}}{\norm{\vect{N}\outgoing_\ell}_{\fields}},
+  \label{eq:NF_vectors_TM}
 \end{align}
-\begin{enumerate}[label=(\roman*)]
-  \item \emph{Singular vectors.} For TE and TM,
+and the products of their norms with the factor $k^2 Z$ are denoted by
+\begin{equation}
+  \sigma\TE_\ell(R) \define k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields},
+  \qquad
+  \sigma\TM_\ell(R) \define k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}.
+  \label{eq:NF_sv_product}
+\end{equation}
+Then the following statements hold for every $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+\begin{enumerate}[label=(\roman*), leftmargin=*]
+  \item \emph{Singular Vectors.}
+  The normalized multipoles satisfy
   \begin{equation}
-    \nearop\vect{v}_{\ell m} = \sigma_\ell(R)\,\vect{u}_{\ell m},
+    \nearop\vect{v}^s_{\ell m} = \sigma^s_\ell(R)\,\vect{u}^s_{\ell m},
     \qquad
-    \nearop^*\vect{u}_{\ell m} = \sigma_\ell(R)\,\vect{v}_{\ell m}.
-    \notag
+    \nearop^*\vect{u}^s_{\ell m} = \sigma^s_\ell(R)\,\vect{v}^s_{\ell m}.
+    \label{eq:NF_svd}
   \end{equation}
-  \item \emph{Singular values.} They are the products of the multipole norms,
-  \begin{equation}
-    \sigma\TE_\ell(R) = k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields},
-    \qquad
-    \sigma\TM_\ell(R) = k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}.
-    \label{eq:NF_sv_product}
-  \end{equation}
-  \item \emph{Explicit form.} With the norms of \cref{lem:MultipoleNorms},
+  \item \emph{Singular Values.}
+  The products $\sigma^s_\ell(R)$ in \eqref{eq:NF_sv_product} are the singular values of $\nearop$ with the right singular vectors $\vect{v}^s_{\ell m}$ and the left singular vectors $\vect{u}^s_{\ell m}$.
+  \item \emph{Explicit Form.}
+  With the norms of \cref{lem:MultipoleNorms},
   \begin{align}
     \sigma\TE_\ell(R) &= k^2 Z\, R\, \abs{h_\ell^{(1)}(kR)} \sqrt{\int_0^a j_\ell(kr)^2\, r^2 \dif r},
     \label{eq:NF_sv_TE} \\
@@ -77,228 +98,265 @@ We define the normalized multipoles
     &\qquad \times \sqrt{\abs{\tfrac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\abs{h_\ell^{(1)}(kR)}^2}.
     \label{eq:NF_sv_TM}
   \end{align}
-  \item \emph{SVD.} With one index $n$ for all pairs $(\ell, m)$ and both types,
+  \item \emph{Singular Value Decomposition.}
+  Let $(\sigma_n, \vect{v}_n, \vect{u}_n)_{n\in\mathbb{N}}$ be an enumeration of the triples $(\sigma^s_\ell(R), \vect{v}^s_{\ell m}, \vect{u}^s_{\ell m})$ over all pairs $(\ell,m)$ and both types $s$.
+  Then, for every $\vect{J} \in \currents$,
   \begin{equation}
-    \nearop\vect{J} = \sum_n \sigma_n \ip{\vect{J}}{\vect{v}_n}_{\currents} \vect{u}_n,
-    \notag
+    \nearop\vect{J} = \sum_{n\in\mathbb{N}} \sigma_n \ip{\vect{J}}{\vect{v}_n}_{\currents} \vect{u}_n,
+    \label{eq:NF_svd_series}
   \end{equation}
-  and each singular value has multiplicity $2\ell+1$, one for each order $m$.
+  and each singular value $\sigma^s_\ell(R)$ has multiplicity $2\ell+1$, one for each order $m$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-We insert
+The proof evaluates the expansions of $\nearop$ and $\nearop^*$ at the normalized multipoles and then rearranges the expansion of $\nearop$.
+
+\proofstep{Step 1: Near-Field Operator.}
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let
 \begin{equation}
-  \vect{J} = \vect{v}\TE_{\ell m} = \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}}
-  \notag
+  \vect{J} \define \vect{v}\TE_{\ell m} = \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}}.
+  \label{eq:NF_test_current}
 \end{equation}
-into \eqref{eq:NearFieldOp}.
-By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, so all inner products vanish except one:
+By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, and hence, for every $\ell' \in \mathbb{N}$ and $m' \in \set{-\ell', \dots, \ell'}$,
 \begin{equation}
   \ip{\vect{v}\TE_{\ell m}}{\vect{M}\regular_{\ell'm'}}_{\currents} = \norm{\vect{M}\regular_\ell}_{\currents}\,\delta_{\ell\ell'}\delta_{mm'},
   \qquad
   \ip{\vect{v}\TE_{\ell m}}{\vect{N}\regular_{\ell'm'}}_{\currents} = 0.
-  \notag
+  \label{eq:NF_test_products}
 \end{equation}
-Only the term $(\ell, m)$ of the $\vect{M}$-sum remains.
+Hence only the term $(\ell, m)$ of the first sum in \eqref{eq:NearFieldOp} remains for the current \eqref{eq:NF_test_current}.
 By the definition of $\vect{u}\TE_{\ell m}$,
 \begin{equation}
   \vect{M}\outgoing_{\ell m} = -\norm{\vect{M}\outgoing_\ell}_{\fields}\,\vect{u}\TE_{\ell m},
-  \notag
+  \label{eq:NF_M_out_normalized}
 \end{equation}
-and hence
-\begin{equation}
+and therefore
+\begin{align}
   \nearop\vect{v}\TE_{\ell m}
-  = -k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents}\, \vect{M}\outgoing_{\ell m}
-  = \underbrace{k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}}_{= \sigma\TE_\ell(R)}\, \vect{u}\TE_{\ell m}.
-  \notag
-\end{equation}
-Similarly for $\vect{v}\TM_{\ell m}$:
-\begin{equation}
+  &\overset{\eqref{eq:NearFieldOp},\,\eqref{eq:NF_test_products}}{=} -k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents}\, \vect{M}\outgoing_{\ell m}
+  \notag \\
+  &\overset{\eqref{eq:NF_M_out_normalized}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}\, \vect{u}\TE_{\ell m}
+  \notag \\
+  &\overset{\eqref{eq:NF_sv_product}}{=} \sigma\TE_\ell(R)\, \vect{u}\TE_{\ell m}.
+  \label{eq:NF_forward_TE}
+\end{align}
+For the current $\vect{v}\TM_{\ell m}$, only the term $(\ell,m)$ of the second sum in \eqref{eq:NearFieldOp} remains, and
+\begin{align}
   \nearop\vect{v}\TM_{\ell m}
-  = -k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents}\, \vect{N}\outgoing_{\ell m}
-  = \underbrace{k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}}_{= \sigma\TM_\ell(R)}\, \vect{u}\TM_{\ell m}.
-  \notag
-\end{equation}
-The adjoint follows in the same way from \eqref{eq:NearFieldOpAdj}, since the outgoing multipoles are orthogonal in $\fields$.
-This proves (i) and (ii), and since $\sigma_\ell(R)$ does not depend on $m$, each singular value has multiplicity $2\ell+1$.
-Statement (iii) is (ii) with the norms of \cref{lem:MultipoleNorms} inserted, and (iv) follows directly from (i) by rearranging the near-field operator \eqref{eq:NearFieldOp}.
+  &\overset{\eqref{eq:NearFieldOp}}{=} -k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents}\, \vect{N}\outgoing_{\ell m}
+  \notag \\
+  &\overset{\eqref{eq:NF_vectors_TM}}{=} k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}\, \vect{u}\TM_{\ell m}
+  \notag \\
+  &\overset{\eqref{eq:NF_sv_product}}{=} \sigma\TM_\ell(R)\, \vect{u}\TM_{\ell m}.
+  \label{eq:NF_forward_TM}
+\end{align}
+
+\proofstep{Step 2: Adjoint Operator.}
+The same argument applies to the expansion \eqref{eq:NearFieldOpAdj} of the adjoint, because the outgoing multipoles are orthogonal in $\fields$, and it gives the second identity in \eqref{eq:NF_svd}.
+Together with \eqref{eq:NF_forward_TE} and \eqref{eq:NF_forward_TM}, this proves (i) and (ii).
+Since $\sigma^s_\ell(R)$ does not depend on $m$, each singular value has multiplicity $2\ell+1$.
+
+\proofstep{Step 3: Explicit Form and Decomposition.}
+Statement (iii) follows by inserting the norms of \cref{lem:MultipoleNorms} into \eqref{eq:NF_sv_product}.
+Statement (iv) follows from (i) by rearranging the expansion \eqref{eq:NearFieldOp} of the near-field operator.
 \end{proof}
 
-\begin{lemma}[Spherical Bessel and Hankel functions of large order]
-\label[lemma]{lem:LargeOrder}
-Here $f \simeq g$ means
+\subsection*{Asymptotic Behavior}
+
+By \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, the singular values of the near-field operator (\cref{thm:NFSingularValues}) depend on the degree through the spherical Bessel and Hankel functions (\cref{sec:bessel_hankel}).
+The following lemma determines these functions for a fixed argument and large degrees.
+For sequences $(f_\ell)_{\ell\in\mathbb{N}}$ and $(g_\ell)_{\ell\in\mathbb{N}}$ of real numbers with $g_\ell \neq 0$ for all sufficiently large $\ell$, the notation $f_\ell \simeq g_\ell$, also written $f_\ell \sim g_\ell$, means
 \begin{equation}
-  \frac{f}{g} \to 1
+  \frac{f_\ell}{g_\ell} \to 1
   \qquad \text{as } \ell \to \infty.
-  \notag
+  \label{eq:LargeOrderAsymptoticEquivalence}
 \end{equation}
-\begin{enumerate}[label=(\roman*)]
-  \item For every $x > 0$,
+The double factorial is defined in \eqref{eq:DoubleFactorial}.
+
+\begin{lemma}[Spherical Bessel and Hankel Functions of Large Order]
+\label[lemma]{lem:LargeOrder}
+Let $x \in \reals_{>0}$ be fixed.
+\begin{enumerate}[label=(\roman*), leftmargin=*]
+  \item As $\ell \to \infty$,
   \begin{equation}
     j_\ell(x) \simeq \frac{x^\ell}{(2\ell+1)!!},
     \qquad
     (x j_\ell)'(x) \simeq (\ell+1)\,\frac{x^\ell}{(2\ell+1)!!},
     \label{eq:LargeOrderBessel}
   \end{equation}
-  and the relative error of the first is at most
+  and, for every $\ell \in \mathbb{N}$, the relative error of the first relation satisfies
   \begin{equation}
-    e^{x^2/(2(2\ell+3))} - 1.
-    \notag
+    \abs*{\frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) - 1}
+    \leq e^{x^2/(2(2\ell+3))} - 1.
+    \label{eq:LargeOrderBesselError}
   \end{equation}
-  \item For every fixed $x > 0$,
+  \item As $\ell \to \infty$,
   \begin{equation}
     \abs{h_\ell^{(1)}(x)} \simeq \frac{(2\ell-1)!!}{x^{\ell+1}},
     \qquad
     \abs{(x h_\ell^{(1)})'(x)} \simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}},
     \label{eq:LargeOrderHankel}
   \end{equation}
-  and the relative error of $\abs{h_\ell^{(1)}(x)}^2$ is at most
+  and, for every $\ell \in \mathbb{N}$, the relative error of the squared modulus of the Hankel function satisfies
   \begin{equation}
-    e^{2x^2/\ell} - 1.
-    \notag
+    \abs*{\frac{x^{2\ell+2}}{((2\ell-1)!!)^2}\, \abs{h_\ell^{(1)}(x)}^2 - 1}
+    \leq e^{2x^2/\ell} - 1.
+    \label{eq:LargeOrderHankelError}
   \end{equation}
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-\proofstep{(i)}
-The power series of the spherical Bessel function reads \misspar{Cite DLMF 10.53.1}
+The proof derives both error bounds from series representations and the statements on the derivatives from the recurrence \eqref{eq:xf_derivative}.
+Let $\ell \in \mathbb{N}$.
+
+\proofstep{(i) Spherical Bessel Function.}
+The power series of the spherical Bessel function is \misspar{Cite DLMF 10.53.1}
 \begin{equation}
-  j_\ell(x) = x^\ell \sum_{k=0}^{\infty} \frac{\del{-\tfrac{1}{2}x^2}^k}{k!\,(2\ell+2k+1)!!}.
-  \notag
+  j_\ell(x) = x^\ell \sum_{n=0}^{\infty} \frac{\del{-\tfrac{1}{2}x^2}^n}{n!\,(2\ell+2n+1)!!}.
+  \label{eq:LargeOrderBesselPowerSeries}
 \end{equation}
-We multiply both sides by $(2\ell+1)!!$, divide by $x^\ell$ and write the result as
+Multiplying both sides by $(2\ell+1)!!$ and dividing them by $x^\ell$ gives
 \begin{equation}
-  \frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) = \sum_{k=0}^{\infty} \frac{(-x^2/2)^k}{k!} \cdot \frac{(2\ell+1)!!}{(2\ell+2k+1)!!}.
-  \notag
+  \frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) = \sum_{n=0}^{\infty} \frac{(-x^2/2)^n}{n!} \cdot \frac{(2\ell+1)!!}{(2\ell+2n+1)!!}.
+  \label{eq:LargeOrderBesselSeriesNormalized}
 \end{equation}
-The term $k = 0$ is $1$, so subtracting $1$ removes it, and
+The term with $n = 0$ in \eqref{eq:LargeOrderBesselSeriesNormalized} is $1$, and hence
 \begin{align}
-  \abs{\frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) - 1}
-  &= \abs{\sum_{k=1}^{\infty} \frac{(-x^2/2)^k}{k!} \cdot \frac{(2\ell+1)!!}{(2\ell+2k+1)!!}}
+  \abs*{\frac{(2\ell+1)!!}{x^\ell}\, j_\ell(x) - 1}
+  &\overset{\eqref{eq:LargeOrderBesselSeriesNormalized}}{=} \abs*{\sum_{n=1}^{\infty} \frac{(-x^2/2)^n}{n!} \cdot \frac{(2\ell+1)!!}{(2\ell+2n+1)!!}}
   \notag \\
-  &\leq \sum_{k=1}^{\infty} \frac{(x^2/2)^k}{k!} \cdot \frac{(2\ell+1)!!}{(2\ell+2k+1)!!}
+  &\leq \sum_{n=1}^{\infty} \frac{(x^2/2)^n}{n!} \cdot \frac{(2\ell+1)!!}{(2\ell+2n+1)!!}
   \notag \\
-  &= \sum_{k=1}^{\infty} \frac{(x^2/2)^k}{k!} \cdot \frac{1}{(2\ell+3)(2\ell+5)\cdots(2\ell+2k+1)}
+  &= \sum_{n=1}^{\infty} \frac{(x^2/2)^n}{n!} \cdot \frac{1}{(2\ell+3)(2\ell+5)\cdots(2\ell+2n+1)}
   \notag \\
-  &\leq \sum_{k=1}^{\infty} \frac{(x^2/2)^k}{k!} \cdot \frac{1}{(2\ell+3)^k}
+  &\leq \sum_{n=1}^{\infty} \frac{(x^2/2)^n}{n!} \cdot \frac{1}{(2\ell+3)^n}
   \notag \\
-  &= \sum_{k=1}^{\infty} \frac{1}{k!}\del{\frac{x^2}{2(2\ell+3)}}^k
+  &= \sum_{n=1}^{\infty} \frac{1}{n!}\del{\frac{x^2}{2(2\ell+3)}}^n
   \notag \\
   &= e^{x^2/(2(2\ell+3))} - 1
-  \;\to\; 0.
-  \notag
+  \;\to\; 0
+  \qquad \text{as } \ell \to \infty.
+  \label{eq:LargeOrderBesselErrorChain}
 \end{align}
-In the second line we used the triangle inequality, in the third we cancelled the common factors of the double factorials, in the fourth we bounded each of the $k$ remaining factors from below by $2\ell+3$, and in the last we used the exponential series without its term $k = 0$.
-For the derivative we use the recurrence from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the identity for double factorials,
+The first inequality in \eqref{eq:LargeOrderBesselErrorChain} is the triangle inequality, and the equality after it cancels the common factors of the double factorials.
+The second inequality holds, because each of the $n$ remaining factors in the denominator is at least $2\ell+3$, and the last equality is the exponential series without its term with $n = 0$.
+Hence \eqref{eq:LargeOrderBesselError} and the first relation in \eqref{eq:LargeOrderBessel} hold.
+
+By the recurrence \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the definition of the double factorial,
 \begin{equation}
   (x j_\ell)'(x) = x\,j_{\ell-1}(x) - \ell\,j_\ell(x),
   \qquad
   (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
-  \notag
+  \label{eq:LargeOrderBesselRecurrence}
 \end{equation}
-We insert the first statement for $\ell-1$ and $\ell$ and simplify:
-\begin{equation}
+Inserting the first relation in \eqref{eq:LargeOrderBessel} for the degrees $\ell-1$ and $\ell$ gives
+\begin{align}
   (x j_\ell)'(x)
-  \simeq x\,\frac{x^{\ell-1}}{(2\ell-1)!!} - \ell\,\frac{x^\ell}{(2\ell+1)!!}
-  = \del{(2\ell+1) - \ell}\frac{x^\ell}{(2\ell+1)!!}
+  &\overset{\eqref{eq:LargeOrderBessel},\,\eqref{eq:LargeOrderBesselRecurrence}}{\simeq} x\,\frac{x^{\ell-1}}{(2\ell-1)!!} - \ell\,\frac{x^\ell}{(2\ell+1)!!}
+  \notag \\
+  &= \del{(2\ell+1) - \ell}\frac{x^\ell}{(2\ell+1)!!}
   = (\ell+1)\,\frac{x^\ell}{(2\ell+1)!!}.
-  \notag
-\end{equation}
+  \label{eq:LargeOrderBesselDerivative}
+\end{align}
 
-
-\proofstep{(ii)}
-For real $x$,
+\proofstep{(ii) Spherical Hankel Function.}
+Since the argument $x$ is real,
 \begin{equation}
-  \abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2,
-  \notag
+  \abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2.
+  \label{eq:LargeOrderHankelModulus}
 \end{equation}
-and the sum formula reads \misspar{Cite DLMF 10.49.18}
+With coefficients $s_m(\ell+\tfrac{1}{2})$ for $m \in \set{0, \dots, \ell}$, the sum formula for the right-hand side of \eqref{eq:LargeOrderHankelModulus} is \misspar{Cite DLMF 10.49.18}
 \begin{equation}
   j_\ell(x)^2 + y_\ell(x)^2 = \sum_{m=0}^{\ell} \frac{s_m(\ell+\tfrac{1}{2})}{x^{2m+2}},
   \qquad
   s_m(\ell+\tfrac{1}{2}) = \frac{(2m)!\,(\ell+m)!}{2^{2m}\,(m!)^2\,(\ell-m)!}.
-  \notag
+  \label{eq:LargeOrderHankelSumFormula}
 \end{equation}
-The last term ($m = \ell$) is
+The term with $m = \ell$ in \eqref{eq:LargeOrderHankelSumFormula} is
 \begin{equation}
   \frac{s_\ell(\ell+\tfrac{1}{2})}{x^{2\ell+2}} = \frac{((2\ell)!)^2}{2^{2\ell}\,(\ell!)^2}\,\frac{1}{x^{2\ell+2}} = \frac{((2\ell-1)!!)^2}{x^{2\ell+2}}.
-  \notag
+  \label{eq:LargeOrderHankelLastTerm}
 \end{equation}
-We divide every term by it, write $m = \ell - j$, and call the quotient $\rho_j(x)$:
+For $j \in \set{0, \dots, \ell}$, let $\rho_j(x)$ be the quotient of the term with $m = \ell-j$ and the term with $m = \ell$,
 \begin{align}
   \rho_j(x)
   &\define \frac{s_{\ell-j}(\ell+\tfrac{1}{2})\,/\,x^{2(\ell-j)+2}}{s_\ell(\ell+\tfrac{1}{2})\,/\,x^{2\ell+2}}
   \notag \\
-  &= \frac{(2\ell-2j)!\,(2\ell-j)!}{2^{2\ell-2j}\,((\ell-j)!)^2\, j!} \cdot \frac{2^{2\ell}\,(\ell!)^2}{(2\ell)!\,(2\ell)!} \cdot x^{2j}
+  &\overset{\eqref{eq:LargeOrderHankelSumFormula}}{=} \frac{(2\ell-2j)!\,(2\ell-j)!}{2^{2\ell-2j}\,((\ell-j)!)^2\, j!} \cdot \frac{2^{2\ell}\,(\ell!)^2}{(2\ell)!\,(2\ell)!} \cdot x^{2j}
   \notag \\
   &= \frac{(4x^2)^j}{j!} \cdot \del{\frac{\ell!}{(\ell-j)!}}^2 \cdot \frac{(2\ell-2j)!}{(2\ell)!} \cdot \frac{(2\ell-j)!}{(2\ell)!}.
-  \notag
+  \label{eq:LargeOrderHankelTermQuotient}
 \end{align}
-In the second line we inserted $s_m$; in the third we only sorted the factors.
-Then
+By \eqref{eq:LargeOrderHankelModulus}, \eqref{eq:LargeOrderHankelSumFormula} and \eqref{eq:LargeOrderHankelLastTerm},
 \begin{equation}
   \frac{x^{2\ell+2}}{((2\ell-1)!!)^2}\, \abs{h_\ell^{(1)}(x)}^2 = \sum_{j=0}^{\ell} \rho_j(x),
   \qquad
   \rho_0(x) = 1.
-  \notag
+  \label{eq:LargeOrderHankelQuotientSum}
 \end{equation}
-Hence
-\begin{align}
-  &\abs{\frac{x^{2\ell+2}}{((2\ell-1)!!)^2}\, \abs{h_\ell^{(1)}(x)}^2 - 1}
-  \notag \\
-  &\quad= \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \del{\frac{\ell!}{(\ell-j)!}}^2 \cdot \frac{(2\ell-2j)!}{(2\ell)!} \cdot \frac{(2\ell-j)!}{(2\ell)!}
-  \notag \\
-  &\quad= \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \frac{\del{\ell(\ell-1)\cdots(\ell-j+1)}^2}{(2\ell)(2\ell-1)\cdots(2\ell-2j+1)} \cdot \frac{1}{(2\ell)(2\ell-1)\cdots(2\ell-j+1)}
-  \notag \\
-  &\quad\leq \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \frac{1}{2^j} \cdot \frac{1}{\ell^j}
-  \notag \\
-  &\quad= \sum_{j=1}^{\ell} \frac{1}{j!}\del{\frac{2x^2}{\ell}}^j
-  \notag \\
-  &\quad\leq e^{2x^2/\ell} - 1
-  \;\to\; 0.
-  \notag
-\end{align}
-In the second line we wrote out the factorial fractions.
-In the third line we grouped the $2j$ factors of the first denominator in pairs and used
+For $j \in \set{1, \dots, \ell}$ and $i \in \set{0, \dots, j-1}$,
 \begin{equation}
   2\ell-2i-1 \geq \ell-i
   \quad\Longrightarrow\quad
   (2\ell-2i)(2\ell-2i-1) \geq 2(\ell-i)^2,
-  \notag
+  \label{eq:LargeOrderHankelPairBound}
 \end{equation}
-so the first fraction is at most $2^{-j}$; the $j$ factors of the second denominator are all larger than $\ell$.
-In the last line we used the exponential series without its term $j = 0$.
-This gives the first statement.
+and hence
+\begin{align}
+  &\abs*{\frac{x^{2\ell+2}}{((2\ell-1)!!)^2}\, \abs{h_\ell^{(1)}(x)}^2 - 1}
+  \notag \\
+  &\quad\overset{\eqref{eq:LargeOrderHankelTermQuotient},\,\eqref{eq:LargeOrderHankelQuotientSum}}{=} \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \del{\frac{\ell!}{(\ell-j)!}}^2 \cdot \frac{(2\ell-2j)!}{(2\ell)!} \cdot \frac{(2\ell-j)!}{(2\ell)!}
+  \notag \\
+  &\quad= \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \frac{\del{\ell(\ell-1)\cdots(\ell-j+1)}^2}{(2\ell)(2\ell-1)\cdots(2\ell-2j+1)} \cdot \frac{1}{(2\ell)(2\ell-1)\cdots(2\ell-j+1)}
+  \notag \\
+  &\quad\overset{\eqref{eq:LargeOrderHankelPairBound}}{\leq} \sum_{j=1}^{\ell} \frac{(4x^2)^j}{j!} \cdot \frac{1}{2^j} \cdot \frac{1}{\ell^j}
+  \notag \\
+  &\quad= \sum_{j=1}^{\ell} \frac{1}{j!}\del{\frac{2x^2}{\ell}}^j
+  \notag \\
+  &\quad\leq e^{2x^2/\ell} - 1
+  \;\to\; 0
+  \qquad \text{as } \ell \to \infty.
+  \label{eq:LargeOrderHankelErrorChain}
+\end{align}
+The second equality in \eqref{eq:LargeOrderHankelErrorChain} writes out the quotients of factorials.
+For the first inequality, the $2j$ factors of the first denominator are grouped in pairs and bounded by \eqref{eq:LargeOrderHankelPairBound}, so the fraction with this denominator is at most $2^{-j}$.
+Moreover, the $j$ factors of the second denominator are all larger than $\ell$.
+The last inequality follows from the exponential series without its term with $j = 0$.
+Hence \eqref{eq:LargeOrderHankelError} holds, which gives the first relation in \eqref{eq:LargeOrderHankel}.
 
-For the derivative we use the recurrence from \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the identity for double factorials,
+By the recurrence \eqref{eq:xf_derivative} \misspar{Cite DLMF 10.51.2} and the definition of the double factorial,
 \begin{equation}
   (x h_\ell^{(1)})'(x) = x\,h_{\ell-1}^{(1)}(x) - \ell\,h_\ell^{(1)}(x),
   \qquad
   (2\ell-1)!! = (2\ell-1)\,(2\ell-3)!!.
-  \notag
+  \label{eq:LargeOrderHankelRecurrence}
 \end{equation}
-By the triangle inequality, the recurrence gives
+By the triangle inequality, the recurrence in \eqref{eq:LargeOrderHankelRecurrence} gives
 \begin{equation}
-  \ell\abs{h_\ell^{(1)}} - x\abs{h_{\ell-1}^{(1)}}
-  \leq \abs{(x h_\ell^{(1)})'}
-  \leq \ell\abs{h_\ell^{(1)}} + x\abs{h_{\ell-1}^{(1)}}.
-  \notag
+  \ell\abs{h_\ell^{(1)}(x)} - x\abs{h_{\ell-1}^{(1)}(x)}
+  \leq \abs{(x h_\ell^{(1)})'(x)}
+  \leq \ell\abs{h_\ell^{(1)}(x)} + x\abs{h_{\ell-1}^{(1)}(x)}.
+  \label{eq:LargeOrderHankelSandwich}
 \end{equation}
-We insert the first statement for $\ell$ and $\ell-1$ into both bounds and simplify:
+Inserting the first relation in \eqref{eq:LargeOrderHankel} for the degrees $\ell$ and $\ell-1$ into both bounds gives, for each of the two signs,
 \begin{align}
   \ell\,\abs{h_\ell^{(1)}(x)} \pm x\,\abs{h_{\ell-1}^{(1)}(x)}
-  &\simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}} \pm x\,\frac{(2\ell-3)!!}{x^{\ell}}
+  &\overset{\eqref{eq:LargeOrderHankel}}{\simeq} \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}} \pm x\,\frac{(2\ell-3)!!}{x^{\ell}}
   \notag \\
-  &= \del{\ell \pm \frac{x^2}{2\ell-1}} \frac{(2\ell-1)!!}{x^{\ell+1}}
+  &\overset{\eqref{eq:LargeOrderHankelRecurrence}}{=} \del{\ell \pm \frac{x^2}{2\ell-1}} \frac{(2\ell-1)!!}{x^{\ell+1}}
   \simeq \ell\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
-  \qedhere
-  \notag
+  \label{eq:LargeOrderHankelDerivative}
 \end{align}
+By \eqref{eq:LargeOrderHankelSandwich} and \eqref{eq:LargeOrderHankelDerivative}, the second relation in \eqref{eq:LargeOrderHankel} holds.
 \end{proof}
 
-\begin{corrolary}[Decay of the singular values]
+The following corollary inserts \cref{lem:LargeOrder} into the explicit form of the singular values.
+For $R = a$, the numbers $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$ are defined by the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}.
+
+\begin{corrolary}[Decay of the Singular Values]
 \label[corrolary]{cor:NFSingularValuesAsymptotic}
-For fixed $k$, $a$, $R$ and $\ell \to \infty$,
+Let $k, a, Z \in \reals_{>0}$ and $R \in \reals$ with $R \geq a$ be fixed.
+Then, as $\ell \to \infty$,
 \begin{align}
   \sigma\TE_\ell(R) &\simeq \frac{Z k\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}
   \sim \frac{Z k\, a^{3/2}}{2\sqrt{2}}\; \ell^{-3/2} \del{\frac{a}{R}}^{\ell},
@@ -309,62 +367,74 @@ For fixed $k$, $a$, $R$ and $\ell \to \infty$,
 \end{align}
 \end{corrolary}
 \begin{proof}
-We insert \cref{lem:LargeOrder} into \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, with $x = kr$ for $j_\ell$ and $x = kR$ for $h_\ell^{(1)}$.
-Inside the integrals $x = kr$ runs through $(0, ka]$, and the error bound of \cref{lem:LargeOrder} (i) is largest at $x = ka$.
-So on the whole interval the relative error is at most
+The proof inserts \cref{lem:LargeOrder} into \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, with $x = kr$ for $j_\ell$ and $x = kR$ for $h_\ell^{(1)}$.
+
+\proofstep{Uniformity in the Radius.}
+In the integrals, the argument $x = kr$ takes the values in $(0, ka]$, and the bound \eqref{eq:LargeOrderBesselError} is largest at $x = ka$.
+Hence the relative error of the first relation in \eqref{eq:LargeOrderBessel} is on the whole interval at most
 \begin{equation}
   e^{(ka)^2/(2(2\ell+3))} - 1,
-  \notag
+  \label{eq:LargeOrderUniformError}
 \end{equation}
 which does not depend on $r$ and tends to $0$.
-Hence we can also insert the approximation into the integrands.
+Therefore the approximation can also be inserted into the integrands.
 
-The formula \eqref{eq:NF_sv_TM} contains derivatives in $r$ and $R$, whereas \cref{lem:LargeOrder} is about derivatives in $x$.
-By the chain rule they are the same:
+\proofstep{Derivatives.}
+The formula \eqref{eq:NF_sv_TM} contains derivatives with respect to $r$ and $R$, whereas \cref{lem:LargeOrder} refers to derivatives with respect to $x$.
+By the chain rule, they are equal,
 \begin{equation}
   \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)} = (x j_\ell)'(x)\big|_{x = kr},
   \qquad
   \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
-  \notag
+  \label{eq:NFChainRule}
 \end{equation}
-so we can insert \cref{lem:LargeOrder} also for the derivatives.
+so \cref{lem:LargeOrder} can also be inserted for both derivatives.
 
-\proofstep{TE.}
-\begin{equation}
+\proofstep{TE Modes.}
+Inserting the relations of \cref{lem:LargeOrder} into \eqref{eq:NF_sv_TE} gives
+\begin{align}
   \sigma\TE_\ell(R)
-  \simeq k^2 Z R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}} \sqrt{\int_0^a \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}\, r^2 \dif r}
-  = \frac{Z k\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}.
-  \notag
-\end{equation}
+  &\overset{\eqref{eq:LargeOrderBessel},\,\eqref{eq:LargeOrderHankel}}{\simeq} k^2 Z R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}} \sqrt{\int_0^a \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}\, r^2 \dif r}
+  \notag \\
+  &= \frac{Z k\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}.
+  \label{eq:NF_sv_TE_asym_chain}
+\end{align}
 
-\proofstep{TM.}
+\proofstep{TM Modes.}
+Inserting the relations of \cref{lem:LargeOrder} and \eqref{eq:NFChainRule} into \eqref{eq:NF_sv_TM} gives
 \begin{align}
   \sigma\TM_\ell(R)
-  &\simeq Z \sqrt{\int_0^a \del{(\ell+1)^2 + \ell(\ell+1)} \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2} \dif r}
-  \cdot \sqrt{\del{\ell^2 + \ell(\ell+1)} \frac{((2\ell-1)!!)^2}{(kR)^{2\ell+2}}}
+  &\overset{\eqref{eq:LargeOrderBessel},\,\eqref{eq:LargeOrderHankel}}{\simeq} Z \sqrt{\int_0^a \del{(\ell+1)^2 + \ell(\ell+1)} \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2} \dif r}
+  \notag \\
+  &\qquad \cdot \sqrt{\del{\ell^2 + \ell(\ell+1)} \frac{((2\ell-1)!!)^2}{(kR)^{2\ell+2}}}
   \notag \\
   &= Z\, \sqrt{\ell+1}\; \frac{k^{\ell} a^{\ell+1/2}}{(2\ell+1)!!} \cdot \sqrt{\ell(2\ell+1)}\; \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &= \frac{Z \sqrt{a}}{kR} \sqrt{\frac{\ell(\ell+1)}{2\ell+1}} \del{\frac{a}{R}}^{\ell}.
-  \notag
+  \label{eq:NF_sv_TM_asym_chain}
 \end{align}
-The second forms in \eqref{eq:NF_sv_TE_asym} and \eqref{eq:NF_sv_TM_asym} follow from
+
+\proofstep{Powers of the Degree.}
+The second relations in \eqref{eq:NF_sv_TE_asym} and \eqref{eq:NF_sv_TM_asym} follow from
 \begin{equation}
   (2\ell+1)\sqrt{2\ell+3} \sim 2\sqrt{2}\,\ell^{3/2},
   \qquad
   \frac{\ell(\ell+1)}{2\ell+1} \sim \frac{\ell}{2}.
-  \notag
+  \label{eq:NF_degree_powers}
 \end{equation}
 \end{proof}
 
-\begin{remark}[Measurement sphere on the system boundary]
+The following remark compares the two cases $R > a$ and $R = a$ in \cref{cor:NFSingularValuesAsymptotic}.
+
+\begin{remark}[Measurement Sphere on the System Boundary]
 \label[remark]{rem:NF_a_eq_R}
-For $a < R$ both families decay geometrically, like
+For $a < R$, both families of singular values decay geometrically, because by \cref{cor:NFSingularValuesAsymptotic} each of them is asymptotically equivalent to a constant multiple of a power of $\ell$ times the factor
 \begin{equation}
   \del{\frac{a}{R}}^{\ell}.
-  \notag
+  \label{eq:NFGeometricFactor}
 \end{equation}
-For $a = R$ the TE singular values still decay like $\ell^{-3/2}$, but the TM singular values grow like $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
+For $a = R$, the factor \eqref{eq:NFGeometricFactor} is $1$.
+By \cref{cor:NFSingularValuesAsymptotic}, the TE singular values are then asymptotically equivalent to a constant multiple of $\ell^{-3/2}$, whereas the TM singular values are asymptotically equivalent to a constant multiple of $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
 \misspar{Rethink: why is sigma finite? Measuring the E-field, TE behaves differently}
 \end{remark}
 

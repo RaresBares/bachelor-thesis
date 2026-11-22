@@ -8,7 +8,7 @@
 %    Far Fields
 %
 %  Title:
-%    Electric multipoles
+%    Electric Multipoles
 %
 %  What is shown:
 %    The electric multipoles have a tangential part along Psi and a radial part along r_hat Y; this is the explicit form eq:N_explicit of the background.
@@ -35,15 +35,19 @@
 
 \misspar{Motivation: why do we need this result?}
 
-\begin{lemma}[Electric multipoles]
+This section expresses the electric multipoles (\cref{def:multipoles}) in terms of the normalized vector spherical harmonics (\cref{def:vsh}) and the scalar spherical harmonics (\cref{sec:scalar_spherical_harmonics}).
+Throughout this section, $\reals$ denotes the set of real numbers, $\mathbb{N}$ denotes the set of positive integers, and $k$ denotes the wavenumber (\cref{sec:setting}), which is a positive real number.
+For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$ (\cref{sec:notation}).
+
+\begin{lemma}[Electric Multipoles]
 \label[lemma]{lem:ElectricMultipoles}
-Let $\ell \geq 1$, $|m| \leq \ell$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
-With the radial function $z^s_\ell$ from \cref{eq:radial_functions}, let
+Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let $z^s_\ell$ be the radial function of \eqref{eq:radial_functions}, let $Y_{\ell}^m$ be the scalar spherical harmonic of \eqref{eq:Ylm}, and let $\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
 \begin{equation}
-  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}).
-  \notag
+  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}),
+  \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
 \end{equation}
-Then
+Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the electric multipole $\vect{N}^s_{\ell m}$ and the magnetic multipole $\vect{M}^s_{\ell m}$ of \eqref{eq:multipoles} satisfy
 \begin{equation}
   \vect{N}^s_{\ell m}(\vect{r})
   = \frac{1}{k}\, \nabla\times\vect{M}^s_{\ell m}(\vect{r})

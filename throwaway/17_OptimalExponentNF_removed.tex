@@ -1,0 +1,63 @@
+% Removed from proofs/17_OptimalExponentNF.tex during the formal rewrite.
+
+% (1) From the proof of thm:OptimalExponentNF: the summaries "We proved" at the end of the steps.
+% Each of them repeated the last statement of its step, which is now numbered and referenced.
+\noindent\emph{We proved:} $\mathcal{K}\TE_R$ is compact.
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \sigma\TE_\ell(R) \leq C\,q^\ell \qquad \text{for all } \ell \geq 1.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  n(\delta) \in O\del{\log^2(1/\delta)}.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_R) \in O\del{\log^3(1/\varepsilon)}, \qquad \optexp(\mathcal{K}\TE_R) = \infty.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  c_1\, \ell^{-3/2} \leq \sigma\TE_\ell(a) \leq c_2\, \ell^{-3/2} \qquad \text{for all } \ell \geq 1.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3} \leq n(\delta) \leq 4\del{\frac{c_2}{\delta}}^{4/3} \qquad \text{for small } \delta.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \leq C_\eta\,\varepsilon^{-4/3-\eta}
+  \qquad\text{for every } \eta > 0.
+  \notag
+\end{equation}
+
+\noindent\emph{We proved:}
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \geq c\,\varepsilon^{-4/3}.
+  \notag
+\end{equation}
+
+% (2) From the proof of the lower bound on the code length:
+In the next step all terms of the sum are the same number $\log 2$, so the sum is this number times the number of terms.
+
+% (3) From rem:OptimalExponentNF (old title "Jump of the description complexity"):
+% the asymptotic relations without constants are replaced by two-sided inequalities.
+\begin{equation}
+  \sigma\TE_\ell(a) \sim \ell^{-3/2},
+  \qquad
+  \sigma_n \sim n^{-3/4}.
+  \notag
+\end{equation}
+
+% (4) From the header, "Builds on": the proofs of this section do not use it.
+%    - lem:ExponentCombinedClasses

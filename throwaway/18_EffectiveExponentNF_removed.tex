@@ -1,0 +1,15 @@
+% Removed from proofs/18_EffectiveExponentNF.tex during the formal rewrite.
+
+% (1) From rem:EffectiveExponentNF (old title "Why the boundary case is the interesting one"):
+% only the claims without proof or precise meaning ("every reasonable dictionary", "weak statement", "has content") were removed.
+% The infinite exponent of the far fields and the bound 3/4 for every dictionary are stated in the remark.
+For $R > a$ (and in the far field) the optimal exponent is $\infty$, and every reasonable dictionary reaches it, so optimality is a weak statement.
+On the boundary $R = a$ the optimal exponent is finite, and the statement has content: no dictionary with polynomial search depth can beat the rate $M^{-3/4}$ that the multipoles reach by plain truncation.
+
+% (2) After def:NFDictionary, old wording; the statement is restored there for the TE part, since the VSH dictionary
+% (def:VSHDictionary) also contains the Psi:
+Up to a constant phase and the factor $1/R$, $\dict\TE_R$ is the VSH dictionary on the sphere of radius $R$.
+
+% (3) From the proof of thm:EffectiveExponentNF (the derivation of the bound for L_M is now written out once, before the theorem):
+We truncate at the largest degree that fits into $M$ places.
+By its maximality, the next degree does not fit, which bounds $L_M$ from below, as in the proof of \cref{thm:EffectiveExponentNFBoundary} below.

@@ -6,17 +6,20 @@
 % The result chapters (Far Fields, Near Fields, Sampling of Far Fields,
 % Description Complexity) are generated from proofs/*.tex by .latexmkrc on
 % every build (build/proofs_index.tex), grouped by the "Part" field.
-The results of the thesis are in four chapters.
-\Cref{ch:far_fields} treats the far fields, \cref{ch:near_fields} the near fields, \cref{ch:sampling_of_far_fields} the sampling of far fields, and \cref{ch:description_complexity} combined classes.
-Each result is a section and starts on a new page.
-Known results are only stated in these chapters.
-Their proofs are either in \cref{app:proofs} or cited.
-The first three chapters each end with an overview of what was shown.
-The figure below shows how the results build on each other.
-Each box is one result, and its number is the section with this result.
-An arrow points from a result to a result that uses it.
+\Cref{ch:background} introduces the setting, the notation, the mathematical tools, the near-field and far-field operators, and the notions of description complexity that are used in the thesis.
+It precedes the four chapters that contain the results of the thesis.
+\Cref{ch:far_fields} treats far fields, \cref{ch:near_fields} treats near fields, \cref{ch:sampling_of_far_fields} treats the sampling of far fields, and \cref{ch:description_complexity} treats the optimal exponent of combined classes.
+Each section of these four chapters starts on a new page.
+Known results are stated in these chapters without proof, and their proofs are given in \cref{app:proofs} or are cited.
+Each of the first three result chapters ends with an overview of its results.
+The following figure shows the dependencies between the results.
+Each box represents a section with results and contains the number of this section.
+An arrow points from a section to a section that uses its results.
 \begin{center}
   \input{figures/roadmap}
 \end{center}
+
+% Background: notation, setting and all definitions the result chapters use.
+\input{chapters/02_background}
 
 \InputIfFileExists{build/proofs_index.tex}{}{\misspar{Proof index missing, build with latexmk}}
