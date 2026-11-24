@@ -4,6 +4,62 @@ Schreibregeln für die Thesis, nach dem Feedback des Supervisors (22.11.2026 und
 Referenzumsetzung: Abschnitt 1.8 (auf dem Branch `formal-rewrite` 2.8), `proofs/08_EllipsoidEntropy.tex`.
 Die alte, informelle Fassung von 1.8 liegt zum Vergleich in `throwaway/08_EllipsoidEntropy_informal.tex`.
 
+## 0. Referenzseite: Seite 36 (Anfang von Abschnitt 2.8)
+
+Seite 36 der Thesis (Branch `formal-rewrite`, `proofs/08_EllipsoidEntropy.tex`, Zeilen 42 bis 83) ist der Maßstab. Jeder Abschnitt wird so geschrieben wie diese Seite. Ihr Aufbau:
+
+**Abschnittseinleitung, höchstens drei Sätze, ohne Vorschau auf den Aufbau.**
+1. „As shown in Corollary 2.10, the set $\mathcal{K}$ of far fields (Definition 1.24) induced by current densities $\mathbf{J} \in \mathcal{B}$ (Definition 1.4) is an ellipsoid in the far-field space $\mathcal{H}_\infty$ (Definition 1.6).“ Ein früheres Ergebnis wird mit „As shown in …“ eingeleitet, und hinter jedem Objekt steht in Klammern seine Definition.
+2. „Furthermore, as shown in Theorem 2.8, its semi axes are …“ Ein zweites Ergebnis wird mit „Furthermore, as shown in …“ angeschlossen.
+3. „This section quantifies …“ Das Ziel steht in Worten, ohne Symbole und Begriffe, die erst später kommen.
+
+**Unterabschnitt „Notation“, ohne Nummer.**
+Er legt nur Bezeichnungen fest, je eine Sorte pro Satz, im Passiv: „Throughout this section, $\mathcal{H}$ denotes a Hilbert space with …“, „The set of positive integers is denoted by $\mathbb{N}$, …“, „For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted by $\{0,1\}^\ell$.“ Mengen, von denen Definitionen abhängen, stehen hier nicht.
+
+**Nummerierter Unterabschnitt (2.8.1) mit Titel in Title Case.**
+
+**Vor jeder Definition zwei Sätze.**
+1. Was die Definition einführt und was sie damit festlegt: „The following definition introduces binary encoders and decoders and thereby specifies what it means that an element of a nonempty subset of $\mathcal{H}$ is encoded by $\ell \in \mathbb{N}$ bits.“
+2. Woher sie stammt: Originalarbeit und die Arbeit, deren Form benutzt wird, mit genauer Stelle: „It follows Donoho [1] and Grohs [2] and is stated in the form given by Elbrächter et al. [3, Definition IV.1].“
+
+**Die Definition selbst.**
+- Erster Satz: die Objekte, von denen sie abhängt: „Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.“
+- Jeder weitere Satz definiert genau einen Begriff. Er beginnt mit dem Quantor und der Menge der freien Größe („For $\ell \in \mathbb{N}$, …“, „For $\varepsilon \in \mathbb{R}_{>0}$, …“), nennt den Begriff in Worten („the sets of binary encoders and binary decoders of length $\ell$ are“, „a pair … achieves uniform error $\varepsilon$ over $\mathcal{C}$ if“, „the minimax code length of $\mathcal{C}$ is the smallest length $\ell \in \mathbb{N}$ for which such a pair exists,“) und leitet ohne Doppelpunkt in eine nummerierte Formel mit `\define` über.
+- Die Formel steht abgesetzt und endet mit Satzzeichen. Im Fließtext stehen nur Symbole und Zugehörigkeiten wie $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$, keine Ungleichungen, Brüche oder Summen.
+- Randfälle direkt danach im selben Satz: „and $L(\varepsilon,\mathcal{C}) := \infty$ if no such pair exists for any $\ell \in \mathbb{N}$.“
+
+**Lemmas, Sätze und Korollare** führen ebenso alle ihre Objekte selbst ein („Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact and let $\varepsilon \in \mathbb{R}_{>0}$. Then“), statt sich auf eine Festlegung weiter oben zu verlassen.
+
+**Satzbau überall:** ein Satz pro Zeile im Quelltext, kurze Aussagesätze im Präsens, kein „we“, das Objekt als Subjekt. Jede Behauptung wird im selben oder im nächsten Satz begründet.
+
+Gerüst in LaTeX:
+
+```latex
+As shown in \cref{<Ergebnis>}, <Objekt> (\cref{<Definition>}) <Eigenschaft>.
+Furthermore, as shown in \cref{<Ergebnis>}, <weitere Eigenschaft> (\cref{<Definition>}).
+This section <Ziel in Worten>.
+
+\subsection*{Notation}
+
+Throughout this section, <Symbol> denotes <Objekt>.
+The <Menge> is denoted by <Symbol>.
+
+\subsection{<Titel in Title Case>}
+
+The following definition introduces <Begriffe> and thereby specifies <was damit festgelegt ist>.
+It follows <Original> \cite{...} and is stated in the form given by <Autor> et al.\ \cite[<Stelle>]{...}.
+
+\begin{definition}[<Name in Title Case>]
+\label{def:<Name>}
+Let <Objekt> be <Eigenschaft>.
+For <Größe> \in <Menge>, the <Begriff> is
+\begin{equation}
+  <Symbol> \define <Formel>.
+  \label{eq:<Name>}
+\end{equation}
+\end{definition}
+```
+
 ## 1. Titel in Title Case
 
 Alle Titel stehen in Title Case: Kapitel, Abschnitte, Unterabschnitte, die Namen von Definitionen, Lemmas, Sätzen und Korollaren, die Zwischenüberschriften in Beweisen (`\proofstep`) und die Kästen im Roadmap-Bild.
