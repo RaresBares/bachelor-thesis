@@ -43,7 +43,7 @@ This section bounds the error of the interpolation operator (\cref{def:Interpola
 It first bounds the norm of an interpolated field by the values of the field at the sampling points (\cref{def:SpherePoints}).
 It then bounds the interpolation error for the far fields of the currents in the unit ball (\cref{sec:setting}) in terms of the singular values of the far-field operator (\cref{thm:FFSingularValues}).
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, and the unit sphere in $\reals^3$ by $S^2$.
 The modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$, and $\operatorname{Re}$ denotes the real part.
@@ -56,7 +56,7 @@ The weights are positive, because the Gauss--Legendre weights in \cref{def:Spher
 For $\ell \in \mathbb{N}$, the singular values of the far-field operator are $\sigma\TE_\ell$ and $\sigma\TM_\ell$ (\cref{thm:FFSingularValues}).
 In every sum or maximum, $\ell$ ranges over positive integers, and an index $m$ without stated range ranges over $\set{-\ell, \dots, \ell}$.
 
-\subsection*{Aliasing}
+\subsection{Aliasing}
 
 The following lemma bounds the norm of the interpolated field by a weighted sum of the squared samples.
 
@@ -130,7 +130,7 @@ Hence
 Rearranging \eqref{eq:AliasingExpanded} gives \eqref{eq:AliasingBound}.
 \end{proof}
 
-\subsection*{Interpolation Error}
+\subsection{Interpolation Error}
 
 The following theorem applies the aliasing bound (\cref{lem:AliasingBound}) to the part of a far field that is orthogonal to the band-limited far fields (\cref{def:BandLimited}).
 
@@ -266,7 +266,7 @@ Therefore
 which is \eqref{eq:InterpolationError}.
 \end{proof}
 
-\subsection*{Decay of the Error Bound}
+\subsection{Decay of the Error Bound}
 
 The bound in \cref{thm:InterpolationError} depends on $L$ through the singular values of the far-field operator (\cref{thm:FFSingularValues}).
 Let $k, a \in \reals_{>0}$ be the wavenumber and the radius of the ball $B_a$ (\cref{sec:setting}).

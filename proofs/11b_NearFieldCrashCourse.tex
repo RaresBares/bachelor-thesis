@@ -20,20 +20,20 @@
 The near-field chapter considers the electric fields that are radiated by currents in a ball and measured on a sphere of finite radius around this ball.
 This section introduces the objects of the chapter and states how its results build on each other.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
 The ball $B_a$ has the radius $a \in \reals_{>0}$, the wavenumber is $k \in \reals_{>0}$, and $\omega \in \reals_{>0}$ and $\mu \in \reals_{>0}$ are the angular frequency and the permeability (\cref{sec:setting}).
 Throughout this section, $R \in \reals$ with $R \geq a$ denotes the radius of the sphere $S_R$ centered at the origin, $\currents$ denotes the space of currents in $B_a$, and $\fields$ denotes the space of fields on $S_R$ (\cref{sec:setting}).
 
-\subsection*{Question}
+\subsection{Question}
 
 A current $\vect{J} \in \currents$ radiates an electric field $\vect{E}$.
 The far-field operator (\cref{def:far_field_operator}) describes this field in the limit of an infinite distance from the origin, where it depends only on the direction up to a common radial factor.
 The near fields are the restrictions of the radiated fields to the sphere $S_R$ of finite radius.
-As for the far fields, the question is the number of bits that are required to describe the near field of every current in the unit ball $\unitball$ (\cref{sec:setting}) up to a prescribed error, that is, the minimax code length (\cref{def:CodeLength}) of the set of these near fields.
+As for the far fields, the question is the number of bits that are required to encode the near field of every current in the unit ball $\unitball$ (\cref{sec:setting}) up to a prescribed error, that is, the minimax code length (\cref{def:CodeLength}) of the set of these near fields.
 
-\subsection*{Green's Functions and the Near-Field Operator}
+\subsection{Green's Functions and the Near-Field Operator}
 
 The radiated field is a superposition of the fields of point sources.
 \misspar{Cite: the radiated field as an integral over the sources with the dyadic Green's function}
@@ -67,7 +67,7 @@ The objects in \eqref{eq:NFIntroField} and \eqref{eq:NFIntroGreen} have the foll
   \item For $R > a$, the near-field operator $\nearop$ (\cref{def:near_field_operator}) maps $\vect{J}$ to the restriction of $\vect{E}$ to $S_R$.
 \end{itemize}
 
-\subsection*{Multipoles}
+\subsection{Multipoles}
 
 For $\ell \in \mathbb{N}_0$ and $m \in \set{-\ell, \dots, \ell}$, the scalar spherical wave functions (\cref{def:multipoles}) are products of a radial function and the spherical harmonic $Y_\ell^m$ of degree $\ell$ (\cref{sec:scalar_spherical_harmonics}).
 For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ with $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$, they are
@@ -102,7 +102,7 @@ For $\ell \in \mathbb{N}_0$, the same definition introduces the gradients
 \end{equation}
 The gradients do not radiate.
 
-\subsection*{Structure of the Results}
+\subsection{Structure of the Results}
 
 The results of this chapter build on each other in the following order.
 \begin{enumerate}[leftmargin=*]
@@ -126,7 +126,7 @@ The results of this chapter build on each other in the following order.
   In both cases the near fields are optimally representable (\cref{def:optimal_dictionary}) by a dictionary of normalized outgoing multipoles.
 \end{enumerate}
 
-\subsection*{Difference to the Far Fields}
+\subsection{Difference to the Far Fields}
 
 For fixed $\ell \in \mathbb{N}$ and $r \to \infty$, the spherical Hankel function satisfies \misspar{Cite DLMF 10.52(ii), large arguments}
 \begin{equation}

@@ -34,6 +34,7 @@
   \node[res] (b9)  at (\xB, {6*\dy}) {\rnum{09_SingularValueBoundsFF} Bessel/Hankel Bounds, Far-Field $\sigma$};
   \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code Length, Entropy of an Ellipsoid};
   \node[res] (b10) at (\xA, {6*\dy}) {\rnum{10_OptimalExponentFF} Optimal Exponent $\optexp = \infty$};
+  \node[res] (b10b) at (\xB, {8*\dy}) {\rnum{10b_EffectiveApproximation} Effective Best $M$-Term Approximation};
   \node[res] (b11) at (\xA, {8*\dy}) {\rnum{11_EffectiveExponentFF} VSH Optimal: $\effexp = \optexp$};
   \node[res] (b25) at (\xA, {9*\dy}) {\rnum{25_ExponentCombinedClasses} Exponent of Combined Classes};
 
@@ -67,6 +68,8 @@
   \draw[dep] (b9) -- (b10);
   \draw[dep] (b8.east) -| ([xshift=-7mm]b10.south);
   \draw[dep] (b10) -- (b11);
+  \draw[dep] (b8) -- (b10b);
+  \draw[dep] (b10b) -- (b11);
 
   % Near-field dependencies
   \draw[dep] (b4.west) -| (b12.north);

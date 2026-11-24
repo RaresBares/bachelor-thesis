@@ -38,13 +38,13 @@
 This section considers the approximation of the far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) by normalized vector spherical harmonics (\cref{def:vsh}) that are ordered by their degree.
 It determines the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set of these far fields and compares it with the optimal exponent (\cref{def:CodeLength}) of this set.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber, $Z \in \reals_{>0}$ the wave impedance, $a \in \reals_{>0}$ the radius of the ball $B_a$, $\currents$ the space of currents with unit ball $\unitball$, and $\farfields$ the Hilbert space of far fields with norm $\norm{\cdot}_{\farfields}$ (\cref{sec:setting}).
 The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and for $\ell \in \mathbb{N}$ its singular values (\cref{thm:FFSingularValues}) are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
 
-\subsection*{Dictionary of Vector Spherical Harmonics}
+\subsection{Dictionary of Vector Spherical Harmonics}
 
 The following definition arranges the normalized vector spherical harmonics in a sequence and thereby defines a dictionary (\cref{def:effective_exponent}).
 
@@ -62,13 +62,13 @@ Hence, for every $L \in \mathbb{N}$, its first
 \end{equation}
 elements are exactly those of degree at most $L$.
 
-\subsection*{Effective Rate and Optimality}
+\subsection{Effective Rate and Optimality}
 
 The following theorem states that the VSH dictionary attains the optimal exponent of the set of far fields of the unit ball.
 
 \begin{theorem}[Effective Rate of the Far Fields and Optimality of the VSH]
 \label{thm:EffectiveExponentFF}
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $\farset = \farop(\unitball)$ be the set of far fields of all currents in the unit ball, and let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}).
+Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $\farset$ be the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}).
 Then
 \begin{equation}
   \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).

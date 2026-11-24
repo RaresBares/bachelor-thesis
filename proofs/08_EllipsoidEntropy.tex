@@ -39,25 +39,25 @@
 %    - cite Kolmogorov-Tikhomirov / Lorentz-Golitschek-Makovoz for sharp constants
 % =============================================================================
 
-The set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) is an ellipsoid in the far-field space $\farfields$ whose semi axes are the singular values of the far-field operator (\cref{thm:FFSingularValues}).
-This section quantifies the number of bits that are required to describe every element of such a set up to a prescribed error.
-It first makes this number precise for subsets of a Hilbert space and relates it to the number of balls of a given radius that are needed to cover the subset.
-It then bounds the number of such balls for an ellipsoid in terms of its semi axes.
+As shown in \cref{cor:FarFieldEllipsoid}, the set $\farset$ of far fields (\cref{def:far_field_set}) induced by current densities $\vect{J} \in \unitball$ (\cref{def:currents}) is an ellipsoid in the far-field space $\farfields$ (\cref{def:far_field_space}).
+Furthermore, as shown in \cref{thm:FFSingularValues}, its semi axes are the singular values of the far-field operator (\cref{def:far_field_operator}).
+This section quantifies the number of bits that are required to encode every element of such a set up to a prescribed error.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
-Throughout this section, $\mathcal{H}$ denotes a Hilbert space with inner product $\ip{\cdot}{\cdot}$ and induced norm $\norm{\cdot}$, and $\mathcal{C} \subseteq \mathcal{H}$ denotes a nonempty subset of $\mathcal{H}$.
+Throughout this section, $\mathcal{H}$ denotes a Hilbert space with inner product $\ip{\cdot}{\cdot}$ and induced norm $\norm{\cdot}$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
 The logarithm to base $2$ is denoted by $\log$.
 For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted by $\set{0,1}^\ell$.
 
-\subsection*{Bits and Balls}
+\subsection{Bits and Balls}
 
-The following definition makes precise how the elements of $\mathcal{C}$ are described by binary strings of a fixed length.
-It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite[Definition~IV.1]{Elbrachter2021}.
+The following definition introduces binary encoders and decoders and thereby specifies what it means that an element of a nonempty subset of $\mathcal{H}$ is encoded by $\ell \in \mathbb{N}$ bits.
+It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter et al.\ \cite[Definition~IV.1]{Elbrachter2021}.
 
 \begin{definition}[Minimax Code Length and Optimal Exponent]
 \label{def:CodeLength}
+Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.
 For $\ell \in \mathbb{N}$, the sets of binary encoders and binary decoders of length $\ell$ are
 \begin{equation}
   \mathfrak{E}^\ell \define \set{E : \mathcal{C} \to \set{0,1}^\ell}
@@ -86,11 +86,11 @@ The supremum in \eqref{eq:UniformError} is taken over all elements of $\mathcal{
 The optimal exponent $\optexp(\mathcal{C})$ measures the growth of $\codelen(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$, and a larger exponent corresponds to a slower growth.
 The minimum in \eqref{eq:CodeLength} ranges over all pairs of encoders and decoders, which makes the minimax code length difficult to determine directly.
 The following definition introduces a geometric quantity that is easier to bound.
-It goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959} and is stated in the form given by Wainwright \cite[Chapter~5]{Wainwright2019} and by Elbr\"achter, Perekrestenko, Grohs, and B\"olcskei \cite[Definition~IV.3]{Elbrachter2021}.
+It goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959} and is stated in the form given by Wainwright \cite[Chapter~5]{Wainwright2019} and by Elbr\"achter et al.\ \cite[Definition~IV.3]{Elbrachter2021}.
 
 \begin{definition}[Covering Number and Metric Entropy]
 \label{def:CoveringNumber}
-Let $\varepsilon \in \reals_{>0}$ and $K \in \mathbb{N}$.
+Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty, let $\varepsilon \in \reals_{>0}$ and let $K \in \mathbb{N}$.
 A set $\set{c_1, \dots, c_K} \subseteq \mathcal{C}$ is an $\varepsilon$-covering of $\mathcal{C}$ if
 \begin{equation}
   \text{for every } f \in \mathcal{C} \text{ there exists an } i \in \set{1, \dots, K} \text{ with } \norm{f - c_i} \leq \varepsilon.
@@ -103,7 +103,8 @@ The metric entropy of $\mathcal{C}$ is the logarithm of the covering number,
 \end{equation}
 \end{definition}
 
-If $\mathcal{C}$ is compact, then $\covnum(\varepsilon;\mathcal{C})$ is finite for every $\varepsilon \in \reals_{>0}$.
+Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact.
+Then $\covnum(\varepsilon;\mathcal{C})$ is finite for every $\varepsilon \in \reals_{>0}$.
 Indeed, the open balls of radius $\varepsilon$ centered at the elements of $\mathcal{C}$ form an open cover of $\mathcal{C}$, and the centers of a finite subcover form an $\varepsilon$-covering of $\mathcal{C}$.
 The following two lemmas bound the minimax code length from above and from below by the metric entropy.
 
@@ -242,10 +243,10 @@ For the first argument this holds because the covering number is at least $1$, a
 
 % Page break: the part up to here is the snippet for the supervisor.
 \clearpage
-\subsection*{Counting Balls for an Ellipsoid}
+\subsection{Counting Balls for an Ellipsoid}
 
-By \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
-The following definition introduces ellipsoids in $\mathcal{H}$, and the remainder of this subsection bounds their metric entropy.
+As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
+The following definition introduces ellipsoids in $\mathcal{H}$, and the remainder of this subsection bounds the number of balls of a given radius that are needed to cover an ellipsoid, and hence its metric entropy, in terms of its semi axes.
 Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.
 
 \begin{definition}[Ellipsoid and Counting Function]
@@ -554,7 +555,7 @@ For every $N \in \mathbb{N}$, the limit can be exchanged with the finite sum, so
 Since this holds for every $N \in \mathbb{N}$, the infinite sum is at most $1$ as well, and hence $f \in \mathcal{E}$.
 \end{proof}
 
-\subsection*{Discussion}
+\subsection{Discussion}
 
 \Cref{cor:CodeLengthCovering,cor:EllipsoidEntropy} together bound the minimax code length (\cref{def:CodeLength}) of the ellipsoid $\mathcal{E}$ (\cref{def:Ellipsoid}) in terms of its semi axes.
 For every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1/2$,

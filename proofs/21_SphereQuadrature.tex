@@ -41,7 +41,7 @@ This section defines points on the unit sphere and weights.
 It shows that the weighted sum over these points is equal to the integral over the sphere for every pointwise inner product of two band-limited far fields (\cref{def:BandLimited}).
 The points are the product of a set of polar angles and a set of equispaced azimuths, and the sum over the azimuths is evaluated with \cref{lem:DiscreteOrthogonality}.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, and the set of integers by $\mathbb{Z}$.
 Throughout this section, $L \in \mathbb{N}$ denotes a band limit, $\bandlim_L$ denotes the space of band-limited far fields of \eqref{eq:BandLimited}, and $\farfields$ denotes the space of far fields with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{sec:setting}).
@@ -52,7 +52,7 @@ For $m \in \mathbb{Z}$ with $\abs{m} \leq \ell$, the associated Legendre functio
 For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$ are those of \cref{def:vsh}.
 The Kronecker delta $\delta_{pp'}$ of $p, p' \in \mathbb{Z}$ is $1$ for $p = p'$ and $0$ otherwise.
 
-\subsection*{Points and Weights}
+\subsection{Points and Weights}
 
 The following definition combines a quadrature rule on the interval $[-1,1]$ with equispaced azimuths.
 
@@ -85,7 +85,7 @@ The number $Q$ of sampling points and the sum of their weights are
 The pairs $(i,k)$ are numbered in a fixed order by a single index $q \in \set{1, \dots, Q}$, and $\hat{\vect{p}}_q \define \hat{\vect{p}}_{ik}$ and $w_q \define w_{ik}$ if $q$ is the number of $(i,k)$.
 \end{definition}
 
-\subsection*{Degrees in the Polar Angle}
+\subsection{Degrees in the Polar Angle}
 
 The following lemma bounds the polynomial degree of three functions of the cosine of the polar angle.
 These functions occur in the pointwise inner products of two vector spherical harmonics in the proof of \cref{lem:SphereQuadrature}.
@@ -200,7 +200,7 @@ which by \eqref{eq:DegreeRule} is a polynomial of degree at most
 Differentiation lowers the degree by one, so the cross term is a polynomial of degree at most $\ell+\ell'-1$.
 \end{proof}
 
-\subsection*{Exactness of the Quadrature}
+\subsection{Exactness of the Quadrature}
 
 The following lemma states that the points and weights of \cref{def:SpherePoints} integrate the pointwise inner product of two elements of $\bandlim_L$ exactly.
 

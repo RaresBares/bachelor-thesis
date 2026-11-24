@@ -39,7 +39,7 @@ The interpolation formula (\cref{thm:SphereInterpolation}) reconstructs a band-l
 This section arranges the tangential columns of the vector sinc kernel (\cref{def:SincKernel}) at these points in a sequence.
 It shows that the interpolation operator (\cref{def:InterpolationOperator}), written as a linear combination of the elements of this sequence, attains the optimal exponent (\cref{def:CodeLength}) of the set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) as an effective best $M$-term approximation rate (\cref{def:effective_exponent}).
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, and the set of real numbers by $\reals$.
 The space of far fields with norm $\norm{\cdot}_{\farfields}$ is denoted by $\farfields$, and the unit ball of currents by $\unitball$ (\cref{sec:setting}).
@@ -51,7 +51,7 @@ The vectors $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ are th
 They are well defined, because the Gauss--Legendre nodes lie in $(-1,1)$ and hence no sampling point is a pole, and they form a real orthonormal basis of the tangent plane at $\hat{\vect{p}}_q$.
 The symbol $\pi$ with an argument or as a superscript denotes a polynomial as in \cref{def:effective_exponent}, and otherwise it denotes the circle constant.
 
-\subsection*{Dictionary}
+\subsection{Dictionary}
 
 The following definition specifies the sequence.
 
@@ -113,13 +113,13 @@ By the linearity of the matrix-vector product, every $\hat{\vect{r}} \in S^2$ sa
 which is \eqref{eq:InterpolationDictionary}.
 \end{proof}
 
-\subsection*{Optimality}
+\subsection{Optimality}
 
 The following theorem uses the representation \eqref{eq:InterpolationDictionary} to determine the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the far-field class in the sampling dictionary.
 
 \begin{theorem}[Optimality of the Sampling Dictionary]
 \label{thm:SamplingDictionary}
-Let $\farset = \farop(\unitball) \subseteq \farfields$ be the far-field class (\cref{cor:FarFieldEllipsoid}) and let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}).
+Let $\farset \subseteq \farfields$ be the far-field class, that is, the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}).
 Then
 \begin{equation}
   \effexp(\farset, \dict_{\mathrm{samp}}) = \infty = \optexp(\farset).

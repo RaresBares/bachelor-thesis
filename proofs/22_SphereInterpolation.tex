@@ -40,7 +40,7 @@
 This section shows that a band-limited far field (\cref{def:BandLimited}) is determined by its values at the sampling points (\cref{def:SpherePoints}), and it gives a formula for the far field in terms of these values.
 It then expresses the inner product of two band-limited far fields by their values at the same points.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the unit sphere in $\reals^3$ by $S^2$, and the surface element of $S^2$ by $\dif\Omega$ (\cref{sec:spherical_coords}).
 The far-field space is $\farfields$ with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{sec:setting}).
@@ -49,7 +49,7 @@ For $L \in \mathbb{N}$, the space of band-limited far fields with band limit $L$
 In this section, the symbol $k$ denotes an integer index and not the wavenumber.
 The $Q$ sampling points and weights of \cref{def:SpherePoints} for this $L$ are denoted by $\hat{\vect{p}}_{ik}$ and $w_{ik}$ with $i \in \set{1, \dots, L+1}$ and $k \in \set{0, \dots, 2L}$, or with a single index by $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$.
 
-\subsection*{Interpolation}
+\subsection{Interpolation}
 
 The following theorem replaces the integral in the reproducing property (\cref{lem:SincKernelReproducing}) by a sum over the sampling points.
 
@@ -98,7 +98,7 @@ For every $L \in \mathbb{N}$ and every continuous tangential field $\vect{G}$ on
 \end{equation}
 The second statement is \cref{thm:SphereInterpolation}.
 
-\subsection*{Discrete Inner Product}
+\subsection{Discrete Inner Product}
 
 The interpolation formula (\cref{thm:SphereInterpolation}) also turns the inner product of two band-limited far fields (\cref{def:BandLimited}) into a finite sum.
 

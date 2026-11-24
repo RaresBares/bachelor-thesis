@@ -41,7 +41,7 @@ This section determines the optimal exponent (\cref{def:CodeLength}) of the sets
 It bounds the semi axes of these sets, counts the semi axes larger than a threshold, and derives bounds on the minimax code length (\cref{def:CodeLength}) from this count.
 A measurement sphere outside the ball that contains the currents and the sphere on the boundary of this ball are treated separately.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of integers by $\mathbb{Z}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the logarithm to base $2$ by $\log$.
 The wavenumber $k \in \reals_{>0}$, the wave impedance $Z \in \reals_{>0}$, the radius $a \in \reals_{>0}$ of the ball $B_a$, the space of currents $\currents$ and its unit ball $\unitball$ are those of \cref{sec:setting}.
@@ -55,7 +55,7 @@ For $(\ell, m) \in \Lambda$ and $R \in \reals$ with $R > a$, the singular values
 For $R = a$, the same symbols denote the numbers given by \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} and the normalized outgoing multipoles of \cref{thm:NFSingularValues} on $S_a$.
 All statements with the $O$-notation refer to the limits $\varepsilon \to 0$ and $\delta \to 0$ of the variables $\varepsilon, \delta \in \reals_{>0}$.
 
-\subsection*{Near-Field Classes}
+\subsection{Near-Field Classes}
 
 The following definition introduces the sets of near fields whose minimax code length is bounded in this section.
 
@@ -96,7 +96,7 @@ By \cref{cor:CodeLengthCovering}, every nonempty compact set $\mathcal{C} \subse
 \end{equation}
 and \cref{lem:EllipsoidLower,lem:EllipsoidUpper} bound the covering number of an ellipsoid in terms of its semi axes.
 
-\subsection*{TE Near Fields}
+\subsection{TE Near Fields}
 
 The following theorem determines the optimal exponent of the TE near-field class in both cases $R > a$ and $R = a$.
 
@@ -430,7 +430,7 @@ By \eqref{eq:OptimalExponent}, the optimal exponent is therefore $3/4$, which is
 \misspar{Proof compactness}
 \end{proof}
 
-\subsection*{TM Near Fields}
+\subsection{TM Near Fields}
 
 The upper bound of \cref{prop:NFSVBoundTM} on the TM singular values contains the same geometric factor as the bound for TE.
 The following theorem shows that the optimal exponent for $R > a$ is the same as for TE, whereas the TM near-field class is unbounded for $R = a$.
@@ -506,7 +506,7 @@ Hence no such pair exists, and the minimax code length is infinite by \cref{def:
 This proves statement (ii).
 \end{proof}
 
-\subsection*{Discussion}
+\subsection{Discussion}
 
 The following remark compares the two cases $R > a$ and $R = a$ and derives the decay of the semi axes that corresponds to the value $3/4$ of the optimal exponent (\cref{def:CodeLength}).
 

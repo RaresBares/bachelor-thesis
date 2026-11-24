@@ -42,7 +42,7 @@ This section considers the far fields (\cref{sec:setting}) that are linear combi
 It defines a matrix-valued function on pairs of directions and shows that integration against this function is the orthogonal projection onto these far fields.
 It then computes, for each degree, the sum of the squared moduli of the vector spherical harmonics at a fixed direction.
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 The set of positive integers is denoted by $\mathbb{N}$, the set of complex numbers by $\complexset$, and the unit sphere in $\reals^3$ by $S^2$.
 The modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$, and $^*$ and $\Herm$ denote the complex conjugate and the Hermitian transpose (\cref{sec:notation}).
@@ -64,7 +64,7 @@ That is, their linear combinations are dense in $\farfields$ and, for all $\ell,
 where $\delta_{\ell\ell'}$ is $1$ for $\ell = \ell'$ and $0$ otherwise, and $\delta_{mm'}$ is defined in the same way.
 For $\vect{F} \in \farfields$, the coefficients of $\vect{F}$ are its inner products with the elements of this basis.
 
-\subsection*{Band-Limited Far Fields}
+\subsection{Band-Limited Far Fields}
 
 The following definition restricts the degree of the coefficients that may differ from zero.
 
@@ -99,7 +99,7 @@ In terms of the unnormalized vector spherical harmonics, the coefficient reads
 and likewise for $b_{\ell m}$ with $\vect{\Psi}_{\ell m}$ in place of $\vect{\Phi}_{\ell m}$.
 \misspar{Check the normalization: this is the coefficient of the unnormalized VSH and differs from $a_{\ell m}$ in \eqref{eq:BandLimitedCoefficients}}
 
-\subsection*{The Vector Sinc Kernel}
+\subsection{The Vector Sinc Kernel}
 
 The following definition combines the vector spherical harmonics up to degree $L$ into a matrix that depends on two directions.
 
@@ -164,7 +164,7 @@ The right-hand side of \eqref{eq:SincKernelProjection} is the orthogonal project
 For $\vect{F} \in \bandlim_L$, the projection equals $\vect{F}$, which is \eqref{eq:SincKernelReproducing}.
 \end{proof}
 
-\subsection*{Vector Spherical Harmonics on the Diagonal}
+\subsection{Vector Spherical Harmonics on the Diagonal}
 
 The following lemma computes, for one degree, the sum over the orders of the squared moduli of the normalized vector spherical harmonics (\cref{def:vsh}) at one direction.
 It is applied to the interpolation error in \cref{thm:InterpolationError}.

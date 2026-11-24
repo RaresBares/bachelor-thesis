@@ -1,4 +1,10 @@
-% Removed from chapters/02_background.tex (section "Description Complexity", label sec:description_complexity) during the formal rewrite; superseded by proofs/08_EllipsoidEntropy.tex (def:CodeLength, def:CoveringNumber). Not compiled.
+% Removed from chapters/02_background.tex during the formal rewrite of chapter 1 (2026-11-24). Not compiled.
+%
+% The section "Description Complexity" (label sec:description_complexity) duplicated
+% section 2.8 (proofs/08_EllipsoidEntropy.tex, def:CodeLength, eq:OptimalExponent,
+% def:CoveringNumber). Its intro and its first two definitions are kept here verbatim.
+% The rest of that section (def:effective_exponent, eq:effective_exponent,
+% thm:effexp_le_optexp, def:optimal_dictionary) moved to proofs/10b_EffectiveApproximation.tex.
 
 \section{Description Complexity}
 \label{sec:description_complexity}
@@ -40,23 +46,30 @@ Its logarithm $\log\covnum(\varepsilon;\mathcal{C})$ is the metric entropy of $\
 \end{definition}
 
 % -----------------------------------------------------------------------------
-% Connecting text of the same section that was removed when the rest of the section
-% (def:effective_exponent, thm:effexp_le_optexp, def:optimal_dictionary) moved to
-% proofs/10b_EffectiveApproximation.tex:
+% Connecting sentence of the same section, dropped when def:effective_exponent,
+% thm:effexp_le_optexp and def:optimal_dictionary moved to
+% proofs/10b_EffectiveApproximation.tex (the sentence before it was reworded there):
 % -----------------------------------------------------------------------------
 
 This is why the effective rate can never beat the optimal exponent.
 
 % -----------------------------------------------------------------------------
-% Informal clauses removed from the rest of chapters/02_background.tex (not reworded but dropped):
+% Text removed from the rest of chapters/02_background.tex (not reworded but dropped):
 % -----------------------------------------------------------------------------
 
-% sec:setting, after eq:radiation_condition:
+% Chapter intro, after the first sentence (the intro no longer announces the structure):
+We first describe the geometry and the function spaces of currents and fields.
+We then recall spherical harmonics, spherical Bessel and Hankel functions, and the multipoles built from them.
+Finally, we define the near-field and far-field operators and show how they are related.
+
+% sec:setting, after eq:radiation_condition (informal, no inequality behind "behaves like"):
 i.e.\ it behaves like $e^{\mathrm{i}kr}/r$ for large $r$ and carries energy away from the system.
 % sec:setting, incoming fields:
 i.e.\ it behaves like $e^{-\mathrm{i}kr}/r$.
-% sec:bessel_hankel, before eq:bessel_small:
+
+% sec:bessel_hankel, before eq:bessel_small (replaced by "satisfy the asymptotic relations"):
 Their behaviour for small and large arguments determines their role:
-% sec:near_far_operators, after thm:near_far:
+
+% sec:near_far_operators, after thm:near_far (informal, "grows rapidly" without a stated bound):
 For fixed $R$, however, $\abs{h_\ell^{(1)}(kR)}$ grows rapidly once $\ell > kR$.
 Recovering the far field from the near field ($\mathcal{T}_R^{-1}$) damps high orders and is stable, whereas computing the near field from the far field ($\mathcal{T}_R$) amplifies them.

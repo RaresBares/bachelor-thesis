@@ -38,24 +38,20 @@
 This section determines the optimal exponent (\cref{def:CodeLength}) of the set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}).
 It bounds the minimax code length (\cref{def:CodeLength}) of this set from above by applying the bound on the metric entropy (\cref{def:CoveringNumber}) of an ellipsoid (\cref{def:Ellipsoid}) to the singular values of the far-field operator (\cref{thm:FFSingularValues}).
 
-\subsection*{Conventions}
+\subsection*{Notation}
 
 Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber, $Z \in \reals_{>0}$ the wave impedance, $a \in \reals_{>0}$ the radius of the ball $B_a$, $\currents$ the space of currents with unit ball $\unitball$, and $\farfields$ the Hilbert space of far fields (\cref{sec:setting}).
 The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and for $\ell \in \mathbb{N}$ its singular values (\cref{thm:FFSingularValues}) are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the logarithm to base $2$ by $\log$.
 
-\subsection*{Compactness and Code Length}
+\subsection{Compactness and Code Length}
 
 The following theorem states that the set of far fields of the unit ball is compact, bounds its minimax code length, and gives its optimal exponent.
 
 \begin{theorem}[Optimal Exponent of the Far Fields]
 \label{thm:OptimalExponentFF}
 Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}.
-Then the set of far fields of all currents in the unit ball $\unitball$,
-\begin{equation}
-  \farset = \farop(\unitball) \subseteq \farfields,
-\end{equation}
-is compact, and its minimax code length satisfies
+Then the set $\farset$ of far fields (\cref{def:far_field_set}) is compact, and its minimax code length satisfies
 \begin{equation}
   \codelen(\varepsilon,\farset) \in O\del{\log^3(1/\varepsilon)},
   \qquad \varepsilon \to 0.
