@@ -82,7 +82,8 @@ The optimal exponent of $\mathcal{C}$ is
 \end{equation}
 \end{definition}
 
-The supremum in \eqref{eq:UniformError} is taken over all elements of $\mathcal{C}$, so a single length $\ell$ suffices for every $f \in \mathcal{C}$.
+A pair $(E,D)$ that achieves uniform error $\varepsilon$ over $\mathcal{C}$ encodes every element $f \in \mathcal{C}$ with the same number $\ell$ of bits and decodes it with an error of at most $\varepsilon$.
+Hence the minimax code length $\codelen(\varepsilon,\mathcal{C})$ is the number of bits that is required for the worst-case element of $\mathcal{C}$.
 The optimal exponent $\optexp(\mathcal{C})$ measures the growth of $\codelen(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$, and a larger exponent corresponds to a slower growth.
 The minimum in \eqref{eq:CodeLength} ranges over all pairs of encoders and decoders, which makes the minimax code length difficult to determine directly.
 
