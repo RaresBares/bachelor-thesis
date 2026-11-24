@@ -148,7 +148,7 @@ Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine 
 | A direction with a small semi axis costs nothing. | `Both bounds depend only on the semi axes larger than a constant multiple of $\varepsilon$.` |
 | the bits that describe an element | `the bits that encode an element` |
 | the upper bound is of order k² as well | Die Schranke ausrechnen: `$\leq 2(k+1)^2$` |
-| The supremum in (2.74) is taken over all elements of C, so a single length ℓ suffices for every f ∈ C. | Sagen, was die Formel inhaltlich bedeutet, nicht wie sie gebaut ist: `A pair $(E,D)$ that achieves uniform error $\varepsilon$ over $\mathcal{C}$ encodes every element $f \in \mathcal{C}$ with the same number $\ell$ of bits and decodes it with an error of at most $\varepsilon$.` |
+| The supremum in (2.74) is taken over all elements of C, so a single length ℓ suffices for every f ∈ C. | Sagen, was die Formel inhaltlich bedeutet, nicht wie sie gebaut ist: `Then the encoder $E$ maps every element $f \in \mathcal{C}$ to a binary string of length $\ell$, … The length $\ell$ is the same for all elements of $\mathcal{C}$.` Wörter wie „same“, „such“, „this“ brauchen ein ausdrückliches Bezugsobjekt („the same for all elements of $\mathcal{C}$“). |
 | it may return anything, for example c₁ | `$D(s) \define c_1$ for every binary string $s$ that is not in the image of $b$` |
 
 Weitere Regeln:
