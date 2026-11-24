@@ -109,14 +109,15 @@ Der Text wird von oben nach unten gelesen, und an jeder Stelle darf nur vorkomme
 ## 3. Nicht vorgreifen, nicht zu weit zurückgreifen
 
 - Kein Ergebnis und kein Begriff wird benutzt, bevor er dasteht.
-  Erlaubt ist ein reiner Wegweiser, der nichts voraussetzt (`Semi-axes with geometric decay occur for the far fields in Theorem 1.10`).
+- **Keinerlei Vorgriffe** (Supervisor-Regel, vom Nutzer am 24.11.2026 bekräftigt): kein Verweis auf etwas, das erst später kommt, auch kein Wegweiser. Also kein „Lemmas 2.11 and 2.12 below“, kein „see Section 2.8.2“, kein „Theorem 2.21 applies this“, keine Bildunterschrift, die ein späteres Lemma nennt, und kein „see Figure 2.1“ vor dem Bild. Ein Bild steht hinter der Stelle, die es illustriert, und wird danach rückwärts erwähnt (`\begin{figure}[H]`, damit es nicht nach vorne rutscht).
+- Wenn eine Brücke ohne Vorgriff nicht geht, wird der Satz weggelassen. Lieber eine Information weniger als ein Vorgriff.
 - Die Einleitung eines Abschnitts sagt in Worten, was definiert und was bewiesen wird, ohne Symbole und ohne Begriffe, die erst später kommen.
   Das gilt auch dann, wenn ein Verweis auf die spätere Definition dahinter steht: `the covering number (Definition 1.2)` vor Definition 1.2 ist Vorgreifen.
   Stattdessen wird der Inhalt in gewöhnlichen Worten umschrieben (`the number of balls of a given radius that are needed to cover the subset`).
 - Auch der Satz direkt vor einer Definition benutzt die Begriffe nicht, die sie erst einführt.
 - Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt (`As shown in Corollary 1.12, ...`, `the ellipsoid $\mathcal{E}$ of Definition 1.3`).
 - Ein Satz vor einer Definition sagt genau, was die Definition leistet: Sie führt Begriffe ein und legt damit fest, was etwas bedeutet. Sie „zeigt“ oder „macht“ nichts („makes precise how … are encoded“ ist zu ungenau).
-- Kein Themenwechsel ohne Brücke: Wenn ein Satz ein Problem nennt („is therefore difficult to determine directly“), sagt der nächste, wie es gelöst wird und wo („Instead, Lemmas 2.11 and 2.12 below bound … by …“), bevor das neue Objekt eingeführt wird.
+- Kein Themenwechsel ohne Brücke: Wenn ein Satz ein Problem nennt („is therefore difficult to determine directly“), sagt der nächste, wie damit umgegangen wird, ohne nach vorne zu verweisen („For this reason, the minimax code length is related to the number of closed balls …, which is easier to determine for the ellipsoids considered in this thesis.“), bevor das neue Objekt eingeführt wird.
 - Ein früheres Ergebnis wird mit „As shown in \cref{...}, ...“ eingeleitet.
 - Die Einleitung eines Abschnitts kündigt nicht den ganzen Aufbau an. Was ein Unterabschnitt tut, steht am Anfang dieses Unterabschnitts, wo es relevant wird.
 - Wörter wie "this", "these bounds", "such a threshold", "the above" müssen sich auf etwas beziehen, das im selben oder im vorigen Satz steht.

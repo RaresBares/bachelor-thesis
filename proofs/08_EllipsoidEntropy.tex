@@ -86,8 +86,7 @@ The length $\ell$ in \eqref{eq:CodeLength} is the same for all elements of $\mat
 A larger optimal exponent corresponds to a slower growth of $\codelen(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$.
 
 The minimum in \eqref{eq:CodeLength} ranges over all encoders and decoders and is therefore difficult to determine directly.
-Instead, \cref{lem:CodeLengthUpper,lem:CodeLengthLower} below bound the minimax code length from above and from below by the number of closed balls of a given radius that are required to cover a nonempty subset of $\mathcal{H}$.
-For the ellipsoids considered in this thesis, this number is easier to determine, see \cref{sec:CountingBalls}.
+For this reason, the minimax code length is related to the number of closed balls of a given radius that are required to cover a nonempty subset of $\mathcal{H}$, which is easier to determine for the ellipsoids considered in this thesis.
 The following definition introduces $\varepsilon$-coverings and thereby specifies this number for the radius $\varepsilon \in \reals_{>0}$.
 It goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959} and is stated in the form given by Wainwright \cite[Chapter~5]{Wainwright2019} and by Elbr\"achter et al.\ \cite[Definition~IV.3]{Elbrachter2021}.
 
@@ -126,7 +125,7 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof constructs an encoder and a decoder from an $\varepsilon$-covering of $\mathcal{C}$, see \cref{fig:CodeLengthCovering}\,(a).
+The proof constructs an encoder and a decoder from an $\varepsilon$-covering of $\mathcal{C}$.
 Let
 \begin{equation}
   K \define \covnum(\varepsilon;\mathcal{C}),
@@ -170,7 +169,7 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof constructs a $2\varepsilon$-covering of $\mathcal{C}$ from an encoder and a decoder, see \cref{fig:CodeLengthCovering}\,(b).
+The proof constructs a $2\varepsilon$-covering of $\mathcal{C}$ from an encoder and a decoder.
 Let $\ell \define \codelen(\varepsilon,\mathcal{C})$, which is finite by \cref{lem:CodeLengthUpper}, and let $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieve uniform error $\varepsilon$ over $\mathcal{C}$.
 Let $d_1, \dots, d_m \in \mathcal{H}$ be the distinct values of $D \circ E$ on $\mathcal{C}$,
 \begin{equation}
@@ -195,7 +194,7 @@ Hence $\set{c_1, \dots, c_m}$ is a $2\varepsilon$-covering of $\mathcal{C}$, and
 Taking the logarithm gives \eqref{eq:CodeLengthLower}.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \input{figures/code_length_covering}
   \caption{The constructions in the proofs of \cref{lem:CodeLengthUpper,lem:CodeLengthLower}.
@@ -206,6 +205,8 @@ Taking the logarithm gives \eqref{eq:CodeLengthLower}.
     Hence the ball of radius $2\varepsilon$ centered at $c_j$ contains all these $f$.}
   \label{fig:CodeLengthCovering}
 \end{figure}
+
+\Cref{fig:CodeLengthCovering} illustrates the constructions in the proofs of \cref{lem:CodeLengthUpper,lem:CodeLengthLower}.
 
 \begin{corrolary}[Code Length and Metric Entropy]
 \label[corrolary]{cor:CodeLengthCovering}
@@ -273,17 +274,16 @@ The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e
 \end{equation}
 By \eqref{eq:SemiAxes}, the counting function is finite, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
 
-The following two lemmas bound the covering number of an ellipsoid by the semi axes that are larger than a constant multiple of $\varepsilon$.
-The remaining semi axes do not contribute, because the balls that cover the other directions also cover a direction with a semi axis smaller than $\varepsilon$, see \cref{fig:ThinEllipseCover}.
-
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \input{figures/thin_ellipse_cover}
   \caption{An ellipse with semi axes $\sigma_1 = 4$ and $\sigma_2 = 1$, covered by discs of radius $\varepsilon = 1.5$.
-    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so four discs centered on the first axis cover the ellipse.
-    Accordingly, only the semi axes larger than $\varepsilon$ appear in \cref{lem:EllipsoidLower}.}
+    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so four discs centered on the first axis cover the ellipse.}
   \label{fig:ThinEllipseCover}
 \end{figure}
+
+The following two lemmas bound the covering number of an ellipsoid by the semi axes that are larger than a constant multiple of $\varepsilon$.
+The remaining semi axes do not contribute, because the balls that cover the other directions also cover a direction with a semi axis smaller than $\varepsilon$, see \cref{fig:ThinEllipseCover}.
 
 \begin{lemma}[Lower Bound on the Covering Number of an Ellipsoid]
 \label[lemma]{lem:EllipsoidLower}
@@ -353,7 +353,7 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof constructs an $\varepsilon$-covering of $\mathcal{E}$ from a grid in the directions of the semi axes larger than $\varepsilon/4$, see \cref{fig:EllipsoidGridCover}.
+The proof constructs an $\varepsilon$-covering of $\mathcal{E}$ from a grid in the directions of the semi axes larger than $\varepsilon/4$.
 Let $N \define n(\varepsilon/4)$, which is at least $1$ because $\sigma_1 > \varepsilon/4$.
 Let $f \in \mathcal{E}$ have the coefficients $\alpha_n$, $n \in \mathbb{N}$, and let $f_N \define \sum_{n=1}^{N} \alpha_n\vect{e}_n$.
 
@@ -420,7 +420,7 @@ Since rounding up increases a number by less than $1$,
 which is \eqref{eq:EllipsoidEntropyUpper} with $N = n(\varepsilon/4)$.
 \end{proof}
 
-\begin{figure}[ht]
+\begin{figure}[H]
   \centering
   \input{figures/ellipsoid_grid_cover}
   \caption{The construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$.
@@ -430,6 +430,8 @@ which is \eqref{eq:EllipsoidEntropyUpper} with $N = n(\varepsilon/4)$.
     A grid point $g$ outside the ellipse whose ball of radius $\varepsilon/2$ (dashed) intersects the ellipse is replaced by an element $c_g$ of the ellipse in this ball.}
   \label{fig:EllipsoidGridCover}
 \end{figure}
+
+\Cref{fig:EllipsoidGridCover} illustrates the construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$.
 
 \begin{corrolary}[Metric Entropy of an Ellipsoid]
 \label[corrolary]{cor:EllipsoidEntropy}
@@ -481,4 +483,3 @@ As shown in \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy}, for every $\vare
 \end{equation}
 Both bounds depend only on the semi axes that are larger than a constant multiple of $\varepsilon$.
 The constants $2$ and $1/4$ in these thresholds do not affect the optimal exponent (\cref{def:CodeLength}), because replacing $\varepsilon$ by a constant multiple of $\varepsilon$ changes only the constant in the $O$-notation in \eqref{eq:OptimalExponent}.
-\Cref{thm:OptimalExponentFF,thm:OptimalExponentNF} apply \eqref{eq:EllipsoidCodeLength} to semi axes with geometric and with polynomial decay.
