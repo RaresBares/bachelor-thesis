@@ -86,7 +86,9 @@ The length $\ell$ in \eqref{eq:CodeLength} is the same for all elements of $\mat
 A larger optimal exponent corresponds to a slower growth of $\codelen(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$.
 
 The minimum in \eqref{eq:CodeLength} ranges over all encoders and decoders and is therefore difficult to determine directly.
-The following definition introduces $\varepsilon$-coverings and thereby specifies the number of closed balls of radius $\varepsilon \in \reals_{>0}$ that are required to cover a nonempty subset of $\mathcal{H}$.
+Instead, \cref{lem:CodeLengthUpper,lem:CodeLengthLower} below bound the minimax code length from above and from below by the number of closed balls of a given radius that are required to cover a nonempty subset of $\mathcal{H}$.
+For the ellipsoids considered in this thesis, this number is easier to determine, see \cref{sec:CountingBalls}.
+The following definition introduces $\varepsilon$-coverings and thereby specifies this number for the radius $\varepsilon \in \reals_{>0}$.
 It goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959} and is stated in the form given by Wainwright \cite[Chapter~5]{Wainwright2019} and by Elbr\"achter et al.\ \cite[Definition~IV.3]{Elbrachter2021}.
 
 \begin{definition}[Covering Number and Metric Entropy]
@@ -228,6 +230,7 @@ The upper bound follows from \cref{lem:CodeLengthUpper}, because the covering nu
 % Page break: the part up to here is the snippet for the supervisor.
 \clearpage
 \subsection{Counting Balls for an Ellipsoid}
+\label{sec:CountingBalls}
 
 As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
 This subsection bounds the metric entropy of an ellipsoid in terms of its semi axes.

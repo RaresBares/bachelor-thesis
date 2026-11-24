@@ -116,6 +116,7 @@ Der Text wird von oben nach unten gelesen, und an jeder Stelle darf nur vorkomme
 - Auch der Satz direkt vor einer Definition benutzt die Begriffe nicht, die sie erst einführt.
 - Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt (`As shown in Corollary 1.12, ...`, `the ellipsoid $\mathcal{E}$ of Definition 1.3`).
 - Ein Satz vor einer Definition sagt genau, was die Definition leistet: Sie führt Begriffe ein und legt damit fest, was etwas bedeutet. Sie „zeigt“ oder „macht“ nichts („makes precise how … are encoded“ ist zu ungenau).
+- Kein Themenwechsel ohne Brücke: Wenn ein Satz ein Problem nennt („is therefore difficult to determine directly“), sagt der nächste, wie es gelöst wird und wo („Instead, Lemmas 2.11 and 2.12 below bound … by …“), bevor das neue Objekt eingeführt wird.
 - Ein früheres Ergebnis wird mit „As shown in \cref{...}, ...“ eingeleitet.
 - Die Einleitung eines Abschnitts kündigt nicht den ganzen Aufbau an. Was ein Unterabschnitt tut, steht am Anfang dieses Unterabschnitts, wo es relevant wird.
 - Wörter wie "this", "these bounds", "such a threshold", "the above" müssen sich auf etwas beziehen, das im selben oder im vorigen Satz steht.
