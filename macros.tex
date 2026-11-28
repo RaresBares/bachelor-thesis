@@ -60,14 +60,20 @@
 % Additional theorem-like environments (the class defines theorem, lemma,
 % corrolary and definition)
 \newtheorem{proposition}[theorem]{Proposition}
-\theoremstyle{remark}
+% Remarks and examples have the bold heading of definitions, so that every
+% block of the text looks the same ("Definition 2.5", "Remark 2.6", ...).
+\theoremstyle{definition}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 \theoremstyle{plain}
 
 % Lemmas, corollaries, propositions and remarks share the theorem counter, so
 % cleveref would call them "Theorem". Label them as \label[lemma]{lem:...},
-% \label[corrolary]{cor:...}, \label[proposition]{prop:...}, \label[remark]{rem:...}.
+% \label[corrolary]{cor:...}, \label[proposition]{prop:...}, \label[remark]{rem:...},
+% \label[example]{ex:...}.
 \crefname{corrolary}{Corollary}{Corollaries}
+\crefname{remark}{Remark}{Remarks}
+\crefname{example}{Example}{Examples}
 
 % Incoming, outgoing and regular fields: \vect{E}\outgoing, \vect{M}\incoming_{\ell m}
 \newcommand{\outgoing}{^{\mathrm{out}}}

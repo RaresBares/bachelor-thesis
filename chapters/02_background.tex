@@ -40,28 +40,83 @@ For $\vect{a}, \vect{b} \in \reals^3$, the inner product is the dot product,
   \ip{\vect{a}}{\vect{b}} = \vect{a}\T\vect{b},
 \end{equation}
 and the inner product notation is also used for real vectors, for example $\ip{\hat{\vect{r}}}{\vect{r}'}$ for $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ and $\vect{r}' \in \reals^3$.
-For a bounded linear operator $\mathcal{A}$ between Hilbert spaces, $\mathcal{A}^*$ denotes its adjoint.
 For integers $i$ and $j$, the Kronecker delta $\delta_{ij}$ is $1$ if $i$ and $j$ are equal and $0$ otherwise.
-For $n \in \mathbb{N}$, the double factorial $n!!$ is the product of the positive integers that are at most $n$ and have the same parity as $n$,
-\begin{equation}
-  n!! \define \prod_{j=0}^{\lceil n/2 \rceil - 1} (n - 2j),
-  \qquad
-  0!! \define (-1)!! \define 1.
-\end{equation}
 For a measure space $X$, the space $L^2(X;\complexset^3)$ consists of the measurable functions from $X$ to $\complexset^3$ whose norm is square integrable, where functions that agree almost everywhere are identified, and the space $L^2(X;\complexset)$ is denoted by $L^2(X)$.
 Integration with respect to the Lebesgue measure on $\reals^3$ is denoted by $\dif V$, and by $\dif V'$ if the variable of integration is $\vect{r}'$.
-For functions $f$ and $g$ of a real variable $x$ and for $x_0 \in \reals \cup \set{\infty}$, the relation $f(x) \sim g(x)$ as $x \to x_0$ means that
+
+The operators of this thesis map between Hilbert spaces, and their properties are expressed by inner products in both spaces.
+The following definition introduces the adjoint of a bounded linear operator and thereby specifies how an inner product in the image space is expressed by an inner product in the domain.
+It follows Kreyszig \cite[Section~3.9]{Kreyszig1978}, where it is shown that the adjoint exists, that it is unique, and that it is again linear and bounded.
+
+\begin{definition}[Adjoint Operator]
+\label{def:adjoint}
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces with inner products $\ip{\cdot}{\cdot}_{\mathcal{X}}$ and $\ip{\cdot}{\cdot}_{\mathcal{Y}}$, and let $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ be a bounded linear operator.
+The adjoint of $\mathcal{A}$ is the operator $\mathcal{A}^* : \mathcal{Y} \to \mathcal{X}$ that satisfies
+\begin{equation}
+  \ip{\mathcal{A}x}{y}_{\mathcal{Y}} = \ip{x}{\mathcal{A}^*y}_{\mathcal{X}}
+  \qquad \text{for all } x \in \mathcal{X} \text{ and } y \in \mathcal{Y}.
+  \label{eq:adjoint}
+\end{equation}
+\end{definition}
+
+The adjoint maps an element $y \in \mathcal{Y}$ to the element of $\mathcal{X}$ whose inner product with every $x \in \mathcal{X}$ is equal to the inner product of $\mathcal{A}x$ with $y$.
+
+The series of the special functions in this thesis contain products of every second positive integer.
+The following definition introduces the double factorial and thereby specifies such products.
+
+\begin{definition}[Double Factorial]
+\label{def:double_factorial}
+For $n \in \mathbb{N}$, the double factorial of $n$ is the product of the positive integers that are at most $n$ and have the same parity as $n$,
+\begin{equation}
+  n!! \define \prod_{j=0}^{\lceil n/2 \rceil - 1} (n - 2j),
+  \label{eq:double_factorial}
+\end{equation}
+and $0!! \define (-1)!! \define 1$.
+\end{definition}
+
+For example, $5!! = 5 \cdot 3 \cdot 1 = 15$ and $6!! = 6 \cdot 4 \cdot 2 = 48$.
+
+Several results of this thesis compare the growth or the decay of two functions near a point.
+The following definition introduces asymptotic equivalence and the order symbol $O$ and thereby specifies these comparisons.
+It follows Olver et al.\ \cite[\S2.1(i)]{DLMF}.
+
+\begin{definition}[Asymptotic Notation]
+\label{def:asymptotic_notation}
+Let $x_0 \in \reals \cup \set{\infty}$, where a neighborhood of $\infty$ is an interval $(M, \infty)$ with $M \in \reals$.
+Let $g$ be a complex-valued function, and let $f$ and $h$ be functions with values in $\complexset$ or with values in $\complexset^3$, all three defined on a neighborhood of $x_0$, except possibly at $x_0$.
+If $f$ is complex-valued, then $f$ is asymptotically equivalent to $g$ as $x \to x_0$, written $f(x) \sim g(x)$ as $x \to x_0$, if
 \begin{equation}
   \lim_{x \to x_0} \frac{f(x)}{g(x)} = 1.
+  \label{eq:asymptotic_equivalence}
 \end{equation}
-A function $f$ is in $O(g)$ as $x \to x_0$ if there exist a constant $C \in \reals_{>0}$ and a neighborhood $U$ of $x_0$ such that
+The function $f$ is in $O(g)$ as $x \to x_0$ if there exist a constant $C \in \reals_{>0}$ and a neighborhood $U$ of $x_0$ such that
 \begin{equation}
   \abs{f(x)} \leq C\abs{g(x)}
-  \qquad \text{for all } x \in U,
+  \qquad \text{for all } x \in U \setminus \set{x_0},
+  \label{eq:big_O}
 \end{equation}
-a vector-valued function is in $O(g)$ if its norm is, and an equation $f(x) = h(x) + O(g(x))$ as $x \to x_0$ means that $f - h$ is in $O(g)$ as $x \to x_0$.
-Throughout the thesis, $\omega \in \reals_{>0}$ denotes the angular frequency.
-All fields are time-harmonic with the time dependence $e^{-\mathrm{i}\omega t}$ at the time $t \in \reals$, which is suppressed.
+where $\abs{\cdot}$ is the modulus or the Euclidean norm.
+The equation $f(x) = h(x) + O(g(x))$ as $x \to x_0$ means that $f - h$ is in $O(g)$ as $x \to x_0$.
+\end{definition}
+
+A function $f$ is in $O(g)$ as $x \to x_0$ if its absolute value is at most a constant multiple of the absolute value of $g$ close to $x_0$, and $f(x) \sim g(x)$ means that the relative difference of $f(x)$ and $g(x)$ tends to zero.
+
+The fields of this thesis oscillate in time with one fixed frequency.
+The following definition introduces time-harmonic fields and thereby specifies how a field is represented by a function of the position alone.
+It follows Jackson \cite{Jackson1999}.
+
+\begin{definition}[Time-Harmonic Fields]
+\label{def:time_harmonic}
+Let $\omega \in \reals_{>0}$ be the angular frequency, and let $D \subseteq \reals^3$.
+A time-harmonic field on $D$ with the complex amplitude $\vect{E} : D \to \complexset^3$ is the real vector field
+\begin{equation}
+  (\vect{r}, t) \mapsto \operatorname{Re}\del{\vect{E}(\vect{r})\, e^{-\mathrm{i}\omega t}},
+  \qquad \vect{r} \in D,\ t \in \reals.
+  \label{eq:time_harmonic}
+\end{equation}
+\end{definition}
+
+Throughout the thesis, the angular frequency $\omega$ is fixed, every field is time-harmonic, and a field is identified with its complex amplitude, so that the factor $e^{-\mathrm{i}\omega t}$ is suppressed.
 
 \section{Setting}
 \label{sec:setting}
@@ -267,14 +322,23 @@ With the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{sec:notation}, an ou
 The current densities $\vect{J} \in \currents$ (\cref{def:currents}) are the sources of the fields in the medium with wavenumber $k$ and wave impedance $Z$ (\cref{def:wavenumber}).
 This section expresses the electric field that a current density generates outside the ball $B_a$ (\cref{def:geometry}) as an integral over $B_a$.
 
-Let $\vect{J} \in \currents$ be a current density.
-By Jackson \cite{Jackson1999}, the electric field $\vect{E}$ and the magnetic field $\vect{H}$ that $\vect{J}$ generates in the medium of \cref{def:wavenumber} satisfy, with the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{sec:notation}, Maxwell's equations
+The following definition introduces the time-harmonic Maxwell equations and thereby specifies the electric and the magnetic field that a current density generates in the medium of \cref{def:wavenumber}.
+It follows Jackson \cite{Jackson1999}.
+
+\begin{definition}[Time-Harmonic Maxwell Equations]
+\label{def:maxwell}
+Let $\vect{J} \in \currents$ be a current density (\cref{def:currents}), and let $\varepsilon, \mu \in \reals_{>0}$ be the permittivity and the permeability of \cref{def:wavenumber}.
+A pair $(\vect{E}, \vect{H})$ of time-harmonic fields (\cref{def:time_harmonic}) on $\reals^3$ satisfies the time-harmonic Maxwell equations with the source $\vect{J}$ if
 \begin{equation}
   \nabla\times\vect{E} = \mathrm{i}\omega\mu\,\vect{H},
   \qquad
   \nabla\times\vect{H} = \vect{J} - \mathrm{i}\omega\varepsilon\,\vect{E}.
   \label{eq:maxwell}
 \end{equation}
+In this case, $\vect{E}$ is the electric field and $\vect{H}$ is the magnetic field generated by $\vect{J}$.
+\end{definition}
+
+Let $\vect{J} \in \currents$, and let $(\vect{E}, \vect{H})$ satisfy the time-harmonic Maxwell equations \eqref{eq:maxwell} with the source $\vect{J}$.
 Applying the curl to the first equation in \eqref{eq:maxwell} and inserting the second equation eliminates $\vect{H}$,
 \begin{equation}
   \nabla\times\nabla\times\vect{E}

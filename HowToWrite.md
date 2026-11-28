@@ -197,13 +197,18 @@ The proof <Verb> ... .
 
 \subsection{Discussion}
 
+<Ein Satz: was die folgenden Bemerkungen zusammenfassen.>
+
+\begin{remark}[<Titel in Title Case, zum Beispiel Interpretation>]
+\label[remark]{rem:<Name>}
 Let <Objekte der Hauptaussage, mit Verweis auf ihre Definitionen>.
 As shown in \cref{<Ergebnisse dieses Abschnitts>}, <zusammengefasste Aussage als nummerierte Formel>.
 <Was das Ergebnis inhaltlich bedeutet, in zwei bis vier Sätzen, ohne Vorgriff.>
+\end{remark}
 ```
 
 - Die **Einleitung** besteht aus einem bis drei Sätzen wie in A.1. Im ersten Abschnitt eines Kapitels, vor dem es noch kein Ergebnis gibt, knüpft der erste Satz an die Definitionen aus Kapitel 1 an: „The far-field operator $F$ (Definition 1.23) maps …“.
-- Ein Abschnitt mit Ergebnissen endet mit `\subsection{Discussion}` wie Abschnitt 2.8: Objekte neu einführen („Let …“), die Hauptergebnisse mit „As shown in …“ in einer Formel zusammenfassen und sagen, was sie bedeuten. Ein Verweis auf spätere Abschnitte („This is used in Section 3.2“) ist auch hier verboten.
+- Ein Abschnitt mit Ergebnissen endet mit `\subsection{Discussion}`: ein einleitender Satz und eine oder mehrere Bemerkungen (`remark`, siehe D.3), die die Objekte neu einführen („Let …“), die Hauptergebnisse mit „As shown in …“ in einer Formel zusammenfassen und sagen, was sie bedeuten. Ein Verweis auf spätere Abschnitte („This is used in Section 3.2“) ist auch hier verboten.
 - Was ein Unterabschnitt tut, steht in seinem ersten Satz („This subsection bounds …“), nicht in der Einleitung des Abschnitts.
 - Ein Unterabschnitt, der an einen früheren anknüpft, beginnt wie 2.8.2: „As shown in Corollary 2.13, the minimax code length (Definition 2.1) of a nonempty compact set is bounded … This subsection bounds …“.
 
@@ -249,7 +254,7 @@ Rückgriffe:
 
 - Ein früheres Ergebnis wird mit „As shown in \cref{…}, …“ eingeleitet, ein zweites mit „Furthermore, as shown in \cref{…}, …“.
 - Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt („the ellipsoid $\mathcal{E}$ of Definition 2.3“).
-- Aus Kapitel 1 darf auf **Definitionen** verwiesen werden (und auf die Abschnitte, die Notation festlegen). Neue Verweise auf **Fakten** aus Kapitel 1 (Lemmas, Sätze, Ergebnisformeln) werden nicht hinzugefügt: Der Fakt wird dort ausgeschrieben, wo er benutzt wird, mit externem Zitat (zum Beispiel DLMF), wenn es eines gibt. Solche Verweise, die schon bestanden, dürfen bleiben.
+- Aus Kapitel 1 darf auf **Definitionen** verwiesen werden, nie auf Abschnitte (siehe D.5). Neue Verweise auf **Fakten** aus Kapitel 1 (Lemmas, Sätze, Ergebnisformeln) werden nicht hinzugefügt: Der Fakt wird dort ausgeschrieben, wo er benutzt wird, mit externem Zitat (zum Beispiel DLMF), wenn es eines gibt. Solche Verweise, die schon bestanden, dürfen bleiben.
 
 ## B.5 Fließender Text und Bezüge
 
@@ -349,3 +354,131 @@ Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine 
 14. Steht bei jedem Zitat der Name der Autoren, ab drei Autoren mit „et al.“?
 15. Enthält der Abschnitt kein `\misspar` mehr, und hat der Dateikopf `Final: yes`?
 16. Endet ein Abschnitt mit Ergebnissen mit einer Diskussion nach B.1?
+
+---
+
+# Teil D: Das Raster
+
+Vorgabe des Autors (28.11.2026): Der mathematische Stil soll durchgehend „eingerastert“ sein. Der Text besteht aus nummerierten Bausteinen wie „Definition 2.5“, „Lemma 2.11“, „Corollary 2.13“, mit dem Beweis direkt darunter. Möglichst wenig fällt aus diesem Raster heraus, und dazwischen stehen kurze Überleitungen und Erklärungen.
+
+## D.1 Die Bausteine
+
+Jeder Inhalt steht in einer nummerierten Umgebung mit einem Namen in Title Case in der optionalen Klammer und mit einem Label:
+
+| Umgebung | Inhalt | Label |
+| --- | --- | --- |
+| `definition` | jedes Objekt, jede Menge, jeder Raum, jeder Operator, jede Konvention, auf die später verwiesen wird | `\label{def:…}` |
+| `lemma`, `proposition`, `theorem`, `corrolary` | jede Aussage, die eine Begründung braucht, mit `proof` direkt darunter oder dem Satz „The proof is in Appendix …“ | `\label[lemma]{lem:…}` usw. |
+| `remark` | eine kurze Beobachtung mit Begründung in höchstens drei Sätzen, eine Interpretation, die Diskussion | `\label[remark]{rem:…}` |
+| `example` | ein konkreter Fall, der eine Definition oder Aussage veranschaulicht (zum Beispiel ℓ = 1 oder eine Ellipse mit zwei Halbachsen) | `\label[example]{ex:…}` |
+| `figure` | ein erklärendes Bild (Teil E) | `\label{fig:…}` |
+
+Bemerkungen und Beispiele haben dieselbe fette Kopfzeile wie Definitionen („Remark 2.17 (Interpretation).“).
+
+## D.2 Was zwischen den Bausteinen steht
+
+Zwischen zwei Bausteinen steht nur:
+
+1. die Abschnittseinleitung (A.1) und die Notation (A.2),
+2. der erste Satz eines Unterabschnitts („This subsection …“),
+3. die Überleitung vor einem Baustein (A.3, A.6), höchstens vier Sätze: Problem, „For this reason, …“, Ankündigung („The following lemma …“),
+4. die Erklärung nach einem Baustein (A.5), höchstens drei Sätze: was er inhaltlich bedeutet, ohne neue Behauptung, die eine Begründung braucht,
+5. der Rückverweis auf ein Bild („Figure 2.3 illustrates …“).
+
+Nicht zwischen den Bausteinen stehen Herleitungen, Sätze mit „Indeed, …“, Begründungen von Behauptungen, abgesetzte Formeln mit neuen Aussagen und neue Begriffe.
+Eine Behauptung mit Begründung im Fließtext wird zu einem Lemma mit Beweis, oder zu einer Bemerkung, wenn die Begründung höchstens drei Sätze lang ist.
+Abgesetzte Formeln stehen nur in Bausteinen und Beweisen.
+
+Beispiel (aus Abschnitt 2.1, vorher):
+
+> The far-field operator is linear, because … It is also bounded. Indeed, let J ∈ 𝒥 … (Formel) … Hence … (Formel). By Kreyszig, every bounded linear operator between Hilbert spaces has a unique adjoint.
+
+Nachher: eine Überleitung („The adjoint of the far-field operator exists if the far-field operator is bounded. The following lemma bounds …“), dann `\begin{lemma}[Boundedness of the Far-Field Operator]` mit der Schranke als Formel, dann `\begin{proof}` mit der Rechnung.
+
+## D.3 Diskussion
+
+Der Unterabschnitt „Discussion“ besteht aus einem einleitenden Satz und einer oder mehreren Bemerkungen mit Titel, zum Beispiel „Remark 2.17 (Interpretation)“ oder „Remark 2.18 (Comparison with the Near Fields)“, wobei der Vergleich nur mit Früherem erlaubt ist.
+Eine zusammenfassende Formel, die frühere Ergebnisse kombiniert, steht in der Bemerkung und beginnt mit „As shown in …“.
+
+## D.4 Beweise
+
+- Jede Aussage hat ihren Beweis direkt darunter, oder darunter steht „The proof is in Appendix …“.
+- Der erste Satz eines Beweises sagt, was der Beweis tut.
+- Beweise mit mehr als etwa zehn Zeilen werden mit `\proofstep{Name in Title Case.}` gegliedert.
+- Rechnungen sind Ketten mit `\overset{\eqref{…}}{=}` über dem Relationszeichen.
+
+## D.5 Rückverweise nur auf Bausteine
+
+Vorgabe des Autors: „Wenn man nach hinten referenziert, dann soll das immer als Definition dastehen.“
+
+- Ein Rückverweis zeigt immer auf einen nummerierten Baustein. Bei einem Objekt ist das seine Definition („the far-field operator (Definition 1.27)“), bei einem Ergebnis seine Aussage („As shown in Corollary 2.10, …“).
+- Er zeigt nie auf einen Abschnitt („Section 1.1“, „Section 1.2“) und nie auf Fließtext.
+- Steht etwas, worauf verwiesen wird, bisher nur im Fließtext, wird es zu einer Definition, einer Bemerkung oder einem Lemma gemacht.
+- Formelnummern (`\eqref`) stehen in Beweisen und Rechnungen und dort, wo genau eine bestimmte Formel gemeint ist. Sonst wird der Baustein genannt, in dem die Formel steht („by Definition 1.27“ statt „by (1.103)“).
+- Allgemeine Bezeichnungen aus Abschnitt 1.1 (ℕ, ℝ, ℂ, i, Transposition, Konjugation, Konvention des Skalarprodukts, Kronecker-Delta, L²) sind Notation. Sie werden in der Notation eines Abschnitts ohne Verweis wiederholt.
+- Für die Begriffe aus Abschnitt 1.1, die Definitionen sind, wird auf diese verwiesen:
+  - adjungierter Operator `def:adjoint`,
+  - Doppelfakultät `def:double_factorial`,
+  - asymptotische Notation ∼ und O `def:asymptotic_notation`,
+  - zeitharmonische Felder und Zeitabhängigkeit `def:time_harmonic`,
+  - Maxwell-Gleichungen `def:maxwell`.
+- „Let k, Z, a ∈ ℝ>0 be as in Section 1.2“ wird zu „Let a ∈ ℝ>0 be the radius of Definition 1.5, and let k, Z ∈ ℝ>0 be the wavenumber and the wave impedance of Definition 1.7“, mit `\cref{def:geometry}` und `\cref{def:wavenumber}`.
+- Ausnahmen sind nur der Satz „The proof is in Appendix …“ und die Roadmap, die die Kapitel beschreibt.
+
+---
+
+# Teil E: Erklärende Grafiken
+
+Vorgabe des Autors (28.11.2026): „Versuch überall, wo es kompliziert wird, erklärende Grafiken darzustellen. Nutz die Toolbox, die ich dir gegeben habe. Schau dir die Grafiken nochmal an, ob das so passt.“
+
+## E.1 Wo ein Bild hingehört
+
+Ein Bild steht überall dort, wo ein Sachverhalt räumlich oder als Verlauf leichter zu verstehen ist als in Formeln:
+
+- **Geometrie im Raum:** Kugeln, Sphären, Richtungen, Tangentialvektoren, ebene und Kugelwellen, die Lage von Quellen und Messsphäre.
+- **Konstruktionen in Beweisen:** Überdeckungen, Gitter, Projektionen, Abschneiden einer Reihe.
+- **Verläufe:** der Abfall der Singulärwerte, Bessel- und Hankelfunktionen, Schranken und ihr Vergleich, als Plot.
+- **Diskrete Strukturen:** Abtastpunkte auf der Sphäre, äquidistante Punkte auf dem Kreis, Indexmengen (ℓ, m), Nummerierungen.
+- **Mengenoperationen:** Vereinigung und Summe zweier Mengen, Ellipsoide und ihre Halbachsen.
+
+Ein Bild ist eine Erklärung und keine Dekoration. Jeder Abschnitt, in dem etwas davon vorkommt, bekommt mindestens ein Bild.
+
+## E.2 Technik
+
+- Alle Bilder werden mit der Toolbox `tikztool/tikzdrawings.sty` gezeichnet, Plots mit `pgfplots` (in `thesis.tex` geladen) und den Linienstilen der Toolbox.
+- **Vorlagen im Repository:**
+  - `figures/thin_ellipse_cover.tex` (Geometrie),
+  - `figures/covering_number_growth.tex` (Plot),
+  - `figures/setting.tex` (Kugeln und Antennen im Raum),
+  - die Beispiele der Toolbox: `unzip -p tikztool/examples.zip current_norm_vs_a/current_norm_vs_a.tex` und `wired_interface_multiple_ports/wired_interface_multiple_ports.tex`.
+- **Aufbau einer Bilddatei** `figures/<abschnitt>_<inhalt>.tex`:
+  1. ein Kopfkommentar mit dem, was gezeigt wird, der Stelle, an der das Bild eingebunden ist, und der numerischen Prüfung,
+  2. `\tikzset{<name>/.pic={…}}`,
+  3. `\begin{tikzpicture}\tdPrintFig[padding=1mm]{<name>}\end{tikzpicture}`.
+- **Einbinden** mit `\begin{figure}[H] \centering \input{figures/…} \caption{…} \label{fig:…} \end{figure}`.
+- Nur Schwarz und Grau, und nur die Stile der Toolbox:
+  - Linienstile: `td/wide` (Umrisse), `td/medium` und `td/hidden` (gestrichelt), `td/narrow` (Hilfs- und Maßlinien), `td/fine` (Achsen und Gitter von Plots),
+  - Befehle für Pfeile, Maße und Beschriftungen: `\tdAxis`, `\tdVector`, `\tdDim`, `\tdArc`, `\tdPlaneWave`, `\tdSphericalWave`, `\tdLabelLine`, `\tdLeader`.
+- Sphären im Raum werden wie in `figures/setting.tex` als Kreis mit einem Äquator-Ellipsenbogen gezeichnet (vorne durchgezogen, hinten gestrichelt).
+- Funktionsverläufe kommen aus exakten Formeln in `pgfplots` oder aus Werten, die mit `python3` berechnet werden (nur Standardbibliothek, numpy und scipy sind nicht installiert) und als Koordinaten eingebettet sind. Das Vorgehen steht im Kopfkommentar.
+
+## E.3 Prüfen
+
+- Die Geometrie und die Werte werden nachgerechnet, und das Ergebnis steht im Kopfkommentar.
+- Das gerenderte Bild wird angesehen (`pdftoppm -r 150 -f <Seite> -l <Seite> -png build/thesis.pdf <Ziel>`):
+  - keine Beschriftung überlappt eine Linie, einen Punkt oder eine andere Beschriftung,
+  - alles ist lesbar,
+  - das Bild ist nicht breiter als der Text.
+- Im Bild stehen nur Symbole, die vor dem Bild definiert sind.
+- Die Bildunterschrift besteht aus ganzen Sätzen. Sie beschreibt, was zu sehen ist, und verweist nur zurück.
+- Das Bild steht mit `[H]` hinter dem Baustein, den es illustriert, und wird im nächsten Satz rückwärts erwähnt („Figure 2.3 illustrates …“).
+- Bestehende Bilder werden genauso geprüft und angepasst, wenn sich der Text oder die Notation geändert hat.
+
+## C.2 Zusätzliche Prüfpunkte (Raster und Bilder)
+
+17. Steht jede Behauptung, die eine Begründung braucht, in einem Lemma, einem Satz, einem Korollar oder einer Bemerkung, und nicht im Fließtext?
+18. Besteht der Text zwischen den Bausteinen nur aus Einleitung, Notation, Überleitungen, Erklärungen und Bildverweisen (D.2)?
+19. Besteht die Diskussion aus Bemerkungen (D.3)?
+20. Zeigt jeder Rückverweis auf einen nummerierten Baustein und keiner auf einen Abschnitt (D.5)?
+21. Hat jeder komplizierte Sachverhalt ein erklärendes Bild (E.1), und ist jedes Bild nachgerechnet, angesehen und frei von Überlappungen (E.3)?
+22. Gibt es dort, wo eine Definition abstrakt ist, ein Beispiel (`example`)?
