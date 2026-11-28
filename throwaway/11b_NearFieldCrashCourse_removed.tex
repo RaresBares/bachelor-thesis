@@ -6,3 +6,46 @@ The term $\matr{I}g$ alone would just copy the direction of the current.
 % (2) Informal phrases of the comparison with the far field (replaced by formal wording):
 so the Hankel function loses its dependence on $\ell$, and only the decay of the regular norms remains.
 It competes with the decay of the regular norms, and the result is the factor
+
+% (3) Removed in the full rewrite of 2026-11-28, because every item is a forward
+% reference. The overview at the end of the chapter
+% (proofs/overview/near_fields.tex) lists these results. The label
+% eq:NFIntroDecayFactor stays in proofs/11b_NearFieldCrashCourse.tex on the
+% same factor; it is renamed here so that this uncompiled copy cannot clash.
+\subsection{Structure of the Results}
+
+The results of this chapter build on each other in the following order.
+\begin{enumerate}[leftmargin=*]
+  \item \emph{Green's Function} (\cref{thm:GreenExpansion,cor:GreenExpansionG}).
+  For $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$, the dyadic Green's function is a series of products of outgoing multipoles at $\vect{r}$ and regular multipoles at $\vect{r}'$, in which the gradient terms cancel.
+  \item \emph{Near-Field Operator} (\cref{cor:NearFieldOp}).
+  For $R > a$, the expansion of the dyadic Green's function is inserted into \eqref{eq:NFIntroField}.
+  As a result, the component of $\vect{J}$ along each regular multipole excites exactly one outgoing multipole on $S_R$.
+  \item \emph{Singular Value Decomposition} (\cref{thm:NFSingularValues}).
+  For $R > a$, the right singular vectors of the near-field operator are normalized regular multipoles, the left singular vectors are normalized outgoing multipoles up to the sign, and the singular values are products of $k^2 Z$ and the norms of the multipoles, where $Z$ denotes the wave impedance (\cref{sec:setting}).
+  \item \emph{Decay} (\cref{cor:NFSingularValuesAsymptotic,prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}).
+  As $\ell \to \infty$, the singular values are asymptotically equivalent to a constant multiple of a power of $\ell$ times the factor
+  \begin{equation}
+    \del{\frac{a}{R}}^{\ell}.
+    \label{eq:NFIntroDecayFactor_removed}
+  \end{equation}
+  In addition, both families of singular values are bounded explicitly from above, and the TE singular values also from below.
+  \item \emph{Description Complexity} (\cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM,thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary}).
+  For $R > a$, the decay of the singular values is geometric, and the optimal exponent (\cref{def:CodeLength}) of the TE and of the TM near fields is $\infty$, as for the far fields.
+  For $R = a$, the TE singular values are asymptotically equivalent to a constant multiple of $\ell^{-3/2}$, and the optimal exponent of the TE near fields is $3/4$.
+  In both cases the near fields are optimally representable (\cref{def:optimal_dictionary}) by a dictionary of normalized outgoing multipoles.
+\end{enumerate}
+
+% (4) Sentences of the subsection Multipoles that were replaced by formal
+% statements with citations and reasons:
+They are exactly the solutions that separate into a radial and an angular part.
+Every solution in a ball without sources is a superposition of the functions $\psi\regular_{\ell m}$, and every solution outside a ball that contains all sources is a superposition of the functions $\psi\outgoing_{\ell m}$.
+The gradients do not radiate.
+
+% (5) Sentence of the subsection Difference to the Far Fields that was replaced
+% by the bounds (eq:NFIntroProductBounds):
+The product of this factor and the decaying norm of the regular multipole contains the factor \eqref{eq:NFIntroDecayFactor}, which decays geometrically for $R > a$ and does not decay for $R = a$.
+
+% (6) Sentence of the subsection Question that was replaced by the definition
+% of the near field (def:NearField):
+The near fields are the restrictions of the radiated fields to the sphere $S_R$ of finite radius.
