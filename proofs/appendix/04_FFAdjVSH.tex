@@ -3,14 +3,14 @@
 %  Moved out of proofs/04_FFAdjVSH.tex; the statements stay there.
 % =============================================================================
 
-\proofsection{lem:FFAdjVSH}{Vector Spherical Harmonics under the Adjoint Far-Field Operator}
+\proofsection{lem:FFAdjVSH}{Vector Spherical Harmonics Under the Adjoint Far-Field Operator}
 \begin{proof}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-The proof first expresses the image of $\vPsi_{\ell m}$ under the adjoint $\faradj$ of the far-field operator (\cref{def:far_field_operator}) by the curl of the image of $\vPhi_{\ell m}$ (\cref{def:vsh}).
+The proof first expresses the image of $\vPsi_{\ell m}$ under the adjoint far-field operator $\faradj$ (\cref{def:AdjFFOp}) by the curl of the image of $\vPhi_{\ell m}$ (\cref{def:vsh}).
 It then computes the image of $\vPhi_{\ell m}$, identifies it as a multiple of a regular magnetic multipole (\cref{def:multipoles}), and determines the image of $\vPsi_{\ell m}$ from the curl of this multipole.
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 
-For every element $\vect{F}$ of the space of far fields $\farfields$ (\cref{sec:setting}), the integral in \eqref{eq:AdjFFOp} is defined for every $\vect{r} \in \reals^3$, and $\faradj\vect{F}$ also denotes the resulting function on $\reals^3$.
-This function is continuously differentiable, and its derivatives are computed under the integral, because $\vect{F}$ is integrable on $S^2$ and the exponential and its first partial derivatives with respect to $\vect{r}$ are bounded.
+For every element $\vect{F}$ of the far-field space $\farfields$ (\cref{def:far_field_space}), the integral in \eqref{eq:AdjFFOp} is defined for every $\vect{r} \in \reals^3$, and $\faradj\vect{F}$ also denotes the resulting function on $\reals^3$.
+This function is continuously differentiable, and its derivatives are computed under the integral by the dominated convergence theorem, because $\vect{F}$ is integrable on $S^2$ and the exponential function and its first partial derivatives with respect to $\vect{r}$ are continuous and bounded by $1$ and $k$.
 
 \proofstep{Reduction to the Image of $\vPhi_{\ell m}$.}
 Let $\vect{r} \in \reals^3$.
@@ -68,7 +68,8 @@ For real vectors, the double cross product satisfies
   \label{eq:FFAdjVSH_double_cross}
 \end{equation}
 The identity \eqref{eq:FFAdjVSH_double_cross} is applied with the unit vector $\hat{\vect{r}}$ as $\vect{a}$ and with the real part and the imaginary part of $\vPsi_{\ell m}$ as $\vect{b}$.
-Since $\vPsi_{\ell m}$ is tangential, the projection $\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T$ onto the tangent plane leaves it unchanged, and hence
+The value of $\vPsi_{\ell m}$ at $\hat{\vect{r}} \in S^2$ is a multiple of the surface gradient of $Y_{\ell}^m$, which by \eqref{eq:surface_gradient} is a linear combination of $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ and is therefore orthogonal to $\hat{\vect{r}}$ (\cref{def:spherical_coords}).
+Hence the projection $\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T$ onto the tangent plane leaves $\vPsi_{\ell m}$ unchanged, and
 \begin{align}
   \mathrm{i}k\, \faradj\sbr{ \hat{\vect{r}}\times\vPhi_{\ell m} }
   &\overset{\eqref{eq:FFAdjVSH_cross}}{=} \mathrm{i}k\, \faradj\sbr{ \hat{\vect{r}}\times\del{\hat{\vect{r}}\times\vPsi_{\ell m}} }
@@ -101,12 +102,14 @@ For every $\hat{\vect{r}}' \in S^2$, the second form of the plane wave expansion
   = 4\pi \sum_{\ell'=0}^{\infty}\sum_{m'=-\ell'}^{\ell'} \mathrm{i}^{\ell'} j_{\ell'}(kr)\, Y_{\ell'}^{m'}(\hat{\vect{r}})\, Y_{\ell'}^{m'*}(\hat{\vect{r}}').
   \label{eq:FFAdjPhi_plane_wave}
 \end{equation}
-The addition theorem for the spherical harmonics \misspar{Cite addition theorem, e.g.\ DLMF 14.30.9} states in the case of equal arguments that, for every $\hat{\vect{s}} \in S^2$,
+The addition theorem for the spherical harmonics in Olver et al.\ \cite[(14.30.9)]{DLMF} expresses the sum over the orders of the products of $Y_{\ell'}^{m'}$ at one direction and the complex conjugate of $Y_{\ell'}^{m'}$ at another direction by the Legendre polynomial $P_{\ell'}$ (\cref{def:legendre}) of the inner product of the two directions.
+For equal directions, this inner product is $1$, and $P_{\ell'}(1) = 1$ by \eqref{eq:legendre}, because the Leibniz rule applied to the product of the $\ell'$-th powers of $t-1$ and $t+1$ shows that the $\ell'$-th derivative of this product has the value $2^{\ell'}\,\ell'!$ at $t = 1$.
+Hence, for every $\hat{\vect{s}} \in S^2$,
 \begin{equation}
   \sum_{m'=-\ell'}^{\ell'} \abs{Y_{\ell'}^{m'}(\hat{\vect{s}})}^2 = \frac{2\ell'+1}{4\pi}.
   \label{eq:FFAdjPhi_addition}
 \end{equation}
-By the Cauchy--Schwarz inequality, \eqref{eq:FFAdjPhi_addition} and the bound \eqref{eq:BesselBound} on the spherical Bessel functions,
+By the Cauchy--Schwarz inequality, \eqref{eq:FFAdjPhi_addition} and the bound \eqref{eq:BesselBound} of \cref{lem:BesselBounds} on the spherical Bessel functions,
 \begin{align}
   \MoveEqLeft \sum_{\ell'=0}^{\infty}\sum_{m'=-\ell'}^{\ell'} \abs{j_{\ell'}(kr)}\, \abs{Y_{\ell'}^{m'}(\hat{\vect{r}})}\, \abs{Y_{\ell'}^{m'}(\hat{\vect{r}}')}
   \notag \\
@@ -115,7 +118,7 @@ By the Cauchy--Schwarz inequality, \eqref{eq:FFAdjPhi_addition} and the bound \e
   \label{eq:FFAdjPhi_convergence}
 \end{align}
 The last series in \eqref{eq:FFAdjPhi_convergence} converges by the ratio test and does not depend on $\hat{\vect{r}}'$.
-Hence the series in \eqref{eq:FFAdjPhi_plane_wave} converges uniformly in $\hat{\vect{r}}' \in S^2$, and the sum and the integral in the following computation can be exchanged,
+Hence the series in \eqref{eq:FFAdjPhi_plane_wave} converges uniformly in $\hat{\vect{r}}' \in S^2$ by the Weierstrass test, and, since $\vPhi_{\ell m}$ is integrable on $S^2$, the sum and the integral in the following computation can be exchanged,
 \begin{align}
   \MoveEqLeft (\faradj\vPhi_{\ell m})(\vect{r})
   \notag \\
@@ -142,8 +145,14 @@ By \cref{def:vsh}, this vector is
 \end{equation}
 
 \proofstep{Cartesian Components of $\vPhi_{\ell m}$.}
-The operators $\hat{\vect{r}}\times\nabla_\Omega$ and $\vect{r}\times\nabla$ are equal \misspar{Cite angular part of the gradient in spherical coordinates}.
-The angular momentum operator $\vect{L}$ (\cref{sec:vector_spherical_harmonics}) with the components $L_x$, $L_y$, $L_z$ is
+The operators $\vect{r}\times\nabla$ and $\hat{\vect{r}}\times\nabla_\Omega$ are equal, because the decomposition \eqref{eq:surface_gradient} of the gradient and the vanishing cross product of $\hat{\vect{r}}$ with itself give
+\begin{equation}
+  \vect{r}\times\nabla
+  \overset{\eqref{eq:surface_gradient}}{=} r\,\hat{\vect{r}}\times\del{\hat{\vect{r}}\,\frac{\partial}{\partial r} + \frac{1}{r}\nabla_\Omega}
+  = \hat{\vect{r}}\times\nabla_\Omega.
+  \label{eq:FFAdjVSH_angular_gradient}
+\end{equation}
+Hence the angular momentum operator $\vect{L}$ (\cref{def:angular_momentum}), with the Cartesian components $L_x$, $L_y$ and $L_z$, satisfies
 \begin{equation}
   \begin{gathered}
     \vect{L} = (L_x, L_y, L_z)\T \define -\mathrm{i}\,\vect{r}\times\nabla = -\mathrm{i}\,\hat{\vect{r}}\times\nabla_\Omega, \\
@@ -166,7 +175,7 @@ The components $L_x$ and $L_y$ are expressed by the ladder operators
   L_\pm \define L_x \pm \mathrm{i}L_y.
   \label{eq:L_ladder}
 \end{equation}
-With the Condon--Shortley phase of the spherical harmonics (\cref{sec:scalar_spherical_harmonics}), the operators $L_\pm$ and $L_z$ act on them by \misspar{Cite action of the ladder operators}
+By Jackson \cite{Jackson1999}, with the Condon--Shortley phase of the spherical harmonics (\cref{def:legendre}), the operators $L_\pm$ and $L_z$ act on them by
 \begin{equation}
   \begin{gathered}
     L_+Y_{\ell}^m = A_\ell^m\, Y_{\ell}^{m+1},
@@ -285,7 +294,7 @@ With $j_\ell'$ denoting the derivative of $j_\ell$,
   \notag \\
   &= -\vect{r}\times\nabla\psi\regular_{\ell m}
   \notag \\
-  &= -\vect{r}\times\del{ k\, j_\ell'(kr)\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{j_\ell(kr)}{r}\, \nabla_\Omega Y_{\ell}^m }
+  &\overset{\eqref{eq:surface_gradient}}{=} -\vect{r}\times\del{ k\, j_\ell'(kr)\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{j_\ell(kr)}{r}\, \nabla_\Omega Y_{\ell}^m }
   \notag \\
   &= -j_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
   = -\sqrt{\ell(\ell+1)}\, j_\ell(kr)\, \vPhi_{\ell m}.
@@ -321,14 +330,14 @@ The restriction of \eqref{eq:FFAdjVSH_Psi} to $B_a$ is the second line of \eqref
 
 \proofsection{cor:FFMultipoles}{Far-Field Operator Applied to the Regular Multipoles}
 \begin{proof}
+The proof computes the coefficients of the images of $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ under the far-field operator (\cref{def:far_field_operator}) in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ (\cref{lem:vsh_orthonormal}) with the defining relation of the adjoint far-field operator (\cref{def:AdjFFOp}).
 Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$, and let $\delta$ with two indices denote the Kronecker delta.
 A regular multipole (\cref{def:multipoles}) is identified with its restriction to $B_a$.
-The proof computes the coefficients of the images of $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ under the far-field operator (\cref{def:far_field_operator}) in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ (\cref{lem:vsh_orthonormal}).
-By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, and their norms, written without the index $m$ as in \eqref{eq:norm_without_m}, do not depend on $m$.
-The inner products are conjugate-linear in the second argument (\cref{sec:notation}), so a constant in the second argument is conjugated.
+By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, the inner product of a regular multipole with itself is the square of its norm, and these norms, written without the index $m$ as in \eqref{eq:norm_without_m}, do not depend on $m$.
+The inner products are conjugate-linear in the second argument (\cref{sec:notation}), so a constant in the second argument is conjugated, and the complex conjugate of a power of $\mathrm{i}$ is the power of $\mathrm{i}$ with the negative exponent.
 
 \proofstep{Image of the Magnetic Multipole.}
-By the definition of the adjoint and by \cref{lem:FFAdjVSH},
+By the defining relation \eqref{eq:AdjFFOp_def} of the adjoint far-field operator and by \cref{lem:FFAdjVSH},
 \begin{align}
   \ip{\farop\vect{M}\regular_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
   &\overset{\eqref{eq:AdjFFOp_def}}{=} \ip{\vect{M}\regular_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
@@ -341,12 +350,12 @@ By the definition of the adjoint and by \cref{lem:FFAdjVSH},
 and
 \begin{align}
   \ip{\farop\vect{M}\regular_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
-  &\overset{\eqref{eq:FFAdjVSH}}{=} \ip{\vect{M}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+2}\,\vect{N}\regular_{\ell'm'}}_{\currents}
+  &\overset{\eqref{eq:AdjFFOp_def},\,\eqref{eq:FFAdjVSH}}{=} \ip{\vect{M}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+2}\,\vect{N}\regular_{\ell'm'}}_{\currents}
   \notag \\
   &\overset{\eqref{eq:orth_M_N}}{=} 0.
   \label{eq:FFMultipoles_MPsi}
 \end{align}
-The expansion of $\farop\vect{M}\regular_{\ell m}$ in the orthonormal basis with the coefficients \eqref{eq:FFMultipoles_MPhi} and \eqref{eq:FFMultipoles_MPsi} is the first identity in \eqref{eq:FFMultipoles}.
+By \eqref{eq:FFMultipoles_MPhi} and \eqref{eq:FFMultipoles_MPsi}, the only nonzero coefficient of $\farop\vect{M}\regular_{\ell m}$ in the orthonormal basis is the coefficient of $\vPhi_{\ell m}$, and the expansion of $\farop\vect{M}\regular_{\ell m}$ in this basis is the first identity in \eqref{eq:FFMultipoles}.
 
 \proofstep{Image of the Electric Multipole.}
 By \cref{lem:FFAdjVSH}, the adjoint satisfies
@@ -367,17 +376,20 @@ Hence
 and
 \begin{align}
   \ip{\farop\vect{N}\regular_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
-  &\overset{\eqref{eq:FFAdjVSH}}{=} \ip{\vect{N}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+1}\,\vect{M}\regular_{\ell'm'}}_{\currents}
+  &\overset{\eqref{eq:AdjFFOp_def},\,\eqref{eq:FFAdjVSH}}{=} \ip{\vect{N}\regular_{\ell m}}{k\sqrt{Z}\,\mathrm{i}^{\ell'+1}\,\vect{M}\regular_{\ell'm'}}_{\currents}
   \notag \\
   &\overset{\eqref{eq:orth_M_N}}{=} 0.
   \label{eq:FFMultipoles_NPhi}
 \end{align}
-The expansion of $\farop\vect{N}\regular_{\ell m}$ in the orthonormal basis with the coefficients \eqref{eq:FFMultipoles_NPsi} and \eqref{eq:FFMultipoles_NPhi} is the second identity in \eqref{eq:FFMultipoles}.
+By \eqref{eq:FFMultipoles_NPsi} and \eqref{eq:FFMultipoles_NPhi}, the only nonzero coefficient of $\farop\vect{N}\regular_{\ell m}$ in the orthonormal basis is the coefficient of $\vPsi_{\ell m}$, and the expansion of $\farop\vect{N}\regular_{\ell m}$ in this basis is the second identity in \eqref{eq:FFMultipoles}.
 \end{proof}
 
 \proofsection{lem:PhiDegree}{Degree of the Components of \texorpdfstring{$\vect{\Phi}_{\ell m}$}{Phi}}
 \begin{proof}
+The proof reads off the span \eqref{eq:PhiDegree_span} from the Cartesian components of $\vPhi_{\ell m}$ that are computed in the proof of \cref{lem:FFAdjVSH}, and it evaluates the left-hand side of \eqref{eq:PhiDegree} with the orthonormality of the spherical harmonics.
 Let $\ell \in \mathbb{N}$, $\ell' \in \mathbb{N}_0$, $m \in \set{-\ell, \dots, \ell}$ and $\hat{\vect{r}} \in S^2$.
+
+\proofstep{Span and Projection.}
 The equations \eqref{eq:Phi_angular_momentum}, \eqref{eq:LY_components} and \eqref{eq:I_deltas}, which are derived in the proof of \cref{lem:FFAdjVSH}, hold for these indices.
 By \eqref{eq:Phi_angular_momentum} and \eqref{eq:LY_components}, each Cartesian component of $\vPhi_{\ell m}$, and hence of its multiple $\vect{\Phi}_{\ell m}$ (\cref{def:vsh}), lies in the span \eqref{eq:PhiDegree_span}.
 By \eqref{eq:I_definition}, the left-hand side of \eqref{eq:PhiDegree} is the sum
@@ -389,12 +401,20 @@ By \eqref{eq:I_deltas}, every term of \eqref{eq:PhiDegree_sum} vanishes if $\ell
 If $\ell' = \ell$, then \eqref{eq:I_deltas}, \eqref{eq:LY_components} and \eqref{eq:kappa_L} show that the sum \eqref{eq:PhiDegree_sum} is equal to $\vPhi_{\ell m}(\hat{\vect{r}})$.
 This proves \eqref{eq:PhiDegree}.
 
-The spherical harmonics (\cref{sec:scalar_spherical_harmonics}) satisfy
+\proofstep{Complex Conjugate.}
+By Olver et al.\ \cite[(14.30.6)]{DLMF}, the spherical harmonics (\cref{def:spherical_harmonics}) satisfy
 \begin{equation}
   Y_{\ell}^{m*} = (-1)^m Y_{\ell}^{-m}.
   \label{eq:PhiDegree_conjugation}
 \end{equation}
 By \eqref{eq:PhiDegree_conjugation}, applied to the orders $m-1$, $m$ and $m+1$ of absolute value at most $\ell$, each Cartesian component of $\vPhi_{\ell m}^*$ is a linear combination of spherical harmonics of degree $\ell$.
-The argument that proves \eqref{eq:PhiDegree} for $\vPhi_{\ell m}$ applies to these components as well.
-Hence \eqref{eq:PhiDegree} also holds with $\vPhi_{\ell m}^*$ in place of $\vPhi_{\ell m}$ on both sides.
+Let $f$ be such a linear combination, with the coefficients $c_\mu \in \complexset$ of the spherical harmonics $Y_{\ell}^{\mu}$ for $\mu \in \set{-\ell, \dots, \ell}$.
+By the orthonormality of the spherical harmonics (\cref{lem:Ylm_orthonormal}),
+\begin{equation}
+  \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'}(\hat{\vect{r}}) \int_{S^2} f(\hat{\vect{s}})\, Y_{\ell'}^{m'*}(\hat{\vect{s}}) \dif\Omega(\hat{\vect{s}})
+  = \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'}(\hat{\vect{r}}) \sum_{\mu=-\ell}^{\ell} c_\mu\, \delta_{\ell\ell'}\,\delta_{\mu m'}
+  = \delta_{\ell\ell'}\, f(\hat{\vect{r}}).
+  \label{eq:PhiDegree_projection}
+\end{equation}
+Applying \eqref{eq:PhiDegree_projection} to each Cartesian component of $\vPhi_{\ell m}^*$ shows that \eqref{eq:PhiDegree} also holds with $\vPhi_{\ell m}^*$ in place of $\vPhi_{\ell m}$ on both sides.
 \end{proof}

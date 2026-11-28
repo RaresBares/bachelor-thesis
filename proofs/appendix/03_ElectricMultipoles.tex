@@ -5,14 +5,14 @@
 
 \proofsection{lem:ElectricMultipoles}{Electric Multipoles}
 \begin{proof}
+The proof writes the electric multipole as a multiple of the curl of the curl of the product of the position vector and the scalar spherical wave function, expands this expression with vector identities and with the decomposition \eqref{eq:surface_gradient} of the gradient, and simplifies the radial factor with the spherical Bessel equation.
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
 Let $\psi^s_{\ell m}$ be the scalar spherical wave function and $z^s_\ell$ its radial function (\cref{def:multipoles}).
 Let $\vect{r} = (x_1, x_2, x_3)\T \in \reals^3 \setminus \set{\vect{0}}$, and let $r$ and $\hat{\vect{r}}$ denote its radius and its direction.
 All fields in the proof are evaluated at $\vect{r}$, the partial derivative with respect to $r$ at a fixed direction is denoted by $\partial_r$, and the partial derivative with respect to $x_i$, for $i \in \set{1,2,3}$, by $\partial_i$.
-As in the proof of \cref{lem:MultipoleCurl}, the electric multipole $\vect{N}^s_{\ell m}$ is expressed by derivatives of $\vect{r}\,\psi^s_{\ell m}$, which are expanded with vector identities and with the decomposition \eqref{eq:surface_gradient} of the gradient.
 
 \proofstep{Curl of the Curl.}
-By \cref{lem:MultipoleCurl}, and by the identity for the curl of a curl of a twice continuously differentiable vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$,
+By the definition of the magnetic multipole (\cref{def:multipoles}), which is also the first equation in \eqref{eq:MultipoleCurl}, and by the identity for the curl of a curl of a twice continuously differentiable vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$,
 \begin{equation}
   \vect{M}^s_{\ell m} = \frac{1}{\sqrt{\ell(\ell+1)}}\,\nabla\times\del{\vect{r}\,\psi^s_{\ell m}},
   \qquad
@@ -69,7 +69,7 @@ With $g = x_i$, the $i$-th Cartesian component of the left-hand side of \eqref{e
   \label{eq:EM_laplace_component}
 \end{equation}
 which is the $i$-th component of the right-hand side of \eqref{eq:laplace_rf}.
-The function $\psi^s_{\ell m}$ satisfies the Helmholtz equation \misspar{Cite Helmholtz equation for the scalar spherical wave functions}
+By Jackson \cite[Section~9.6]{Jackson1999}, the product of a spherical Bessel or Hankel function of the argument $kr$ and the scalar spherical harmonic $Y_{\ell}^m$ satisfies the Helmholtz equation, and hence the function $\psi^s_{\ell m}$ satisfies
 \begin{equation}
   \nabla^2\psi^s_{\ell m} = -k^2\,\psi^s_{\ell m}.
   \label{eq:EM_helmholtz}
@@ -110,7 +110,7 @@ Let the function $u$ on the positive real numbers be defined by the first equati
 \end{equation}
 where $u'$ and $u''$ denote the first and the second derivative of $u$.
 The second and the third equation in \eqref{eq:EM_substitution} follow from the definition of $\psi^s_{\ell m}$.
-Let $\nabla_\Omega$ denote the surface gradient on the unit sphere (\cref{sec:spherical_coords}).
+Let $\nabla_\Omega$ denote the surface gradient on the unit sphere (\cref{def:surface_gradient}).
 By \eqref{eq:surface_gradient},
 \begin{equation}
   \nabla\del{u'\,Y_{\ell}^m} = u''\,Y_{\ell}^m\,\hat{\vect{r}} + \frac{u'}{r}\,\nabla_\Omega Y_{\ell}^m.
@@ -128,12 +128,13 @@ Hence
 \end{align}
 
 \proofstep{Simplification of the Radial Factor.}
-For every $x \in \reals_{>0}$, the radial function $z^s_\ell$ satisfies the spherical Bessel equation
+By Olver et al.\ \cite[(10.47.1)]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ satisfy the spherical Bessel equation, and so do the spherical Hankel functions, because by \eqref{eq:hankel} they are linear combinations of $j_\ell$ and $y_\ell$.
+Hence, by \cref{def:radial_functions}, for every $x \in \reals_{>0}$, the radial function $z^s_\ell$ satisfies
 \begin{equation}
   x^2 {z^s_\ell}''(x) + 2x\, {z^s_\ell}'(x) + x^2 z^s_\ell(x) = \ell(\ell+1)\, z^s_\ell(x),
   \label{eq:spherical_bessel}
 \end{equation}
-which is the radial part of the Helmholtz equation (\cref{sec:bessel_hankel}).
+which is the radial part of the Helmholtz equation in spherical coordinates.
 With $z^s_\ell$ and its derivatives ${z^s_\ell}'$, ${z^s_\ell}''$ evaluated at $x = kr$, the derivatives of $u$ are
 \begin{equation}
   u' = z^s_\ell + kr\, {z^s_\ell}',
