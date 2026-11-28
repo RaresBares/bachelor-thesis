@@ -73,3 +73,28 @@ Their behaviour for small and large arguments determines their role:
 % sec:near_far_operators, after thm:near_far (informal, "grows rapidly" without a stated bound):
 For fixed $R$, however, $\abs{h_\ell^{(1)}(kR)}$ grows rapidly once $\ell > kR$.
 Recovering the far field from the near field ($\mathcal{T}_R^{-1}$) damps high orders and is stable, whereas computing the near field from the far field ($\mathcal{T}_R$) amplifies them.
+
+% -----------------------------------------------------------------------------
+% Removed during the full rewrite of chapter 1 and the roadmap (2026-11-28).
+% -----------------------------------------------------------------------------
+
+% chapters/draft_proofs.tex (Roadmap), after the list of chapters (a remark on the
+% page layout, not on the content):
+Each section of these four chapters starts on a new page.
+
+% chapters/02_background.tex, lem:multipole_properties: forward reference into
+% chapter 2, replaced by the citation sentence before the lemma:
+Then the multipoles satisfy $\vect{M}^s_{\ell m}(\vect{r}) = -z^s_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}})$ (\cref{lem:MultipoleCurl}) and
+
+% chapters/02_background.tex, sec:field_spaces, lead-in to def:far_field_space
+% (forward reference to sec:near_far_operators):
+The far fields in \cref{sec:near_far_operators} are functions on the unit sphere whose value at every direction is orthogonal to this direction.
+
+% chapters/02_background.tex, lem:plane_wave_vector: the proof sketch, replaced by
+% the full proof:
+\begin{proof}[Proof Sketch]
+Since $\hat{\vect{r}}\cdot\vect{M}\regular_{\ell m} = 0$, the coefficients of $\vect{N}\regular_{\ell m}$ follow from projecting $\vect{r}\cdot\vect{E}_0 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}$ onto $Y_{\ell}^m$.
+The coefficients of $\vect{M}\regular_{\ell m}$ follow in the same way from projecting $\vect{r}\cdot\nabla\times(\vect{E}_0 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}})$.
+Writing $\vect{r}\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}} = -\mathrm{i}\nabla_{\vect{k}} e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}$ and using \eqref{eq:plane_wave_scalar} and \eqref{eq:vsh} gives the result.
+\misspar{Write out the full proof or move it to the appendix}
+\end{proof}
