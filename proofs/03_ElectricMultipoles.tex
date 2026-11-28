@@ -26,6 +26,9 @@
 %  Status:
 %    complete, checked by hand; proof in the Appendix
 %
+%  Final:
+%    yes
+%
 %  Corrections w.r.t. the handwritten notes:
 %    - not in the notes (added)
 %
@@ -33,11 +36,23 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+As shown in \cref{lem:MultipoleCurl}, every magnetic multipole (\cref{def:multipoles}) is the negative of the product of a radial function (\cref{def:radial_functions}), evaluated at the wavenumber times the radius, and a normalized vector spherical harmonic (\cref{def:vsh}) of the direction.
+Furthermore, by \cref{def:multipoles}, every electric multipole is the curl of the magnetic multipole with the same indices, divided by the wavenumber.
+This section expresses every electric multipole by normalized vector spherical harmonics and scalar spherical harmonics (\cref{def:spherical_harmonics}).
 
-This section expresses the electric multipoles (\cref{def:multipoles}) in terms of the normalized vector spherical harmonics (\cref{def:vsh}) and the scalar spherical harmonics (\cref{sec:scalar_spherical_harmonics}).
-Throughout this section, $\reals$ denotes the set of real numbers, $\mathbb{N}$ denotes the set of positive integers, and $k$ denotes the wavenumber (\cref{sec:setting}), which is a positive real number.
+\subsection*{Notation}
+
+Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+The wavenumber $k \in \reals_{>0}$ is that of \cref{def:wavenumber}.
 For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$ (\cref{sec:notation}).
+The unit sphere is denoted by $S^2$ (\cref{def:geometry}).
+
+\subsection{Tangential and Radial Part of the Electric Multipoles}
+
+For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the electric multipole $\vect{N}^s_{\ell m}$ is defined in \eqref{eq:multipoles} as the curl of $\vect{M}^s_{\ell m}$ divided by $k$, and this curl does not show how $\vect{N}^s_{\ell m}$ depends on the radius and on the direction of its argument.
+For this reason, $\vect{N}^s_{\ell m}$ is written as a sum of products of functions of the radius and functions of the direction.
+By \eqref{eq:MultipoleCurl}, the magnetic multipole $\vect{M}^s_{\ell m}$ is a normalized curl of the product of the position vector and the scalar spherical wave function $\psi^s_{\ell m}$, and $\psi^s_{\ell m}$ is the product of a function of the radius and a function of the direction by \eqref{eq:scalar_wave_functions}.
+The following lemma states the result, in which the functions of the direction are the normalized vector spherical harmonic $\vPsi_{\ell m}$ (\cref{def:vsh}) and the product of the scalar spherical harmonic $Y_{\ell}^m$ (\cref{def:spherical_harmonics}) and the direction.
 
 \begin{lemma}[Electric Multipoles]
 \label[lemma]{lem:ElectricMultipoles}
@@ -58,4 +73,16 @@ Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the electric m
 \end{lemma}
 \noindent The proof is in \cref{app:proof_of_lem:ElectricMultipoles}.
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ be the magnetic and the electric multipole (\cref{def:multipoles}).
+The values of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}) at $\hat{\vect{r}} \in S^2$ are orthogonal to $\hat{\vect{r}}$, because by \eqref{eq:vsh} the first one is a multiple of a cross product with $\hat{\vect{r}}$ and the second one is a multiple of the surface gradient, which by \eqref{eq:surface_gradient} is a linear combination of $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ (\cref{def:spherical_coords}).
+Hence, as shown in \cref{lem:MultipoleCurl,lem:ElectricMultipoles}, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$,
+\begin{equation}
+  \hat{\vect{r}} \cdot \vect{M}^s_{\ell m}(\vect{r}) = 0,
+  \qquad
+  \hat{\vect{r}} \cdot \vect{N}^s_{\ell m}(\vect{r}) = \sqrt{\ell(\ell+1)}\, \frac{z^s_\ell(kr)}{kr}\, Y_{\ell}^m(\hat{\vect{r}}).
+  \label{eq:ElectricMultipoles_radial}
+\end{equation}
+The magnetic multipole is therefore tangential to every sphere centered at the origin, whereas the electric multipole has a nonzero radial component at every point at which both the radial function $z^s_\ell$ (\cref{def:radial_functions}), evaluated at the wavenumber times the radius, and the scalar spherical harmonic $Y_{\ell}^m$ (\cref{def:spherical_harmonics}), evaluated at the direction, are nonzero.
+The tangential parts of both multipoles are products of a function of the radius and a normalized vector spherical harmonic, namely of $\vPhi_{\ell m}$ for the magnetic multipole and of $\vPsi_{\ell m}$ for the electric multipole.

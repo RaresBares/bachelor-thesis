@@ -19,12 +19,16 @@
 %
 %  Builds on:
 %    - def:far_field_operator
+%    - def:AdjFFOp (defined in this section)
 %
 %  Idea of the proof:
 %    As in the notes: write out <FF J, F> = <J, FF* F> as integrals, move the projector onto F (where it drops out, F is tangential), swap the integrals (Fubini), compare the integrands and conjugate.
 %
 %  Status:
 %    complete; proof in the Appendix
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - projector is (I - r r^T), not (I + r r^T)
@@ -35,19 +39,63 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+The far-field operator $\farop$ (\cref{def:far_field_operator}) maps every current density $\vect{J} \in \currents$ (\cref{def:currents}) to its far field in the far-field space $\farfields$ (\cref{def:far_field_space}) by integrating $\vect{J}$ over the ball $B_a$ (\cref{def:geometry}) against an exponential function.
+Furthermore, this exponential function is the complex conjugate of the exponential factor of a plane wave (\cref{def:plane_wave}) whose wave vector is the wavenumber times the direction at which the far field is evaluated.
+This section expresses the adjoint (\cref{sec:notation}) of the far-field operator as an integral over the unit sphere.
 
-This section states an integral formula for the adjoint of the far-field operator (\cref{def:far_field_operator}).
-Throughout this section, $\currents$ denotes the space of currents in the ball $B_a$ and $\farfields$ the space of far fields on the unit sphere $S^2$ (\cref{sec:setting}).
-The radius $a$, the wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers.
-The far-field operator $\farop : \currents \to \farfields$ is linear and bounded, because it is an integral operator with a bounded kernel on the bounded set $S^2 \times B_a$.
-Its adjoint (\cref{sec:notation}) is denoted by $\faradj$.
-The integration variable on $S^2$ is denoted by $\hat{\vect{r}}'$ and the corresponding surface element (\cref{sec:spherical_coords}) by $\dif\Omega'$.
+\subsection*{Notation}
 
-\begin{lemma}[Adjoint Far-Field Operator]
+Throughout this section, $\currents$ denotes the space of current densities (\cref{def:currents}), $\farfields$ denotes the far-field space (\cref{def:far_field_space}), and $\farop : \currents \to \farfields$ denotes the far-field operator (\cref{def:far_field_operator}).
+The set of real numbers is denoted by $\reals$ and the set of positive real numbers by $\reals_{>0}$.
+The radius $a \in \reals_{>0}$, the ball $B_a$ and the unit sphere $S^2$ are those of \cref{def:geometry}, and the wavenumber $k \in \reals_{>0}$ and the wave impedance $Z \in \reals_{>0}$ are those of \cref{def:wavenumber}.
+The integration variable on $S^2$ is denoted by $\hat{\vect{r}}'$, and the corresponding surface element by $\dif\Omega'$.
+
+\subsection{Integral Representation of the Adjoint}
+
+The far-field operator is linear, because the integral and the tangential projection $\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) in \eqref{eq:far_field_operator} are linear.
+It is also bounded.
+Indeed, let $\vect{J} \in \currents$ and $\hat{\vect{r}} \in S^2$.
+The tangential projection $\matr{P}_{\hat{\vect{r}}}$ does not increase the Euclidean norm, because it is an orthogonal projection, the exponential function in \eqref{eq:far_field_operator} has absolute value one, and the constant $c$ in \eqref{eq:far_field_operator} has absolute value $k\sqrt{Z}/(4\pi)$.
+Hence these three properties and the Cauchy--Schwarz inequality on $B_a$, whose volume is $4\pi a^3/3$, give
+\begin{equation}
+  \abs{(\farop\vect{J})(\hat{\vect{r}})}
+  \leq \frac{k\sqrt{Z}}{4\pi} \int_{B_a} \abs{\vect{J}(\vect{r}')} \dif V'
+  \leq \frac{k\sqrt{Z}}{4\pi} \sqrt{\frac{4\pi a^3}{3}}\; \norm{\vect{J}}_{\currents}.
+  \label{eq:AdjFFOp_pointwise}
+\end{equation}
+Integrating the square of \eqref{eq:AdjFFOp_pointwise} over $S^2$, whose surface measure is $4\pi$, gives
+\begin{equation}
+  \norm{\farop\vect{J}}_{\farfields}
+  \leq k\sqrt{\frac{Z a^3}{3}}\; \norm{\vect{J}}_{\currents}.
+  \label{eq:AdjFFOp_bounded}
+\end{equation}
+By \eqref{eq:AdjFFOp_bounded}, the far-field operator is a bounded linear operator between the Hilbert spaces $\currents$ and $\farfields$.
+By Kreyszig \cite[Section~3.9]{Kreyszig1978}, every bounded linear operator between Hilbert spaces has a unique adjoint, which is again linear and bounded.
+
+The following definition introduces the adjoint far-field operator and thereby specifies how inner products of far fields are expressed by inner products of current densities.
+It is the special case of the adjoint in Kreyszig \cite[Section~3.9]{Kreyszig1978} for the far-field operator.
+
+\begin{definition}[Adjoint Far-Field Operator]
+\label{def:AdjFFOp}
+The adjoint far-field operator is the unique operator $\faradj : \farfields \to \currents$ that satisfies
+\begin{equation}
+  \ip{\farop\vect{J}}{\vect{F}}_{\farfields} = \ip{\vect{J}}{\faradj\vect{F}}_{\currents}
+  \qquad\text{for all } \vect{J} \in \currents \text{ and } \vect{F} \in \farfields.
+  \label{eq:AdjointRelation}
+\end{equation}
+\end{definition}
+
+The adjoint far-field operator maps a far field $\vect{F} \in \farfields$ to the current density whose inner product with every current density $\vect{J} \in \currents$ is equal to the inner product of the far field of $\vect{J}$ with $\vect{F}$.
+
+\Cref{def:AdjFFOp} specifies $\faradj\vect{F}$ only through its inner products with all current densities and therefore gives no formula for its values at the points of $B_a$.
+For this reason, $\faradj\vect{F}$ is expressed by an integral of the values of $\vect{F}$ over the unit sphere.
+Such a formula has the same form as \eqref{eq:far_field_operator}, which expresses the far field of a current density by an integral of its values over $B_a$.
+The following lemma states this formula.
+
+\begin{lemma}[Integral Representation of the Adjoint Far-Field Operator]
 \label[lemma]{lem:AdjFFOp}
 Let $\vect{F} \in \farfields$.
-Then the adjoint $\faradj : \farfields \to \currents$ of the far-field operator $\farop$ satisfies
+Then the adjoint far-field operator $\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}) satisfies
 \begin{equation}
   (\faradj \vect{F})(\vect{r})
   = -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega',
@@ -57,4 +105,16 @@ Then the adjoint $\faradj : \farfields \to \currents$ of the far-field operator 
 \end{lemma}
 \noindent The proof is in \cref{app:proof_of_lem:AdjFFOp}.
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $\vect{F} \in \farfields$ be an element of the far-field space (\cref{def:far_field_space}).
+As shown in \cref{lem:AdjFFOp}, the image of $\vect{F}$ under the adjoint far-field operator (\cref{def:AdjFFOp}) satisfies, for every $\vect{r} \in B_a$,
+\begin{equation}
+  (\faradj\vect{F})(\vect{r})
+  = \int_{S^2} \del{-\frac{\mathrm{i}k\sqrt{Z}}{4\pi}\,\vect{F}(\hat{\vect{r}}')}\, e^{\mathrm{i}\ip{k\hat{\vect{r}}'}{\vect{r}}} \dif\Omega'.
+  \label{eq:AdjFFOp_plane_waves}
+\end{equation}
+For almost every $\hat{\vect{r}}' \in S^2$, the vector $\vect{F}(\hat{\vect{r}}')$ is orthogonal to $\hat{\vect{r}}'$ by \eqref{eq:tangential}, so the integrand in \eqref{eq:AdjFFOp_plane_waves}, as a function of $\vect{r}$, is the plane wave (\cref{def:plane_wave}) with the wave vector $k\hat{\vect{r}}'$ and the polarization in the round brackets.
+Hence $\faradj\vect{F}$ is an integral of plane waves over the directions of their wave vectors, and the polarization of the plane wave with the direction $\hat{\vect{r}}' \in S^2$ is a constant multiple of the value of $\vect{F}$ at $\hat{\vect{r}}'$.
+For the same direction and the same point, the exponential function in \eqref{eq:AdjFFOp} is the complex conjugate of the exponential function in \eqref{eq:far_field_operator}.
+The tangential projection of \eqref{eq:far_field_operator} does not occur in \eqref{eq:AdjFFOp}, because $\vect{F}$ is tangential.
