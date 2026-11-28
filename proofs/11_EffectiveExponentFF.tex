@@ -18,13 +18,16 @@
 %    - dictionary D_VSH ordered by increasing degree
 %
 %  Builds on:
-%    - thm:OptimalExponentFF, cor:FFSingularValuesGeometric, thm:FarFieldRepresentation, lem:vsh_orthonormal, def:effective_exponent, def:optimal_dictionary
+%    - thm:OptimalExponentFF, cor:FFSingularValuesGeometric, thm:FarFieldRepresentation, def:vsh, def:effective_exponent, def:optimal_dictionary
 %
 %  Idea of the proof:
 %    Keep all VSH up to degree L with the exact coefficients; the error is the largest discarded singular value, which decays geometrically in L, and L ~ sqrt(M/2).
 %
 %  Status:
-%    complete
+%    final text
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - not in the handwritten notes; from the working document (Sec. 8), with a full proof
@@ -33,20 +36,24 @@
 %    - every dictionary in which analytic functions on S^2 are approximated superpolynomially fast also reaches infinity; the criterion does not single out the VSH here
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
-
-This section considers the approximation of the far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) by normalized vector spherical harmonics (\cref{def:vsh}) that are ordered by their degree.
-It determines the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set of these far fields and compares it with the optimal exponent (\cref{def:CodeLength}) of this set.
+As shown in \cref{thm:OptimalExponentFF}, the set $\farset$ of far fields (\cref{def:far_field_set}) induced by current densities $\vect{J} \in \unitball$ (\cref{def:currents}) has an infinite optimal exponent (\cref{def:CodeLength}).
+Furthermore, as shown in \cref{thm:FarFieldRepresentation}, every far field is a series of normalized vector spherical harmonics (\cref{def:vsh}) weighted by the singular values of the far-field operator (\cref{def:far_field_operator}).
+This section determines how fast the elements of $\farset$ are approximated by linear combinations of finitely many normalized vector spherical harmonics, and it compares this rate with the optimal exponent of $\farset$.
 
 \subsection*{Notation}
 
-Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber, $Z \in \reals_{>0}$ the wave impedance, $a \in \reals_{>0}$ the radius of the ball $B_a$, $\currents$ the space of currents with unit ball $\unitball$, and $\farfields$ the Hilbert space of far fields with norm $\norm{\cdot}_{\farfields}$ (\cref{sec:setting}).
-The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and for $\ell \in \mathbb{N}$ its singular values (\cref{thm:FFSingularValues}) are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
-The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+Throughout this section, $k \in \reals_{>0}$ denotes the wavenumber and $Z \in \reals_{>0}$ the wave impedance (\cref{def:wavenumber}), $a \in \reals_{>0}$ the radius of the ball $B_a$ (\cref{def:geometry}), $\currents$ the space of current densities with norm $\norm{\cdot}_{\currents}$ and $\unitball$ its unit ball (\cref{def:currents}), $\farfields$ the far-field space with norm $\norm{\cdot}_{\farfields}$ (\cref{def:far_field_space}), $\farop$ the far-field operator (\cref{def:far_field_operator}), and $\farset$ the set of far fields (\cref{def:far_field_set}).
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized vector spherical harmonics are denoted by $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), and the singular values of the far-field operator by $\sigma\TE_\ell$ and $\sigma\TM_\ell$ (\cref{thm:FFSingularValues}).
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
+The natural logarithm is denoted by $\ln$.
+For a nonempty subset $\mathcal{C} \subseteq \farfields$, the optimal exponent of $\mathcal{C}$ is denoted by $\optexp(\mathcal{C})$ (\cref{def:CodeLength}), and for a dictionary $\dict$ the effective best $M$-term approximation rate of $\mathcal{C}$ in $\dict$ by $\effexp(\mathcal{C},\dict)$ (\cref{def:effective_exponent}).
 
 \subsection{Dictionary of Vector Spherical Harmonics}
 
-The following definition arranges the normalized vector spherical harmonics in a sequence and thereby defines a dictionary (\cref{def:effective_exponent}).
+As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series of the normalized vector spherical harmonics (\cref{def:vsh}).
+This subsection arranges these functions in a sequence.
+
+The following definition introduces the VSH dictionary and thereby specifies in which order the normalized vector spherical harmonics enter a dictionary (\cref{def:effective_exponent}).
 
 \begin{definition}[VSH Dictionary]
 \label{def:VSHDictionary}
@@ -54,16 +61,22 @@ The VSH dictionary $\dict_{\mathrm{VSH}} = (\varphi_i)_{i\in\mathbb{N}}$ is the 
 For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector spherical harmonic.
 \end{definition}
 
-For every $\ell \in \mathbb{N}$, the VSH dictionary contains $2(2\ell+1)$ elements of degree $\ell$.
-Hence, for every $L \in \mathbb{N}$, its first
+The VSH dictionary lists first the normalized vector spherical harmonics of degree $1$, then those of degree $2$, and so on.
+For every $\ell \in \mathbb{N}$, it contains $2(2\ell+1)$ elements of degree $\ell$, namely $2\ell+1$ elements of each of the two types $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
+Since the sum of the first $L \in \mathbb{N}$ positive integers is $L(L+1)/2$, for every $L \in \mathbb{N}$ the first
 \begin{equation}
   2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)
   \label{eq:VSHDictionaryCount}
 \end{equation}
-elements are exactly those of degree at most $L$.
+elements of the VSH dictionary are exactly those of degree at most $L$.
 
 \subsection{Effective Rate and Optimality}
 
+As shown in \cref{cor:FFSingularValuesGeometric}, the singular values of the far-field operator are bounded by a constant multiple of every geometric sequence in the degree whose ratio lies strictly between zero and one.
+This subsection uses this bound to determine the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}).
+
+By \eqref{eq:VSHDictionaryCount}, the first elements of the VSH dictionary are the normalized vector spherical harmonics up to a degree that grows with the number of elements.
+For this reason, the series of a far field, truncated after this degree, is a linear combination of the first elements of the VSH dictionary, and its error is bounded by the largest singular value of a larger degree.
 The following theorem states that the VSH dictionary attains the optimal exponent of the set of far fields of the unit ball.
 
 \begin{theorem}[Effective Rate of the Far Fields and Optimality of the VSH]
@@ -77,12 +90,12 @@ Then
 Hence $\farset$ is optimally representable by the VSH dictionary (\cref{def:optimal_dictionary}).
 \end{theorem}
 \begin{proof}
+The proof constructs one polynomial for which the error of the best admissible linear combinations decays faster than every power of the number of terms, and it combines the resulting effective rate with \cref{thm:OptimalExponentFF}.
 By \cref{def:effective_exponent}, the effective best $M$-term approximation rate is
 \begin{equation}
-  \effexp(\farset,\dict_{\mathrm{VSH}}) = \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ s.t. } \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \in O(M^{-\gamma}),\ M \to \infty}.
+  \effexp(\farset,\dict_{\mathrm{VSH}}) = \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ with } \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \in O(M^{-\gamma}),\ M \to \infty}.
   \label{eq:FFRateRecalled}
 \end{equation}
-The proof constructs one polynomial $\pi$ for which the condition in \eqref{eq:FFRateRecalled} holds for every $\gamma \in \reals$ with $\gamma \geq 0$.
 
 \proofstep{Choice of the Approximation.}
 The singular values are positive by \cref{thm:FFSingularValues} and tend to zero by \cref{cor:FFSingularValuesGeometric}, so a largest singular value exists.
@@ -99,8 +112,8 @@ Let $M \in \mathbb{N}$ with $M \geq 6$, and let $L_M$ be the largest degree up t
   \label{eq:FFTruncationDegreeDef}
 \end{equation}
 The maximum exists, because the set in \eqref{eq:FFTruncationDegreeDef} is finite and contains $1$.
-In this proof, a linear combination of dictionary elements is called admissible if it occurs in the infimum that defines $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ in \cref{def:effective_exponent}, that is, if it has $M$ indices, every index is at most $\pi(M)$, and the modulus of every coefficient is at most $\pi(M)$.
-Let $f \in \farset$, and choose a current $\vect{J} \in \unitball$ with $f = \farop\vect{J}$.
+By \cref{def:effective_exponent}, a linear combination of elements of the VSH dictionary is admissible if it has $M$ indices, every index is at most $\pi(M)$, and the absolute value of every coefficient is at most $\pi(M)$.
+Let $f \in \farset$, and choose a current density $\vect{J} \in \unitball$ with $f = \farop\vect{J}$, which exists by \cref{def:far_field_set}.
 By \cref{thm:FarFieldRepresentation}, there exist coefficients $x_{\ell m}, y_{\ell m} \in \complexset$ for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ with
 \begin{equation}
   \begin{gathered}
@@ -134,7 +147,8 @@ Let $q \in \reals$ with $0 < q < 1$, and let $C_q \in \reals_{>0}$ be the consta
 By \cref{def:effective_exponent}, the error $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ is the supremum over $f \in \farset$ of the infimum of the errors of all admissible linear combinations.
 For every $f \in \farset$, this infimum is at most the error of $f_M$, because $f_M$ is admissible.
 The difference of $f$ and $f_M$ consists of the terms of degree larger than $L_M$.
-Since the normalized vector spherical harmonics (\cref{def:vsh}) form an orthonormal basis of $\farfields$ and the powers of $q$ decrease with increasing exponent,
+By Colton and Kress \cite{ColtonKress2019}, the normalized vector spherical harmonics form an orthonormal basis of $\farfields$, so the squared norm of this difference is the sum of the squared absolute values of its coefficients.
+Since moreover the powers of $q$ decrease with increasing exponent,
 \begin{align}
   \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)^2
   &= \sup_{f\in\farset}\
@@ -150,6 +164,7 @@ Since the normalized vector spherical harmonics (\cref{def:vsh}) form an orthono
   &\overset{\eqref{eq:FFSVGeometric},\,\eqref{eq:FFElementExpansion}}{\leq} \del{C_q\, q^{L_M+1}}^2.
   \label{eq:FFTruncationError}
 \end{align}
+The maximum over the degrees larger than $L_M$ exists, because the singular values are positive and tend to zero.
 
 \proofstep{Rate.}
 By the maximality of $L_M$ in \eqref{eq:FFTruncationDegreeDef}, the number of dictionary elements of degree at most $L_M+1$ exceeds $M$, so
@@ -159,6 +174,7 @@ By the maximality of $L_M$ in \eqref{eq:FFTruncationDegreeDef}, the number of di
   L_M + 1 > \sqrt{M/2} - 1.
   \label{eq:FFTruncationDegree}
 \end{equation}
+The second inequality in \eqref{eq:FFTruncationDegree} holds because the product of $L_M+1$ and $L_M+3$ is the square of $L_M+2$ minus $1$, and the implication follows by taking the square root.
 Taking the square root in \eqref{eq:FFTruncationError} with $q = 1/2$ gives
 \begin{equation}
   \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)
@@ -174,7 +190,16 @@ Let $\gamma \in \reals$ with $\gamma \geq 0$, and let
   \label{eq:FFSubstitution}
 \end{equation}
 As $M$ tends to infinity, $s$ tends to infinity.
-For every fixed exponent, the corresponding power of $s$ divided by $2^s$ tends to zero, and hence
+Let $p \in \mathbb{N}$ with $p > 2\gamma$.
+The terms of the exponential series of the positive number $s\ln 2$ are positive, so its term of order $p$ gives
+\begin{equation}
+  \frac{(2s^2)^\gamma}{2^s}
+  = \frac{2^\gamma s^{2\gamma}}{e^{s\ln 2}}
+  \leq \frac{2^\gamma\, p!\, s^{2\gamma}}{(s\ln 2)^p}
+  = \frac{2^\gamma\, p!}{(\ln 2)^p}\, s^{2\gamma - p}.
+  \label{eq:FFExpSeriesBound}
+\end{equation}
+The exponent $2\gamma - p$ is negative, so the right-hand side of \eqref{eq:FFExpSeriesBound} tends to zero as $s \to \infty$, and hence
 \begin{equation}
   \lim_{M\to\infty} \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}}
   \overset{\eqref{eq:FFSubstitution}}{=} \lim_{s\to\infty} \frac{(2s^2)^\gamma}{2^s}
@@ -191,14 +216,30 @@ Since $\gamma$ was arbitrary and $\pi$ does not depend on $\gamma$, the supremum
 \proofstep{Optimality.}
 By \cref{thm:OptimalExponentFF}, the set $\farset$ is compact and its optimal exponent is infinite.
 Together with \eqref{eq:FFEffectiveRate}, this proves \eqref{eq:EffectiveExponentFF}.
-By \cref{def:optimal_dictionary}, $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
+By \cref{def:optimal_dictionary}, the set $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
 \end{proof}
+
+The approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} uses the first $M$ elements of the VSH dictionary for every $f \in \farset$, and its coefficients are those of $f$.
+The following remark introduces a name for approximations of this kind.
 
 \begin{remark}[Linear Truncation Suffices]
 \label[remark]{rem:EffectiveExponentFF}
-A linear truncation is an approximation by the first $M$ dictionary elements whose coefficients depend linearly on the approximated element.
-The approximation in the proof of \cref{thm:EffectiveExponentFF} is a linear truncation, because the dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
-In particular, its index set does not depend on $f$, so no search over the dictionary is required.
+A linear truncation is an approximation by the first $M \in \mathbb{N}$ elements of a dictionary whose coefficients depend linearly on the approximated element.
+The approximation in the proof of \cref{thm:EffectiveExponentFF} is a linear truncation, because the VSH dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
+In particular, its index set $\set{1, \dots, M}$ is the same for all $f \in \farset$, so the approximation does not require a selection of dictionary elements that depends on $f$.
 \end{remark}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}), let $\pi$ be the polynomial of \eqref{eq:FFPolynomial}, and let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
+As shown in \cref{thm:EffectiveExponentFF} and in its proof, every $M \in \mathbb{N}$ with $M \geq 6$ satisfies
+\begin{equation}
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq 2\,C_{1/2}\, 2^{-\sqrt{M/2}},
+  \qquad\text{and}\qquad
+  \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).
+  \label{eq:FFEffectiveDiscussion}
+\end{equation}
+The error decays faster than every power of $M$ for two reasons.
+First, the singular values decay faster than every geometric sequence in the degree (\cref{cor:FFSingularValuesGeometric}).
+Second, the number of elements of the VSH dictionary up to the degree $L \in \mathbb{N}$ is the quadratic polynomial \eqref{eq:VSHDictionaryCount} in $L$, so the truncation degree $L_M$ in the proof of \cref{thm:EffectiveExponentFF} is bounded from below by $\sqrt{M/2} - 2$ by \eqref{eq:FFTruncationDegree}.
+Since the optimal exponent of $\farset$ is infinite, the identity \eqref{eq:EffectiveExponentFF} holds for every dictionary in which the effective best $M$-term approximation rate of $\farset$ is infinite, and it does not single out the VSH dictionary among these dictionaries.
