@@ -25,6 +25,9 @@
 %  Status:
 %    complete, all bounds checked numerically (check_complexity.py)
 %
+%  Final:
+%    yes
+%
 %  Corrections w.r.t. the handwritten notes:
 %    - the notes use the asymptotics sigma ~ l^(-3/2) (a/R)^l; here explicit two-sided inequalities are proved
 %
@@ -32,23 +35,25 @@
 %    - R = a: justify the limit R -> a of the near-field operator (TE part)
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
-
-This section bounds the singular values of the near-field operator (\cref{thm:NFSingularValues}) from above for both types, and it bounds those of the TE modes from below.
-In contrast to the asymptotic relations of \cref{cor:NFSingularValuesAsymptotic}, the upper bounds hold for every degree and the lower bound for every degree above an explicit threshold.
+As shown in \cref{thm:NFSingularValues}, for $R \in \reals$ with $R > a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$, $\ell \in \mathbb{N}$, of the near-field operator $\nearop$ (\cref{def:near_field_operator}) are, up to a constant factor, products of the norms of a regular and an outgoing multipole (\cref{def:multipoles}).
+Furthermore, as shown in \cref{cor:NFSingularValuesAsymptotic}, as $\ell \to \infty$ they are asymptotically equivalent to a constant multiple of a power of $\ell$ times the $\ell$-th power of the ratio of the radius $a$ to the radius $R$.
+This section bounds these singular values from above for every degree, and it bounds the TE singular values from below for every degree above an explicit threshold.
 
 \subsection*{Notation}
 
+Throughout this section, $a \in \reals_{>0}$ denotes the radius of the ball $B_a$ (\cref{def:geometry}), and $k \in \reals_{>0}$ and $Z \in \reals_{>0}$ denote the wavenumber and the wave impedance (\cref{def:wavenumber}).
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-The radius $a$ of the ball $B_a$, the wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers.
-The double factorial is defined in \eqref{eq:DoubleFactorial}.
-For $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$ are those of \cref{thm:NFSingularValues}.
-For $R = a$, they are defined by the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}.
+For $\ell \in \mathbb{N}$, the double factorials $(2\ell-1)!!$ and $(2\ell+1)!!$ are those of \eqref{eq:DoubleFactorial}.
+For $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$, the singular values of the near-field operator of degree $\ell$ are denoted by $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$ (\cref{thm:NFSingularValues}), and the norms of the regular and of the outgoing multipoles without the index $m$ by $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ (\cref{lem:MultipoleNorms}).
+For $R = a$, the symbols $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ denote the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, and the symbols $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ denote the square roots of the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out}, all evaluated at $R = a$.
 
-\subsection{Bounds for the Singular Values}
+\subsection{Upper Bounds for the Singular Values}
 
-Each of the following three proofs starts from the product \eqref{eq:NF_sv_product}, inserts the bounds for the norms of the regular multipoles (\cref{prop:FFSingularValueBounds}), inserts the bounds for the spherical Hankel functions (\cref{lem:HankelBounds}) into the norms of the outgoing multipoles (\cref{lem:MultipoleNorms}), and then simplifies.
-The bounds and identities for the squared norms are applied after taking square roots.
+The asymptotic relations of \cref{cor:NFSingularValuesAsymptotic} hold only in the limit $\ell \to \infty$ and therefore do not bound the singular value of a given degree.
+For this reason, the two norms in the product \eqref{eq:NF_sv_product} are bounded separately for every degree.
+With the symbols of the notation of this section, the product \eqref{eq:NF_sv_product} holds for $R = a$ as well, because the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} result from inserting the norms \eqref{eq:norm_M_reg}--\eqref{eq:norm_N_out} into \eqref{eq:NF_sv_product}, and the norms \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} of the regular multipoles do not depend on $R$.
+By \cref{prop:FFSingularValueBounds}, the norms of the regular multipoles are bounded by explicit expressions, and by \cref{lem:HankelBounds}, the same holds for the spherical Hankel function in the norms \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} of the outgoing multipoles.
+The following proposition combines these bounds for the TE singular values.
 
 \begin{proposition}[Upper Bound for the TE Singular Values]
 \label[proposition]{prop:NFSVBoundTE}
@@ -60,7 +65,9 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-By the definition of the double factorial,
+The proof inserts the bound \eqref{eq:MregNormBound} on the norm of the regular multipole and the upper bound in \eqref{eq:HankelBound} on the spherical Hankel function into the product \eqref{eq:NF_sv_product}.
+The bound \eqref{eq:MregNormBound} on the squared norm is applied after taking square roots.
+By the definition \eqref{eq:DoubleFactorial} of the double factorial,
 \begin{equation}
   (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
   \label{eq:NFSVDoubleFactorial}
@@ -79,10 +86,12 @@ Hence
   &\overset{\eqref{eq:NFSVDoubleFactorial}}{=} \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVBoundTEChain}
 \end{align}
-The last step also collects the powers of $k$, $a$ and $R$, and \eqref{eq:NFSVBoundTE} follows.
+The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVBoundTE}.
 \end{proof}
 
-The next proposition gives the corresponding upper bound for the TM modes, for which the norm of the outgoing multipole also contains a derivative of the spherical Hankel function.
+The norm \eqref{eq:norm_N_out} of the outgoing TM multipole contains, in addition to the spherical Hankel function, the derivative of the product of the radius and this function.
+By \cref{lem:HankelBounds}, this derivative is bounded by an explicit expression as well.
+The following proposition gives the corresponding upper bound for the TM singular values.
 
 \begin{proposition}[Upper Bound for the TM Singular Values]
 \label[proposition]{prop:NFSVBoundTM}
@@ -94,13 +103,15 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
+The proof inserts the bound \eqref{eq:NregNormBound} on the norm of the regular multipole and the bounds \eqref{eq:HankelBound} and \eqref{eq:HankelDerivBound} on the spherical Hankel function and on the derivative of its product with the argument into the product \eqref{eq:NF_sv_product}.
+The bound \eqref{eq:NregNormBound} on the squared norm is applied after taking square roots.
 By the chain rule, the derivative in \eqref{eq:norm_N_out} is
 \begin{equation}
   \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
   \label{eq:NFSVChainRule}
 \end{equation}
 so \eqref{eq:HankelDerivBound} applies to it with $x = kR$.
-Moreover,
+Moreover, since $\ell \geq 1$,
 \begin{equation}
   \del{(kR)^2 + 2\ell}^2 - \del{(kR)^2 + \ell}^2 - \ell(\ell+1) = 2\ell\,(kR)^2 + 2\ell^2 - \ell \geq 0.
   \label{eq:NFSVRootBound}
@@ -121,10 +132,16 @@ Hence
   &= Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVBoundTMChain}
 \end{align}
-In the last step, the double factorials cancel and the powers of $k$, $a$ and $R$ are collected, which gives \eqref{eq:NFSVBoundTM}.
+The last step cancels the double factorials and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVBoundTM}.
 \end{proof}
 
-The last proposition bounds the TE singular values from below for sufficiently large degrees.
+\subsection{Lower Bound for the TE Singular Values}
+
+As shown in \cref{prop:NFSVBoundTE,prop:NFSVBoundTM}, the singular values of the near-field operator (\cref{thm:NFSingularValues}) are bounded from above by explicit expressions for every degree.
+An upper bound alone does not exclude that the singular values are much smaller than these expressions.
+For this reason, the TE singular values are also bounded from below.
+By \cref{prop:FFSingularValueBounds}, the norm of the regular TE multipole is bounded from below for every degree that satisfies a condition, and by \cref{lem:HankelBounds}, the spherical Hankel function is bounded from below for every degree.
+The following proposition combines these two lower bounds.
 
 \begin{proposition}[Lower Bound for the TE Singular Values]
 \label[proposition]{prop:NFSVLowerTE}
@@ -140,7 +157,8 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The condition \eqref{eq:NFSVLowerHypothesis} is the hypothesis of the lower bound \eqref{eq:MregNormLower} on the norm of the regular multipole.
+The proof inserts the lower bound \eqref{eq:MregNormLower} on the norm of the regular multipole and the lower bound in \eqref{eq:HankelBound} on the spherical Hankel function into the product \eqref{eq:NF_sv_product}.
+The condition \eqref{eq:NFSVLowerHypothesis} is the hypothesis of \eqref{eq:MregNormLower}, and the bound \eqref{eq:MregNormLower} on the squared norm is applied after taking square roots.
 Hence
 \begin{align}
   \sigma\TE_\ell(R)
@@ -155,7 +173,20 @@ Hence
   &\overset{\eqref{eq:NFSVDoubleFactorial}}{=} \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVLowerTEChain}
 \end{align}
-The last step also collects the powers of $k$, $a$ and $R$, and \eqref{eq:NFSVLowerTE} follows.
+The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVLowerTE}.
 \end{proof}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $R \in \reals$ with $R \geq a$, and let $\ell \in \mathbb{N}$ satisfy the condition \eqref{eq:NFSVLowerHypothesis}.
+As shown in \cref{prop:NFSVBoundTE,prop:NFSVLowerTE}, the TE singular value of degree $\ell$ of the near-field operator (\cref{thm:NFSingularValues}) satisfies
+\begin{equation}
+  \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell
+  \leq \sigma\TE_\ell(R)
+  \leq e^{2(kR)^2}\, \frac{kZ\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
+  \label{eq:NFSVTwoSided}
+\end{equation}
+Both bounds in \eqref{eq:NFSVTwoSided} are constant multiples of the expression in the first asymptotic relation of \eqref{eq:NF_sv_TE_asym}, and the constants do not depend on $\ell$.
+Hence this asymptotic relation holds up to a constant factor not only in the limit $\ell \to \infty$ but for every degree above the threshold in \eqref{eq:NFSVLowerHypothesis}.
+For $R > a$, both bounds decay geometrically in $\ell$, whereas for $R = a$ the factor with the power $\ell$ is equal to $1$, and the TE singular values are bounded from below and from above by constant multiples of the same function of the degree, which tends to zero as $\ell \to \infty$.
+For $R = a$, the upper bound \eqref{eq:NFSVBoundTM} for the TM singular values tends to infinity as $\ell \to \infty$, in accordance with the asymptotic relation \eqref{eq:NF_sv_TM_asym}.
