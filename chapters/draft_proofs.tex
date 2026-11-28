@@ -6,18 +6,17 @@
 % The result chapters (Far Fields, Near Fields, Sampling of Far Fields,
 % Description Complexity) are generated from proofs/*.tex by .latexmkrc on
 % every build (build/proofs_index.tex), grouped by the "Part" field.
-\Cref{ch:background} introduces the notation, the setting, the mathematical tools, the near-field and far-field operators, and the set of far fields that are used in the thesis, each object in a numbered definition.
+\Cref{ch:background} introduces the notation, the setting, spherical harmonics, spherical Bessel and Hankel functions, multipoles, the near-field and far-field operators, and the set of far fields that are used in the thesis, each object in a numbered definition.
 It precedes the four chapters that contain the results of the thesis.
 \Cref{ch:far_fields} treats far fields, \cref{ch:near_fields} treats near fields, \cref{ch:sampling_of_far_fields} treats the sampling of far fields, and \cref{ch:description_complexity} treats the optimal exponent of combined classes.
-Each section of these four chapters starts on a new page.
-Known results are stated in these chapters without proof, and their proofs are given in \cref{app:proofs} or are cited.
+Known results are stated in these chapters without proof, and their proofs are given in Appendix~\ref{app:proofs} or are cited.
 Each of the first three result chapters ends with an overview of its results.
-The following figure shows the dependencies between the results.
-Each box represents a section with results and contains the number of this section.
-An arrow points from a section to a section that uses its results.
 \begin{center}
   \input{figures/roadmap}
 \end{center}
+The preceding figure shows the dependencies between the results of these four chapters.
+Each box represents a section with results and contains the number of this section.
+An arrow points from a section to a section that uses its results.
 
 % Background: notation, setting and all definitions the result chapters use.
 \input{chapters/02_background}

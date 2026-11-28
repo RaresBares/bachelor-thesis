@@ -1,6 +1,14 @@
 % Sketch of the setting: system Omega with inner antennas (currents J),
 % enclosing ball B_a, measurement sphere S_R and outer antennas.
 % Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex.
+% Geometry check (units of the scope): a = 1.5 < R = 3; the support points of
+% the outline of Omega have norm at most 1.24 < 1.5, so Omega lies in B_a; the
+% inner antennas (branch points (-0.55,0.15) and (0.15,0.6)) lie inside Omega;
+% the outer antennas lie at radius 4.45 > 3, outside S_R. The radius line R
+% (angle 125 deg) passes the left inner antenna at a distance of at least 0.14,
+% and the radius line a (angle -80 deg) and its label lie in the gap between
+% the outline of Omega and the circle of B_a. Labels checked in the PDF for
+% overlaps.
 \tikzset{setting/.pic={
   \begin{scope}[x=8.5mm, y=8.5mm]
     % measurement sphere S_R and enclosing ball B_a
@@ -23,10 +31,10 @@
 
     % radii of the ball and of the sphere
     \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
-    \tdAxis{(0,0)}{(-62:1.5)}
-    \node[anchor=west, inner sep=2pt] at (-62:1.22) {$a$};
-    \tdAxis{(0,0)}{(160:3)}
-    \node[anchor=south, inner sep=2.5pt] at (160:2.3) {$R$};
+    \tdAxis{(0,0)}{(-80:1.5)}
+    \node[anchor=west, inner sep=2pt] at (-80:1.12) {$a$};
+    \tdAxis{(0,0)}{(125:3)}
+    \node[anchor=south west, inner sep=2pt] at (125:2.2) {$R$};
 
     % outgoing waves of the system
     \foreach \a in {30, 210, 320} {
