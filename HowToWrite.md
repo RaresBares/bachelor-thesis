@@ -1,217 +1,350 @@
 # How To Write
 
-Schreibregeln für die Thesis, nach dem Feedback des Supervisors (22.11.2026 und 24.11.2026).
-Referenzumsetzung: Abschnitt 1.8 (auf dem Branch `formal-rewrite` 2.8), `proofs/08_EllipsoidEntropy.tex`.
-Die alte, informelle Fassung von 1.8 liegt zum Vergleich in `throwaway/08_EllipsoidEntropy_informal.tex`.
+Schreibregeln für die gesamte Thesis.
+Sie fassen das Feedback des Betreuers (22.11.2026 und 24.11.2026) und alle Korrekturen des Autors bis zum 28.11.2026 zusammen.
 
-## 0. Referenzseite: Seite 36 (Anfang von Abschnitt 2.8)
+**Maßstab sind die Seiten 36 und 37**, also der Anfang von Abschnitt 2.8 „Code Length and Metric Entropy of an Ellipsoid“ (`proofs/08_EllipsoidEntropy.tex`, Zeilen 42 bis 160, Export in `pages_36_37.pdf`).
+Jeder Abschnitt der Thesis wird so geschrieben wie diese zwei Seiten.
+Teil A beschreibt sie Satz für Satz, Teil B leitet daraus die allgemeinen Regeln ab, und Teil C legt fest, wann ein Abschnitt fertig ist.
 
-Seite 36 der Thesis (Branch `formal-rewrite`, `proofs/08_EllipsoidEntropy.tex`, Zeilen 42 bis 83) ist der Maßstab. Jeder Abschnitt wird so geschrieben wie diese Seite. Ihr Aufbau:
+---
 
-**Abschnittseinleitung, höchstens drei Sätze, ohne Vorschau auf den Aufbau.**
-1. „As shown in Corollary 2.10, the set $\mathcal{K}$ of far fields (Definition 1.24) induced by current densities $\mathbf{J} \in \mathcal{B}$ (Definition 1.4) is an ellipsoid in the far-field space $\mathcal{H}_\infty$ (Definition 1.6).“ Ein früheres Ergebnis wird mit „As shown in …“ eingeleitet, und hinter jedem Objekt steht in Klammern seine Definition.
-2. „Furthermore, as shown in Theorem 2.8, its semi axes are …“ Ein zweites Ergebnis wird mit „Furthermore, as shown in …“ angeschlossen.
-3. „This section quantifies …“ Das Ziel steht in Worten, ohne Symbole und Begriffe, die erst später kommen.
+# Teil A: Die Referenzseiten 36 und 37, Satz für Satz
 
-**Unterabschnitt „Notation“, ohne Nummer.**
-Er legt nur Bezeichnungen fest, je eine Sorte pro Satz, im Passiv: „Throughout this section, $\mathcal{H}$ denotes a Hilbert space with …“, „The set of positive integers is denoted by $\mathbb{N}$, …“, „For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted by $\{0,1\}^\ell$.“ Mengen, von denen Definitionen abhängen, stehen hier nicht.
+## A.1 Abschnittseinleitung (drei Sätze, vor „Notation“)
 
-**Nummerierter Unterabschnitt (2.8.1) mit Titel in Title Case.**
+> As shown in Corollary 2.10, the set $\mathcal{K}$ of far fields (Definition 1.24) induced by current densities $\mathbf{J} \in \mathcal{B}$ (Definition 1.4) is an ellipsoid in the far-field space $\mathcal{H}_\infty$ (Definition 1.6).
+> Furthermore, as shown in Theorem 2.8, its semi axes are the singular values of the far-field operator (Definition 1.23).
+> This section quantifies the number of bits that are required to encode every element of such a set up to a prescribed error.
 
-**Vor jeder Definition zwei Sätze.**
-1. Was die Definition einführt und was sie damit festlegt: „The following definition introduces binary encoders and decoders and thereby specifies what it means that an element of a nonempty subset of $\mathcal{H}$ is encoded by $\ell \in \mathbb{N}$ bits.“
-2. Woher sie stammt: Originalarbeit und die Arbeit, deren Form benutzt wird, mit genauer Stelle: „It follows Donoho [1] and Grohs [2] and is stated in the form given by Elbrächter et al. [3, Definition IV.1].“
+Was diese drei Sätze ausmacht:
 
-**Die Definition selbst.**
-- Erster Satz: die Objekte, von denen sie abhängt: „Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.“
-- Jeder weitere Satz definiert genau einen Begriff. Er beginnt mit dem Quantor und der Menge der freien Größe („For $\ell \in \mathbb{N}$, …“, „For $\varepsilon \in \mathbb{R}_{>0}$, …“), nennt den Begriff in Worten („the sets of binary encoders and binary decoders of length $\ell$ are“, „a pair … achieves uniform error $\varepsilon$ over $\mathcal{C}$ if“, „the minimax code length of $\mathcal{C}$ is the smallest length $\ell \in \mathbb{N}$ for which such a pair exists,“) und leitet ohne Doppelpunkt in eine nummerierte Formel mit `\define` über.
-- Die Formel steht abgesetzt und endet mit Satzzeichen. Im Fließtext stehen nur Symbole und Zugehörigkeiten wie $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$, keine Ungleichungen, Brüche oder Summen.
-- Randfälle direkt danach im selben Satz: „and $L(\varepsilon,\mathcal{C}) := \infty$ if no such pair exists for any $\ell \in \mathbb{N}$.“
+1. **Erster Satz: Anknüpfung an ein früheres Ergebnis.**
+   - Er beginnt mit „As shown in \cref{…}, …“. Das ist die feste Formel, mit der ein früheres Ergebnis aufgerufen wird.
+   - Jedes Objekt wird zuerst mit seinem Namen in Worten genannt, dann mit seinem Symbol, dann folgt in Klammern die Definition: „the set $\mathcal{K}$ of far fields (Definition 1.24)“, „current densities $\mathbf{J} \in \mathcal{B}$ (Definition 1.4)“, „the far-field space $\mathcal{H}_\infty$ (Definition 1.6)“.
+   - Die Klammer zeigt auf eine **Definition**. Das Ergebnis selbst steht hinter „As shown in“ und wird nicht ein zweites Mal genannt. Hinter „the far-field ellipsoids“ steht also nur „(Corollary 2.10)“ und nicht zusätzlich die Definition.
+   - Jedes Symbol steht mit seiner Menge da: „$\mathbf{J} \in \mathcal{B}$“, nicht nur „$\mathbf{J}$“.
+   - Es wird gesagt, *wo* etwas liegt: „an ellipsoid **in the far-field space** $\mathcal{H}_\infty$“, nicht „an ellipsoid“.
+2. **Zweiter Satz: ein weiteres früheres Ergebnis.** Er beginnt mit „Furthermore, as shown in \cref{…}, …“. „its“ bezieht sich eindeutig auf das Subjekt des vorigen Satzes.
+3. **Dritter Satz: das Ziel des Abschnitts in Worten.**
+   - Er beginnt mit „This section …“ und einem präzisen Verb (quantifies, determines, bounds, constructs).
+   - Er benutzt kein Symbol und keinen Begriff, der erst im Abschnitt definiert wird. Statt „the minimax code length up to the error ε“ steht „the number of bits that are required to encode every element of such a set up to a prescribed error“.
+   - „such a set“ hat ein ausdrückliches Bezugsobjekt im vorigen Satz.
 
-**Lemmas, Sätze und Korollare** führen ebenso alle ihre Objekte selbst ein („Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact and let $\varepsilon \in \mathbb{R}_{>0}$. Then“), statt sich auf eine Festlegung weiter oben zu verlassen.
+Was in der Einleitung **nicht** steht: keine Vorschau auf den Aufbau („First … then …“), keine Namen späterer Lemmas, keine Motivation über Antennen oder Anwendungen und kein Platzhalter.
 
-**Satzbau überall:** ein Satz pro Zeile im Quelltext, kurze Aussagesätze im Präsens, kein „we“, das Objekt als Subjekt. Jede Behauptung wird im selben oder im nächsten Satz begründet.
+## A.2 „Notation“ (unnummeriert)
 
-Gerüst in LaTeX:
+> Throughout this section, $\mathcal{H}$ denotes a Hilbert space with inner product $\langle\cdot,\cdot\rangle$ and induced norm $\|\cdot\|$.
+> The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\mathbb{R}$, and the set of positive real numbers by $\mathbb{R}_{>0}$.
+> The logarithm to base $2$ is denoted by $\log$.
+> For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted by $\{0,1\}^\ell$.
+
+- `\subsection*{Notation}`, die einzige Überschrift ohne Nummer, und es heißt „Notation“, nicht „Conventions“.
+- Sie legt nur Bezeichnungen fest, in jedem Satz eine Sorte: zuerst der Raum, dann die Zahlbereiche, dann Funktionen, dann abgeleitete Mengen.
+- Die Sätze stehen im Passiv mit „denotes“ und „is denoted by“. Der erste beginnt mit „Throughout this section,“.
+- Hängt eine Bezeichnung von einer Größe ab, so wird diese Größe zuerst quantifiziert: „For $\ell \in \mathbb{N}$, the set … is denoted by …“.
+- Mengen, von denen eine Definition oder Aussage abhängt (wie $\mathcal{C}$), stehen **nicht** hier, sondern in der Definition oder Aussage selbst (siehe A.4).
+- Benutzt ein Abschnitt Objekte aus Kapitel 1, darf die Notation deren Symbole mit Verweis auf die Definition wiederholen: „Throughout this section, $\mathcal{J}$ denotes the space of currents (Definition 1.4) …“.
+
+## A.3 Nummerierter Unterabschnitt und Überleitung zur Definition
+
+> **2.8.1 Bits and Balls**
+>
+> The following definition introduces binary encoders and decoders and thereby specifies what it means that an element of a nonempty subset of $\mathcal{H}$ is encoded by $\ell \in \mathbb{N}$ bits.
+> It follows Donoho [1] and Grohs [2] and is stated in the form given by Elbrächter et al. [3, Definition IV.1].
+
+- Unterabschnitte mit Inhalt sind nummeriert (`\subsection{…}`), und ihr Titel steht in Title Case.
+- Der Satz vor einer Definition sagt genau, was sie leistet: „The following definition introduces ⟨Begriffe⟩ and thereby specifies what it means that …“. Eine Definition „zeigt“ nichts und „macht“ nichts „präzise“.
+- Dieser Satz benutzt die neuen Begriffe nur als Namen dessen, was eingeführt wird, aber noch nicht ihre Symbole. Eine Menge, die erst in der Definition eingeführt wird, heißt hier „a nonempty subset of $\mathcal{H}$“ und nicht $\mathcal{C}$.
+- Neue Größen, die im Satz vorkommen, bekommen ihre Menge: „$\ell \in \mathbb{N}$ bits“.
+- Der zweite Satz nennt die Quelle mit Autorennamen. Zitiert wird die Originalarbeit, und wenn die Form einer späteren Arbeit übernommen wird, auch diese mit genauer Stelle: „It follows ⟨Original⟩ \cite{…} and is stated in the form given by ⟨Autor⟩ et al.\ \cite[Definition~IV.1]{…}.“
+
+## A.4 Die Definition selbst (Definition 2.1)
+
+> **Definition 2.1 (Minimax Code Length and Optimal Exponent).** Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.
+> For $\ell \in \mathbb{N}$, the sets of binary encoders and binary decoders of length $\ell$ are
+> $$\mathfrak{E}^\ell := \{E : \mathcal{C} \to \{0,1\}^\ell\} \quad\text{and}\quad \mathfrak{D}^\ell := \{D : \{0,1\}^\ell \to \mathcal{H}\}. \tag{2.73}$$
+> For $\varepsilon \in \mathbb{R}_{>0}$, a pair $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ if
+> $$\sup_{f\in\mathcal{C}} \|D(E(f)) - f\| \leq \varepsilon. \tag{2.74}$$
+> For $\varepsilon \in \mathbb{R}_{>0}$, the minimax code length of $\mathcal{C}$ is the smallest length $\ell \in \mathbb{N}$ for which such a pair exists,
+> $$L(\varepsilon,\mathcal{C}) := \min\{\ell \in \mathbb{N} : \exists\,(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell \text{ that achieves uniform error } \varepsilon \text{ over } \mathcal{C}\}, \tag{2.75}$$
+> and $L(\varepsilon,\mathcal{C}) := \infty$ if no such pair exists for any $\ell \in \mathbb{N}$.
+> The optimal exponent of $\mathcal{C}$ is
+> $$\gamma^*(\mathcal{C}) := \sup\{\gamma \in \mathbb{R}_{>0} : L(\varepsilon,\mathcal{C}) \in O(\varepsilon^{-1/\gamma}),\ \varepsilon \to 0\}. \tag{2.76}$$
+
+Aufbau:
+
+1. **Name in Title Case** in der optionalen Klammer, `\label{def:…}`.
+2. **Erster Satz: die Objekte, von denen die Definition abhängt**, mit ihren Eigenschaften: „Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.“ Hier wird $\mathcal{C}$ zum ersten Mal beim Namen genannt.
+3. **Jeder weitere Satz definiert genau einen Begriff**, und zwar immer in derselben Reihenfolge:
+   - zuerst der Quantor mit der Menge der freien Größe: „For $\ell \in \mathbb{N}$,“ oder „For $\varepsilon \in \mathbb{R}_{>0}$,“,
+   - dann der Begriff **in Worten**, so formuliert, dass er schon ohne die Formel verständlich ist: „the minimax code length of $\mathcal{C}$ is the smallest length $\ell \in \mathbb{N}$ for which such a pair exists,“,
+   - dann ohne Doppelpunkt, nur mit Komma oder „are“, „is“, „if“, die abgesetzte und nummerierte Formel mit `\define`,
+   - Formeln enden mit einem Satzzeichen (Punkt oder Komma).
+4. **Randfälle** stehen direkt hinter der Formel im selben Satz: „and $L(\varepsilon,\mathcal{C}) := \infty$ if no such pair exists for any $\ell \in \mathbb{N}$.“
+5. **Im Fließtext** stehen nur Symbole und Zugehörigkeiten wie $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$. Ungleichungen, Brüche, Summen und Suprema stehen abgesetzt.
+6. Bedingungen in einer Formel dürfen in Worten stehen, wenn das lesbarer ist: „$\exists\,(E,D) \in \ldots$ that achieves uniform error $\varepsilon$ over $\mathcal{C}$“, und in Definition 2.2 „for every $f \in \mathcal{C}$ there exists an $i \in \{1,\dots,K\}$ with $\|f - c_i\| \le \varepsilon$“.
+
+## A.5 Nach der Definition: was sie bedeutet
+
+> The length $\ell$ in (2.75) is the same for all elements of $\mathcal{C}$, so $L(\varepsilon,\mathcal{C})$ is the smallest number of bits with which every element of $\mathcal{C}$ can be encoded up to the error $\varepsilon$.
+> A larger optimal exponent corresponds to a slower growth of $L(\varepsilon,\mathcal{C})$ as $\varepsilon \to 0$.
+
+- Die Erklärung sagt, was die Formel **inhaltlich bedeutet**, und nicht, wie sie gebaut ist. Also nicht „The supremum in (2.74) is taken over all elements of …“.
+- „same“, „such“ und „this“ haben ein ausdrückliches Bezugsobjekt: „the same **for all elements of $\mathcal{C}$**“.
+- Je ein Satz pro eingeführtem Begriff, in der Reihenfolge der Definition.
+
+## A.6 Brücke zum nächsten Begriff
+
+> The minimum in (2.75) ranges over all encoders and decoders and is therefore difficult to determine directly.
+> For this reason, the minimax code length of $\mathcal{C} \subseteq \mathcal{H}$ is related to the number of closed balls of a given radius that are required to cover $\mathcal{C}$ itself.
+> For the far-field ellipsoids considered in this thesis (Corollary 2.10), this number is easier to determine.
+> The following definition introduces $\varepsilon$-coverings.
+
+Vier Schritte, die bei jedem Themenwechsel wiederkehren:
+
+1. **Problem:** Was am bisherigen Begriff schwierig ist, mit Grund („ranges over all encoders and decoders and is therefore …“).
+2. **Ausweg:** „For this reason, …“ und das neue Objekt **in gewöhnlichen Worten**, ohne seinen Fachbegriff, der noch nicht definiert ist („the number of closed balls of a given radius that are required to cover $\mathcal{C}$ itself“ statt „the covering number“).
+3. **Warum es hilft:** mit einem Rückverweis auf ein **früheres** Ergebnis („For the far-field ellipsoids considered in this thesis (Corollary 2.10), …“), nie mit einem Vorgriff wie „as Lemma 2.11 below shows“.
+4. **Ankündigung:** „The following definition introduces …“.
+
+## A.7 Definition 2.2 und was danach kommt
+
+> **Definition 2.2 (Covering Number and Metric Entropy).** Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and let $\varepsilon \in \mathbb{R}_{>0}$.
+> For $K \in \mathbb{N}$, a set $\{c_1,\dots,c_K\} \subseteq \mathcal{C}$ is an $\varepsilon$-covering of $\mathcal{C}$ if (2.77) ….
+> The covering number of $\mathcal{C}$ is the smallest number of elements of an $\varepsilon$-covering of $\mathcal{C}$, (2.78) and $N(\varepsilon;\mathcal{C}) := \infty$ if no $\varepsilon$-covering of $\mathcal{C}$ exists.
+> The metric entropy of $\mathcal{C}$ is the logarithm of the covering number, (2.79).
+>
+> For every nonempty compact set $\mathcal{C} \subseteq \mathcal{H}$ and every $\varepsilon \in \mathbb{R}_{>0}$, the covering number $N(\varepsilon;\mathcal{C})$ is finite by the definition of compactness.
+> The following two lemmas bound the minimax code length (Definition 2.1) by the metric entropy (Definition 2.2).
+
+- Dasselbe Schema wie bei Definition 2.1: Objekte im ersten Satz, ein Begriff pro Satz, der Begriff in Worten vor der Formel, Randfall hinten angehängt.
+- Danach eine **Wohldefiniertheitsaussage mit Grund in einem kurzen Satz**: „… is finite by the definition of compactness.“ Allgemein bekannte Argumente werden nicht ausgerollt.
+- Die **Ankündigung des nächsten Blocks** nennt, was die Lemmas tun, und setzt hinter jeden Schlüsselbegriff den Verweis auf seine Definition („the minimax code length (Definition 2.1)“). Sie nennt keine Lemma-Nummern.
+
+## A.8 Lemma und Beweis (Lemma 2.11)
+
+> **Lemma 2.11 (Upper Bound on the Code Length).** Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let $\varepsilon \in \mathbb{R}_{>0}$. Then (2.80).
+>
+> *Proof.* The proof constructs an encoder and a decoder from an $\varepsilon$-covering of $\mathcal{C}$.
+> Let (2.81) $K := N(\varepsilon;\mathcal{C})$, $\ell := \max\{1, \lceil\log K\rceil\}$, and let $\{c_1,\dots,c_K\}$ be an $\varepsilon$-covering of $\mathcal{C}$ with $K$ elements.
+> Since the number $2^\ell$ of binary strings of length $\ell$ is at least $K$, there exists an injective map (2.82).
+> For $f \in \mathcal{C}$, the index (2.83) exists by (2.77).
+
+- Die Aussage führt alle ihre Objekte und Voraussetzungen selbst ein: „Let … be nonempty and compact, and let $\varepsilon \in \mathbb{R}_{>0}$. Then“, und danach kommt die abgesetzte Formel.
+- Der **erste Satz des Beweises** sagt in Worten, was der Beweis tut („The proof constructs … from …“, „The proof compares volumes in …“).
+- Hilfsgrößen werden mit „Let“ und einer nummerierten Formel eingeführt.
+- **Jede Behauptung hat ihren Grund** im selben Satz („Since …, there exists …“, „… exists by (2.77)“), und Gleichungen aus früheren Stellen werden mit `\eqref` genannt, bei Ketten über dem Relationszeichen (`\overset{\eqref{…}}{\leq}`).
+- **Jede abgesetzte Formel hat eine Nummer**, auch in Beweisen.
+- Längere Beweise werden durch `\proofstep{Name in Title Case.}` gegliedert (zum Beispiel „Projection.“, „Covering in $\mathbb{R}^N$.“, „Volume Comparison.“), nicht durch „Step 1“.
+
+## A.9 Was auf den Seiten nicht vorkommt
+
+- Kein „we“, kein „our“, kein „let us“.
+- Keine Vorgriffe: kein „below“, kein „see Lemma 2.12“, kein „in Section 2.8.2“, kein „see Figure 2.1“ vor dem Bild.
+- Kein Begriff, der vor seiner Definition benutzt wird.
+- Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte.
+- Keine nackten Zahlen als Satzteil bei Zitaten („in [3]“).
+- Kein Platzhalter (`\misspar`).
+- Ein Satz pro Quelltextzeile, kurze Aussagesätze im Präsens.
+
+---
+
+# Teil B: Allgemeine Regeln
+
+## B.1 Aufbau jedes Abschnitts
 
 ```latex
-As shown in \cref{<Ergebnis>}, <Objekt> (\cref{<Definition>}) <Eigenschaft>.
-Furthermore, as shown in \cref{<Ergebnis>}, <weitere Eigenschaft> (\cref{<Definition>}).
-This section <Ziel in Worten>.
+As shown in \cref{<früheres Ergebnis>}, <Objekt in Worten> $<Symbol>$ (\cref{<Definition>}) <Eigenschaft>.
+Furthermore, as shown in \cref{<früheres Ergebnis>}, <weitere Eigenschaft>.
+This section <Verb> <Ziel in Worten, ohne neue Begriffe>.
 
 \subsection*{Notation}
 
-Throughout this section, <Symbol> denotes <Objekt>.
-The <Menge> is denoted by <Symbol>.
+Throughout this section, $<Symbol>$ denotes <Objekt> (\cref{<Definition>}).
+The set of ... is denoted by $<Symbol>$.
 
-\subsection{<Titel in Title Case>}
+\subsection{<Erster Unterabschnitt in Title Case>}
 
 The following definition introduces <Begriffe> and thereby specifies <was damit festgelegt ist>.
-It follows <Original> \cite{...} and is stated in the form given by <Autor> et al.\ \cite[<Stelle>]{...}.
+It follows <Autor> \cite{...} and is stated in the form given by <Autor> et al.\ \cite[<Stelle>]{...}.
 
 \begin{definition}[<Name in Title Case>]
 \label{def:<Name>}
 Let <Objekt> be <Eigenschaft>.
-For <Größe> \in <Menge>, the <Begriff> is
+For $<Größe> \in <Menge>$, the <Begriff> of <Objekt> is <Begriff in Worten>,
 \begin{equation}
   <Symbol> \define <Formel>.
   \label{eq:<Name>}
 \end{equation}
 \end{definition}
+
+<Was die Definition inhaltlich bedeutet.>
+<Problem. For this reason, ... . Warum es hilft, mit Rückverweis.>
+The following lemma <was es tut> (\cref{<Definition>}).
+
+\begin{lemma}[<Name in Title Case>]
+\label[lemma]{lem:<Name>}
+Let ... . Then
+\begin{equation} ... \end{equation}
+\end{lemma}
+\begin{proof}
+The proof <Verb> ... .
+...
+\end{proof}
+
+\subsection{Discussion}
+
+Let <Objekte der Hauptaussage, mit Verweis auf ihre Definitionen>.
+As shown in \cref{<Ergebnisse dieses Abschnitts>}, <zusammengefasste Aussage als nummerierte Formel>.
+<Was das Ergebnis inhaltlich bedeutet, in zwei bis vier Sätzen, ohne Vorgriff.>
 ```
 
-## 1. Titel in Title Case
+- Die **Einleitung** besteht aus einem bis drei Sätzen wie in A.1. Im ersten Abschnitt eines Kapitels, vor dem es noch kein Ergebnis gibt, knüpft der erste Satz an die Definitionen aus Kapitel 1 an: „The far-field operator $F$ (Definition 1.23) maps …“.
+- Ein Abschnitt mit Ergebnissen endet mit `\subsection{Discussion}` wie Abschnitt 2.8: Objekte neu einführen („Let …“), die Hauptergebnisse mit „As shown in …“ in einer Formel zusammenfassen und sagen, was sie bedeuten. Ein Verweis auf spätere Abschnitte („This is used in Section 3.2“) ist auch hier verboten.
+- Was ein Unterabschnitt tut, steht in seinem ersten Satz („This subsection bounds …“), nicht in der Einleitung des Abschnitts.
+- Ein Unterabschnitt, der an einen früheren anknüpft, beginnt wie 2.8.2: „As shown in Corollary 2.13, the minimax code length (Definition 2.1) of a nonempty compact set is bounded … This subsection bounds …“.
 
-Alle Titel stehen in Title Case: Kapitel, Abschnitte, Unterabschnitte, die Namen von Definitionen, Lemmas, Sätzen und Korollaren, die Zwischenüberschriften in Beweisen (`\proofstep`) und die Kästen im Roadmap-Bild.
-Bei den automatisch erzeugten Abschnitten steht der Titel im Feld `Title:` im Kopf der Datei.
+## B.2 Titel in Title Case
 
-Groß geschrieben werden das erste und das letzte Wort sowie alle Substantive, Verben, Adjektive, Adverbien und Pronomen.
-Klein bleiben Artikel (a, an, the), kurze Präpositionen (of, in, on, for, to, by, at, from, with) und Konjunktionen (and, or, but, nor).
-Bei Bindestrichwörtern werden beide Teile groß geschrieben.
+Alle Titel stehen in Title Case: Kapitel, Abschnitte, Unterabschnitte, die Namen von Definitionen, Lemmas, Sätzen und Korollaren, die `\proofstep`-Überschriften, das Feld `Title:` im Dateikopf und die Kästen im Roadmap-Bild.
+
+- Groß geschrieben werden das erste und das letzte Wort sowie Substantive, Verben, Adjektive, Adverbien und Pronomen.
+- Klein bleiben Artikel (a, an, the), kurze Präpositionen (of, in, on, for, to, by, at, from, with) und Konjunktionen (and, or, but, nor).
+- Bei Bindestrichwörtern werden beide Teile groß geschrieben (Far-Field, Near-Field).
+- Bildunterschriften sind Sätze und stehen in normaler Schreibweise.
 
 | Falsch | Richtig |
 | --- | --- |
 | Bits and balls | Bits and Balls |
-| Code length and metric entropy of an ellipsoid | Code Length and Metric Entropy of an Ellipsoid |
 | Bounds for the far-field singular values | Bounds for the Far-Field Singular Values |
 | `\begin{lemma}[Upper bound on the code length]` | `\begin{lemma}[Upper Bound on the Code Length]` |
 
-Bildunterschriften sind Sätze und keine Titel, sie bleiben in normaler Schreibweise.
-
-Unterabschnitte mit Inhalt sind nummeriert (`\subsection{Bits and Balls}` ergibt 1.8.1).
-Nur der Unterabschnitt „Notation“ am Anfang eines Abschnitts bleibt ohne Nummer (`\subsection*{Notation}`).
-
-## 2. Lesen wie ein Computer: erst definieren, dann benutzen
+## B.3 Lesen wie ein Computer: erst definieren, dann benutzen
 
 Der Text wird von oben nach unten gelesen, und an jeder Stelle darf nur vorkommen, was vorher eingeführt wurde.
 
-- Jedes Symbol wird bei seinem ersten Auftreten eingeführt, mit Quantor und Menge.
-  Also `For $\ell \in \mathbb{N}$` und `Let $\varepsilon \in \mathbb{R}_{>0}$`, nie ein nacktes `$\ell$` oder `$\varepsilon$`.
-  Eine Ungleichung allein reicht nicht: `Let $\varepsilon > 0$` sagt nicht, aus welcher Menge `$\varepsilon$` kommt.
-  Bei zweiseitigen Schranken: `Let $\varepsilon \in \mathbb{R}$ with $0 < \varepsilon < \sigma_1$`.
-- Jeder Fachbegriff wird definiert, bevor er benutzt wird, und zwar in einer `definition`-Umgebung oder in einem eigenen Satz.
-  Ein Begriff wird nicht nebenbei in einem Nebensatz getauft.
-- Arbeiten wie in einem Mathe-Skript: Jedes Objekt, mit dem die Thesis arbeitet (Räume, Mengen wie die Menge der Ströme `$\unitball$` oder die Menge der Fernfelder `$\farset$`, Operatoren), steht in einer nummerierten Definition (Definition 1.x), deren Zutaten vorher definiert sind. Der Fließtext motiviert und verbindet nur.
-- Ein Abschnitt beginnt nach der Einleitung mit einem unnummerierten Unterabschnitt „Notation“ (nicht „Conventions“), der nur Bezeichnungen festlegt (Raum, Norm, `$\mathbb{N}$`, `$\log$`).
-- Eine Menge, von der eine Definition oder Aussage abhängt, wird in dieser eingeführt (`Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.`), nicht nur in der Notation. Davor wird sie nicht beim Namen genannt: „the elements of a nonempty subset of $\mathcal{H}$“, nicht „the elements of $\mathcal{C}$“.
-- Ein Lemma oder Satz nennt alle seine Voraussetzungen selbst: `Let $\mathcal{C} \subseteq \mathcal{H}$ be compact and let $\varepsilon \in \mathbb{R}_{>0}$. Then ...`.
-- Randfälle werden festgelegt (leere Menge, kein Minimum, unendlich), zum Beispiel `and $L(\varepsilon,\mathcal{C}) \define \infty$ if no such pair exists`.
-- Jede Behauptung bekommt ihren Grund im selben oder im nächsten Satz, auch wenn sie klein ist (`The minimum exists, because ...`).
+- **Jedes Symbol** wird beim ersten Auftreten mit Quantor und Menge eingeführt: `For $\ell \in \mathbb{N}$`, `Let $\varepsilon \in \reals_{>0}$`. `Let $\varepsilon > 0$` reicht nicht. Bei zweiseitigen Schranken heißt es `Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$`.
+- **Wie in einem Mathe-Skript:** Jedes Objekt, mit dem die Thesis arbeitet (Räume, die Menge der Ströme $\mathcal{B}$, die Menge der Fernfelder $\mathcal{K}$, Operatoren, Dictionaries, Klassen), steht in einer nummerierten `definition`-Umgebung, deren Zutaten vorher definiert sind. Der Fließtext motiviert und verbindet nur. Ein Begriff wird nie nebenbei in einem Nebensatz getauft („which we call a class“).
+- **Eine Menge, von der eine Definition oder Aussage abhängt,** wird in dieser eingeführt („Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.“). Davor wird sie nicht beim Namen genannt.
+- **Lemmas, Sätze und Korollare** nennen alle ihre Objekte und Voraussetzungen selbst, statt sich auf eine Festlegung weiter oben zu verlassen.
+- **Randfälle** werden festgelegt (leere Menge, kein Minimum, unendlich).
+- **Jede Behauptung** bekommt ihren Grund im selben oder im nächsten Satz.
 
-| Falsch | Warum | Richtig |
-| --- | --- | --- |
-| describe every point of an ellipsoid up to an error ε | ε ist nicht eingeführt, und es ist unklar, worauf sich der Fehler bezieht | Erst die Definition des gleichmäßigen Fehlers, davor nur in Worten: "up to a prescribed error" |
-| a subset C ⊆ H, which we call a class | Begriff wird nebenbei getauft und ist unscharf | In der Definition: `Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty.` |
-| An encoder turns an element f into a string of ℓ bits | f und ℓ sind nicht eingeführt | `The following definition introduces binary encoders and decoders and thereby specifies what it means that an element of a nonempty subset of $\mathcal{H}$ is encoded by $\ell \in \mathbb{N}$ bits.` |
-| The set of far fields of the unit ball (Corollary 1.10) is an ellipsoid whose semi axes are ... | Ergebnis und Objekte nicht sauber getrennt | `As shown in Corollary 1.10, the set $\mathcal{K}$ of far fields (Definition 1.x) induced by current densities $\mathbf{J} \in \mathcal{B}$ (Definition 1.y) is an ellipsoid ... Furthermore, as shown in Theorem 1.8, its semi axes are ...` |
-| The bounds for ellipsoids were first shown in [2] | Welche Schranken? Sie kommen erst später | Den Satz dorthin stellen, wo die Schranken stehen, und sie benennen |
+## B.4 Keine Vorgriffe, Rückgriffe mit „As shown in“
 
-## 3. Nicht vorgreifen, nicht zu weit zurückgreifen
+**Keinerlei Vorgriffe** (Betreuer, vom Autor am 24.11.2026 bekräftigt: „Merk dir meine Worte“):
 
-- Kein Ergebnis und kein Begriff wird benutzt, bevor er dasteht.
-- **Keinerlei Vorgriffe** (Supervisor-Regel, vom Nutzer am 24.11.2026 bekräftigt): kein Verweis auf etwas, das erst später kommt, auch kein Wegweiser. Also kein „Lemmas 2.11 and 2.12 below“, kein „see Section 2.8.2“, kein „Theorem 2.21 applies this“, keine Bildunterschrift, die ein späteres Lemma nennt, und kein „see Figure 2.1“ vor dem Bild. Ein Bild steht hinter der Stelle, die es illustriert, und wird danach rückwärts erwähnt (`\begin{figure}[H]`, damit es nicht nach vorne rutscht).
-- Wenn eine Brücke ohne Vorgriff nicht geht, wird der Satz weggelassen. Lieber eine Information weniger als ein Vorgriff.
-- Die Einleitung eines Abschnitts sagt in Worten, was definiert und was bewiesen wird, ohne Symbole und ohne Begriffe, die erst später kommen.
-  Das gilt auch dann, wenn ein Verweis auf die spätere Definition dahinter steht: `the covering number (Definition 1.2)` vor Definition 1.2 ist Vorgreifen.
-  Stattdessen wird der Inhalt in gewöhnlichen Worten umschrieben (`the number of balls of a given radius that are needed to cover the subset`).
-- Auch der Satz direkt vor einer Definition benutzt die Begriffe nicht, die sie erst einführt.
-- Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt (`As shown in Corollary 1.12, ...`, `the ellipsoid $\mathcal{E}$ of Definition 1.3`).
-- Ein Satz vor einer Definition sagt genau, was die Definition leistet: Sie führt Begriffe ein und legt damit fest, was etwas bedeutet. Sie „zeigt“ oder „macht“ nichts („makes precise how … are encoded“ ist zu ungenau).
-- Kein Themenwechsel ohne Brücke: Wenn ein Satz ein Problem nennt („is therefore difficult to determine directly“), sagt der nächste, wie damit umgegangen wird, ohne nach vorne zu verweisen („For this reason, the minimax code length of $\mathcal{C} \subseteq \mathcal{H}$ is related to the number of closed balls of a given radius that are required to cover $\mathcal{C}$ itself. For the ellipsoids considered in this thesis, this number is easier to determine.“), bevor das neue Objekt eingeführt wird.
-- Ein früheres Ergebnis wird mit „As shown in \cref{...}, ...“ eingeleitet.
-- Die Einleitung eines Abschnitts kündigt nicht den ganzen Aufbau an. Was ein Unterabschnitt tut, steht am Anfang dieses Unterabschnitts, wo es relevant wird.
-- Wörter wie "this", "these bounds", "such a threshold", "the above" müssen sich auf etwas beziehen, das im selben oder im vorigen Satz steht.
-  Sonst wird das Objekt beim Namen genannt oder mit `\cref` und `\eqref` referenziert.
-- Der Text muss sich trotzdem flüssig lesen lassen.
-  Zwischen zwei Definitionen oder Lemmas steht ein kurzer Übergang, der sagt, was als Nächstes kommt und wozu.
+- kein „Lemma 2.11 below“, kein „see Section 2.8.2“, kein „Theorem 2.21 applies this“, kein „will be used later“,
+- keine Bildunterschrift, die ein späteres Lemma nennt,
+- kein „see Figure 2.1“ vor dem Bild. Ein Bild steht mit `\begin{figure}[H]` **hinter** dem, was es illustriert, und wird danach rückwärts erwähnt: „Figure 2.1 illustrates the constructions in the proofs of Lemmas 2.11 and 2.12.“
+- kein Begriff vor seiner Definition, auch nicht mit Verweis dahinter („the covering number (Definition 2.2)“ vor Definition 2.2 ist ein Vorgriff),
+- **wenn eine Brücke ohne Vorgriff nicht geht, wird die Information weggelassen.**
 
-## 4. Schlüsselbegriffe mit Verweis auf ihre Definition
+Die einzige Ausnahme ist der feste Satz unter einer Aussage, deren Beweis im Anhang steht: `\noindent The proof is in \cref{app:proof_of_…}.` Er gehört wie ein Zitat zur Aussage, und sonst stünde sie ohne Beweis da. Dasselbe gilt für die Angaben „(proof in Appendix A.x)“ in den Übersichten am Kapitelende.
 
-Jeder Fachbegriff mit einer Schlüsselrolle hat eine Definition, und wo er fern von dieser Definition benutzt wird, steht dahinter in Klammern, wo sie zu finden ist.
+Rückgriffe:
 
-- Beim ersten Auftreten in einem Abschnitt, und wieder am Anfang eines neuen Unterabschnitts oder einer Diskussion: `the minimax code length (\cref{def:CodeLength})`.
-- Bei Begriffen aus einem anderen Abschnitt immer: `The set of far fields of the unit ball (\cref{cor:FarFieldEllipsoid}) is an ellipsoid ...`.
-- Nicht bei jedem Vorkommen wiederholen.
-  Direkt nach der Definition und innerhalb desselben Gedankengangs reicht der Begriff allein.
-- Gibt es für einen Schlüsselbegriff noch keine Definition, auf die man verweisen kann, dann fehlt die Definition und muss geschrieben werden.
+- Ein früheres Ergebnis wird mit „As shown in \cref{…}, …“ eingeleitet, ein zweites mit „Furthermore, as shown in \cref{…}, …“.
+- Liegt ein Objekt weit zurück, wird es mit Verweis neu aufgerufen statt stillschweigend vorausgesetzt („the ellipsoid $\mathcal{E}$ of Definition 2.3“).
+- Aus Kapitel 1 darf auf **Definitionen** verwiesen werden (und auf die Abschnitte, die Notation festlegen). Neue Verweise auf **Fakten** aus Kapitel 1 (Lemmas, Sätze, Ergebnisformeln) werden nicht hinzugefügt: Der Fakt wird dort ausgeschrieben, wo er benutzt wird, mit externem Zitat (zum Beispiel DLMF), wenn es eines gibt. Solche Verweise, die schon bestanden, dürfen bleiben.
 
-## 5. Formale Sprache
+## B.5 Fließender Text und Bezüge
 
-Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine Kommentare über den Text selbst.
+- **Kein Themenwechsel ohne Brücke** (siehe A.6): Problem, „For this reason, …“, warum es hilft (rückwärts), Ankündigung.
+- Zwischen zwei Definitionen oder Lemmas steht ein kurzer Übergang, der sagt, was als Nächstes kommt und wozu.
+- „this“, „these“, „such“, „same“, „the above“, „the bound“ beziehen sich auf etwas im selben oder im vorigen Satz, und dieser Bezug ist eindeutig. Sonst wird das Objekt beim Namen genannt oder mit `\cref` oder `\eqref` referenziert.
+- Erklärungen sagen, was eine Formel **bedeutet**, und nicht, wie sie gebaut ist.
+- Ein Satz vor einer Definition sagt, welche Begriffe sie einführt und was damit festgelegt wird.
+
+## B.6 Schlüsselbegriffe mit Verweis auf ihre Definition
+
+- Wo ein Schlüsselbegriff fern von seiner Definition benutzt wird, steht dahinter in Klammern die Definition: `the minimax code length (\cref{def:CodeLength})`.
+- Das geschieht beim ersten Auftreten in einem Abschnitt und wieder am Anfang eines Unterabschnitts oder einer Diskussion, aber nicht bei jedem Vorkommen.
+- Hinter einem Begriff, der über ein Ergebnis eingeführt ist, steht das Ergebnis und nicht zusätzlich die Definition: „the far-field ellipsoids considered in this thesis (Corollary 2.10)“.
+- Gibt es für einen Schlüsselbegriff keine Definition, auf die man verweisen kann, fehlt sie und muss geschrieben werden.
+
+## B.7 Formale Sprache
+
+Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine Kommentare über den Text.
 
 | Sloppy | Formal |
 | --- | --- |
-| This section does not use anything about antennas. | streichen, oder: `Throughout this section, $\mathcal{H}$ denotes a Hilbert space ...` |
-| The decoder only sees the bits, so it usually cannot return f itself. | `A decoder maps this string to an element of $\mathcal{H}$.` |
+| This section does not use anything about antennas. | streichen |
+| The decoder only sees the bits, so it usually cannot return f itself. | `A decoder maps a binary string to an element of $\mathcal{H}$.` |
 | counting bits is the same as counting balls | `the minimax code length is bounded from below and from above by the metric entropy` |
-| every ball can get its own name | `there exists an injective map $b : \{1, \dots, K\} \to \{0,1\}^\ell$` |
-| We would like to use these outputs as centers. But ... | `The elements $d_1, \dots, d_m$ lie in $\mathcal{H}$ but not necessarily in $\mathcal{C}$, whereas Definition 1.2 requires ...` |
-| dropping these directions costs at most ε/4 | Die Ungleichung hinschreiben und mit `Hence` einleiten |
-| A direction with a small semi axis costs nothing. | `Both bounds depend only on the semi axes larger than a constant multiple of $\varepsilon$.` |
+| every ball can get its own name | `there exists an injective map $b : \{1,\dots,K\} \to \{0,1\}^\ell$` |
+| dropping these directions costs at most ε/4 | Die Ungleichung hinschreiben und mit „Hence“ einleiten |
 | the bits that describe an element | `the bits that encode an element` |
 | the upper bound is of order k² as well | Die Schranke ausrechnen: `$\leq 2(k+1)^2$` |
-| The supremum in (2.74) is taken over all elements of C, so a single length ℓ suffices for every f ∈ C. | Sagen, was die Formel inhaltlich bedeutet, nicht wie sie gebaut ist: `Then the encoder $E$ maps every element $f \in \mathcal{C}$ to a binary string of length $\ell$, … The length $\ell$ is the same for all elements of $\mathcal{C}$.` Wörter wie „same“, „such“, „this“ brauchen ein ausdrückliches Bezugsobjekt („the same for all elements of $\mathcal{C}$“). |
+| The supremum in (2.74) is taken over all elements of C | `The length $\ell$ in (2.75) is the same for all elements of $\mathcal{C}$, so …` |
 | it may return anything, for example c₁ | `$D(s) \define c_1$ for every binary string $s$ that is not in the image of $b$` |
+| the following definition makes precise how … are encoded | `The following definition introduces binary encoders and decoders and thereby specifies what it means that …` |
 
-Weitere Regeln:
+- Präzise Verben: denotes, is defined by, satisfies, exists, holds, follows from, implies, is at most, is bounded by, quantifies, determines, constructs.
+- Zu vermeiden: get, look at, turn into, matter, anyway, usually, basically, just, of course, obviously, clearly, „it is easy to see“, „note that“, „recall that“.
+- Kein „about“, „roughly“, „≈“ und kein „grows like“ ohne eine Ungleichung oder eine $O$-Aussage, die das belegt.
+- Ein Begriff, ein Wort. Wer „encoder“ definiert hat, schreibt nicht „code“ oder „name“ für dasselbe Objekt. „encode“, nicht „describe“.
+- Schreibweise: „semi axis“ und „semi axes“, ohne Bindestrich.
+- Kein „we“. Subjekt ist das Objekt („The proof constructs …“, „This subsection bounds …“), oder der Satz beginnt mit „Let …“.
+- Beispiele sind erlaubt, wenn sie als solche markiert sind („For example, …“) und selbst exakt sind.
 
-- Präzise Verben: denotes, is defined by, satisfies, exists, holds, follows from, implies, is at most, is bounded by.
-- Zu vermeiden: get, look at, go the other way, turn into, matter, for a reason, anyway, usually, basically, just, of course, obviously, "it is easy to see".
-- Kein "about", "roughly", "≈" und kein "grows like" ohne eine Ungleichung oder eine `$O$`-Aussage, die das belegt.
-- Mengen sind Mengen: `the set $\{c_1, \dots, c_K\}$`, `has $K$ elements`, nicht "the points c_i" ohne Menge.
-- Ein Begriff, ein Wort.
-  Wer "encoder" und "decoder" definiert hat, schreibt danach nicht "code", "name" oder "output" für dasselbe Objekt.
-- Schreibweise: `semi axis` und `semi axes`, ohne Bindestrich.
-- "We" sparsam.
-  Besser ist das Objekt als Subjekt (`The proof constructs ...`, `This subsection bounds ...`) oder `Let ...`.
-- Erklärungen und Beispiele sind erlaubt, wenn sie als solche markiert sind (`For example, ...`) und selbst exakt sind.
+## B.8 Mathematik im Text
 
-## 6. Zitieren
+- Im Fließtext stehen nur Symbole und Zugehörigkeiten ($\ell \in \mathbb{N}$, $(E,D) \in \mathfrak{E}^\ell \times \mathfrak{D}^\ell$, $f \in \mathcal{C}$). Brüche, Summen, Integrale, Ungleichungsketten und Definitionen mit `\define` stehen abgesetzt.
+- **Jede abgesetzte Formel hat eine Nummer**: kein `\notag` außer auf den Zwischenzeilen einer mehrzeiligen Kette (dann trägt nur die letzte Zeile die Nummer), kein `equation*` und kein `\[ … \]`.
+- Abgesetzte Formeln enden mit einem Satzzeichen.
+- Rechnungen sind eine Kette, die mit der definierenden Formel beginnt. Wird ein Schritt durch eine frühere Gleichung begründet, steht deren Nummer über dem Relationszeichen (`\overset{\eqref{…}}{\leq}`).
+- Aussagen, die für TE und TM gleich lauten, stehen einmal mit dem Index $s \in \{\mathrm{TE}, \mathrm{TM}\}$.
+- Aufzählungen in Aussagen und Beweisschritten beginnen jeweils am Zeilenanfang, auch der erste Punkt.
+- Kein „Step 1, 2, …“: Beweise werden mit `\proofstep{Name.}` oder mit „Case 1“ und „Case 2“ gegliedert.
 
-Nie nur die Nummer als Satzteil ("in [2]", "shown in [3]").
-Die Autoren werden mit Namen genannt, die Nummer folgt.
+## B.9 Zitieren
 
-| Falsch | Richtig |
-| --- | --- |
-| The definitions are taken from [1]. | `The following definition is taken from Elbr\"achter et al.\ \cite{Elbrachter2021}.` |
-| The bounds for ellipsoids were first shown in [2]. | `Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.` |
-| ... is compact [3, Theorem 45.1]. | `By Munkres \cite[Theorem~45.1]{Munkres2000}, ...` |
+- Nie nur die Nummer als Satzteil („in [2]“). Die Autoren werden mit Namen genannt, die Nummer folgt: `By Munkres \cite[Theorem~45.1]{Munkres2000}, …`.
+- Bei einem oder zwei Autoren stehen alle Namen da (`Kolmogorov and Tikhomirov`), ab drei Autoren der Erstautor mit „et al.“ (`Elbr\"achter et al.\ \cite{…}`).
+- Wenn möglich wird die Originalarbeit zitiert. Wird die Formulierung einer späteren Arbeit benutzt, stehen beide da.
+- Die Stelle wird genau angegeben (`\cite[Theorem~45.1]{…}`, bei DLMF die Formelnummer: `\cite[(10.51.2)]{DLMF}`).
+- Das Zitat steht dort, wo das Zitierte vorkommt, nicht gesammelt in der Einleitung.
+- Es wird nur zitiert, was sicher in der Quelle steht. Ist die genaue Stelle unbekannt, wird die Quelle ohne Stelle zitiert.
 
-- Wenn möglich wird die Originalquelle zitiert, also die Arbeit, die den Begriff oder das Resultat eingeführt hat, und nicht nur eine spätere Arbeit, die ihn übernimmt.
-  Wird die Formulierung einer späteren Arbeit benutzt, stehen beide da: `It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter et al.\ \cite[Definition~IV.1]{Elbrachter2021}.`
-- Ab drei Autoren: Erstautor und „et al.“ (`Elbr\"achter et al.\ \cite{...}`, mit `\ ` nach dem Punkt). Bei zwei Autoren beide Namen (`Kolmogorov and Tikhomirov`).
-- Die Stelle wird genau angegeben (`\cite[Theorem~45.1]{...}`), wenn ein bestimmtes Resultat benutzt wird.
-- Das Zitat steht an der Stelle, an der das Zitierte vorkommt, und nicht gesammelt in der Einleitung.
+## B.10 Bilder
 
-## 7. Gleichungen nummerieren
+- Alle Bilder werden mit der Vorlage `tikztool/tikzdrawings.sty` gezeichnet (Referenz: die drei Bilder von Abschnitt 2.8 in `figures/`).
+- Linien nur mit den Stilen der Vorlage (`td/wide`, `td/narrow`, `td/hidden`, `td/fine`), und nur in Schwarz und Grau.
+- Die Geometrie wird nachgerechnet, und das Ergebnis steht als Kommentar im Kopf der Bilddatei. Keine Beschriftung überlappt etwas.
+- Im Bild stehen nur Symbole, die im Text vorher definiert sind.
+- Platzierung `[H]` hinter dem Illustrierten, mit Rückverweis im Text. Die Bildunterschrift nennt keine späteren Ergebnisse.
 
-Jede abgesetzte Formel bekommt eine Nummer, auch Definitionen und Zwischenschritte in Beweisen.
-Also kein `\notag`, kein `equation*` und kein `\[ ... \]`.
-Geht eine Kette in `align` über mehrere Zeilen, bekommt nur die letzte Zeile die Nummer.
+---
 
-## 8. Bilder
+# Teil C: Wann ein Abschnitt fertig ist
 
-Alle Bilder werden mit der Vorlage `tikztool/tikzdrawings.sty` gezeichnet (in `thesis.tex` geladen), Referenz sind die drei Bilder von Abschnitt 1.8 in `figures/`.
+- Im Abschnitt steht **kein `\misspar`** mehr.
+  - „Motivation: why do we need this result?“ wird durch die Einleitung nach A.1 ersetzt.
+  - „Interpretation: what does the result mean?“ wird durch `\subsection{Discussion}` nach B.1 ersetzt.
+  - Zitat-Platzhalter werden durch echte Zitate mit Eintrag in `references.bib` ersetzt.
+  - Eine offene mathematische Frage, die sich nicht ohne neue Mathematik schließen lässt, wird nicht durch eine Behauptung ersetzt. Sie bleibt im Kopf der Datei unter „Open questions“ stehen und wird gemeldet.
+- Die Mathematik (Formeln, Konstanten, Voraussetzungen, Labels) bleibt erhalten. Umgeschrieben wird die Sprache, ergänzt werden Text, Begründungen und Zitate.
+- Der Dateikopf hat `Final: yes`, wenn der Abschnitt keinen Platzhalter mehr enthält. Dann druckt der Build keinen Info-Kasten mehr.
+- „Löschen“ heißt: in das Throwaway-Kapitel verschieben (`throwaway/`, eingebunden über `appendix/throwaway.tex`), nie wirklich entfernen.
 
-- Aufbau wie in den Beispielen der Vorlage: das Bild als `pic` definieren und mit `\tdPrintFig` ausgeben.
-- Linien nur mit den Stilen der Vorlage: `td/wide` für Umrisse, `td/narrow` für Hilfs- und Maßlinien, `td/hidden` für gestrichelte Linien, `td/fine` für Gitter. Nur Schwarz und Grau.
-- Maße mit `\tdDim`, Pfeile mit `\tdAxis` oder `\tdVector`, Beschriftungen in vollen Bereichen nach außen ziehen mit `\tdLabelLine*`.
-- Die Geometrie muss stimmen und wird nachgerechnet: eine Überdeckung überdeckt die Menge wirklich, Punkte liegen in der Menge, in der sie laut Text liegen, Abstände halten die behaupteten Schranken ein. Das Ergebnis der Prüfung steht als Kommentar im Kopf der Bilddatei.
-- Keine Beschriftung überlappt eine Linie, einen Punkt oder eine andere Beschriftung. Nach jeder Änderung das Bild im PDF ansehen.
-- Im Bild stehen nur Symbole, die im Text definiert sind. Erklärender Text gehört in die Bildunterschrift.
+## C.1 Checkliste vor der Abgabe eines Abschnitts
 
-## 9. Checkliste vor der Abgabe eines Abschnitts
-
-1. Stehen alle Titel in Title Case?
-2. Den Abschnitt von oben nach unten lesen und bei jedem Symbol und jedem Fachbegriff fragen: Wo wurde das eingeführt? Steht die Stelle davor?
-3. Hat jedes Symbol beim ersten Auftreten Quantor und Menge?
-4. Bezieht sich jedes "this", "these", "such" und "the bound" auf etwas im selben oder im vorigen Satz?
-5. Gibt es Sätze, die man so nur sagen, aber nicht in ein Paper schreiben würde?
-6. Steht bei jedem Zitat der Name der Autoren?
-7. Nennt jedes Lemma alle seine Voraussetzungen?
-8. Liest sich der Text ohne Sprünge, mit einem Übergang zwischen den Blöcken?
-9. Hat jede abgesetzte Formel eine Nummer?
-10. Steht hinter jedem Schlüsselbegriff, der fern von seiner Definition benutzt wird, der Verweis auf die Definition?
-11. Sind die Bilder mit der Vorlage gezeichnet, geometrisch nachgerechnet und frei von Überlappungen?
-12. Steht jedes Objekt in einer nummerierten Definition, und wird jede Menge in der Aussage eingeführt, die von ihr abhängt?
-13. Sind die Unterabschnitte nummeriert, außer „Notation“?
+1. Besteht die Einleitung aus höchstens drei Sätzen nach A.1, mit „As shown in“ und Definitionsverweisen und ohne neue Begriffe?
+2. Gibt es den unnummerierten Unterabschnitt „Notation“, der nur Bezeichnungen festlegt?
+3. Sind alle Unterabschnitte mit Inhalt nummeriert und alle Titel in Title Case?
+4. Steht vor jeder Definition „The following definition introduces … and thereby specifies …“ mit Quelle?
+5. Hat jede Definition den Aufbau aus A.4 (Objekte, dann ein Begriff pro Satz, Begriff in Worten vor der Formel, Randfall)?
+6. Steht nach jeder Definition, was sie inhaltlich bedeutet?
+7. Hat jeder Themenwechsel eine Brücke nach A.6?
+8. Den Abschnitt von oben nach unten lesen: Ist jedes Symbol und jeder Begriff vor seiner Benutzung eingeführt, mit Quantor und Menge?
+9. Gibt es keinen einzigen Vorgriff (außer dem Satz „The proof is in Appendix …“)?
+10. Bezieht sich jedes „this“, „such“, „same“ auf etwas im selben oder im vorigen Satz?
+11. Nennt jedes Lemma alle seine Voraussetzungen, und beginnt jeder Beweis mit einem Satz, der sagt, was er tut?
+12. Hat jede abgesetzte Formel eine Nummer, und steht im Fließtext keine Ungleichung, kein Bruch und keine Summe?
+13. Steht hinter jedem Schlüsselbegriff, der fern von seiner Definition benutzt wird, der Verweis auf die Definition?
+14. Steht bei jedem Zitat der Name der Autoren, ab drei Autoren mit „et al.“?
+15. Enthält der Abschnitt kein `\misspar` mehr, und hat der Dateikopf `Final: yes`?
+16. Endet ein Abschnitt mit Ergebnissen mit einer Diskussion nach B.1?
