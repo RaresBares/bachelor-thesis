@@ -18,13 +18,18 @@
 %    - constant of FF: i w mu / (4 pi sqrt(Z)) = i k sqrt(Z) / (4 pi)
 %
 %  Builds on:
-%    - lem:FFAdjVSH, lem:MultipoleNorms, lem:vsh_orthonormal
+%    - lem:FFAdjVSH, lem:MultipoleNorms, eq:FFAdjVSH_basis (orthonormal basis of H_inf)
+%    - DLMF (10.52.1): j_l(x) ~ x^l / (2l+1)!! as x -> 0, so the multipole norms are positive
+%    - same decomposition: Griesmaier and Sylvester 2018, Sect. 4.1 (without the constant c, lengths scaled by k)
 %
 %  Idea of the proof:
 %    FF* maps the ONB {Phi, Psi} of H_inf to an orthogonal system in J; normalize it, and read off FF from <FF J, Phi> = <J, FF* Phi>.
 %
 %  Status:
 %    complete, checked numerically
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - sigma_FF^2 = ||FF* Phi||^2 = 16 pi^2 |c|^2 int j^2 r^2 dr: the factor |c|^2 and the k in j_l(kr) were missing
@@ -35,15 +40,34 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+As shown in \cref{lem:FFAdjVSH}, for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the adjoint $\faradj$ of the far-field operator $\farop$ (\cref{def:far_field_operator}) maps the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}) to scalar multiples of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}).
+Furthermore, as shown in \cref{lem:MultipoleNorms}, these regular multipoles are mutually orthogonal in the space of current densities $\currents$ (\cref{def:currents}), and their norms do not depend on the order $m$.
+This section determines an orthonormal system of current densities that the far-field operator maps to positive multiples of the normalized vector spherical harmonics.
 
-This section normalizes the regular multipoles (\cref{def:multipoles}), multiplies them by powers of $\mathrm{i}$, and shows that the far-field operator (\cref{def:far_field_operator}) maps each of the resulting currents to a positive multiple of a normalized vector spherical harmonic (\cref{def:vsh}).
-Throughout this section, $\currents$ denotes the space of currents in the ball $B_a$ and $\farfields$ the space of far fields (\cref{sec:setting}), $\farop : \currents \to \farfields$ denotes the far-field operator, and $\faradj : \farfields \to \currents$ denotes its adjoint (\cref{lem:AdjFFOp}).
-The radius $a$, the wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers, and $\mathbb{N}$ denotes the set of positive integers.
-For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ are those of \cref{lem:MultipoleNorms}.
-Both norms are positive.
-Indeed, the spherical Bessel function $j_\ell$ (\cref{sec:bessel_hankel}) is continuous and behaves like a nonzero multiple of the $\ell$-th power of its argument near the origin \misspar{Cite: DLMF 10.52.1}, so it is not identically zero on the interval $(0,ka)$.
-Therefore the integrals on the right-hand sides of \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} are positive.
+\subsection*{Notation}
+
+Throughout this section, $\currents$ denotes the space of current densities (\cref{def:currents}) with the inner product $\ip{\cdot}{\cdot}_{\currents}$ and the norm $\norm{\cdot}_{\currents}$, and $\farfields$ denotes the far-field space (\cref{def:far_field_space}) with the inner product $\ip{\cdot}{\cdot}_{\farfields}$.
+The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and its adjoint (\cref{sec:notation}) by $\faradj : \farfields \to \currents$.
+The radius $a$ of the ball $B_a$ (\cref{def:geometry}), the wavenumber $k$ and the wave impedance $Z$ (\cref{def:wavenumber}) are positive real numbers.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \eqref{eq:norm_without_m} in \cref{lem:MultipoleNorms}, and the spherical Bessel function of the first kind is denoted by $j_\ell$ (\cref{def:bessel_hankel}).
+For integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
+
+\subsection{Singular Values and Right Singular Vectors}
+
+For $\ell \in \mathbb{N}$, the squared norms of the regular multipoles are the integrals \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} over the interval $(0,a)$, and both integrands are nonnegative.
+By Olver et al.\ \cite[(10.52.1)]{DLMF}, the spherical Bessel function $j_\ell$ satisfies
+\begin{equation}
+  j_\ell(x) \sim \frac{x^\ell}{(2\ell+1)!!},
+  \qquad x \to 0.
+  \label{eq:FF_bessel_small}
+\end{equation}
+Hence there exists $r_0 \in \reals$ with $0 < r_0 \leq a$ such that $j_\ell(kr)$ is nonzero for every $r \in (0, r_0)$.
+On this interval, the integrand of \eqref{eq:norm_M_reg} is positive, and the integrand of \eqref{eq:norm_N_reg} is the sum of a nonnegative term and a positive multiple of $j_\ell(kr)^2$ and therefore positive as well.
+Hence both norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ are positive, and the regular multipoles can be divided by their norms.
+
+The following theorem introduces the singular values and the right singular vectors of the far-field operator and thereby specifies the currents that the far-field operator maps to positive multiples of the normalized vector spherical harmonics.
+Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018} state this decomposition for the operator without the constant $c$ of \eqref{eq:far_field_operator} and with lengths scaled by the wavenumber.
 
 \begin{theorem}[Singular Value Decomposition of the Far-Field Operator]
 \label{thm:FFSingularValues}
@@ -81,7 +105,7 @@ The singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ do not depend on $m$, 
 \begin{proof}
 The proof first derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, then shows the orthonormality, and finally derives the two identities for $\farop$ from those for $\faradj$.
 
-\proofstep{Step 1: Adjoint Operator.}
+\proofstep{Adjoint Operator.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 By \cref{lem:FFAdjVSH} and the definitions \eqref{eq:FF_sv_TE} and \eqref{eq:FF_sv_TM},
 \begin{align}
@@ -113,13 +137,13 @@ Hence \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM}, together with \eqre
 \end{align}
 In \eqref{eq:FF_sv_TM_explicit}, the factor $k^2$ cancels the factor $1/k^2$ of \eqref{eq:norm_N_reg}.
 
-\proofstep{Step 2: Orthonormality.}
+\proofstep{Orthonormality.}
 Every element of the set \eqref{eq:FF_right_singular_vectors} has norm $1$, because it is a regular multipole divided by its norm and multiplied by a power of $\mathrm{i}$, which has modulus $1$.
 Two different elements of the set \eqref{eq:FF_right_singular_vectors} are scalar multiples of two different regular multipoles and are therefore orthogonal by \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} with $s = \mathrm{reg}$.
 
-\proofstep{Step 3: Far-Field Operator.}
+\proofstep{Far-Field Operator.}
 Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$.
-The coefficients of $\farop\vect{v}\TE_{\ell m}$ in the orthonormal basis of $\farfields$ that consists of the vector spherical harmonics (\cref{def:vsh}) follow from the definition of the adjoint, from Step 1, from the fact that the singular values are real, and from Step 2,
+The coefficients of $\farop\vect{v}\TE_{\ell m}$ in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ follow from the definition of the adjoint, from \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM}, from the fact that the singular values are real, and from the orthonormality of the set \eqref{eq:FF_right_singular_vectors},
 \begin{align}
   \ip{\farop\vect{v}\TE_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
   &= \ip{\vect{v}\TE_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
@@ -132,7 +156,7 @@ The coefficients of $\farop\vect{v}\TE_{\ell m}$ in the orthonormal basis of $\f
   = 0.
   \label{eq:FF_forward_TE_Psi}
 \end{align}
-By \eqref{eq:FF_forward_TE_Phi} and \eqref{eq:FF_forward_TE_Psi}, the only nonzero coefficient of $\farop\vect{v}\TE_{\ell m}$ is the coefficient of $\vPhi_{\ell m}$, and hence
+By \eqref{eq:FF_forward_TE_Phi} and \eqref{eq:FF_forward_TE_Psi}, the only nonzero coefficient of $\farop\vect{v}\TE_{\ell m}$ is the coefficient of $\vPhi_{\ell m}$, and since every element of $\farfields$ is the sum of its expansion in an orthonormal basis,
 \begin{equation}
   \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m}.
   \label{eq:FF_forward_TE}
@@ -158,4 +182,17 @@ By \eqref{eq:FF_forward_TM_Phi} and \eqref{eq:FF_forward_TM_Psi}, the only nonze
 The identities \eqref{eq:FF_forward_TE} and \eqref{eq:FF_forward_TM} are the two identities for $\farop$ in \eqref{eq:FF_svd}.
 \end{proof}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let $\sigma\TE_\ell, \sigma\TM_\ell$ and $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ be the singular values and the right singular vectors of the far-field operator (\cref{thm:FFSingularValues}).
+As shown in \cref{thm:FFSingularValues}, the far-field operator maps $\vect{v}\TE_{\ell m}$ to $\sigma\TE_\ell\,\vPhi_{\ell m}$ and $\vect{v}\TM_{\ell m}$ to $\sigma\TM_\ell\,\vPsi_{\ell m}$, and by \eqref{eq:FF_sv_TE_explicit} and \eqref{eq:FF_sv_TM_explicit} in its proof, the singular values are
+\begin{equation}
+  \begin{aligned}
+    (\sigma\TE_\ell)^2 &= k^2 Z \int_0^a j_\ell(kr)^2\, r^2 \dif r, \\
+    (\sigma\TM_\ell)^2 &= Z \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r.
+  \end{aligned}
+  \label{eq:FF_sv_summary}
+\end{equation}
+Thus the far-field operator maps the right singular vectors, which are normalized regular multipoles multiplied by powers of $\mathrm{i}$, to the normalized vector spherical harmonics of the same degree and order, multiplied by the singular values, and its adjoint maps these vector spherical harmonics back to the right singular vectors, multiplied by the same singular values.
+The singular values depend on the type, TE or TM, and on the degree, but not on the order, so each of them belongs to $2\ell+1$ right singular vectors.
+They depend on the radius $a$ of the ball, the wavenumber and the wave impedance only through the integrals of the spherical Bessel function $j_\ell$ in \eqref{eq:FF_sv_summary}.

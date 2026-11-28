@@ -17,13 +17,17 @@
 %    - J = L^2(B_a), H = L^2(S_R) with the full (also radial) field
 %
 %  Builds on:
-%    - lem:vsh_orthonormal, lem:multipole_properties
+%    - lem:MultipoleCurl, lem:ElectricMultipoles, lem:Ylm_orthonormal, lem:vsh_orthonormal
+%    - DLMF (10.49.2), (10.49.4): j_l and y_l are real on the positive real axis
 %
 %  Idea of the proof:
 %    Split dV = r^2 dr dOmega, use the orthonormality of Y, Phi, Psi and the explicit form of N.
 %
 %  Status:
 %    complete, checked numerically (computed with Claude and cross-checked)
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - normalized VSH, so the factor l(l+1) of the notes drops out
@@ -34,19 +38,29 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+As shown in \cref{lem:MultipoleCurl}, every magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) with $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ is a function of the radius times the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}).
+Furthermore, as shown in \cref{lem:ElectricMultipoles}, every electric multipole $\vect{N}^s_{\ell m}$ is the sum of a function of the radius times $\vPsi_{\ell m}$ and a function of the radius times the radial vector field $Y_{\ell}^m\,\hat{\vect{r}}$, where $Y_{\ell}^m$ is the spherical harmonic of \cref{def:spherical_harmonics}.
+This section determines the norms of these multipoles in the space of current densities and in the field space on the measurement sphere, and it shows that multipoles of the same kind are mutually orthogonal.
 
-This section computes the norms of the multipoles (\cref{def:multipoles}) and shows that the multipoles of each kind (regular, outgoing or incoming) are mutually orthogonal.
-Throughout this section, $\currents$ denotes the space of currents in the ball $B_a$ with the inner product \eqref{eq:ip_currents}, and $\fields$ denotes the space of fields on the measurement sphere $S_R$ with the inner product \eqref{eq:ip_fields} (\cref{sec:setting}).
-The radii $a$ and $R$ are real numbers with $0 < a < R$, the wavenumber $k$ (\cref{sec:setting}) is a positive real number, and $\mathbb{N}$ denotes the set of positive integers.
-The set of real numbers is denoted by $\reals$ and the set of positive real numbers by $\reals_{>0}$.
-A regular multipole is extended continuously to the origin as in \cref{app:proof_04_FFAdjVSH} and identified with its restriction to $B_a$, and an outgoing or incoming multipole with its restriction to $S_R$.
-The spherical Bessel function $j_\ell$ and the spherical Hankel functions $h_\ell^{(1)}$ and $h_\ell^{(2)}$ are those of \cref{sec:bessel_hankel}.
-For a vector in $\complexset^3$, $\abs{\cdot}$ denotes the Euclidean norm.
+\subsection*{Notation}
+
+Throughout this section, $\currents$ denotes the space of current densities (\cref{def:currents}) with the inner product $\ip{\cdot}{\cdot}_{\currents}$ and the norm $\norm{\cdot}_{\currents}$, and $\fields$ denotes the field space on the measurement sphere (\cref{def:field_space}) with the inner product $\ip{\cdot}{\cdot}_{\fields}$ and the norm $\norm{\cdot}_{\fields}$.
+The radii $a, R \in \reals$ with $0 < a < R$ are those of the ball $B_a$ (\cref{def:geometry}) and of the measurement sphere $S_R$ (\cref{def:measurement_sphere}), and the wavenumber (\cref{def:wavenumber}) is denoted by $k \in \reals_{>0}$.
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+For $\ell \in \set{0, 1, 2, \dots}$, the spherical Bessel functions of the first and second kind are denoted by $j_\ell$ and $y_\ell$, and the spherical Hankel functions of the first and second kind by $h_\ell^{(1)}$ and $h_\ell^{(2)}$ (\cref{def:bessel_hankel}).
+For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r$ and $\hat{\vect{r}}$, and for a vector in $\complexset^3$, the Euclidean norm is denoted by $\abs{\cdot}$ (\cref{sec:notation}).
+Integration over the unit sphere $S^2$ and over the measurement sphere $S_R$ is denoted by $\dif\Omega$ and $\dif S$ (\cref{def:geometry,def:measurement_sphere}), and integration over the ball $B_a$ by $\dif V$ (\cref{sec:notation}).
+For integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
+A regular multipole is extended continuously to the origin as in \cref{app:proof_04_FFAdjVSH} and identified with its restriction to $B_a$, and an outgoing or incoming multipole is identified with its restriction to $S_R$.
+
+\subsection{Norms and Orthogonality}
+
+The following lemma determines the norms of the regular multipoles in $\currents$ and the norms of the outgoing and incoming multipoles in $\fields$, and it states that the multipoles of each kind are mutually orthogonal.
+For the regular multipoles, the norms and the orthogonality are also stated by Griesmaier and Sylvester \cite{GriesmaierSylvester2018}, with lengths scaled by the wavenumber and with a different normalization of the multipoles.
 
 \begin{lemma}[Norms of the Multipoles]
 \label[lemma]{lem:MultipoleNorms}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let $a, R \in \reals$ with $0 < a < R$.
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, let $a, R \in \reals$ with $0 < a < R$, and let $k \in \reals_{>0}$ be the wavenumber.
 Then
 \begin{align}
   \norm{\vect{M}\regular_{\ell m}}_{\currents}^2 &= \int_0^a j_\ell(kr)^2\, r^2 \dif r,
@@ -83,7 +97,7 @@ and, for $s \in \set{\mathrm{out}, \mathrm{in}}$,
   \norm{\vect{N}^s_\ell}_{\fields} \define \norm{\vect{N}^s_{\ell m}}_{\fields}.
   \label{eq:norm_without_m_fields}
 \end{equation}
-Moreover, the multipoles of each kind are mutually orthogonal.
+Moreover, the multipoles of each of the three kinds are mutually orthogonal.
 Let $\ell' \in \mathbb{N}$ and $m' \in \set{-\ell', \dots, \ell'}$.
 For $s = \mathrm{reg}$, let $\ip{\cdot}{\cdot}$ denote the inner product of $\currents$, and for $s \in \set{\mathrm{out}, \mathrm{in}}$ the inner product of $\fields$.
 Then, for every $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$,
@@ -100,7 +114,7 @@ and, if $(\ell,m) \neq (\ell',m')$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof writes each norm as an integral in spherical coordinates (\cref{sec:spherical_coords}) and evaluates the integral over the directions with the orthonormality of the spherical harmonics.
+The proof writes each norm as an integral in spherical coordinates (\cref{def:spherical_coords}) and evaluates the integral over the directions with the orthonormality of the spherical harmonics.
 In spherical coordinates, the volume element of $B_a$ and the surface element of $S_R$ are
 \begin{equation}
   \dif V = r^2 \dif r \dif\Omega,
@@ -124,14 +138,15 @@ By \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal},
   = 1.
   \label{eq:norms_unit}
 \end{equation}
+The explicit formulas of Olver et al.\ \cite[(10.49.2), (10.49.4)]{DLMF} express $j_\ell$ and $y_\ell$ by the sine, the cosine and powers of the argument with real coefficients, so $j_\ell$ and $y_\ell$ are real valued on $\reals_{>0}$.
 
-\proofstep{Step 1: Regular Magnetic Multipoles.}
+\proofstep{Regular Magnetic Multipoles.}
 By \cref{lem:MultipoleCurl} with $s = \mathrm{reg}$,
 \begin{equation}
   \vect{M}\regular_{\ell m}(\vect{r}) = -j_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}}).
   \label{eq:M_reg_product}
 \end{equation}
-The function $j_\ell$ is real valued on the real axis, and $kr$ is real.
+For every $r \in (0,a]$, the argument $kr$ lies in $\reals_{>0}$, where $j_\ell$ is real valued.
 Hence
 \begin{align}
   \norm{\vect{M}\regular_{\ell m}}_{\currents}^2
@@ -146,13 +161,13 @@ Hence
 \end{align}
 which is \eqref{eq:norm_M_reg}.
 
-\proofstep{Step 2: Outgoing and Incoming Magnetic Multipoles.}
+\proofstep{Outgoing and Incoming Magnetic Multipoles.}
 By \cref{lem:MultipoleCurl} with $s = \mathrm{out}$,
 \begin{equation}
   \vect{M}\outgoing_{\ell m}(\vect{r}) = -h_\ell^{(1)}(kr)\,\vPhi_{\ell m}(\hat{\vect{r}}).
   \label{eq:M_out_product}
 \end{equation}
-Every $\vect{r} \in S_R$ has the radius $r = R$.
+Every point of $S_R$ has the radius $R$.
 Hence
 \begin{align}
   \norm{\vect{M}\outgoing_{\ell m}}_{\fields}^2
@@ -167,7 +182,7 @@ Hence
 \end{align}
 which is \eqref{eq:norm_M_out}.
 The same chain with $s = \mathrm{in}$ and $h_\ell^{(2)}$ in place of $h_\ell^{(1)}$ gives \eqref{eq:norm_M_in}.
-By \cref{sec:bessel_hankel}, the two Hankel functions are complex conjugates of each other for real arguments, so that for every $x \in \reals_{>0}$
+Since $j_\ell$ and $y_\ell$ are real valued on $\reals_{>0}$, the definition \eqref{eq:hankel} of the spherical Hankel functions gives, for every $x \in \reals_{>0}$,
 \begin{equation}
   h_\ell^{(2)}(x) = h_\ell^{(1)}(x)^*,
   \qquad\text{and hence}\qquad
@@ -176,9 +191,9 @@ By \cref{sec:bessel_hankel}, the two Hankel functions are complex conjugates of 
 \end{equation}
 Together with \eqref{eq:norm_M_out} and \eqref{eq:norm_M_in}, this gives the first equality in \eqref{eq:norm_in_out}.
 
-\proofstep{Step 3: Angular Integral of the Electric Multipoles.}
+\proofstep{Angular Integral of the Electric Multipoles.}
 Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$ and let $z^s_\ell$ be the radial function of \eqref{eq:radial_functions}.
-For $r \in \reals_{>0}$, the radial factors $A^s_\ell(r)$ and $B^s_\ell(r)$ are defined by
+For $r \in \reals_{>0}$, let the radial factors $A^s_\ell(r)$ and $B^s_\ell(r)$ be
 \begin{equation}
   A^s_\ell(r) \define \frac{1}{kr}\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, z^s_\ell(kr)},
   \qquad
@@ -190,8 +205,8 @@ By \cref{lem:ElectricMultipoles}, for every $r \in \reals_{>0}$ and every $\hat{
   \vect{N}^s_{\ell m}(r\hat{\vect{r}}) = A^s_\ell(r)\, \vPsi_{\ell m}(\hat{\vect{r}}) + B^s_\ell(r)\, Y_{\ell}^m(\hat{\vect{r}})\, \hat{\vect{r}}.
   \label{eq:N_two_terms}
 \end{equation}
-The vector $\vPsi_{\ell m}(\hat{\vect{r}})$ is tangential, that is, orthogonal to $\hat{\vect{r}}$, and $\hat{\vect{r}}$ is a unit vector.
-Hence the mixed terms in the squared modulus of the right-hand side of \eqref{eq:N_two_terms} vanish, and
+The vector $\vPsi_{\ell m}(\hat{\vect{r}})$ is orthogonal to $\hat{\vect{r}}$, because by \eqref{eq:vsh} and \eqref{eq:surface_gradient} it is a linear combination of $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$, and $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ is an orthonormal basis of $\reals^3$ (\cref{def:spherical_coords}).
+Since moreover $\hat{\vect{r}}$ is a real unit vector, the mixed terms in the squared Euclidean norm of the right-hand side of \eqref{eq:N_two_terms} vanish, and
 \begin{equation}
   \abs{\vect{N}^s_{\ell m}(r\hat{\vect{r}})}^2
   = \abs{A^s_\ell(r)}^2 \abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2 + \abs{B^s_\ell(r)}^2 \abs{Y_{\ell}^m(\hat{\vect{r}})}^2.
@@ -208,8 +223,8 @@ Integration over the directions gives
   \label{eq:N_sphere}
 \end{align}
 
-\proofstep{Step 4: Regular Electric Multipoles.}
-For $s = \mathrm{reg}$, the radial function is $z\regular_\ell = j_\ell$, which is real valued on the real axis.
+\proofstep{Regular Electric Multipoles.}
+For $s = \mathrm{reg}$, the radial function is $z\regular_\ell = j_\ell$, which is real valued on $\reals_{>0}$.
 Hence
 \begin{align}
   \norm{\vect{N}\regular_{\ell m}}_{\currents}^2
@@ -222,7 +237,7 @@ Hence
 which is \eqref{eq:norm_N_reg}.
 In the last step, the factor $r^2$ of the volume element cancels the factor $r^2$ in the denominator.
 
-\proofstep{Step 5: Outgoing and Incoming Electric Multipoles.}
+\proofstep{Outgoing and Incoming Electric Multipoles.}
 For $s = \mathrm{out}$, the radial function is $z\outgoing_\ell = h_\ell^{(1)}$.
 Hence
 \begin{align}
@@ -243,18 +258,33 @@ Since $R$ and $k$ are real, differentiation with respect to $R$ commutes with co
 \end{equation}
 By \eqref{eq:hankel_conjugate} and \eqref{eq:hankel_derivative_conjugate}, the right-hand sides of \eqref{eq:norm_N_out} and \eqref{eq:norm_N_in} are equal, which is the second equality in \eqref{eq:norm_in_out}.
 
-\proofstep{Step 6: Orthogonality.}
+\proofstep{Orthogonality.}
 Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$ and $r \in \reals_{>0}$.
 By \cref{lem:MultipoleCurl} and \eqref{eq:N_two_terms}, the restriction of $\vect{M}^s_{\ell m}$ to the sphere of radius $r$ is a scalar multiple of $\vPhi_{\ell m}$, and the restriction of $\vect{N}^s_{\ell m}$ to this sphere is a linear combination of $\vPsi_{\ell m}$ and $Y_{\ell}^m\,\hat{\vect{r}}$.
 The functions $\vPhi_{\ell m}$, $\vPsi_{\ell m}$ and $Y_{\ell}^m\,\hat{\vect{r}}$, for all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, are mutually orthogonal in $L^2(S^2;\complexset^3)$ for the following three reasons.
 \begin{itemize}
   \item Two functions of the same family with different index pairs $(\ell,m)$ are orthogonal by \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal}.
   \item Every $\vPhi_{\ell m}$ is orthogonal to every $\vPsi_{\ell' m'}$ by \cref{lem:vsh_orthonormal}.
-  \item Every $Y_{\ell}^m\,\hat{\vect{r}}$ is orthogonal to every $\vPhi_{\ell' m'}$ and every $\vPsi_{\ell' m'}$, because the vector spherical harmonics are tangential and their dot product with $\hat{\vect{r}}$ therefore vanishes at every point of $S^2$.
+  \item Every $Y_{\ell}^m\,\hat{\vect{r}}$ is orthogonal to every $\vPhi_{\ell' m'}$ and every $\vPsi_{\ell' m'}$, because $\vPsi_{\ell' m'}(\hat{\vect{r}})$ is orthogonal to $\hat{\vect{r}}$, as shown above, and $\vPhi_{\ell' m'}(\hat{\vect{r}})$ is a cross product with $\hat{\vect{r}}$ by \eqref{eq:vsh}, so that both have the dot product zero with $\hat{\vect{r}}$ at every point of $S^2$.
 \end{itemize}
 Hence, on the sphere of every radius $r$, each pair of multipoles in \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} is orthogonal with respect to the inner product of $L^2(S^2;\complexset^3)$.
-For $s \in \set{\mathrm{out}, \mathrm{in}}$, the choice $r = R$ gives \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} in $\fields$.
+For $s \in \set{\mathrm{out}, \mathrm{in}}$, the choice of the radius $R$ gives \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} in $\fields$.
 For $s = \mathrm{reg}$, integration over $r \in (0,a)$ with the weight $r^2$ gives \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} in $\currents$.
 \end{proof}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$, and let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+For $s = \mathrm{reg}$, let $\ip{\cdot}{\cdot}$ and $\norm{\cdot}$ denote the inner product and the norm of $\currents$, and for $s \in \set{\mathrm{out}, \mathrm{in}}$ those of $\fields$.
+As shown in \cref{lem:MultipoleNorms}, the multipoles (\cref{def:multipoles}) of the kind $s$ satisfy
+\begin{equation}
+  \ip{\vect{M}^s_{\ell m}}{\vect{M}^s_{\ell' m'}} = \norm{\vect{M}^s_\ell}^2\, \delta_{\ell\ell'}\delta_{mm'},
+  \qquad
+  \ip{\vect{N}^s_{\ell m}}{\vect{N}^s_{\ell' m'}} = \norm{\vect{N}^s_\ell}^2\, \delta_{\ell\ell'}\delta_{mm'},
+  \qquad
+  \ip{\vect{M}^s_{\ell m}}{\vect{N}^s_{\ell' m'}} = 0.
+  \label{eq:MultipoleNorms_summary}
+\end{equation}
+Hence two multipoles of the same kind are orthogonal unless they agree in their type, magnetic or electric, in their degree and in their order, and the norm of a multipole depends on its kind, its type and its degree, but not on its order.
+The norms of the regular multipoles are integrals over the radius from $0$ to $a$, whereas the norms of the outgoing and incoming multipoles are evaluated at the single radius $R$ of the measurement sphere.
+An outgoing and an incoming multipole of the same type, degree and order have the same norm, because the two spherical Hankel functions are complex conjugates of each other on $\reals_{>0}$.
