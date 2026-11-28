@@ -1,6 +1,13 @@
 % Same curves as figures/covering_number_growth.tex, but on linear axes as a
 % function of eps (C = 1, log to base 2).
 % Drawn with tikztool/tikzdrawings.sty. Included from proofs/15_CoveringNumber.tex.
+% Check (2026-11-28) of the claims in the caption: at eps = 0.05 the values are
+% 113 (R = a), 389 (R = 1.2 a) and 27 (R = 2 a), so the curve for R = 1.2 a lies
+% above the solid curve; at eps = 0.0005 they are 52464, 6353 and 440, so the
+% solid curve lies above both. The curves for R = a and R = 1.2 a cross near
+% eps = 0.006, and the curve for R = 2 a lies below the solid curve on the
+% whole plotted range, consistent with "the closer R is to a, the smaller is
+% the value of eps below which the solid curve lies above this curve".
 \tikzset{covering number growth linear/.pic={
   \begin{axis}[
     width=9.5cm, height=4.6cm, scale only axis,
