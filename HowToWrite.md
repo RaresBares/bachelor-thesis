@@ -5,6 +5,7 @@ Sie fassen das Feedback des Betreuers (22.11.2026 und 24.11.2026) und alle Korre
 
 **Maßstab sind die Seiten 36 und 37**, also der Anfang von Abschnitt 2.8 „Code Length and Metric Entropy of an Ellipsoid“ (`proofs/08_EllipsoidEntropy.tex`, Zeilen 42 bis 160, Export in `pages_36_37.pdf`).
 Jeder Abschnitt der Thesis wird so geschrieben wie diese zwei Seiten.
+Die Nummern in Teil A (Definition 2.1, Lemma 2.11, Formel (2.75) usw.) sind die des Exports vom 28.11.2026. Im aktuellen Build können sie sich verschoben haben, weil davor neue Definitionen hinzugekommen sind.
 Teil A beschreibt sie Satz für Satz, Teil B leitet daraus die allgemeinen Regeln ab, und Teil C legt fest, wann ein Abschnitt fertig ist.
 
 ---
