@@ -18,59 +18,73 @@
 %    - band limit L: no VSH with degree l >= L+1
 %
 %  Builds on:
-%    - def:vsh, lem:vsh_orthonormal; standard facts, written out in the section and to be cited externally: orthonormal basis of VSH, addition theorem, eigenvalue equation of the spherical harmonics
+%    - def:vsh, def:far_field_space; standard facts, written out in the section and cited externally: orthonormal basis of VSH (Colton-Kress), addition theorem (DLMF 14.30.9), eigenvalue equation of the spherical harmonics (DLMF 14.30.11-12), P_l(1) = 1 (DLMF Table 18.6.1)
 %
 %  Idea of the proof:
 %    Define band-limited field -> orthonormal functions -> extract coefficients -> insert into the expansion -> read off the kernel.
 %    Diagonal: addition theorem at r = s gives the scalar sum; the product rule for the spherical Laplacian turns it into the sum of the surface gradients.
 %
 %  Status:
-%    complete, checked numerically (reproducing property, diagonal)
+%    final text, checked numerically (reproducing property, diagonal)
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - band-limited means coefficients vanish for l >= L+1 (notes: l >= 0)
 %    - inner sum runs over m = -l..l (notes: m = -L..L)
 %    - the closed form of the kernel in Legendre polynomials was removed, since it is not used
+%    - the formula with the factor 1/(l(l+1)) is the coefficient of the unnormalized VSH; it is now denoted by tilde a_lm instead of a_lm
 %
 %  Open questions:
 %    - "Huygens-Prinzip": interpretation of F as superposition of kernels
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
-
-This section considers the far fields (\cref{sec:setting}) that are linear combinations of vector spherical harmonics (\cref{def:vsh}) up to a fixed degree.
-It defines a matrix-valued function on pairs of directions and shows that integration against this function is the orthogonal projection onto these far fields.
-It then computes, for each degree, the sum of the squared moduli of the vector spherical harmonics at a fixed direction.
+As shown in \cref{thm:FarFieldRepresentation}, every far field in the set $\farset$ of far fields (\cref{def:far_field_set}) is a series of normalized vector spherical harmonics (\cref{def:vsh}) in the far-field space $\farfields$ (\cref{def:far_field_space}), whose terms are weighted by the singular values of the far-field operator (\cref{def:far_field_operator}).
+Furthermore, as shown in \cref{cor:FFSingularValuesGeometric}, these singular values decay geometrically in the degree of the vector spherical harmonics.
+This section represents the orthogonal projection onto the finite linear combinations of normalized vector spherical harmonics up to a fixed degree as an integral over the unit sphere, and determines, for each degree, the sum of the squared moduli of these functions at one direction.
 
 \subsection*{Notation}
 
-The set of positive integers is denoted by $\mathbb{N}$, the set of complex numbers by $\complexset$, and the unit sphere in $\reals^3$ by $S^2$.
-The modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$, and $^*$ and $\Herm$ denote the complex conjugate and the Hermitian transpose (\cref{sec:notation}).
-The surface element of $S^2$ is $\dif\Omega$ (\cref{sec:spherical_coords}), and $\farfields$ denotes the far-field space with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{sec:setting}).
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the vector spherical harmonics are $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$, and their normalized versions are $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}).
-These four functions are tangential, that is, their values at every $\hat{\vect{r}} \in S^2$ are orthogonal to $\hat{\vect{r}}$.
-The scalar spherical harmonics are denoted by $Y_\ell^m$ (\cref{sec:scalar_spherical_harmonics}).
+Throughout this section, $\farfields$ denotes the far-field space with the inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{def:far_field_space}), and $\dif\Omega$ denotes integration with respect to the surface measure on the unit sphere $S^2$ (\cref{def:geometry}).
+The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of complex numbers by $\complexset$.
+The modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$, and the superscripts $\T$, $^*$ and $\Herm$ denote the transpose, the complex conjugate and the Hermitian transpose (\cref{sec:notation}).
+The trace of a square matrix is denoted by $\operatorname{tr}$.
+For integers $i$ and $j$, the Kronecker delta $\delta_{ij}$ is $1$ for $i = j$ and $0$ otherwise.
+For $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$, the spherical harmonic of degree $\ell$ and order $m$ is denoted by $Y_\ell^m$ (\cref{def:spherical_harmonics}), and the Legendre polynomial of degree $\ell$ by $P_\ell$ (\cref{def:legendre}).
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the vector spherical harmonics are denoted by $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$, and their normalized versions by $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}).
+The surface gradient on $S^2$ is denoted by $\nabla_\Omega$ (\cref{def:surface_gradient}).
 
-The normalized vector spherical harmonics form an orthonormal basis of $\farfields$ \misspar{Cite: e.g.\ Colton \& Kress, Inverse Acoustic and Electromagnetic Scattering Theory, theorem on the completeness of the VSH}.
+\subsection{Band-Limited Far Fields}
+
+This subsection introduces the far fields whose expansion in normalized vector spherical harmonics has no terms above a fixed degree.
+By Colton and Kress \cite{ColtonKress2019}, the normalized vector spherical harmonics form an orthonormal basis of $\farfields$.
 That is, their linear combinations are dense in $\farfields$ and, for all $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$,
 \begin{equation}
   \ip{\vPhi_{\ell m}}{\vPhi_{\ell' m'}}_{\farfields}
   = \ip{\vPsi_{\ell m}}{\vPsi_{\ell' m'}}_{\farfields}
   = \delta_{\ell\ell'}\,\delta_{mm'},
   \qquad
-  \ip{\vPhi_{\ell m}}{\vPsi_{\ell' m'}}_{\farfields} = 0,
+  \ip{\vPhi_{\ell m}}{\vPsi_{\ell' m'}}_{\farfields} = 0.
   \label{eq:VSHBasisFact}
 \end{equation}
-where $\delta_{\ell\ell'}$ is $1$ for $\ell = \ell'$ and $0$ otherwise, and $\delta_{mm'}$ is defined in the same way.
-For $\vect{F} \in \farfields$, the coefficients of $\vect{F}$ are its inner products with the elements of this basis.
+The vector spherical harmonics and their normalized versions are tangential, that is, their values at every $\hat{\vect{r}} \in S^2$ are orthogonal to $\hat{\vect{r}}$.
+This holds because, by \eqref{eq:vsh} and \eqref{eq:surface_gradient}, the functions $\vect{\Psi}_{\ell m}$ have components only along the vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$, which are orthogonal to $\hat{\vect{r}}$ (\cref{def:spherical_coords}), and because the functions $\vect{\Phi}_{\ell m}$ are cross products with $\hat{\vect{r}}$.
 
-\subsection{Band-Limited Far Fields}
-
-The following definition restricts the degree of the coefficients that may differ from zero.
+By \eqref{eq:VSHBasisFact}, a far field in $\farfields$ is determined by its inner products with the normalized vector spherical harmonics.
+The following definition introduces these inner products and the far fields for which they vanish above a fixed degree, and thereby specifies what it means that a far field is band-limited.
+It follows the definition of band-limited functions on the sphere by Driscoll and Healy \cite{DriscollHealy1994}, with the normalized vector spherical harmonics in place of the spherical harmonics.
 
 \begin{definition}[Band-Limited Far Fields]
 \label{def:BandLimited}
 Let $L \in \mathbb{N}$.
+For $\vect{F} \in \farfields$, $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the coefficients of $\vect{F}$ of degree $\ell$ and order $m$ are its inner products with the normalized vector spherical harmonics of this degree and this order,
+\begin{equation}
+  a_{\ell m} \define \ip{\vect{F}}{\vPhi_{\ell m}}_{\farfields},
+  \qquad
+  b_{\ell m} \define \ip{\vect{F}}{\vPsi_{\ell m}}_{\farfields}.
+  \label{eq:VSHCoefficients}
+\end{equation}
 A far field $\vect{F} \in \farfields$ is band-limited with band limit $L$ if its coefficients vanish for every degree $\ell \geq L+1$, that is, if it lies in
 \begin{equation}
   \bandlim_L \define \operatorname{span}\set{\vPhi_{\ell m}, \vPsi_{\ell m} : 1 \leq \ell \leq L,\ \abs{m} \leq \ell},
@@ -80,8 +94,20 @@ A far field $\vect{F} \in \farfields$ is band-limited with band limit $L$ if its
 \end{equation}
 \end{definition}
 
+The two conditions in \cref{def:BandLimited} are equivalent.
+Indeed, by the orthonormality in \eqref{eq:VSHBasisFact}, every element of $\bandlim_L$ has vanishing coefficients for every degree $\ell \geq L+1$.
+Conversely, since the normalized vector spherical harmonics form an orthonormal basis of $\farfields$, a far field whose coefficients vanish for these degrees is the sum of its terms of degree at most $L$ and hence lies in $\bandlim_L$.
+The normalized vector spherical harmonics that span $\bandlim_L$ are linearly independent by \eqref{eq:VSHBasisFact}, and the number of pairs of a degree $\ell \in \set{1, \dots, L}$ and an order $m \in \set{-\ell, \dots, \ell}$ is
+\begin{equation}
+  \sum_{\ell=1}^{L} (2\ell+1) = (L+1)^2 - 1,
+  \label{eq:BandLimitedCount}
+\end{equation}
+which gives the dimension in \eqref{eq:BandLimited}.
+Hence a band-limited far field is determined by finitely many coefficients.
+
 An element of $\bandlim_L$ is identified with its finite linear combination of vector spherical harmonics, so that its value at every point of $S^2$ is defined.
-By the orthonormality \eqref{eq:VSHBasisFact} of the normalized vector spherical harmonics (\cref{lem:vsh_orthonormal}), for every $L \in \mathbb{N}$, every $\vect{F} \in \bandlim_L$ has the expansion
+By the inner product \eqref{eq:ip_far_fields} of $\farfields$, the coefficients \eqref{eq:VSHCoefficients} of every $\vect{F} \in \farfields$ are integrals over $S^2$.
+Hence, for every $L \in \mathbb{N}$, every $\vect{F} \in \bandlim_L$ has the expansion
 \begin{equation}
   \vect{F} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ a_{\ell m}\vPhi_{\ell m} + b_{\ell m}\vPsi_{\ell m} },
   \qquad
@@ -91,22 +117,38 @@ By the orthonormality \eqref{eq:VSHBasisFact} of the normalized vector spherical
   \end{aligned}
   \label{eq:BandLimitedCoefficients}
 \end{equation}
-In terms of the unnormalized vector spherical harmonics, the coefficient reads
+In terms of the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$ without normalization, the expansion \eqref{eq:BandLimitedCoefficients} reads
 \begin{equation}
-  a_{\ell m} = \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega,
+  \vect{F} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \tilde{a}_{\ell m}\vect{\Phi}_{\ell m} + \tilde{b}_{\ell m}\vect{\Psi}_{\ell m} },
+  \qquad
+  \tilde{a}_{\ell m} \define \frac{a_{\ell m}}{\sqrt{\ell(\ell+1)}},
+  \qquad
+  \tilde{b}_{\ell m} \define \frac{b_{\ell m}}{\sqrt{\ell(\ell+1)}},
+  \label{eq:BandLimitedUnnormalizedExpansion}
+\end{equation}
+because the normalized vector spherical harmonics are the vector spherical harmonics divided by the square root of $\ell(\ell+1)$ by \eqref{eq:vsh_normalized}.
+Hence the coefficient $\tilde{a}_{\ell m}$ of the vector spherical harmonic $\vect{\Phi}_{\ell m}$ without normalization is
+\begin{equation}
+  \tilde{a}_{\ell m}
+  \overset{\eqref{eq:BandLimitedCoefficients}}{=} \frac{1}{\sqrt{\ell(\ell+1)}}\int_{S^2}\vPhi_{\ell m}\Herm\vect{F}\dif\Omega
+  \overset{\eqref{eq:vsh_normalized}}{=} \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega,
   \label{eq:BandLimitedCoefficientsUnnormalized}
 \end{equation}
-and likewise for $b_{\ell m}$ with $\vect{\Psi}_{\ell m}$ in place of $\vect{\Phi}_{\ell m}$.
-\misspar{Check the normalization: this is the coefficient of the unnormalized VSH and differs from $a_{\ell m}$ in \eqref{eq:BandLimitedCoefficients}}
+and likewise for $\tilde{b}_{\ell m}$ with $\vect{\Psi}_{\ell m}$ in place of $\vect{\Phi}_{\ell m}$.
+It is the coefficient $a_{\ell m}$ in \eqref{eq:BandLimitedCoefficients} divided by the square root of $\ell(\ell+1)$.
 
 \subsection{The Vector Sinc Kernel}
 
-The following definition combines the vector spherical harmonics up to degree $L$ into a matrix that depends on two directions.
+This subsection writes the orthogonal projection onto the space $\bandlim_L$ of \cref{def:BandLimited} as one integral over $S^2$.
+By the orthonormality \eqref{eq:VSHBasisFact}, the orthogonal projection of a far field onto $\bandlim_L$ is the sum of its terms of degree at most $L$, and by \eqref{eq:BandLimitedCoefficients} each coefficient of these terms is a separate integral over $S^2$.
+For this reason, the sum over the degrees and orders and the integral over $S^2$ are interchanged, so that the projection becomes one integral of the far field multiplied by a matrix that depends on two directions.
+The following definition introduces this matrix and thereby specifies the kernel of this integral.
+The name refers to the sinc function, with which Shannon \cite{Shannon1949} reconstructs band-limited functions on the real line from their values at equispaced points.
 
 \begin{definition}[Vector Sinc Kernel]
 \label{def:SincKernel}
 Let $L \in \mathbb{N}$.
-For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$, the vector sinc kernel is
+For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$, the vector sinc kernel is the sum of the outer products of the normalized vector spherical harmonics of degree at most $L$ at $\hat{\vect{r}}$ and at $\hat{\vect{s}}$,
 \begin{align}
   \kernel_L(\hat{\vect{r}},\hat{\vect{s}})
   &\define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm + \vPsi_{\ell m}(\hat{\vect{r}})\,\vPsi_{\ell m}(\hat{\vect{s}})\Herm }
@@ -117,7 +159,16 @@ For $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$, the vector sinc kernel is
 \end{align}
 \end{definition}
 
-For every $L \in \mathbb{N}$, the kernel is Hermitian and tangential, that is, for all $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$,
+The second line of \eqref{eq:SincKernel} follows from the first one by \eqref{eq:vsh_normalized}.
+For fixed $\hat{\vect{s}} \in S^2$, every column of the matrix $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})$, as a function of $\hat{\vect{r}} \in S^2$, is a linear combination of normalized vector spherical harmonics of degree at most $L$ and hence an element of $\bandlim_L$.
+Since $\hat{\vect{r}}$ and $\hat{\vect{s}}$ are real and the normalized vector spherical harmonics are tangential, every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ satisfy
+\begin{equation}
+  \hat{\vect{r}}\T\vPhi_{\ell m}(\hat{\vect{r}}) = \hat{\vect{r}}\T\vPsi_{\ell m}(\hat{\vect{r}}) = 0,
+  \qquad
+  \vPhi_{\ell m}(\hat{\vect{s}})\Herm\hat{\vect{s}} = \vPsi_{\ell m}(\hat{\vect{s}})\Herm\hat{\vect{s}} = 0.
+  \label{eq:VSHTangentialProducts}
+\end{equation}
+Hence, for every $L \in \mathbb{N}$, the kernel is Hermitian and tangential, that is, for all $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$,
 \begin{equation}
   \kernel_L(\hat{\vect{r}},\hat{\vect{s}})\Herm = \kernel_L(\hat{\vect{s}},\hat{\vect{r}}),
   \qquad
@@ -126,11 +177,12 @@ For every $L \in \mathbb{N}$, the kernel is Hermitian and tangential, that is, f
   \kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\hat{\vect{s}} = \vect{0}.
   \label{eq:SincKernelProperties}
 \end{equation}
-The following lemma relates the kernel to the space $\bandlim_L$.
+The first identity in \eqref{eq:SincKernelProperties} holds because the Hermitian transpose of every outer product in \eqref{eq:SincKernel} is the outer product with the two directions exchanged, and the other two identities follow from \eqref{eq:VSHTangentialProducts}.
+The following lemma shows that integration against the kernel is the orthogonal projection onto $\bandlim_L$.
 
 \begin{lemma}[Reproducing Property]
 \label[lemma]{lem:SincKernelReproducing}
-Let $L \in \mathbb{N}$.
+Let $L \in \mathbb{N}$, let $\bandlim_L$ be the space of band-limited far fields with band limit $L$ (\cref{def:BandLimited}), and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
 For every $\vect{F} \in \farfields$, the integral
 \begin{equation}
   \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})
@@ -144,8 +196,10 @@ In particular, for every $\vect{F} \in \bandlim_L$ and every $\hat{\vect{r}} \in
 \end{equation}
 \end{lemma}
 \begin{proof}
-Let $\vect{F} \in \farfields$ and $\hat{\vect{r}} \in S^2$, and let $a_{\ell m}$ and $b_{\ell m}$ be defined by the integrals in \eqref{eq:BandLimitedCoefficients}, which exist for every element of $\farfields$.
-For $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$,
+The proof evaluates the integral \eqref{eq:SincKernelIntegral} term by term with the coefficients of \cref{def:BandLimited}.
+Let $\vect{F} \in \farfields$ and $\hat{\vect{r}} \in S^2$, and let $a_{\ell m}$ and $b_{\ell m}$ be the coefficients \eqref{eq:VSHCoefficients} of $\vect{F}$.
+By the inner product \eqref{eq:ip_far_fields} of $\farfields$, they are given by the integrals in \eqref{eq:BandLimitedCoefficients} for every element of $\farfields$.
+For $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$, it follows that
 \begin{equation}
   a_{\ell m}\vPhi_{\ell m}(\hat{\vect{r}})
   \overset{\eqref{eq:BandLimitedCoefficients}}{=} \int_{S^2}\vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}),
@@ -153,8 +207,7 @@ For $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$,
 \end{equation}
 where the product of $\vPhi_{\ell m}(\hat{\vect{r}})$ and $\vPhi_{\ell m}(\hat{\vect{s}})\Herm$ in the integrand is a $3\times3$ matrix.
 The same identity holds with $b_{\ell m}$ and $\vPsi_{\ell m}$ in place of $a_{\ell m}$ and $\vPhi_{\ell m}$.
-By the definition of the inner product of $\farfields$, the numbers $a_{\ell m}$ and $b_{\ell m}$ are the inner products of $\vect{F}$ with $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
-Hence summation of \eqref{eq:SincKernelTerm} and of the identity for $b_{\ell m}$ over $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ gives
+Summation of \eqref{eq:SincKernelTerm} and of the identity for $b_{\ell m}$ over $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ gives, by \eqref{eq:SincKernel} and \eqref{eq:VSHCoefficients},
 \begin{equation}
   \int_{S^2}\kernel_L(\cdot,\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})
   = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell}\del{\ip{\vect{F}}{\vPhi_{\ell m}}_{\farfields}\vPhi_{\ell m} + \ip{\vect{F}}{\vPsi_{\ell m}}_{\farfields}\vPsi_{\ell m}}.
@@ -166,8 +219,9 @@ For $\vect{F} \in \bandlim_L$, the projection equals $\vect{F}$, which is \eqref
 
 \subsection{Vector Spherical Harmonics on the Diagonal}
 
-The following lemma computes, for one degree, the sum over the orders of the squared moduli of the normalized vector spherical harmonics (\cref{def:vsh}) at one direction.
-It is applied to the interpolation error in \cref{thm:InterpolationError}.
+This subsection evaluates the terms of the vector sinc kernel (\cref{def:SincKernel}) for two equal directions.
+For $\hat{\vect{r}} \in S^2$, the term $\vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{r}})\Herm$ of $\kernel_L(\hat{\vect{r}},\hat{\vect{r}})$ is a matrix whose trace is the squared Euclidean norm of $\vPhi_{\ell m}(\hat{\vect{r}})$, and the same holds for $\vPsi_{\ell m}$.
+The following lemma computes, for one degree, the sum over the orders of the squared Euclidean norms of the normalized vector spherical harmonics (\cref{def:vsh}) at one direction.
 
 \begin{lemma}[Vector Spherical Harmonics on the Diagonal]
 \label[lemma]{cor:SincKernelDiagonal}
@@ -180,22 +234,30 @@ Then, for every $\hat{\vect{r}} \in S^2$,
 \end{lemma}
 \begin{proof}
 The proof computes the sum first for the scalar spherical harmonics and then for their surface gradients, and finally normalizes the result.
-Let $\nabla_\Omega$ be the surface gradient (\cref{sec:spherical_coords}), and let $\Delta_\Omega$ be the Laplacian on $S^2$.
-For every $m \in \set{-\ell, \dots, \ell}$, the spherical harmonic $Y_\ell^m$ is an eigenfunction of $\Delta_\Omega$ \misspar{Cite: e.g.\ DLMF 14.30.10--14.30.12},
+Let $\Delta_\Omega$ be the Laplace--Beltrami operator on $S^2$, which acts on twice continuously differentiable functions on $S^2$ and, in the spherical coordinates $\theta$ and $\phi$ of \cref{def:spherical_coords}, is
+\begin{equation}
+  \Delta_\Omega \define \frac{1}{\sin\theta}\frac{\partial}{\partial\theta}\del{\sin\theta\,\frac{\partial}{\partial\theta}} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}.
+  \label{eq:LaplaceBeltrami}
+\end{equation}
+By Olver et al.\ \cite[(14.30.11), (14.30.12)]{DLMF}, for every $m \in \set{-\ell, \dots, \ell}$, the spherical harmonic $Y_\ell^m$ is an eigenfunction of $\Delta_\Omega$,
 \begin{equation}
   \Delta_\Omega Y_\ell^m = -\ell(\ell+1)\, Y_\ell^m.
   \label{eq:LaplaceBeltramiY}
 \end{equation}
 
-\proofstep{(i) Scalar Sum.}
-Let $P_\ell$ be the Legendre polynomial of degree $\ell$.
-The addition theorem for spherical harmonics \misspar{Cite addition theorem, e.g.\ DLMF 14.30.9} states that, for all $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$,
+\proofstep{Scalar Sum.}
+By Olver et al.\ \cite[(14.30.9)]{DLMF}, the addition theorem for spherical harmonics states that, for all $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$,
 \begin{equation}
   \sum_{m=-\ell}^{\ell} Y_{\ell}^m(\hat{\vect{r}})\, Y_{\ell}^{m*}(\hat{\vect{s}}) = \frac{2\ell+1}{4\pi}\, P_\ell\del{\ip{\hat{\vect{r}}}{\hat{\vect{s}}}}.
   \label{eq:AdditionTheoremFact}
 \end{equation}
+The cited formula expresses the argument of $P_\ell$ in the polar angles $\theta_r, \theta_s$ and the azimuths $\phi_r, \phi_s$ of $\hat{\vect{r}}$ and $\hat{\vect{s}}$ (\cref{def:spherical_coords}), and by \eqref{eq:spherical_coords} this expression is the inner product of the two directions,
+\begin{equation}
+  \cos\theta_r\cos\theta_s + \sin\theta_r\sin\theta_s\cos(\phi_r - \phi_s) = \ip{\hat{\vect{r}}}{\hat{\vect{s}}}.
+  \label{eq:AdditionTheoremArgument}
+\end{equation}
 Let $\hat{\vect{r}} \in S^2$.
-Since $\hat{\vect{r}}$ is a unit vector and the Legendre polynomials are normalized to the value $1$ at the point $1$ \misspar{Cite: e.g.\ DLMF Table 18.6.1},
+Since $\hat{\vect{r}}$ is a unit vector and, by Olver et al.\ \cite[Table~18.6.1]{DLMF}, the Legendre polynomials have the value $1$ at the point $1$,
 \begin{equation}
   \ip{\hat{\vect{r}}}{\hat{\vect{r}}} = 1,
   \qquad
@@ -211,20 +273,20 @@ With $\hat{\vect{s}} = \hat{\vect{r}}$ in the addition theorem, the sum is there
   \label{eq:ScalarDiagonal}
 \end{equation}
 
-\proofstep{(ii) Sum of the Surface Gradients.}
-For every twice continuously differentiable function $u : S^2 \to \complexset$, the product rule gives
+\proofstep{Sum of the Surface Gradients.}
+For every twice continuously differentiable function $u : S^2 \to \complexset$, the product rule of differentiation applied to \eqref{eq:LaplaceBeltrami} and the surface gradient \eqref{eq:surface_gradient} give
 \begin{equation}
   \Delta_\Omega\abs{u}^2
   = \Delta_\Omega\del{u\,u^*}
   = u^*\,\Delta_\Omega u + u\,\Delta_\Omega u^* + 2\,\abs{\nabla_\Omega u}^2.
   \label{eq:SphereProductRule}
 \end{equation}
-Since $\Delta_\Omega$ has real coefficients, \eqref{eq:LaplaceBeltramiY} also holds for the complex conjugate,
+Since $\Delta_\Omega$ has real coefficients by \eqref{eq:LaplaceBeltrami}, \eqref{eq:LaplaceBeltramiY} also holds for the complex conjugate,
 \begin{equation}
   \Delta_\Omega Y_\ell^{m*} = -\ell(\ell+1)\,Y_\ell^{m*}.
   \label{eq:LaplaceBeltramiYConjugate}
 \end{equation}
-The sum in \eqref{eq:ScalarDiagonal} is constant, so its Laplacian is zero.
+The sum in \eqref{eq:ScalarDiagonal} is constant, so its image under $\Delta_\Omega$ is zero.
 Hence \eqref{eq:SphereProductRule} with $u = Y_\ell^m$, summed over $m \in \set{-\ell, \dots, \ell}$, and the eigenvalue equations \eqref{eq:LaplaceBeltramiY} and \eqref{eq:LaplaceBeltramiYConjugate} give
 \begin{align}
   0
@@ -241,8 +303,8 @@ Solving \eqref{eq:GradientSumBalance} for the sum of the surface gradients yield
   \label{eq:GradientDiagonal}
 \end{equation}
 
-\proofstep{(iii) Normalization.}
-By \cref{def:vsh}, the normalized vector spherical harmonics satisfy
+\proofstep{Normalization.}
+By \eqref{eq:vsh} and \eqref{eq:vsh_normalized}, the normalized vector spherical harmonics satisfy
 \begin{equation}
   \vPsi_{\ell m} = \frac{\nabla_\Omega Y_\ell^m}{\sqrt{\ell(\ell+1)}}.
   \label{eq:PsiNormalization}
@@ -254,7 +316,7 @@ Hence
   \overset{\eqref{eq:GradientDiagonal}}{=} \frac{2\ell+1}{4\pi}.
   \label{eq:PsiDiagonal}
 \end{equation}
-By \cref{def:vsh}, the function $\vPhi_{\ell m}$ is the cross product of the unit vector $\hat{\vect{r}}$ with $\vPsi_{\ell m}$.
+By \eqref{eq:vsh} and \eqref{eq:vsh_normalized}, the function $\vPhi_{\ell m}$ is the cross product of the unit vector $\hat{\vect{r}}$ with $\vPsi_{\ell m}$.
 Since $\vPsi_{\ell m}$ is tangential, that is, orthogonal to $\hat{\vect{r}}$, this cross product preserves its Euclidean norm.
 Hence, for every $m \in \set{-\ell, \dots, \ell}$,
 \begin{equation}
@@ -266,3 +328,19 @@ Hence, for every $m \in \set{-\ell, \dots, \ell}$,
 The two sums in \eqref{eq:SincKernelDiagonal} therefore agree term by term, and \eqref{eq:PsiDiagonal} gives \eqref{eq:SincKernelDiagonal}.
 \end{proof}
 
+\subsection{Discussion}
+
+Let $L \in \mathbb{N}$, let $\bandlim_L$ be the space of band-limited far fields with band limit $L$ (\cref{def:BandLimited}), and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
+As shown in \cref{lem:SincKernelReproducing}, every $\vect{F} \in \bandlim_L$ satisfies the reproducing property \eqref{eq:SincKernelReproducing} at every direction.
+Furthermore, as shown in \cref{cor:SincKernelDiagonal}, the sums \eqref{eq:SincKernelDiagonal} do not depend on the direction.
+Since the trace of the outer product of a vector in $\complexset^3$ with itself is the squared Euclidean norm of this vector, it follows that, for every $\hat{\vect{r}} \in S^2$,
+\begin{align}
+  \operatorname{tr}\kernel_L(\hat{\vect{r}},\hat{\vect{r}})
+  &\overset{\eqref{eq:SincKernel}}{=} \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell}\del{\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + \abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
+  \notag \\
+  &\overset{\eqref{eq:SincKernelDiagonal}}{=} \sum_{\ell=1}^{L} \frac{2(2\ell+1)}{4\pi}
+  \overset{\eqref{eq:BandLimitedCount},\,\eqref{eq:BandLimited}}{=} \frac{\dim\bandlim_L}{4\pi}.
+  \label{eq:SincKernelTrace}
+\end{align}
+Hence the vector sinc kernel recovers every band-limited far field from its values on the unit sphere, and its trace at two equal directions is the same for all directions.
+This trace is the dimension of $\bandlim_L$ divided by the area $4\pi$ of the unit sphere.

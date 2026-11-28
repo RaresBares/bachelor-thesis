@@ -5,7 +5,10 @@
 
 \proofsection{lem:DiscreteOrthogonality}{Discrete Orthogonality}
 \begin{proof}
+The proof evaluates the sum in \eqref{eq:DiscreteOrthogonality} as a geometric sum and then compares the weighted sum and the integral in \eqref{eq:TrapezoidExact} term by term.
 Let $n \in \mathbb{N}$ and $p \in \mathbb{Z}$, and let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points \eqref{eq:EquispacedPoints}.
+
+\proofstep{Geometric Sum.}
 For every $k \in \set{0, \dots, n-1}$, the term with the index $k$ in \eqref{eq:DiscreteOrthogonality} is the $k$-th power of one complex number $q$,
 \begin{equation}
   e^{\mathrm{i}p\phi_k} = q^k,
@@ -15,7 +18,14 @@ For every $k \in \set{0, \dots, n-1}$, the term with the index $k$ in \eqref{eq:
   q^n = e^{2\pi\mathrm{i}p} = 1.
   \label{eq:DO_powers}
 \end{equation}
-The number $q$ is equal to $1$ if and only if $p$ is a multiple of $n$.
+Every $x \in \reals$ satisfies
+\begin{equation}
+  e^{2\pi\mathrm{i}x} = 1
+  \quad\Longleftrightarrow\quad
+  x \in \mathbb{Z}.
+  \label{eq:DO_unit}
+\end{equation}
+With $x$ equal to $p$ divided by $n$, it follows from \eqref{eq:DO_powers} and \eqref{eq:DO_unit} that the number $q$ is equal to $1$ if and only if $p$ is a multiple of $n$.
 If $p$ is a multiple of $n$, then every term of the sum is $1$, and the sum is $n$.
 Otherwise $q \neq 1$, and the formula for the geometric sum gives
 \begin{equation}
@@ -24,8 +34,10 @@ Otherwise $q \neq 1$, and the formula for the geometric sum gives
 \end{equation}
 This proves \eqref{eq:DiscreteOrthogonality}.
 
-To prove \eqref{eq:TrapezoidExact}, let $g$ be a trigonometric polynomial \eqref{eq:TrigonometricPolynomial} of degree at most $n-1$ with the coefficients $g_p \in \complexset$.
-The only multiple of $n$ among the frequencies $p \in \set{-(n-1), \dots, n-1}$ is $p = 0$, and hence
+\proofstep{Weighted Sum and Integral.}
+Let $g$ be a trigonometric polynomial of degree at most $n-1$ (\cref{def:TrigonometricPolynomial}) with the coefficients $g_p \in \complexset$, $p \in \set{-(n-1), \dots, n-1}$, of \eqref{eq:TrigonometricPolynomial}.
+Every frequency $p \in \set{-(n-1), \dots, n-1}$ has an absolute value smaller than $n$, so the only multiple of $n$ among these frequencies is $p = 0$.
+Hence \eqref{eq:DiscreteOrthogonality} gives
 \begin{align}
   \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k)
   &\overset{\eqref{eq:TrigonometricPolynomial}}{=} \frac{2\pi}{n}\sum_{p=-(n-1)}^{n-1} g_p \sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k}
@@ -33,7 +45,7 @@ The only multiple of $n$ among the frequencies $p \in \set{-(n-1), \dots, n-1}$ 
   &\overset{\eqref{eq:DiscreteOrthogonality}}{=} 2\pi g_0.
   \label{eq:DO_quadrature}
 \end{align}
-For every $p \in \mathbb{Z}$, with $\delta_{p0}$ denoting the Kronecker delta,
+For every $p \in \mathbb{Z}$, with $\delta_{p0}$ denoting the Kronecker delta, which is $1$ for $p = 0$ and $0$ otherwise,
 \begin{equation}
   \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0},
   \label{eq:DO_integral}
