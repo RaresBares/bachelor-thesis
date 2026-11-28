@@ -26,6 +26,9 @@
 %  Status:
 %    known result, stated without proof (old proof in the throwaway chapter)
 %
+%  Final:
+%    yes
+%
 %  Corrections w.r.t. the handwritten notes:
 %    - space of currents is L^2(B_a), not L^2(S^3); fields on S_R are taken with dS (full field, including the radial part)
 %    - prefactor i w mu (convention exp(-i w t)); i w mu * ik = -w mu k = -k^2 Z
@@ -35,22 +38,44 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
-
-This section expresses the near-field operator (\cref{def:near_field_operator}) and its adjoint in terms of the multipoles (\cref{def:multipoles}).
+As shown in \cref{cor:GreenExpansionG}, if the observation point has a larger norm than the source point, the dyadic Green's function $\matr{G}$ (\cref{def:greens_function}) is a series of products of outgoing multipoles at the observation point and Hermitian transposes of regular multipoles (\cref{def:multipoles}) at the source point.
+The near-field operator $\nearop$ (\cref{def:near_field_operator}) integrates the product of this kernel and a current density over the ball $B_a$, whose elements have a smaller norm than the points of the measurement sphere $S_R$ (\cref{def:measurement_sphere}).
+This section expresses the near-field operator and its adjoint in terms of the multipoles.
 
 \subsection*{Notation}
 
-The space of currents in the ball $B_a$ of radius $a \in \reals_{>0}$ is denoted by $\currents$, and, for $R \in \reals$ with $R > a$, the space of fields on the sphere $S_R$ of radius $R$ by $\fields$ (\cref{sec:setting}).
-The wavenumber $k$ and the wave impedance $Z$ (\cref{sec:setting}) are positive real numbers.
-The adjoint of the near-field operator $\nearop : \currents \to \fields$ is denoted by $\nearop^* : \fields \to \currents$.
+Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
+The radius $a \in \reals_{>0}$ of the ball $B_a$ is that of \cref{def:geometry}, the permittivity $\varepsilon \in \reals_{>0}$, the permeability $\mu \in \reals_{>0}$, the wavenumber $k \in \reals_{>0}$ and the wave impedance $Z \in \reals_{>0}$ are those of \cref{def:wavenumber}, and $\omega \in \reals_{>0}$ denotes the angular frequency (\cref{sec:notation}).
+The space of current densities is denoted by $\currents$ (\cref{def:currents}), and, for $R \in \reals$ with $R > a$, the field space on the measurement sphere $S_R$ by $\fields$ (\cref{def:field_space}).
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the regular multipoles $\vect{M}\regular_{\ell m}$, $\vect{N}\regular_{\ell m}$ and the outgoing multipoles $\vect{M}\outgoing_{\ell m}$, $\vect{N}\outgoing_{\ell m}$ are those of \cref{def:multipoles}.
 A sum with the index $\ell\geq1,\,m$ extends over all positive integers $\ell$ and all $m \in \set{-\ell, \dots, \ell}$.
 
 \subsection{Expansion of the Near-Field Operator}
 
-The following expansion of the near-field operator results from inserting the expansion \eqref{eq:G_expansion} of the dyadic Green's function (\cref{cor:GreenExpansionG}) into \eqref{eq:near_field_operator}.
+Let $R \in \reals$ with $R > a$.
+Every $\vect{r} \in S_R$ and every $\vect{r}' \in B_a$ satisfy
+\begin{equation}
+  \norm{\vect{r}'} \leq a < R = \norm{\vect{r}},
+  \qquad
+  \norm{\vect{r} - \vect{r}'} \geq R - a > 0.
+  \label{eq:NearFieldOpRadii}
+\end{equation}
+By the first relation in \eqref{eq:NearFieldOpRadii}, \cref{cor:GreenExpansionG} applies to the kernel of $\nearop$ in \eqref{eq:near_field_operator}.
+By the second relation, this kernel is continuous and therefore bounded on the compact set $S_R \times B_a$.
+Hence, by the Cauchy--Schwarz inequality, $\nearop : \currents \to \fields$ is a bounded linear operator, and its adjoint $\nearop^* : \fields \to \currents$ (\cref{sec:notation}) exists.
+By \cref{def:wavenumber}, the constant in front of the integral in \eqref{eq:near_field_operator} and the factor $\mathrm{i}k$ in \eqref{eq:G_expansion} satisfy
+\begin{equation}
+  \omega\mu
+  = \omega\sqrt{\varepsilon\mu}\,\sqrt{\mu/\varepsilon}
+  = kZ
+  \qquad\text{and hence}\qquad
+  \mathrm{i}\omega\mu \cdot \mathrm{i}k = -\omega\mu\, k = -k^2 Z.
+  \label{eq:NearFieldOpConstant}
+\end{equation}
+
+The following corollary results from inserting the expansion \eqref{eq:G_expansion} of the dyadic Green's function (\cref{cor:GreenExpansionG}) into \eqref{eq:near_field_operator}, exchanging the series and the integral, and applying \eqref{eq:NearFieldOpConstant}.
 It is the classical multipole expansion of the radiated field (\cref{def:multipole_expansion}) and is stated without proof, together with the corresponding expansion of the adjoint.
-\misspar{Cite: e.g.\ Marengo \& Devaney, IEEE TAP 47(2), 1999; Jackson, Classical Electrodynamics, Sec.~9.10--9.12}
+Multipole expansions of the radiated field whose coefficients are integrals of the current density against regular multipoles are given by Jackson \cite{Jackson1999} and by Marengo and Devaney \cite{MarengoDevaney1999}.
 
 \begin{corrolary}[Near-Field Operator in Multipoles]
 \label[corrolary]{cor:NearFieldOp}
@@ -68,4 +93,16 @@ Then
 \end{align}
 \end{corrolary}
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+Let $R \in \reals$ with $R > a$, and let $\vect{J} \in \currents$.
+As shown in \cref{cor:NearFieldOp}, the near field $\nearop\vect{J}$ (\cref{def:NearField}) depends on $\vect{J}$ only through the inner products of $\vect{J}$ with the regular multipoles.
+In particular, if
+\begin{equation}
+  \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} = \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} = 0
+  \qquad\text{for all } \ell \in \mathbb{N} \text{ and } m \in \set{-\ell, \dots, \ell},
+  \label{eq:NearFieldOpNonradiating}
+\end{equation}
+then \eqref{eq:NearFieldOp} gives $\nearop\vect{J} = \vect{0}$, so the current density $\vect{J}$ generates no field on $S_R$.
+The product of $-k^2 Z$ and the inner product of $\vect{J}$ with a regular multipole is the coefficient of the outgoing multipole of the same type, degree and order in \eqref{eq:NearFieldOp}, and this inner product enters no other coefficient.
+By \eqref{eq:NearFieldOpAdj}, the adjoint couples the outgoing multipoles on $S_R$ with the regular multipoles in $B_a$ in the same way.
