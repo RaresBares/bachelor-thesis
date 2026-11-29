@@ -1,0 +1,17 @@
+% Removed from proofs/20_SincKernel.tex in round 2 (grid, 2026-11-28).
+% The content is kept in blocks (lem:BandLimitedBasis, rem:BandLimitedUnnormalized,
+% lem:SincKernelProperties, cor:SincKernelTrace); only the wording below was dropped.
+
+% (1) After def:BandLimited, the "Indeed" derivation (now the proof of lem:BandLimitedBasis):
+The two conditions in \cref{def:BandLimited} are equivalent.
+Indeed, by the orthonormality in \eqref{eq:VSHBasisFact}, every element of $\bandlim_L$ has vanishing coefficients for every degree $\ell \geq L+1$.
+
+% (2) After eq:BandLimitedCoefficientsUnnormalized (redundant with the definition of tilde a_lm):
+It is the coefficient $a_{\ell m}$ in \eqref{eq:BandLimitedCoefficients} divided by the square root of $\ell(\ell+1)$.
+
+% (3) After def:SincKernel (now inside the definition):
+The second line of \eqref{eq:SincKernel} follows from the first one by \eqref{eq:vsh_normalized}.
+
+% (4) Old Discussion, before the trace formula (now cor:SincKernelTrace and rem:SincKernelInterpretation):
+As shown in \cref{lem:SincKernelReproducing}, every $\vect{F} \in \bandlim_L$ satisfies the reproducing property \eqref{eq:SincKernelReproducing} at every direction.
+Furthermore, as shown in \cref{cor:SincKernelDiagonal}, the sums \eqref{eq:SincKernelDiagonal} do not depend on the direction.

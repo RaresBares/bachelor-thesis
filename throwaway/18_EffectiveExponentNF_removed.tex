@@ -13,3 +13,23 @@ Up to a constant phase and the factor $1/R$, $\dict\TE_R$ is the VSH dictionary 
 % (3) From the proof of thm:EffectiveExponentNF (the derivation of the bound for L_M is now written out once, before the theorem):
 We truncate at the largest degree that fits into $M$ places.
 By its maximality, the next degree does not fit, which bounds $L_M$ from below, as in the proof of \cref{thm:EffectiveExponentNFBoundary} below.
+
+% Removed in round 2 (grid, 2026-11-28). The content of every removed sentence
+% is kept in a block (Remarks rem:NFDictionaryCount, rem:NFDictionaryVSH,
+% rem:EffectiveExponentNF, rem:NFEffectiveInterpretation); only the wording below
+% was dropped.
+
+% (4) Before eq:NFDictionaryVSH, the announcement with "Indeed":
+The elements of $\dict\TE_R$ are multiples of the normalized vector spherical harmonics $\vPhi_{\ell m}$.
+Indeed, for every $\hat{\vect{r}} \in S^2$, \cref{lem:MultipoleCurl} and the norm \eqref{eq:norm_M_out} of the outgoing magnetic multipoles give (eq:NFDictionaryVSH).
+
+% (5) Transition before the old Remark rem:EffectiveExponentNF (the remark is now part of the Discussion):
+\Cref{cor:EffectiveExponentNFBoundary} concerns the multipole dictionary $\dict\TE_a$ only.
+The following remark compares the two cases $R > a$ and $R = a$ and bounds the effective best $M$-term approximation rate of $\mathcal{K}\TE_a$ in every dictionary.
+
+% (6) Old sentences of rem:EffectiveExponentNF, now rephrased in the remark:
+For $R = a$, the optimal exponent of $\mathcal{K}\TE_a$ is finite by \cref{cor:EffectiveExponentNFBoundary}.
+In the case $R = a$, every dictionary $\dict$ in $\fields$ therefore satisfies (eq:NFBoundaryAnyDictionary).
+
+% (7) Old end of the Discussion, replaced by rem:EffectiveExponentNF:
+and by \cref{rem:EffectiveExponentNF} no dictionary in the space of fields on this boundary achieves an effective best $M$-term approximation rate (\cref{def:effective_exponent}) larger than $3/4$ for the TE near fields.

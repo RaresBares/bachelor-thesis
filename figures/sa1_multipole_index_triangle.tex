@@ -1,0 +1,45 @@
+% Pairs (l, m) of degrees l = 1..5 and orders |m| <= l, arranged in rows of
+% equal degree, with the index i of u^s_lm in the multipole dictionary for the
+% orders arranged increasingly (ex:NFDictionaryIncreasing), and the
+% construction in the proof of lem:NFTruncationError for L = 3 and M = 20.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/18_EffectiveExponentNF.tex.
+% Check (2026-11-28): enumerating the pairs (l, m), l = 1..5, m = -l..l, in
+% this order in Python gives i = 1, ..., 35, and i = l(l+1) + m for all 35
+% cells (eq:NFDictionaryIndex). Dark cells: l <= L = 3, i = 1..15, that is
+% 3 + 5 + 7 = 15 = L(L+2) cells (eq:NFDictionaryCount). Light cells: i = 16..20,
+% that is l = 4 and m = -4..0. White cells: i = 21..35. The hypothesis
+% L(L+2) = 15 <= 20 = M of the lemma holds. Width: 11 cells of 9 mm plus the
+% labels, 119 mm < 147 mm text width. The thick line covers only the upper
+% edge of the row l = 4 (|m| <= 4), so it encloses no nonexistent cell.
+% Rendered at 150 dpi and checked for overlaps of labels, lines and numbers.
+\tikzset{sa1 multipole index triangle/.pic={
+  \begin{scope}[x=9mm, y=6.5mm]
+    % cells with their dictionary index i = l(l+1) + m
+    \foreach \l in {1,...,5} {
+      \foreach \m in {-\l,...,\l} {
+        \pgfmathtruncatemacro{\i}{\l*(\l+1)+\m}
+        \ifnum\l<4
+          \def\cellfill{black!30}%
+        \else
+          \ifnum\i<21 \def\cellfill{black!8}\else \def\cellfill{white}\fi
+        \fi
+        \draw[td/narrow, fill=\cellfill] (\m-0.5,-\l+0.5) rectangle (\m+0.5,-\l-0.5);
+        \node[font=\small, inner sep=0pt] at (\m,-\l) {$\i$};
+      }
+      % degree of the row
+      \node[anchor=east, inner sep=0pt] at (-5.8,-\l) {$\ell = \l$};
+    }
+    % orders below the last row
+    \foreach \m in {-5,...,5} {
+      \node[anchor=north, inner sep=0pt] at (\m,-5.75) {$\m$};
+    }
+    \node[anchor=north east, inner sep=0pt] at (-5.8,-5.75) {$m$};
+    % truncation degree L = 3: the thick line is the upper edge of the row
+    % l = L + 1, so that it does not enclose cells that do not exist
+    \draw[td/wide] (-4.5,-3.5) -- (4.5,-3.5);
+    \node[anchor=west, inner sep=0pt] at (4.75,-3.5) {$L = 3$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa1 multipole index triangle}
+\end{tikzpicture}
