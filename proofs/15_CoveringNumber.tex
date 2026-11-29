@@ -42,7 +42,7 @@
 % =============================================================================
 
 As shown in \cref{thm:NFSingularValues}, for $R \in \reals$ with $R > a$, the near-field operator $\nearop$ (\cref{def:near_field_operator}) maps every normalized regular multipole (\cref{def:multipoles}) to a multiple of a normalized outgoing multipole, and these multiples are its singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$, $\ell \in \mathbb{N}$, each with multiplicity $2\ell+1$.
-Furthermore, as shown in \cref{cor:NFSingularValuesAsymptotic}, as $\ell \to \infty$ these singular values are asymptotically equivalent to a constant multiple of a power of $\ell$ times the $\ell$-th power of the ratio of the radius $a$ to the radius $R$.
+Furthermore, as shown in \cref{cor:NFSingularValuesAsymptotic}, as $\ell \to \infty$ these singular values are asymptotically equivalent (\cref{def:asymptotic_notation}) to a constant multiple of a power of $\ell$ times the $\ell$-th power of the ratio of the radius $a$ to the radius $R$.
 This section estimates, without proof, the number of closed balls of a given radius that are required to cover the near fields of all current densities in the unit ball, separately for the TE and the TM modes.
 
 \subsection*{Notation}
@@ -55,8 +55,7 @@ For $R \in \reals$ with $R \geq a$, the sphere of radius $R$ centered at the ori
   \rho \define \frac{a}{R} \in (0, 1].
 \end{equation}
 For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$, $s \in \set{\mathrm{TE}, \mathrm{TM}}$ and $R \in \reals$ with $R > a$, the singular values of the near-field operator are denoted by $\sigma^s_\ell$, and its right and left singular vectors by $\vect{v}^s_{\ell m}$ and $\vect{u}^s_{\ell m}$ (\cref{thm:NFSingularValues}).
-The right singular vectors $\vect{v}^s_{\ell m}$ are the normalized regular multipoles \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} in the space of current densities, so they do not depend on $R$.
-For $R = a$, the symbols $\sigma\TE_\ell$ and $\sigma\TM_\ell$ denote the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} evaluated at $R = a$, and the symbols $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on the sphere $S_a$.
+For $R = a$, the symbols $\sigma\TE_\ell$ and $\sigma\TM_\ell$ denote the right-hand sides of the explicit forms \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} evaluated at $R = a$, and the symbols $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on the sphere $S_a$.
 Sums over $\ell$ extend over all $\ell \in \mathbb{N}$ that satisfy the stated condition.
 For $\varepsilon \in \reals_{>0}$, the covering number (\cref{def:CoveringNumber}) of the set that is considered in the respective statement is denoted by $\covnum(\varepsilon)$.
 The sign $\approx$ denotes a heuristic equality and the sign $\lesssim$ a heuristic upper bound, both to leading order as $\varepsilon \to 0$, and neither relation is proved.
@@ -66,26 +65,54 @@ The sign $\approx$ denotes a heuristic equality and the sign $\lesssim$ a heuris
 As shown in \cref{cor:EllipsoidEntropy}, the metric entropy (\cref{def:CoveringNumber}) of an ellipsoid (\cref{def:Ellipsoid}) is bounded from below and from above in terms of its semi axes.
 The lower bound and the upper bound in \eqref{eq:EllipsoidEntropy} have different forms and different thresholds for the semi axes.
 For this reason, the estimates of this section are derived from a single expression in the semi axes, which is not proved.
-For an ellipsoid with semi axes $\sigma_n \in \reals_{>0}$, $n \in \mathbb{N}$, this volume heuristic reads
+The following definition introduces this expression and thereby specifies how the covering number of an ellipsoid is estimated in this section.
+
+\begin{definition}[Volume Heuristic]
+\label{def:VolumeHeuristic}
+Let $\sigma_n \in \reals_{>0}$, $n \in \mathbb{N}$, be the semi axes of an ellipsoid as in \eqref{eq:ellipsoid}, and let $\varepsilon \in \reals_{>0}$.
+The volume heuristic is the heuristic equality of the covering number $\covnum(\varepsilon)$ of this ellipsoid and the product, over all semi axes larger than $\varepsilon$, of the ratios of twice the semi axis to $\varepsilon$,
 \begin{equation}
   N(\varepsilon) \approx \prod_{n:\,\sigma_n > \varepsilon} \frac{2\sigma_n}{\varepsilon},
-  \qquad\text{i.e.}\qquad
-  \log N(\varepsilon) \approx \sum_{n:\,\sigma_n > \varepsilon} \log\frac{2\sigma_n}{\varepsilon}.
+  \qquad\text{equivalently}\qquad
+  \log N(\varepsilon) \approx \sum_{n:\,\sigma_n > \varepsilon} \log\frac{2\sigma_n}{\varepsilon},
   \label{eq:VolumeHeuristic}
 \end{equation}
+where the product and the sum are infinite if infinitely many semi axes are larger than $\varepsilon$.
+\end{definition}
+
+The volume heuristic takes into account only the semi axes larger than $\varepsilon$, and each of them contributes a term that increases with the ratio of the semi axis to $\varepsilon$.
 In each term, the sum in \eqref{eq:VolumeHeuristic} differs from the lower bound \eqref{eq:EllipsoidEntropyLower} only by the factor $2$ in the argument of the logarithm.
 
 As shown in \cref{cor:FarFieldEllipsoid}, the set of far fields (\cref{def:far_field_set}) is the ellipsoid whose semi axes are the singular values of the far-field operator along its left singular vectors.
-The near-field operator has the analogous singular value decomposition \eqref{eq:NF_svd_series}.
-For this reason, the derivations of this section treat, for $R \in \reals$ with $R \geq a$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$, the near fields on $S_R$ of the current densities in the unit ball $\unitball$ (\cref{def:currents}) that are series along the right singular vectors $\vect{v}^s_{\ell m}$ as the ellipsoid with the semi axes $\sigma^s_\ell$ along the directions $\vect{u}^s_{\ell m}$, $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$.
-In this ellipsoid, every degree $\ell \in \mathbb{N}$ contributes $2\ell+1$ semi axes of length $\sigma^s_\ell$, one for each order $m$.
-The ellipsoid for $s = \mathrm{TE}$ is called the set of TE near fields, and the ellipsoid for $s = \mathrm{TM}$ is called the set of TM near fields.
+The near-field operator has the analogous singular value decomposition of \cref{thm:NFSingularValues}.
+For this reason, the derivations of this section treat, for $R \in \reals$ with $R \geq a$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$, the near fields on $S_R$ of the current densities in the unit ball $\unitball$ (\cref{def:currents}) that are series along the right singular vectors $\vect{v}^s_{\ell m}$ as an ellipsoid whose semi axes are the singular values of the type $s$.
+The following definition introduces these ellipsoids.
+
+\begin{definition}[Sets of TE and TM Near Fields]
+\label{def:NearFieldSets}
+Let $R \in \reals$ with $R \geq a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The set of $s$ near fields on $S_R$ is the ellipsoid as in \eqref{eq:ellipsoid} with the semi axes $\sigma^s_\ell$ along the directions $\vect{u}^s_{\ell m}$, $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$, in which every degree $\ell \in \mathbb{N}$ contributes the $2\ell+1$ semi axes of length $\sigma^s_\ell$, one for each order $m$.
+\end{definition}
+
+Since every degree contributes $2\ell+1$ equal semi axes, the number of semi axes of the set of $s$ near fields that are larger than a threshold is the sum of the numbers $2\ell+1$ over the degrees $\ell$ whose singular value is larger than this threshold.
+
+\begin{example}[Semi Axes of Small Degree]
+\label[example]{ex:NearFieldSetsSmallDegree}
+Let $R \in \reals$ with $R \geq a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The degree $\ell = 1$ contributes the three semi axes $\sigma^s_1$ along $\vect{u}^s_{1,-1}$, $\vect{u}^s_{1,0}$ and $\vect{u}^s_{1,1}$ to the set of $s$ near fields, and the degree $\ell = 2$ contributes the five semi axes $\sigma^s_2$ along $\vect{u}^s_{2,m}$, $m \in \set{-2, \dots, 2}$.
+If $\varepsilon \in \reals_{>0}$ satisfies $\sigma^s_1 > \varepsilon$ and $\sigma^s_\ell \leq \varepsilon$ for every $\ell \in \mathbb{N}$ with $\ell \geq 2$, then only the three semi axes of degree $1$ are larger than $\varepsilon$, and the volume heuristic (\cref{def:VolumeHeuristic}) gives
+\begin{equation}
+  \log N(\varepsilon) \approx 3 \log\frac{2\sigma^s_1}{\varepsilon}.
+  \label{eq:NearFieldSetsSmallDegree}
+\end{equation}
+\end{example}
 
 \subsection{TE Near Fields}
 
 As shown in \cref{cor:NFSingularValuesAsymptotic}, the TE singular values are asymptotically equivalent to the second expression in \eqref{eq:NF_sv_TE_asym} as $\ell \to \infty$.
-The volume heuristic \eqref{eq:VolumeHeuristic} contains all semi axes larger than $\varepsilon$ and not only those of large degree.
-For this reason, the following proposition assumes that every TE singular value is equal to this expression, and it states the estimate of the covering number of the set of TE near fields that results from \eqref{eq:VolumeHeuristic}.
+This subsection estimates the covering number of the set of TE near fields (\cref{def:NearFieldSets}).
+The volume heuristic (\cref{def:VolumeHeuristic}) contains all semi axes larger than $\varepsilon$ and not only those of large degree.
+For this reason, the following proposition assumes that every TE singular value is equal to this expression, and it states the estimate of the covering number that results from the volume heuristic.
 
 \begin{proposition}[Covering Number of the TE Near Fields (Heuristic)]
 \label[proposition]{prop:CoveringNumber}
@@ -95,7 +122,7 @@ Let $R \in \reals$ with $R \geq a$, let $\rho = a/R$, and assume that for every 
   \qquad
   C\TE = \frac{Zk\,a^{3/2}}{2\sqrt{2}}.
 \end{equation}
-Then the volume heuristic \eqref{eq:VolumeHeuristic} gives, to leading order as $\varepsilon \to 0$ and without proof,
+Then the volume heuristic (\cref{def:VolumeHeuristic}) for the covering number $\covnum(\varepsilon)$ of the set of TE near fields on $S_R$ (\cref{def:NearFieldSets}) gives, to leading order as $\varepsilon \to 0$ and without proof,
 \begin{equation}
   \begin{aligned}
     \log N(\varepsilon) &\lesssim \frac{1}{3}\, \frac{\log^3(C\TE/\varepsilon)}{\log^2(R/a)}, && R > a, \\[1ex]
@@ -107,7 +134,7 @@ with a constant $c \in \reals_{>0}$.
 \end{proposition}
 \begin{proof}[Derivation]
 The derivation determines the semi axes that are larger than $\varepsilon$, inserts their logarithms into \eqref{eq:VolumeHeuristic}, and replaces the resulting sums by integrals.
-The set of TE near fields is the ellipsoid with the semi axes $\sigma\TE_\ell$, and for every $\ell \in \mathbb{N}$ the degree $\ell$ contributes $2\ell+1$ semi axes of length $\sigma\TE_\ell$.
+By \cref{def:NearFieldSets}, every degree $\ell \in \mathbb{N}$ contributes $2\ell+1$ semi axes of length $\sigma\TE_\ell$ to the set of TE near fields.
 In both cases, let $\varepsilon \in \reals_{>0}$ be sufficiently small.
 
 \proofstep{Case 1: $R > a$.}
@@ -228,18 +255,34 @@ which is the second line of \eqref{eq:CoveringNumber}.
 
 \begin{figure}[H]
   \centering
+  \input{figures/nf2_volume_threshold}
+  \caption{The semi axes and the threshold $\varepsilon$ in the two cases of the derivation of \cref{prop:CoveringNumber}, with $C\TE = 1$ and $\varepsilon = 2^{-6}$, on a logarithmic axis to base $2$.
+    On this axis, the vertical distance between two values is the logarithm of their ratio.
+    Filled dots are semi axes $\sigma\TE_\ell$ larger than $\varepsilon$, and open dots are semi axes at most $\varepsilon$.
+    (a) Case 1 with $\rho = 1/2$.
+    The line is the larger sequence $C\TE\rho^\ell$, which crosses the threshold at the degree $\ell_\varepsilon = 6$, whereas the semi axes themselves fall below the threshold after the degree $3$.
+    The arrow at the degree $4$ is the term $(\ell_\varepsilon - \ell)\log(1/\rho) = 2$.
+    (b) Case 2.
+    The semi axes cross the threshold at the degree $\ell_\varepsilon = 16$, and the arrow at the degree $4$ is the term $\tfrac{3}{2}\log(\ell_\varepsilon/\ell) = 3$.}
+  \label{fig:VolumeThreshold}
+\end{figure}
+
+\Cref{fig:VolumeThreshold} illustrates the semi axes and the threshold in the two cases of the derivation of \cref{prop:CoveringNumber}.
+
+\begin{figure}[H]
+  \centering
   \input{figures/covering_number_growth}
-  \caption{Heuristic leading-order growth of $\log N(\varepsilon)$ for the TE near fields from \cref{prop:CoveringNumber}, as a function of $1/\varepsilon$ on logarithmic axes, with $C\TE = 1$.
-    For $R = a$ (solid), the estimate of $\log N(\varepsilon)$ is a multiple of a power of $1/\varepsilon$ and appears as a straight line of slope $4/3$.
-    For $R > a$, the heuristic upper bound on $\log N(\varepsilon)$ is only a multiple of the third power of $\log(1/\varepsilon)$ and appears as a concave curve, but its factor $1/\log^2(R/a)$ increases as $R$ approaches $a$.}
+  \caption{Heuristic leading-order growth of $\log N(\varepsilon)$ for the set of TE near fields from \cref{prop:CoveringNumber}, as a function of $1/\varepsilon$ on logarithmic axes, with $C\TE = 1$.
+    For $R = a$ (thick line), the estimate of $\log N(\varepsilon)$ is a multiple of a power of $1/\varepsilon$ and appears as a straight line of slope $4/3$.
+    For $R > a$ (thin lines), the heuristic upper bound is only a multiple of the third power of $\log(1/\varepsilon)$ and appears as a concave curve, but its factor $1/\log^2(R/a)$ increases as $R$ approaches $a$.}
   \label{fig:CoveringNumberGrowth}
 
   \bigskip
   \input{figures/covering_number_growth_linear}
   \caption{The same heuristic leading-order growth of $\log N(\varepsilon)$ as in \cref{fig:CoveringNumberGrowth} for $R = a$, $R = 1.2\,a$ and $R = 2\,a$, on linear axes as a function of $\varepsilon$, with $C\TE = 1$.
-    As $\varepsilon \to 0$, the estimate of $\log N(\varepsilon)$ increases as a power of $1/\varepsilon$ for $R = a$ (solid), whereas the bound for $R > a$ increases only as a power of $\log(1/\varepsilon)$.
-    For larger $\varepsilon$, the factor $1/\log^2(R/a)$ can cause a curve for $R > a$ to lie above the solid curve.
-    The closer $R$ is to $a$, the smaller is the value of $\varepsilon$ below which the solid curve lies above this curve (\cref{fig:CoveringNumberGrowth}).}
+    As $\varepsilon \to 0$, the estimate of $\log N(\varepsilon)$ increases as a power of $1/\varepsilon$ for $R = a$ (thick line), whereas the bound for $R > a$ increases only as a power of $\log(1/\varepsilon)$.
+    For larger $\varepsilon$, the factor $1/\log^2(R/a)$ can cause a curve for $R > a$ to lie above the thick curve.
+    The closer $R$ is to $a$, the smaller is the value of $\varepsilon$ below which the thick curve lies above the curve for $R$ (\cref{fig:CoveringNumberGrowth}).}
   \label{fig:CoveringNumberGrowthLinear}
 \end{figure}
 
@@ -248,8 +291,9 @@ which is the second line of \eqref{eq:CoveringNumber}.
 \subsection{TM Near Fields}
 
 As shown in \cref{cor:NFSingularValuesAsymptotic}, the TM singular values are asymptotically equivalent to the second expression in \eqref{eq:NF_sv_TM_asym} as $\ell \to \infty$, which contains a positive power of $\ell$ instead of a negative one.
+This subsection estimates the covering number of the set of TM near fields (\cref{def:NearFieldSets}).
 For $R > a$, the factor $\rho^\ell$ still decays geometrically, whereas for $R = a$ the TM singular values tend to infinity.
-The following proposition states the estimate of the covering number of the set of TM near fields that results from \eqref{eq:VolumeHeuristic} under the same assumption as in \cref{prop:CoveringNumber}.
+The following proposition states the estimate that results from the volume heuristic (\cref{def:VolumeHeuristic}) under the same assumption as in \cref{prop:CoveringNumber}.
 
 \begin{proposition}[Covering Number of the TM Near Fields (Heuristic)]
 \label[proposition]{prop:CoveringNumberTM}
@@ -260,7 +304,7 @@ Let $R \in \reals$ with $R \geq a$, let $\rho = a/R$, and assume that for every 
   C\TM = \frac{Z\sqrt{a}}{\sqrt{2}\,kR}.
 \end{equation}
 For $R > a$, let $q \in (a/R, 1)$ be arbitrary.
-Then, with a constant $C_q \in \reals_{>0}$ that depends on $q$, the volume heuristic \eqref{eq:VolumeHeuristic} gives, to leading order as $\varepsilon \to 0$ and without proof,
+Then, with a constant $C_q \in \reals_{>0}$ that depends on $q$, the volume heuristic (\cref{def:VolumeHeuristic}) for the covering number $\covnum(\varepsilon)$ of the set of TM near fields on $S_R$ (\cref{def:NearFieldSets}) gives, to leading order as $\varepsilon \to 0$ and without proof,
 \begin{equation}
   \begin{aligned}
     \log N(\varepsilon) &\lesssim \frac{1}{3}\, \frac{\log^3(C_q/\varepsilon)}{\log^2(1/q)}, && R > a, \\[1ex]
@@ -271,7 +315,7 @@ Then, with a constant $C_q \in \reals_{>0}$ that depends on $q$, the volume heur
 \end{proposition}
 \begin{proof}[Derivation]
 The derivation reduces the case $R > a$ to Case 1 of the derivation of \cref{prop:CoveringNumber}, and it shows for $R = a$ that the sum in \eqref{eq:VolumeHeuristic} diverges.
-As for TE, the set of TM near fields is the ellipsoid with the semi axes $\sigma\TM_\ell$, and for every $\ell \in \mathbb{N}$ the degree $\ell$ contributes $2\ell+1$ semi axes of length $\sigma\TM_\ell$.
+By \cref{def:NearFieldSets}, every degree $\ell \in \mathbb{N}$ contributes $2\ell+1$ semi axes of length $\sigma\TM_\ell$ to the set of TM near fields.
 In both cases, let $\varepsilon \in \reals_{>0}$ be sufficiently small.
 
 \proofstep{Case 1: $R > a$.}
@@ -337,8 +381,12 @@ This value is consistent with \cref{rem:NF_a_eq_R}, by which the near-field oper
 
 \subsection{Discussion}
 
+The following remarks summarize the heuristic estimates of this section and relate them to the optimal exponent (\cref{def:CodeLength}).
+
+\begin{remark}[Summary of the Heuristic Estimates]
+\label[remark]{rem:CoveringNumberSummary}
 Let $R \in \reals$ with $R \geq a$, let $\rho = a/R$, for $R > a$ let $q \in (a/R, 1)$, and let the singular values be equal to their asymptotic forms as in \cref{prop:CoveringNumber,prop:CoveringNumberTM}.
-As derived without proof in \cref{prop:CoveringNumber,prop:CoveringNumberTM}, the covering numbers (\cref{def:CoveringNumber}) of the sets of TE and TM near fields satisfy, to leading order as $\varepsilon \to 0$,
+As derived without proof in \cref{prop:CoveringNumber,prop:CoveringNumberTM}, the covering numbers (\cref{def:CoveringNumber}) of the sets of TE and TM near fields (\cref{def:NearFieldSets}) satisfy, to leading order as $\varepsilon \to 0$,
 \begin{equation}
   \log\covnum(\varepsilon)
   \begin{cases}
@@ -353,6 +401,11 @@ with the constants $c$, $C\TE$ and $C_q$ of \cref{prop:CoveringNumber,prop:Cover
 For $R > a$, the semi axes decay geometrically, so for sufficiently small $\varepsilon$ only the degrees smaller than a constant multiple of $\log(1/\varepsilon)$ contribute, and both estimates are constant multiples of the third power of a logarithm.
 The factor $1/\log^2(R/a)$ of the TE estimate increases without bound as $R$ tends to $a$, and for $R = a$ the TE estimate is a constant multiple of the power $4/3$ of $1/\varepsilon$, as \cref{fig:CoveringNumberGrowth,fig:CoveringNumberGrowthLinear} illustrate.
 For $R = a$, the TM estimate is infinite, because the TM semi axes do not tend to zero.
-As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy.
-Hence, by \eqref{eq:OptimalExponent}, a nonempty compact set whose metric entropy is bounded from below and from above by constant multiples of the power $4/3$ of $1/\varepsilon$ for all sufficiently small $\varepsilon$ has the optimal exponent $3/4$, which corresponds to the second line of \eqref{eq:CoveringNumberSummary}.
-None of the estimates \eqref{eq:CoveringNumberSummary} is proved, because the volume heuristic \eqref{eq:VolumeHeuristic} is not proved and because the singular values are equal to their asymptotic forms only in the limit $\ell \to \infty$.
+\end{remark}
+
+\begin{remark}[Heuristic Optimal Exponent]
+\label[remark]{rem:CoveringNumberExponent}
+As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
+Hence, by the definition \eqref{eq:OptimalExponent} of the optimal exponent, a nonempty compact set whose metric entropy is bounded from below and from above by constant multiples of the power $4/3$ of $1/\varepsilon$ for all sufficiently small $\varepsilon$ has the optimal exponent $3/4$, which corresponds to the second line of \eqref{eq:CoveringNumberSummary}.
+None of the estimates \eqref{eq:CoveringNumberSummary} is proved, because the volume heuristic (\cref{def:VolumeHeuristic}) is not proved and because the singular values are equal to their asymptotic forms only in the limit $\ell \to \infty$.
+\end{remark}
