@@ -1,0 +1,75 @@
+% Geometry of the proof of lem:MultipoleNorms. (a) Cross-section through the
+% third coordinate axis: the sphere of radius r in the ball B_a (the norm of a
+% regular multipole integrates over these spheres, r in (0,a)), the ball B_a
+% and the measurement sphere S_R (the norm of an outgoing or incoming multipole
+% integrates over S_R). (b) Neighborhood of the point r rhat, magnified: the
+% decomposition eq:N_two_terms of the regular electric multipole N^reg_{10}
+% into its tangential part A^reg_1(r) Psihat_{10}(rhat) and its radial part
+% B^reg_1(r) Y_1^0(rhat) rhat, for k r = 1, polar angle theta = pi/4, azimuth 0.
+% Included from proofs/05_MultipoleNorms.tex. Drawn with tikztool/tikzdrawings.sty.
+%
+% Numerical check (python3, standard library, 2026-11-28):
+%   A^reg_1(r) = (x j_1(x))'/x at x = 1: 0.540302, B^reg_1(r) = sqrt(2) j_1(1) = 0.425917,
+%   Y_1^0 = sqrt(3/(4 pi)) cos(theta), Psihat_{10} = sqrt(3/(4 pi)) (-sin(theta)) thetahat / sqrt(2).
+%   Tangential part -0.131997 thetahat (length 0.131997, direction 135 deg in the
+%   x-z plane), radial part 0.147152 rhat (length 0.147152, direction 45 deg);
+%   ratio of the lengths 0.8970. Their sum (0.010716, 0, 0.197388) agrees with
+%   the curl (1/k) curl M^reg_{10} of M^reg_{10} = -j_1(kr) Phihat_{10}, computed
+%   by central differences, up to 2.3e-12; the sum makes an angle of 3.1 deg
+%   with the third axis. Drawn with the scale 13.59 units of (b) per unit of
+%   the field: radial part 2.000, tangential part 1.794, sum (0.146, 2.683).
+%   (a): radii r = 1.2 < a = 2.5 < R = 3.4 (units of 6mm); the radius r ends at
+%   the point r rhat at 45 deg, which is shown magnified in (b).
+%   (b): arc of the sphere of radius r, magnified by 31.5mm/7.2mm = 4.4 (radius
+%   3.15 units of 10mm about the point -3.15 rhat). Labels checked for overlaps
+%   at 150 and 300 dpi.
+\tikzset{ff2 multipole norm geometry/.pic={
+  % (a) cross-section with the sphere of radius r, the ball B_a and S_R
+  \begin{scope}[x=6mm, y=6mm]
+    \draw[td/chain] (0,0) circle[radius=3.4];
+    \draw[td/hidden] (0,0) circle[radius=2.5];
+    \draw[td/narrow] (0,0) circle[radius=1.2];
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    % radii; the radius r ends at the point r rhat
+    \tdAxis{(0,0)}{(45:1.2)}
+    \node[anchor=south east, inner sep=1pt] at (45:0.6) {$r$};
+    \fill (45:1.2) circle[radius=0.6mm];
+    \tdAxis{(0,0)}{(-90:2.5)}
+    \node[anchor=west, inner sep=2pt] at (-90:1.85) {$a$};
+    \tdAxis{(0,0)}{(200:3.4)}
+    \node[anchor=south, inner sep=2pt] at (200:3.1) {$R$};
+    % labels of the ball and of the measurement sphere
+    \node[anchor=south west, inner sep=1pt] at (60:3.85) {$S_R$};
+    \tdLabelLine{(60:3.82)}{(64:3.4)}{0.1}
+    \node[anchor=north west, inner sep=1pt] at (-50:3.95) {$B_a$};
+    \tdLabelLine*{(-50:3.95)}{(-42:2.5)}{0.1}
+    \node[anchor=north west, inner sep=0pt] at (-3.8,3.8) {(a)};
+  \end{scope}
+
+  % (b) magnified neighborhood of r rhat with the decomposition of N^reg_{10}
+  \begin{scope}[shift={(72mm,-6mm)}, x=10mm, y=10mm]
+    % arc of the sphere of radius r through the point r rhat
+    \draw[td/narrow] ($(225:3.15)+(15:3.15)$) arc[start angle=15, end angle=75, radius=3.15];
+    \coordinate (P) at (0,0);
+    \coordinate (rad) at (45:2.0);
+    \coordinate (tan) at (135:1.794);
+    \coordinate (N) at (0.146,2.683);
+    % completion of the rectangle and right angle
+    \draw[td/narrow, dash pattern=on 2pt off 1.5pt] (rad) -- (N) -- (tan);
+    \draw[td/narrow] (45:0.28) -- ($(45:0.28)+(135:0.28)$) -- (135:0.28);
+    % parts and sum
+    \tdVector{(P)}{(rad)}
+    \tdVector{(P)}{(tan)}
+    \tdVector[td/wide]{(P)}{(N)}
+    \fill (P) circle[radius=0.6mm];
+    \node[anchor=north east, inner sep=1pt] at (-0.12,-0.12) {$r\hat{\vect{r}}$};
+    % labels
+    \node[anchor=south, inner sep=2pt] at (N) {$\vect{N}\regular_{10}(r\hat{\vect{r}})$};
+    \node[anchor=west, inner sep=2pt] at (rad) {$B\regular_1(r)\,Y_1^0(\hat{\vect{r}})\,\hat{\vect{r}}$};
+    \node[anchor=east, inner sep=2pt] at (tan) {$A\regular_1(r)\,\vPsi_{10}(\hat{\vect{r}})$};
+    \node[anchor=north west, inner sep=0pt] at (-2.9,3.2) {(b)};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff2 multipole norm geometry}
+\end{tikzpicture}
