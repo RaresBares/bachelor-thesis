@@ -1,0 +1,39 @@
+% Removed from proofs/22_SphereInterpolation.tex in round 2 (agent H, 2026-11-29). Not compiled.
+% Original wording (state of commit 1d21b66) of the running-text passages that
+% were restructured into numbered blocks (lemmas, remarks, examples) or reworded.
+% All formulas and labels are still in the section; the labels below are
+% commented out so that this file never defines a label twice.
+
+% ----------------------------------------------------------------------------
+% After def:InterpolationOperator (now lem:InterpolationProjection)
+% ----------------------------------------------------------------------------
+The interpolant of a continuous tangential field depends only on the values of this field at the $Q$ sampling points.
+The interpolation operator is linear, because the right-hand side of \eqref{eq:InterpolationOperator} is linear in $\vect{G}$.
+Every element of $\bandlim_L$ is a continuous tangential field, because the normalized vector spherical harmonics are continuous and tangential (\cref{def:vsh}).
+For every $L \in \mathbb{N}$ and every continuous tangential field $\vect{G}$ on $S^2$,
+\begin{equation}
+  \interp_L\vect{G} \in \bandlim_L,
+  \qquad
+  \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L.
+  %\label{eq:InterpolationProjection}
+\end{equation}
+The first statement holds, because, by \eqref{eq:SincKernel}, for every $q \in \set{1, \dots, Q}$ the function that maps $\hat{\vect{r}} \in S^2$ to $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)$ is the linear combination of the functions $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ with $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ with the coefficients $\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ and $\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$.
+The second statement is \cref{thm:SphereInterpolation}.
+
+% ----------------------------------------------------------------------------
+% Discussion (now rem:SphereInterpolationSummary and rem:InterpolationContinuousFields)
+% ----------------------------------------------------------------------------
+\subsection{Discussion}
+
+Let $L \in \mathbb{N}$, let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}, and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
+As shown in \cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}, all band-limited far fields $\vect{F}, \vect{X}, \vect{Y} \in \bandlim_L$ (\cref{def:BandLimited}) and all $\hat{\vect{r}} \in S^2$ satisfy
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q)
+  \qquad\text{and}\qquad
+  \ip{\vect{X}}{\vect{Y}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
+  %\label{eq:SphereInterpolationDiscussion}
+\end{equation}
+Hence a band-limited far field with band limit $L$ is determined at every point of $S^2$ by its values at the $Q$ sampling points, and it is reconstructed from these values by a weighted sum of the vector sinc kernel at the sampling points.
+The interpolation operator (\cref{def:InterpolationOperator}) applies the same weighted sum to every continuous tangential field.
+By \eqref{eq:InterpolationProjection}, the interpolant of every continuous tangential field lies in $\bandlim_L$, and the interpolant of every element of $\bandlim_L$ is this element itself.
+
