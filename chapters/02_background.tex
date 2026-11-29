@@ -46,7 +46,7 @@ Integration with respect to the Lebesgue measure on $\reals^3$ is denoted by $\d
 
 The operators of this thesis map between Hilbert spaces, and their properties are expressed by inner products in both spaces.
 The following definition introduces the adjoint of a bounded linear operator and thereby specifies how an inner product in the image space is expressed by an inner product in the domain.
-It follows Kreyszig \cite[Section~3.9]{Kreyszig1978}, where it is shown that the adjoint exists, that it is unique, and that it is again linear and bounded.
+It follows Kreyszig \cite[Section~3.9]{Kreyszig1978}.
 
 \begin{definition}[Adjoint Operator]
 \label{def:adjoint}
@@ -60,6 +60,13 @@ The adjoint of $\mathcal{A}$ is the operator $\mathcal{A}^* : \mathcal{Y} \to \m
 \end{definition}
 
 The adjoint maps an element $y \in \mathcal{Y}$ to the element of $\mathcal{X}$ whose inner product with every $x \in \mathcal{X}$ is equal to the inner product of $\mathcal{A}x$ with $y$.
+The definition presupposes that such an operator exists and is unique.
+
+\begin{remark}[Existence of the Adjoint]
+\label[remark]{rem:adjoint_existence}
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ be a bounded linear operator.
+By Kreyszig \cite[Section~3.9]{Kreyszig1978}, the adjoint $\mathcal{A}^*$ of \cref{def:adjoint} exists, it is unique, and it is again linear and bounded.
+\end{remark}
 
 The series of the special functions in this thesis contain products of every second positive integer.
 The following definition introduces the double factorial and thereby specifies such products.
@@ -74,7 +81,18 @@ For $n \in \mathbb{N}$, the double factorial of $n$ is the product of the positi
 and $0!! \define (-1)!! \define 1$.
 \end{definition}
 
-For example, $5!! = 5 \cdot 3 \cdot 1 = 15$ and $6!! = 6 \cdot 4 \cdot 2 = 48$.
+The double factorial of an odd number is a product of odd numbers, and the double factorial of an even number is a product of even numbers.
+
+\begin{example}[Double Factorial]
+\label[example]{ex:double_factorial}
+For $n = 5$ and $n = 6$, the product in \eqref{eq:double_factorial} has three factors, and
+\begin{equation}
+  5!! = 5 \cdot 3 \cdot 1 = 15,
+  \qquad
+  6!! = 6 \cdot 4 \cdot 2 = 48.
+  \label{eq:bg_double_factorial_example}
+\end{equation}
+\end{example}
 
 Several results of this thesis compare the growth or the decay of two functions near a point.
 The following definition introduces asymptotic equivalence and the order symbol $O$ and thereby specifies these comparisons.
@@ -101,6 +119,20 @@ The equation $f(x) = h(x) + O(g(x))$ as $x \to x_0$ means that $f - h$ is in $O(
 
 A function $f$ is in $O(g)$ as $x \to x_0$ if its absolute value is at most a constant multiple of the absolute value of $g$ close to $x_0$, and $f(x) \sim g(x)$ means that the relative difference of $f(x)$ and $g(x)$ tends to zero.
 
+\begin{example}[Asymptotic Notation]
+\label[example]{ex:asymptotic_notation}
+For $x \in \reals_{>0}$, let $f(x) \define x^2 + x$.
+Then
+\begin{equation}
+  f(x) \sim x^2
+  \quad\text{and}\quad
+  f(x) = x^2 + O(x)
+  \qquad \text{as } x \to \infty,
+  \label{eq:bg_asymptotic_example}
+\end{equation}
+because the quotient of $f(x)$ and $x^2$ is $1 + 1/x$, which tends to $1$, and the difference of $f(x)$ and $x^2$ is $x$, so that \eqref{eq:big_O} holds with $C = 1$.
+\end{example}
+
 The fields of this thesis oscillate in time with one fixed frequency.
 The following definition introduces time-harmonic fields and thereby specifies how a field is represented by a function of the position alone.
 It follows Jackson \cite{Jackson1999}.
@@ -114,14 +146,16 @@ A time-harmonic field on $D$ with the complex amplitude $\vect{E} : D \to \compl
   \qquad \vect{r} \in D,\ t \in \reals.
   \label{eq:time_harmonic}
 \end{equation}
+The factor $e^{-\mathrm{i}\omega t}$ is the time dependence of the field.
+Throughout the thesis, the angular frequency $\omega$ is fixed, every field is time-harmonic, and a field is identified with its complex amplitude, so that the time dependence $e^{-\mathrm{i}\omega t}$ is suppressed.
 \end{definition}
 
-Throughout the thesis, the angular frequency $\omega$ is fixed, every field is time-harmonic, and a field is identified with its complex amplitude, so that the factor $e^{-\mathrm{i}\omega t}$ is suppressed.
+At every point $\vect{r} \in D$, each component of the real field oscillates in time with the angular frequency $\omega$, and its amplitude and its phase are the modulus and the argument of the corresponding component of $\vect{E}(\vect{r})$.
 
 \section{Setting}
 \label{sec:setting}
 
-The notation of \cref{sec:notation} fixes vectors, inner products, norms and spaces of square-integrable functions.
+The fields of this thesis are time-harmonic (\cref{def:time_harmonic}) and are identified with their complex amplitudes, which are functions of the position.
 This section specifies the region of space that contains the sources of the fields, the sphere on which the fields are measured, the medium that fills space, and the Hilbert spaces of sources and fields.
 
 \subsection{Geometry and Medium}
@@ -149,11 +183,11 @@ The unit sphere is the set of points of $\reals^3$ with norm one,
 \end{equation}
 and its elements are called directions.
 Integration with respect to the surface measure on $S^2$ is denoted by $\dif\Omega$.
+Throughout the thesis, the radius $a$, the ball $B_a$ and the system $\Omega$ are fixed.
 \end{definition}
 
 Every point of the system $\Omega$ has norm at most $a$, so the radius $a$ bounds the extent of the system.
 The unit sphere $S^2$ is the set of all directions in space, and integrals over directions are taken with respect to $\dif\Omega$.
-Throughout the thesis, the radius $a$, the ball $B_a$ and the system $\Omega$ are fixed as in \cref{def:geometry}.
 
 The fields are measured on a sphere that encloses the system.
 The following definition introduces the measurement sphere and thereby specifies the set of points at which the fields are measured.
@@ -169,7 +203,14 @@ The measurement sphere is the set of points of $\reals^3$ with norm $R$,
 Integration with respect to the surface measure on $S_R$ is denoted by $\dif S$.
 \end{definition}
 
-Since $R > a$, every point of the ball $B_a$ has a norm smaller than $R$, so the measurement sphere $S_R$ encloses the ball $B_a$ and hence the system $\Omega$ (\cref{def:geometry}).
+The measurement sphere is the boundary of the ball $B_R$ of \cref{def:geometry}.
+The following remark states its position relative to the system.
+
+\begin{remark}[Position of the Measurement Sphere]
+\label[remark]{rem:measurement_sphere_encloses}
+Let $R \in \reals$ with $R > a$.
+Every point of the ball $B_a$ has a norm smaller than $R$, so the measurement sphere $S_R$ encloses the ball $B_a$ and hence the system $\Omega$ (\cref{def:geometry}).
+\end{remark}
 
 The fields propagate in a homogeneous medium that fills space.
 The following definition introduces the wavenumber and the wave impedance and thereby specifies this medium by two constants.
@@ -177,7 +218,7 @@ It follows Jackson \cite{Jackson1999}.
 
 \begin{definition}[Wavenumber and Wave Impedance]
 \label{def:wavenumber}
-Let $\varepsilon, \mu \in \reals_{>0}$ be the permittivity and the permeability of the homogeneous medium that fills space.
+Let $\omega \in \reals_{>0}$ be the angular frequency (\cref{def:time_harmonic}), and let $\varepsilon, \mu \in \reals_{>0}$ be the permittivity and the permeability of the homogeneous medium that fills space.
 The wavenumber $k$ and the wave impedance $Z$ of the medium are
 \begin{equation}
   k \define \omega\sqrt{\varepsilon\mu},
@@ -187,7 +228,12 @@ The wavenumber $k$ and the wave impedance $Z$ of the medium are
 \end{equation}
 \end{definition}
 
-The wavenumber $k$ and the wave impedance $Z$ are positive real numbers, because $\omega, \varepsilon, \mu \in \reals_{>0}$ (\cref{sec:notation}).
+The two constants of \cref{def:wavenumber} replace the permittivity and the permeability in the formulas of this thesis.
+The following remark expresses the product of the angular frequency and the permeability by these two constants.
+
+\begin{remark}[Product of Angular Frequency and Permeability]
+\label[remark]{rem:omega_mu}
+The wavenumber $k$ and the wave impedance $Z$ of \cref{def:wavenumber} are positive real numbers, because $\omega, \varepsilon, \mu \in \reals_{>0}$.
 They express the product of the angular frequency and the permeability as
 \begin{equation}
   \omega\mu
@@ -195,6 +241,7 @@ They express the product of the angular frequency and the permeability as
   \overset{\eqref{eq:wavenumber}}{=} kZ.
   \label{eq:omega_mu}
 \end{equation}
+\end{remark}
 
 \subsection{Current Densities}
 
@@ -250,7 +297,13 @@ with the inner product and the induced norm
 \end{equation}
 \end{definition}
 
-The field space $\fields$ contains every bounded measurable vector field on the measurement sphere $S_R$, because $S_R$ has finite surface measure.
+An element of the field space $\fields$ assigns to almost every point of the measurement sphere $S_R$ a complex vector, the value of a field at this point.
+
+\begin{remark}[Bounded Fields]
+\label[remark]{rem:bounded_fields}
+Let $R \in \reals$ with $R > a$.
+The field space $\fields$ of \cref{def:field_space} contains every bounded measurable vector field on the measurement sphere $S_R$, because $S_R$ has finite surface measure.
+\end{remark}
 
 In addition to the field space on $S_R$, the thesis uses a space of vector fields on the unit sphere $S^2$ (\cref{def:geometry}) whose value at almost every direction is orthogonal to this direction.
 The following definition introduces tangential functions and the far-field space and thereby specifies this space.
@@ -278,11 +331,26 @@ with the inner product and the induced norm
 \end{definition}
 
 A tangential function assigns to almost every direction $\hat{\vect{r}} \in S^2$ a vector that is orthogonal to $\hat{\vect{r}}$.
-The far-field space $\farfields$ is a closed subspace of $L^2(S^2;\complexset^3)$ and hence a Hilbert space, because it is the kernel of the linear map that sends $\vect{F} \in L^2(S^2;\complexset^3)$ to the function $\hat{\vect{r}} \mapsto \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})$, and this map is bounded from $L^2(S^2;\complexset^3)$ to $L^2(S^2)$ by the Cauchy--Schwarz inequality
+The name Hilbert space in \cref{def:far_field_space} requires that the far-field space is complete.
+The following lemma shows this.
+
+\begin{lemma}[Completeness of the Far-Field Space]
+\label[lemma]{lem:far_field_space_closed}
+The far-field space $\farfields$ (\cref{def:far_field_space}) is a closed subspace of $L^2(S^2;\complexset^3)$ and hence a Hilbert space with the inner product \eqref{eq:ip_far_fields}.
+\end{lemma}
+\begin{proof}
+The proof writes the far-field space as the kernel of a bounded linear map.
+Let $\mathcal{N}$ be the linear map that sends $\vect{F} \in L^2(S^2;\complexset^3)$ to the function $\hat{\vect{r}} \mapsto \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})$.
+By the Cauchy--Schwarz inequality,
 \begin{equation}
   \abs{\hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})} \leq \abs{\vect{F}(\hat{\vect{r}})},
-  \qquad \hat{\vect{r}} \in S^2.
+  \qquad \hat{\vect{r}} \in S^2,
+  \label{eq:bg_tangential_bound}
 \end{equation}
+so $\mathcal{N}$ maps $L^2(S^2;\complexset^3)$ to $L^2(S^2)$ and is bounded.
+By \eqref{eq:tangential}, the far-field space is the kernel of $\mathcal{N}$, and the kernel of a bounded linear map is a closed subspace.
+A closed subspace of a Hilbert space is complete, so $\farfields$ is a Hilbert space with the inner product of $L^2(S^2;\complexset^3)$, which is \eqref{eq:ip_far_fields}.
+\end{proof}
 
 \subsection{Outgoing and Incoming Fields}
 
@@ -305,7 +373,62 @@ The field $\vect{E}$ is incoming, written $\vect{E}\incoming$, if it satisfies \
 \end{equation}
 \end{definition}
 
-With the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{sec:notation}, an outgoing field propagates away from the origin, and an incoming field propagates towards the origin.
+The two conditions differ only in the sign of $\mathrm{i}k$.
+The following example gives one field of each kind, for which the expression in the limit vanishes identically.
+
+\begin{example}[Outgoing and Incoming Waves]
+\label[example]{ex:outgoing_incoming}
+Let $\rho \in \reals_{>0}$.
+For $\vect{r} = (r_1, r_2, r_3)\T \in \reals^3$ with $r > \rho$, let
+\begin{equation}
+  \vect{w}(\vect{r}) \define (-r_2,\, r_1,\, 0)\T,
+  \qquad
+  \vect{E}^{\pm}(\vect{r}) \define \frac{e^{\pm\mathrm{i}kr}}{r^2}\,\vect{w}(\vect{r}).
+  \label{eq:bg_example_waves}
+\end{equation}
+Then, for $\vect{r} \in \reals^3$ with $r > \rho$,
+\begin{equation}
+  (\nabla\times\vect{E}^{+})\times\hat{\vect{r}} - \mathrm{i}k\,\vect{E}^{+} = \vect{0},
+  \qquad
+  (\nabla\times\vect{E}^{-})\times\hat{\vect{r}} + \mathrm{i}k\,\vect{E}^{-} = \vect{0},
+  \label{eq:bg_example_waves_condition}
+\end{equation}
+so $\vect{E}^{+}$ is outgoing and $\vect{E}^{-}$ is incoming by \eqref{eq:radiation_condition} and \eqref{eq:incoming_condition}.
+For the verification of \eqref{eq:bg_example_waves_condition}, let $h^{\pm}(r) \define e^{\pm\mathrm{i}kr}/r^2$.
+The gradient of $h^{\pm}$ is $(h^{\pm})'(r)\,\hat{\vect{r}}$, the curl of $\vect{w}$ is $(0,0,2)\T$, and $\hat{\vect{r}} \times \vect{w}(\vect{r}) = r\,(0,0,1)\T - r_3\,\hat{\vect{r}}$, so the product rule gives
+\begin{equation}
+  \begin{aligned}
+    \nabla\times\vect{E}^{\pm}
+    &= (h^{\pm})'(r)\,\hat{\vect{r}}\times\vect{w}(\vect{r}) + 2h^{\pm}(r)\,(0,0,1)\T \\
+    &= \del{r\,(h^{\pm})'(r) + 2h^{\pm}(r)}\,(0,0,1)\T - (h^{\pm})'(r)\, r_3\, \hat{\vect{r}}.
+  \end{aligned}
+  \label{eq:bg_example_waves_curl}
+\end{equation}
+Since $(0,0,1)\T \times \hat{\vect{r}} = \vect{w}(\vect{r})/r$ and $r\,(h^{\pm})'(r) = \pm\mathrm{i}kr\,h^{\pm}(r) - 2h^{\pm}(r)$, it follows that
+\begin{equation}
+  (\nabla\times\vect{E}^{\pm})\times\hat{\vect{r}} \mp \mathrm{i}k\,\vect{E}^{\pm}
+  \overset{\eqref{eq:bg_example_waves_curl}}{=} \del{r\,(h^{\pm})'(r) + 2h^{\pm}(r) \mp \mathrm{i}kr\,h^{\pm}(r)}\,\frac{\vect{w}(\vect{r})}{r}
+  = \vect{0}.
+  \label{eq:bg_example_waves_check}
+\end{equation}
+\end{example}
+
+The names outgoing and incoming refer to the direction in which the real field of \cref{def:time_harmonic} propagates.
+The following remark determines this direction for the fields of \cref{ex:outgoing_incoming}.
+
+\begin{remark}[Direction of Propagation]
+\label[remark]{rem:propagation_direction}
+Let $\vect{E}^{\pm}$ and $\vect{w}$ be as in \cref{ex:outgoing_incoming}.
+Since $\vect{w}(\vect{r})$ is real, the real fields of $\vect{E}^{\pm}$ with the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{def:time_harmonic} are
+\begin{equation}
+  \operatorname{Re}\del{\vect{E}^{\pm}(\vect{r})\, e^{-\mathrm{i}\omega t}}
+  = \frac{\cos(\pm kr - \omega t)}{r^2}\,\vect{w}(\vect{r}),
+  \qquad \vect{r} \in \reals^3,\ r > \rho,\ t \in \reals.
+  \label{eq:bg_example_waves_real}
+\end{equation}
+For $c \in \reals$, the phase $kr - \omega t$ of $\vect{E}^{+}$ is equal to $c$ on the sphere of radius $(c + \omega t)/k$, which grows with $t$, and the phase $-kr - \omega t$ of $\vect{E}^{-}$ is equal to $c$ on the sphere of radius $-(c + \omega t)/k$, which shrinks with $t$.
+In this sense, the outgoing field $\vect{E}^{+}$ propagates away from the origin and the incoming field $\vect{E}^{-}$ propagates towards the origin.
+\end{remark}
 
 \begin{figure}[H]
   \centering
@@ -338,19 +461,30 @@ A pair $(\vect{E}, \vect{H})$ of time-harmonic fields (\cref{def:time_harmonic})
 In this case, $\vect{E}$ is the electric field and $\vect{H}$ is the magnetic field generated by $\vect{J}$.
 \end{definition}
 
-Let $\vect{J} \in \currents$, and let $(\vect{E}, \vect{H})$ satisfy the time-harmonic Maxwell equations \eqref{eq:maxwell} with the source $\vect{J}$.
-Applying the curl to the first equation in \eqref{eq:maxwell} and inserting the second equation eliminates $\vect{H}$,
-\begin{equation}
-  \nabla\times\nabla\times\vect{E}
-  \overset{\eqref{eq:maxwell}}{=} \mathrm{i}\omega\mu\,\nabla\times\vect{H}
-  \overset{\eqref{eq:maxwell}}{=} \mathrm{i}\omega\mu\,\vect{J} + \omega^2\varepsilon\mu\,\vect{E}
-  \overset{\eqref{eq:wavenumber}}{=} \mathrm{i}\omega\mu\,\vect{J} + k^2\vect{E},
-\end{equation}
-and gives the vector wave equation
+The two equations in \eqref{eq:maxwell} couple the electric and the magnetic field.
+The following lemma eliminates the magnetic field and gives one equation for the electric field.
+
+\begin{lemma}[Vector Wave Equation]
+\label[lemma]{lem:vector_wave_equation}
+Let $\vect{J} \in \currents$, let $k \in \reals_{>0}$ be the wavenumber (\cref{def:wavenumber}), and let $(\vect{E}, \vect{H})$ satisfy the time-harmonic Maxwell equations \eqref{eq:maxwell} with the source $\vect{J}$ (\cref{def:maxwell}).
+Then the electric field satisfies the vector wave equation
 \begin{equation}
   \nabla\times\nabla\times\vect{E} - k^2\vect{E} = \mathrm{i}\omega\mu\,\vect{J}.
   \label{eq:vector_wave_equation}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof applies the curl to the first equation in \eqref{eq:maxwell} and inserts the second equation, which eliminates $\vect{H}$,
+\begin{equation}
+  \nabla\times\nabla\times\vect{E}
+  \overset{\eqref{eq:maxwell}}{=} \mathrm{i}\omega\mu\,\nabla\times\vect{H}
+  \overset{\eqref{eq:maxwell}}{=} \mathrm{i}\omega\mu\,\vect{J} + \omega^2\varepsilon\mu\,\vect{E}
+  \overset{\eqref{eq:wavenumber}}{=} \mathrm{i}\omega\mu\,\vect{J} + k^2\vect{E}.
+  \label{eq:bg_vector_wave_chain}
+\end{equation}
+Subtracting $k^2\vect{E}$ from both sides gives \eqref{eq:vector_wave_equation}.
+\end{proof}
+
 The solution of \eqref{eq:vector_wave_equation} that describes the field generated by $\vect{J}$ is expressed by an integral kernel.
 The following definition introduces the scalar and the dyadic Green's function and thereby specifies this kernel.
 It follows Tai \cite{Tai1994} and Chew \cite{Chew1990}.
@@ -367,7 +501,12 @@ For $\vect{r}, \vect{r}' \in \reals^3$ with $\vect{r} \neq \vect{r}'$, the scala
 where the gradient $\nabla$ acts on the variable $\vect{r}$, so that $\nabla\nabla\T$ is the matrix of the second partial derivatives with respect to the components of $\vect{r}$.
 \end{definition}
 
-The dyadic Green's function is a complex $3 \times 3$ matrix for every pair of points $\vect{r} \neq \vect{r}'$, and it depends on these points only through the difference $\vect{r} - \vect{r}'$, because the scalar Green's function depends only on the distance of $\vect{r}$ and $\vect{r}'$.
+As a function of $\vect{r}$, the scalar Green's function is a spherical wave that emanates from the point $\vect{r}'$, and its modulus decreases with the inverse of the distance to $\vect{r}'$.
+
+\begin{remark}[Dependence on the Difference of the Points]
+\label[remark]{rem:green_translation}
+For $\vect{r}, \vect{r}' \in \reals^3$ with $\vect{r} \neq \vect{r}'$, the dyadic Green's function $\matr{G}(\vect{r},\vect{r}')$ of \cref{def:greens_function} is a complex $3 \times 3$ matrix, and it depends on these points only through the difference $\vect{r} - \vect{r}'$, because the scalar Green's function depends only on the distance of $\vect{r}$ and $\vect{r}'$.
+\end{remark}
 
 The following definition introduces the radiated field of a current density and thereby specifies the electric field that a current density generates outside the ball $B_a$.
 It follows Tai \cite{Tai1994} and Chew \cite{Chew1990}.
@@ -382,10 +521,24 @@ The radiated field of $\vect{J}$ is the function $\vect{E}\outgoing$ from $\set{
 \end{equation}
 \end{definition}
 
-For $\vect{r} \in \reals^3$ with $r > a$, the integral in \eqref{eq:radiated_field} exists, because the function $\matr{G}(\vect{r},\cdot)$ is continuous and hence bounded on the compact set $B_a$, and $\vect{J}$ is integrable on $B_a$ by the Cauchy--Schwarz inequality, since $B_a$ has finite volume.
 The radiated field is the superposition of the fields of point sources at the points $\vect{r}' \in B_a$, weighted with the values $\vect{J}(\vect{r}')$.
-By Tai \cite{Tai1994} and Chew \cite{Chew1990}, the radiated field \eqref{eq:radiated_field} is the outgoing solution of the vector wave equation \eqref{eq:vector_wave_equation}.
+The following remark shows that the integral in \eqref{eq:radiated_field} exists.
+
+\begin{remark}[Existence of the Radiated Field]
+\label[remark]{rem:radiated_field_exists}
+Let $\vect{J} \in \currents$ and $\vect{r} \in \reals^3$ with $r > a$.
+The integral in \eqref{eq:radiated_field} exists, because the function $\matr{G}(\vect{r},\cdot)$ is continuous and hence bounded on the compact set $B_a$, and $\vect{J}$ is integrable on $B_a$ by the Cauchy--Schwarz inequality, since $B_a$ has finite volume.
+\end{remark}
+
+The radiated field is defined by an integral formula and not as a solution of the equations of \cref{def:maxwell}.
+The following remark relates the two.
+
+\begin{remark}[Radiated Field as Outgoing Solution]
+\label[remark]{rem:radiated_field_outgoing}
+Let $\vect{J} \in \currents$, and let $\vect{E}\outgoing$ be its radiated field (\cref{def:radiated_field}).
+By Tai \cite{Tai1994} and Chew \cite{Chew1990}, the radiated field \eqref{eq:radiated_field} is the outgoing solution of the vector wave equation \eqref{eq:vector_wave_equation} of \cref{lem:vector_wave_equation}.
 In particular, fields radiated by current densities in $B_a$ are outgoing (\cref{def:outgoing_incoming}).
+\end{remark}
 
 \section{Spherical Coordinates}
 \label{sec:spherical_coords}
@@ -412,21 +565,71 @@ For $\hat{\vect{r}} \in S^2$ with polar angle $\theta$ and azimuth $\phi$, the l
 \end{equation}
 \end{definition}
 
-The radius $r$ is the norm of $\vect{r}$ (\cref{sec:notation}), and the polar angle and the azimuth determine the direction $\hat{\vect{r}} \in S^2$.
-The vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ point in the directions of increasing polar angle and increasing azimuth, because by \eqref{eq:spherical_coords} and \eqref{eq:spherical_basis} the partial derivatives of $\vect{r}$ are
+The radius $r$ is the norm of $\vect{r}$, and the polar angle and the azimuth determine the direction $\hat{\vect{r}} \in S^2$.
+The polar angle is the angle between $\hat{\vect{r}}$ and the third coordinate axis, and the azimuth is the angle between the first coordinate axis and the projection of $\hat{\vect{r}}$ onto the plane of the first two coordinate axes.
+The following lemma justifies the name local orthonormal basis and determines the surface measures in spherical coordinates.
+
+\begin{lemma}[Local Basis and Surface Elements]
+\label[lemma]{lem:spherical_basis}
+Let $r \in \reals_{>0}$, $\theta \in [0,\pi]$ and $\phi \in [0,2\pi)$, and let $\vect{r} = r\hat{\vect{r}}$ with $\hat{\vect{r}}$, $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ as in \cref{def:spherical_coords}.
+Then $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ is an orthonormal basis of $\reals^3$ with $\hat{\vect{r}} \times \hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$, the partial derivatives of $\vect{r}$ are
 \begin{equation}
   \frac{\partial\vect{r}}{\partial\theta} = r\,\hat{\boldsymbol{\theta}},
   \qquad
-  \frac{\partial\vect{r}}{\partial\phi} = r\sin\theta\,\hat{\boldsymbol{\phi}}.
+  \frac{\partial\vect{r}}{\partial\phi} = r\sin\theta\,\hat{\boldsymbol{\phi}},
   \label{eq:bg_spherical_derivatives}
 \end{equation}
-These two vectors are orthogonal, so the norm of their cross product is the product of their norms, and for $r = 1$ and $r = R$ the surface measures of \cref{def:geometry,def:measurement_sphere} are
+and for $R \in \reals$ with $R > a$ the surface measures of \cref{def:geometry,def:measurement_sphere} are
 \begin{equation}
   \dif\Omega = \sin\theta \dif\theta \dif\phi,
   \qquad
   \dif S = R^2 \dif\Omega.
   \label{eq:surface_elements}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof computes inner products and derivatives of the vectors in \eqref{eq:spherical_coords} and \eqref{eq:spherical_basis}.
+
+\proofstep{Orthonormal Basis.}
+By $\sin^2 + \cos^2 = 1$, each of the three vectors in \eqref{eq:spherical_coords} and \eqref{eq:spherical_basis} has norm one, and
+\begin{equation}
+  \ip{\hat{\vect{r}}}{\hat{\boldsymbol{\theta}}}
+  = \sin\theta\cos\theta\,(\cos^2\phi + \sin^2\phi) - \cos\theta\sin\theta
+  = 0,
+  \qquad
+  \ip{\hat{\vect{r}}}{\hat{\boldsymbol{\phi}}}
+  = \ip{\hat{\boldsymbol{\theta}}}{\hat{\boldsymbol{\phi}}}
+  = 0,
+  \label{eq:bg_spherical_orthogonality}
+\end{equation}
+where the last two inner products vanish because the products of the first two components cancel and the third component of $\hat{\boldsymbol{\phi}}$ is zero.
+Three orthonormal vectors in $\reals^3$ form a basis.
+The cross product of $\hat{\vect{r}}$ and $\hat{\boldsymbol{\theta}}$ has the components $-\sin\phi$, $\cos\phi$ and $0$, which are those of $\hat{\boldsymbol{\phi}}$.
+
+\proofstep{Partial Derivatives.}
+Differentiating $\vect{r} = r\hat{\vect{r}}$ componentwise with \eqref{eq:spherical_coords} gives the components $r\cos\theta\cos\phi$, $r\cos\theta\sin\phi$ and $-r\sin\theta$ of the derivative with respect to $\theta$, and $-r\sin\theta\sin\phi$, $r\sin\theta\cos\phi$ and $0$ of the derivative with respect to $\phi$.
+By \eqref{eq:spherical_basis}, these are the components of $r\hat{\boldsymbol{\theta}}$ and of $r\sin\theta\,\hat{\boldsymbol{\phi}}$, which proves \eqref{eq:bg_spherical_derivatives}.
+
+\proofstep{Surface Elements.}
+The surface measure of a sphere of radius $r$ in the coordinates $\theta$ and $\phi$ is the norm of the cross product of the two partial derivatives in \eqref{eq:bg_spherical_derivatives} times $\dif\theta\dif\phi$.
+These two derivatives are orthogonal, so the norm of their cross product is the product $r^2\sin\theta$ of their norms, because $\sin\theta \geq 0$ for $\theta \in [0,\pi]$.
+For $r = 1$ and $r = R$, this gives \eqref{eq:surface_elements}.
+\end{proof}
+
+By \eqref{eq:bg_spherical_derivatives}, the vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ point in the directions of increasing polar angle and increasing azimuth.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_spherical_coords}
+  \caption{Spherical coordinates of a point $\vect{r} = r\hat{\vect{r}}$ on a sphere of radius $r$.
+    The third coordinate axis points upwards, and the first coordinate axis points towards the viewer.
+    The polar angle $\theta$ is measured from the third coordinate axis, and the azimuth $\phi$ is measured in the plane of the first two coordinate axes, which contains the projection of $\vect{r}$ (end of the dashed line).
+    The solid and dashed circle through $\vect{r}$ consists of the points with the same polar angle.
+    At the point, the vectors $\hat{\vect{r}}$, $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ of the local orthonormal basis point in the directions of increasing radius, polar angle and azimuth.}
+  \label{fig:bg_spherical_coords}
+\end{figure}
+
+\Cref{fig:bg_spherical_coords} illustrates the spherical coordinates (\cref{def:spherical_coords}) and the local orthonormal basis of \cref{lem:spherical_basis}.
 
 The vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ span the plane orthogonal to $\hat{\vect{r}}$.
 The following definition introduces the tangential projection and thereby specifies the orthogonal projection onto this plane.
@@ -440,7 +643,13 @@ For $\hat{\vect{r}} \in S^2$, the tangential projection at $\hat{\vect{r}}$ is t
 \end{equation}
 \end{definition}
 
-The tangential projection maps every vector of $\complexset^3$ to its component orthogonal to $\hat{\vect{r}}$, that is, it projects onto the plane orthogonal to $\hat{\vect{r}}$, because the orthonormality of $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ gives
+For a vector $\vect{v} \in \complexset^3$, the vector $\hat{\vect{r}}\hat{\vect{r}}\T\vect{v}$ is the multiple of $\hat{\vect{r}}$ with the coefficient $\hat{\vect{r}} \cdot \vect{v}$, and the tangential projection removes this part from $\vect{v}$.
+The following lemma shows that the result is the component of $\vect{v}$ orthogonal to $\hat{\vect{r}}$.
+
+\begin{lemma}[Tangential Projection onto the Tangent Plane]
+\label[lemma]{lem:tangential_projection}
+Let $\hat{\vect{r}} \in S^2$ with the local orthonormal basis $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ (\cref{def:spherical_coords}), and let $\matr{P}_{\hat{\vect{r}}}$ be the tangential projection at $\hat{\vect{r}}$ (\cref{def:tangential_projection}).
+Then
 \begin{equation}
   \matr{P}_{\hat{\vect{r}}}\hat{\vect{r}} = \vect{0},
   \qquad
@@ -449,6 +658,23 @@ The tangential projection maps every vector of $\complexset^3$ to its component 
   \matr{P}_{\hat{\vect{r}}}\hat{\boldsymbol{\phi}} = \hat{\boldsymbol{\phi}}.
   \label{eq:bg_tangential_projection_basis}
 \end{equation}
+In particular, $\matr{P}_{\hat{\vect{r}}}$ maps every vector of $\complexset^3$ to its component orthogonal to $\hat{\vect{r}}$, that is, it projects onto the plane orthogonal to $\hat{\vect{r}}$.
+\end{lemma}
+\begin{proof}
+The proof uses the orthonormality of $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ of \cref{lem:spherical_basis}.
+For $\vect{b} \in \set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$, \eqref{eq:tangential_projection} gives $\matr{P}_{\hat{\vect{r}}}\vect{b} = \vect{b} - \hat{\vect{r}}\,(\hat{\vect{r}}\T\vect{b})$, and $\hat{\vect{r}}\T\vect{b}$ is $1$ for $\vect{b} = \hat{\vect{r}}$ and $0$ otherwise, which proves \eqref{eq:bg_tangential_projection_basis}.
+Every $\vect{v} \in \complexset^3$ is the sum $\alpha\hat{\vect{r}} + \beta\hat{\boldsymbol{\theta}} + \gamma\hat{\boldsymbol{\phi}}$ with $\alpha, \beta, \gamma \in \complexset$, and by \eqref{eq:bg_tangential_projection_basis} and linearity, $\matr{P}_{\hat{\vect{r}}}\vect{v} = \beta\hat{\boldsymbol{\theta}} + \gamma\hat{\boldsymbol{\phi}}$, which is the component of $\vect{v}$ orthogonal to $\hat{\vect{r}}$.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_tangential_projection}
+  \caption{The tangential projection at a direction $\hat{\vect{r}}$ on the unit sphere $S^2$.
+    A vector $\vect{v}$ attached at $\hat{\vect{r}}$ is the sum of its radial part, the multiple of $\hat{\vect{r}}$ with the coefficient $\hat{\vect{r}}\cdot\vect{v}$, and its tangential part $\matr{P}_{\hat{\vect{r}}}\vect{v}$, which lies in the plane spanned by $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ that touches the sphere at $\hat{\vect{r}}$.}
+  \label{fig:bg_tangential_projection}
+\end{figure}
+
+\Cref{fig:bg_tangential_projection} illustrates the tangential projection (\cref{def:tangential_projection}) of a real vector as stated in \cref{lem:tangential_projection}.
 
 Derivatives along the unit sphere are tangential to it.
 The following definition introduces the surface gradient and thereby specifies the derivatives of a function on $S^2$ in the directions $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$.
@@ -464,8 +690,16 @@ The surface gradient on $S^2$ is the operator $\nabla_\Omega$ that maps a differ
 \end{equation}
 \end{definition}
 
-The surface gradient of a differentiable function on $S^2$ is tangential, because it is a linear combination of $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$.
 The second formula in \eqref{eq:surface_gradient} splits the gradient of a function on $\reals^3 \setminus \set{\vect{0}}$ into its radial part and its tangential part.
+The following remark gives the reason for this decomposition.
+
+\begin{remark}[Gradient in Spherical Coordinates]
+\label[remark]{rem:gradient_spherical}
+Let $f$ be a differentiable function on $\reals^3 \setminus \set{\vect{0}}$, written as a function of $r$, $\theta$ and $\phi$ (\cref{def:spherical_coords}).
+By the chain rule and \eqref{eq:bg_spherical_derivatives}, the partial derivatives of $f$ with respect to $r$, $\theta$ and $\phi$ are the inner products of $\nabla f$ with $\hat{\vect{r}}$, $r\hat{\boldsymbol{\theta}}$ and $r\sin\theta\,\hat{\boldsymbol{\phi}}$.
+Since $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ is orthonormal (\cref{lem:spherical_basis}), the expansion of $\nabla f$ in this basis is the second formula in \eqref{eq:surface_gradient}.
+The surface gradient of a differentiable function on $S^2$ is tangential, because it is a linear combination of $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$.
+\end{remark}
 
 \section{Spherical Harmonics}
 \label{sec:spherical_harmonics}
@@ -502,7 +736,30 @@ where, in accordance with \eqref{eq:legendre}, the derivative of order $m$ of $P
 which also specifies it for negative $m$.
 \end{definition}
 
-The associated Legendre functions are real-valued, and for $m = 0$ they are the Legendre polynomials.
+By \eqref{eq:associated_legendre}, the associated Legendre function of order $m = 0$ is the Legendre polynomial $P_\ell$.
+
+\begin{remark}[Real Values]
+\label[remark]{rem:legendre_real}
+Let $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$.
+The associated Legendre function $P_\ell^m$ of \cref{def:legendre} is real-valued on $[-1,1]$, because the polynomial $(t^2-1)^\ell$ has real coefficients and the factors $(-1)^m$ and $(1-t^2)^{m/2}$ in \eqref{eq:associated_legendre} are real for $t \in (-1,1)$.
+\end{remark}
+
+\begin{example}[Legendre Functions of Degree at Most One]
+\label[example]{ex:legendre}
+For $t \in [-1,1]$, the definitions \eqref{eq:legendre}, \eqref{eq:associated_legendre} and \eqref{eq:bg_legendre_derivative} give
+\begin{equation}
+  \begin{aligned}
+    P_0(t) &= 1,
+    &\qquad
+    P_1(t) &= P_1^0(t) = t, \\
+    P_1^1(t) &= -\del{1-t^2}^{1/2},
+    &\qquad
+    P_1^{-1}(t) &= \tfrac{1}{2}\del{1-t^2}^{1/2}.
+  \end{aligned}
+  \label{eq:bg_legendre_example}
+\end{equation}
+For example, for $\ell = 1$ and $m = -1$, the derivative \eqref{eq:bg_legendre_derivative} of order $-1$ of $P_1$ is $(t^2-1)/2$, and multiplying it by $(-1)^{-1}(1-t^2)^{-1/2}$ gives $P_1^{-1}(t)$.
+\end{example}
 
 The following definition introduces spherical harmonics and thereby specifies functions on the unit sphere whose dependence on the polar angle is an associated Legendre function and whose dependence on the azimuth is an exponential.
 It follows Jackson \cite{Jackson1999} and Olver et al.\ \cite[\S14.30]{DLMF}.
@@ -520,20 +777,71 @@ where $\theta$ and $\phi$ are the polar angle and the azimuth of $\hat{\vect{r}}
 \end{definition}
 
 The spherical harmonics with order $m = 0$ do not depend on the azimuth, so they are invariant under rotations about the third coordinate axis.
-By Jackson \cite{Jackson1999} and Olver et al.\ \cite[\S14.30]{DLMF}, the spherical harmonics are eigenfunctions of the angular part of the Laplacian, and for $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$ they satisfy
+
+\begin{example}[Spherical Harmonics of Degree at Most One]
+\label[example]{ex:spherical_harmonics}
+Let $\hat{\vect{r}} = (\hat{r}_1, \hat{r}_2, \hat{r}_3)\T \in S^2$ have the polar angle $\theta$ and the azimuth $\phi$.
+The normalization constants in \eqref{eq:Ylm} for these degrees are
+\begin{equation}
+  N_{00} = \sqrt{\frac{1}{4\pi}},
+  \qquad
+  N_{10} = \sqrt{\frac{3}{4\pi}},
+  \qquad
+  N_{11} = \sqrt{\frac{3}{8\pi}},
+  \qquad
+  N_{1,-1} = \sqrt{\frac{3}{2\pi}}.
+  \label{eq:bg_Nlm_example}
+\end{equation}
+With \eqref{eq:bg_legendre_example} at $t = \cos\theta$, where $(1-\cos^2\theta)^{1/2} = \sin\theta$, and with \eqref{eq:spherical_coords}, the spherical harmonics of degree $0$ and $1$ are
+\begin{equation}
+  \begin{aligned}
+    Y_0^0(\hat{\vect{r}}) &= \sqrt{\frac{1}{4\pi}},
+    &\qquad
+    Y_1^0(\hat{\vect{r}}) &= \sqrt{\frac{3}{4\pi}}\,\cos\theta = \sqrt{\frac{3}{4\pi}}\,\hat{r}_3, \\
+    Y_1^{1}(\hat{\vect{r}}) &= -\sqrt{\frac{3}{8\pi}}\,\sin\theta\, e^{\mathrm{i}\phi},
+    &\qquad
+    Y_1^{-1}(\hat{\vect{r}}) &= \sqrt{\frac{3}{8\pi}}\,\sin\theta\, e^{-\mathrm{i}\phi},
+  \end{aligned}
+  \label{eq:bg_Ylm_example}
+\end{equation}
+and, since $\sin\theta\,e^{\pm\mathrm{i}\phi} = \hat{r}_1 \pm \mathrm{i}\hat{r}_2$ by \eqref{eq:spherical_coords},
+\begin{equation}
+  Y_1^{1}(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\del{\hat{r}_1 + \mathrm{i}\hat{r}_2},
+  \qquad
+  Y_1^{-1}(\hat{\vect{r}}) = \sqrt{\frac{3}{8\pi}}\,\del{\hat{r}_1 - \mathrm{i}\hat{r}_2}.
+  \label{eq:bg_Ylm_example_cartesian}
+\end{equation}
+The spherical harmonic of degree $0$ is constant, and the spherical harmonics of degree $1$ are linear functions of the components of the direction.
+\end{example}
+
+The spherical harmonics have further properties that are used in this thesis and that are stated in the literature.
+
+\begin{remark}[Conjugation]
+\label[remark]{rem:Ylm_properties}
+Let $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$.
+By Jackson \cite{Jackson1999} and Olver et al.\ \cite[\S14.30]{DLMF}, the spherical harmonics (\cref{def:spherical_harmonics}) are eigenfunctions of the angular part of the Laplacian, and they satisfy
 \begin{equation}
   Y_{\ell}^{-m} = (-1)^m Y_{\ell}^{m*}.
   \label{eq:Ylm_conjugate}
 \end{equation}
+For $\ell = 1$ and $m = 1$, \eqref{eq:Ylm_conjugate} is the relation between $Y_1^1$ and $Y_1^{-1}$ in \eqref{eq:bg_Ylm_example}.
+\end{remark}
 
-The space $L^2(S^2)$ carries the inner product
+Orthogonality of functions on the unit sphere refers to an inner product on $L^2(S^2)$.
+The following definition introduces this inner product and thereby specifies the Hilbert space structure of $L^2(S^2)$.
+
+\begin{definition}[Inner Product on the Unit Sphere]
+\label{def:ip_sphere}
+The inner product of $L^2(S^2)$ is
 \begin{equation}
   \ip{f}{g} \define \int_{S^2} f(\hat{\vect{r}})\, g^*(\hat{\vect{r}}) \dif\Omega,
   \qquad f, g \in L^2(S^2).
   \label{eq:bg_ip_sphere}
 \end{equation}
-The following lemma states that the spherical harmonics form an orthonormal basis of $L^2(S^2)$ with this inner product.
-It is proved by Colton and Kress \cite{ColtonKress2019}, and the orthonormality is also stated by Olver et al.\ \cite[\S14.30]{DLMF}.
+\end{definition}
+
+The following lemma states that the spherical harmonics form an orthonormal basis of $L^2(S^2)$ with the inner product of \cref{def:ip_sphere}.
+The orthonormality is also stated by Olver et al.\ \cite[\S14.30]{DLMF}.
 
 \begin{lemma}[Orthonormality and Completeness]
 \label[lemma]{lem:Ylm_orthonormal}
@@ -551,9 +859,10 @@ Moreover, the spherical harmonics form an orthonormal basis of $L^2(S^2)$, that 
 where the series converges in $L^2(S^2)$.
 \end{lemma}
 
+\noindent The lemma is not proved in this thesis; a proof is given by Colton and Kress \cite{ColtonKress2019}.
+
 The orthonormal basis of \cref{lem:Ylm_orthonormal} has $2\ell + 1$ elements of every degree $\ell \in \set{0, 1, 2, \dots}$.
 The following lemma expresses the sum over all orders of the products of the spherical harmonics of one degree at two directions by the Legendre polynomial of the inner product of these directions.
-It is stated by Olver et al.\ \cite[\S14.30]{DLMF}.
 
 \begin{lemma}[Addition Theorem]
 \label[lemma]{lem:addition_theorem}
@@ -565,7 +874,26 @@ Then
 \end{equation}
 \end{lemma}
 
-In particular, the sum on the left-hand side of \eqref{eq:addition_theorem} is real, because the Legendre polynomial $P_\ell$ has real coefficients, and it depends on the two directions only through their inner product.
+\noindent The lemma is not proved in this thesis; it is stated by Olver et al.\ \cite[\S14.30]{DLMF}.
+
+\begin{remark}[Real Sum]
+\label[remark]{rem:addition_real}
+Let $\ell \in \set{0, 1, 2, \dots}$ and $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$.
+By \cref{lem:addition_theorem}, the sum on the left-hand side of \eqref{eq:addition_theorem} is real, because the Legendre polynomial $P_\ell$ has real coefficients, and it depends on the two directions only through their inner product.
+\end{remark}
+
+\begin{example}[Addition Theorem for Degree One]
+\label[example]{ex:addition_theorem}
+Let $\hat{\vect{r}} = (\hat{r}_1, \hat{r}_2, \hat{r}_3)\T$ and $\hat{\vect{s}} = (\hat{s}_1, \hat{s}_2, \hat{s}_3)\T$ be elements of $S^2$.
+By \eqref{eq:bg_Ylm_example} and \eqref{eq:bg_Ylm_example_cartesian}, the sum in \eqref{eq:addition_theorem} for $\ell = 1$ is
+\begin{equation}
+  \frac{3}{4\pi}\del{ \hat{r}_3\hat{s}_3 + \tfrac{1}{2}\del{\hat{r}_1 + \mathrm{i}\hat{r}_2}\del{\hat{s}_1 - \mathrm{i}\hat{s}_2} + \tfrac{1}{2}\del{\hat{r}_1 - \mathrm{i}\hat{r}_2}\del{\hat{s}_1 + \mathrm{i}\hat{s}_2} }
+  = \frac{3}{4\pi}\,\ip{\hat{\vect{r}}}{\hat{\vect{s}}},
+  \label{eq:bg_addition_example}
+\end{equation}
+because the imaginary parts of the two products cancel.
+Since $P_1(t) = t$ by \eqref{eq:bg_legendre_example}, this is the right-hand side of \eqref{eq:addition_theorem} for $\ell = 1$.
+\end{example}
 
 \subsection{Vector Spherical Harmonics}
 \label{sec:vector_spherical_harmonics}
@@ -594,8 +922,13 @@ and the normalized vector spherical harmonics of degree $\ell$ and order $m$ are
 \end{definition}
 
 The vector spherical harmonic $\vect{\Psi}_{\ell m}$ is the surface gradient of $Y_{\ell}^m$, and $\vect{\Phi}_{\ell m}$ is $\vect{\Psi}_{\ell m}$ rotated by a right angle about $\hat{\vect{r}}$ at every direction $\hat{\vect{r}} \in S^2$.
-The normalization in \eqref{eq:vsh_normalized} is well defined, because $\ell \in \mathbb{N}$.
-By the surface gradient \eqref{eq:surface_gradient} and the spherical harmonics \eqref{eq:Ylm}, the components of the vector spherical harmonics are
+The normalization in \eqref{eq:vsh_normalized} is well defined, because $\ell(\ell+1) > 0$ for $\ell \in \mathbb{N}$.
+The following lemma writes the vector spherical harmonics in the local orthonormal basis and makes the rotation precise.
+
+\begin{lemma}[Components of the Vector Spherical Harmonics]
+\label[lemma]{lem:vsh_components}
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta \in (0,\pi)$ and the azimuth $\phi$ (\cref{def:spherical_coords}).
+Then the vector spherical harmonics (\cref{def:vsh}) at $\hat{\vect{r}}$ are
 \begin{equation}
   \begin{aligned}
     \vect{\Psi}_{\ell m} &= N_{\ell m}\, e^{\mathrm{i}m\phi} \sbr{ \partial_\theta P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\theta}} + \frac{\mathrm{i}m}{\sin\theta}\, P_\ell^m(\cos\theta)\, \hat{\boldsymbol{\phi}} }, \\
@@ -603,15 +936,55 @@ By the surface gradient \eqref{eq:surface_gradient} and the spherical harmonics 
   \end{aligned}
   \label{eq:vsh_components}
 \end{equation}
-Both families are tangential, because $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ are orthogonal to $\hat{\vect{r}}$, and
+Both families are tangential, and
 \begin{equation}
   \hat{\vect{r}}\times\vPsi_{\ell m} = \vPhi_{\ell m},
   \qquad
   \hat{\vect{r}}\times\vPhi_{\ell m} = -\vPsi_{\ell m}.
   \label{eq:vsh_cross}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof inserts the spherical harmonics into the surface gradient and uses the right-handed orthonormal basis of \cref{lem:spherical_basis}.
+By \eqref{eq:Ylm}, the derivative of $Y_{\ell}^m$ with respect to $\phi$ is $\mathrm{i}m\,Y_{\ell}^m$, so \eqref{eq:surface_gradient} gives the first line of \eqref{eq:vsh_components}.
+By \cref{lem:spherical_basis}, $\hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$, and hence $\hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}}$ by the expansion of the double cross product $\hat{\vect{r}}\times(\hat{\vect{r}}\times\hat{\boldsymbol{\theta}})$, so the cross product of $\hat{\vect{r}}$ with the first line of \eqref{eq:vsh_components} is the second line, as required by \eqref{eq:vsh}.
+Both families are tangential, because $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ are orthogonal to $\hat{\vect{r}}$.
 The first identity in \eqref{eq:vsh_cross} follows from \eqref{eq:vsh} and \eqref{eq:vsh_normalized}.
-The second one follows from the first, because the cross product with $\hat{\vect{r}}$ rotates every vector orthogonal to $\hat{\vect{r}}$ by a right angle about $\hat{\vect{r}}$, so applying it twice gives the negative of the vector.
+The second one follows from the first, because the cross product with $\hat{\vect{r}}$ maps $\hat{\boldsymbol{\theta}}$ to $\hat{\boldsymbol{\phi}}$ and $\hat{\boldsymbol{\phi}}$ to $-\hat{\boldsymbol{\theta}}$, so applying it twice gives the negative of every vector orthogonal to $\hat{\vect{r}}$.
+\end{proof}
+
+\begin{example}[Vector Spherical Harmonics of Degree One and Order Zero]
+\label[example]{ex:vsh}
+Let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta \in (0,\pi)$.
+By \eqref{eq:bg_Ylm_example}, $Y_1^0(\hat{\vect{r}}) = (3/(4\pi))^{1/2}\cos\theta$, so \eqref{eq:vsh_components}, \eqref{eq:vsh_normalized} and $\sqrt{\ell(\ell+1)} = \sqrt{2}$ give
+\begin{equation}
+  \vPsi_{10}(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\hat{\boldsymbol{\theta}},
+  \qquad
+  \vPhi_{10}(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\hat{\boldsymbol{\phi}}.
+  \label{eq:bg_vsh_example}
+\end{equation}
+Since $\hat{\boldsymbol{\theta}}$ points in the direction of increasing polar angle, the field $\vPsi_{10}$ points along the meridians towards the north pole, and the field $\vPhi_{10}$ points along the circles of latitude against the direction of increasing azimuth.
+Both vanish at the poles and have their largest norm on the equator.
+By \eqref{eq:surface_elements}, their squared norm in $L^2(S^2;\complexset^3)$ is
+\begin{equation}
+  \int_{S^2} \frac{3}{8\pi}\,\sin^2\theta \dif\Omega
+  = \frac{3}{8\pi} \int_0^{2\pi}\!\!\int_0^{\pi} \sin^3\theta \dif\theta \dif\phi
+  = \frac{3}{8\pi} \cdot 2\pi \cdot \frac{4}{3}
+  = 1.
+  \label{eq:bg_vsh_example_norm}
+\end{equation}
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_vsh}
+  \caption{The normalized vector spherical harmonics $\vPsi_{10}$ (left) and $\vPhi_{10}$ (right) on the unit sphere $S^2$.
+    The arrows show the real tangential vectors at points on the front half of the sphere; their lengths are proportional to $\sin\theta$.
+    The field $\vPsi_{10}$ points along the meridians towards the north pole, and the field $\vPhi_{10}$ points along the circles of latitude against the direction of increasing azimuth.}
+  \label{fig:bg_vsh}
+\end{figure}
+
+\Cref{fig:bg_vsh} illustrates the two tangential fields of \cref{ex:vsh}.
 
 The vector spherical harmonics $\vect{\Phi}_{\ell m}$ are also obtained from a differential operator on $\reals^3 \setminus \set{\vect{0}}$.
 The following definition introduces the angular momentum operator and thereby specifies this differential operator.
@@ -626,25 +999,33 @@ The angular momentum operator is the operator on differentiable functions on $\r
 \end{equation}
 \end{definition}
 
-The angular momentum operator differentiates only in the directions orthogonal to $\vect{r}$, because the cross product with $\vect{r}$ annihilates the radial part of the gradient in \eqref{eq:surface_gradient}.
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let the spherical harmonic $Y_{\ell}^m$ be extended to $\reals^3 \setminus \set{\vect{0}}$ by $\vect{r} \mapsto Y_{\ell}^m(\hat{\vect{r}})$.
-This extension does not depend on $r$, so by \eqref{eq:surface_gradient} and \eqref{eq:vsh},
-\begin{equation}
-  \vect{r}\times\nabla Y_{\ell}^m
-  \overset{\eqref{eq:surface_gradient}}{=} \vect{r}\times\frac{1}{r}\nabla_\Omega Y_{\ell}^m
-  = \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
-  \overset{\eqref{eq:vsh}}{=} \vect{\Phi}_{\ell m},
-  \label{eq:bg_vsh_angular_momentum_derivation}
-\end{equation}
-and hence, by \eqref{eq:angular_momentum}, the angular momentum operator satisfies
+The angular momentum operator differentiates only in the directions orthogonal to $\vect{r}$.
+The following lemma expresses the vector spherical harmonics $\vect{\Phi}_{\ell m}$ by the angular momentum operator.
+
+\begin{lemma}[Vector Spherical Harmonics and Angular Momentum]
+\label[lemma]{lem:vsh_angular_momentum}
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let the spherical harmonic $Y_{\ell}^m$ (\cref{def:spherical_harmonics}) be extended to $\reals^3 \setminus \set{\vect{0}}$ by $\vect{r} \mapsto Y_{\ell}^m(\hat{\vect{r}})$.
+Then the angular momentum operator (\cref{def:angular_momentum}) satisfies
 \begin{equation}
   \vect{\Phi}_{\ell m} = \mathrm{i}\,\vect{L}\,Y_{\ell}^m.
   \label{eq:vsh_angular_momentum}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof inserts the decomposition of the gradient in \eqref{eq:surface_gradient}, whose radial part is annihilated by the cross product with $\vect{r}$, because $\vect{r}\times\hat{\vect{r}} = \vect{0}$.
+The extension of $Y_{\ell}^m$ does not depend on $r$, so by \eqref{eq:surface_gradient} and \eqref{eq:vsh},
+\begin{equation}
+  \vect{r}\times\nabla Y_{\ell}^m
+  \overset{\eqref{eq:surface_gradient}}{=} \vect{r}\times\frac{1}{r}\nabla_\Omega Y_{\ell}^m
+  = \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
+  \overset{\eqref{eq:vsh}}{=} \vect{\Phi}_{\ell m}.
+  \label{eq:bg_vsh_angular_momentum_derivation}
+\end{equation}
+By \eqref{eq:angular_momentum}, the function $\vect{L}\,Y_{\ell}^m$ is the product of $-\mathrm{i}$ and the left-hand side of \eqref{eq:bg_vsh_angular_momentum_derivation}, and multiplying by $\mathrm{i}$ gives \eqref{eq:vsh_angular_momentum}.
+\end{proof}
 
-The vector spherical harmonics are tangential by \eqref{eq:vsh_components}.
+The vector spherical harmonics are tangential by \cref{lem:vsh_components}.
 The following lemma states that their normalized versions form an orthonormal basis of the far-field space $\farfields$ (\cref{def:far_field_space}).
-It is stated by Colton and Kress \cite{ColtonKress2019}.
 
 \begin{lemma}[Orthonormality of Vector Spherical Harmonics]
 \label[lemma]{lem:vsh_orthonormal}
@@ -666,8 +1047,17 @@ and, in particular, the vector spherical harmonics satisfy
 Moreover, the set $\set{\vPhi_{\ell m}, \vPsi_{\ell m}}_{\ell\geq1,\,|m|\leq\ell}$ is an orthonormal basis of the far-field space $\farfields = L^2_t(S^2;\complexset^3)$.
 \end{lemma}
 
-Every $\vect{F} \in L^2(S^2;\complexset^3)$ is the sum of its radial part $(\hat{\vect{r}}\cdot\vect{F})\,\hat{\vect{r}}$ and its tangential part $\matr{P}_{\hat{\vect{r}}}\vect{F}$ (\cref{def:tangential_projection}), and $\hat{\vect{r}}\cdot\vect{F} \in L^2(S^2)$ and $\matr{P}_{\hat{\vect{r}}}\vect{F} \in \farfields$.
+\noindent The lemma is not proved in this thesis; it is stated by Colton and Kress \cite{ColtonKress2019}.
+For $\ell = 1$ and $m = 0$, the norms of $\vPsi_{10}$ and $\vPhi_{10}$ are computed in \cref{ex:vsh}.
+
+The far-field space contains only tangential fields, whereas $L^2(S^2;\complexset^3)$ also contains radial fields.
+The following remark combines the two orthonormal bases of this section to a complete system of $L^2(S^2;\complexset^3)$.
+
+\begin{remark}[Radial and Tangential Parts]
+\label[remark]{rem:radial_tangential}
+Every $\vect{F} \in L^2(S^2;\complexset^3)$ is the sum of its radial part $(\hat{\vect{r}}\cdot\vect{F})\,\hat{\vect{r}}$ and its tangential part $\matr{P}_{\hat{\vect{r}}}\vect{F}$ (\cref{def:tangential_projection,lem:tangential_projection}), and $\hat{\vect{r}}\cdot\vect{F} \in L^2(S^2)$ and $\matr{P}_{\hat{\vect{r}}}\vect{F} \in \farfields$.
 Hence, by \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal}, the radial vector fields $\hat{\vect{r}}\,Y_{\ell}^m$ together with the vector spherical harmonics span a dense subspace of $L^2(S^2;\complexset^3)$.
+\end{remark}
 
 \section{Spherical Bessel and Hankel Functions}
 \label{sec:bessel_hankel}
@@ -696,8 +1086,40 @@ For $\ell \in \set{0, 1, 2, \dots}$ and $x \in \reals_{>0}$, the spherical Hanke
 \end{equation}
 \end{definition}
 
-By Olver et al.\ \cite[\S10.47]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ are real-valued on $\reals_{>0}$.
-Hence, by \eqref{eq:hankel}, the spherical Hankel functions of the first and the second kind are complex conjugates of each other, and their mean is the spherical Bessel function of the first kind,
+For $\ell = 0$, the spherical Bessel equation is equivalent to an equation with constant coefficients, and its solutions are elementary.
+The following example states the spherical Bessel functions of order $0$ and $1$.
+
+\begin{example}[Spherical Bessel and Hankel Functions of Order Zero and One]
+\label[example]{ex:bessel_order_zero}
+By Olver et al.\ \cite[\S10.49]{DLMF}, for $x \in \reals_{>0}$,
+\begin{equation}
+  \begin{aligned}
+    j_0(x) &= \frac{\sin x}{x},
+    &\qquad
+    y_0(x) &= -\frac{\cos x}{x}, \\
+    j_1(x) &= \frac{\sin x}{x^2} - \frac{\cos x}{x},
+    &\qquad
+    y_1(x) &= -\frac{\cos x}{x^2} - \frac{\sin x}{x}.
+  \end{aligned}
+  \label{eq:bg_bessel_example}
+\end{equation}
+For $\ell = 0$, the left-hand side of \eqref{eq:bg_spherical_bessel_equation} is $x$ times $(xw)'' + xw$, and the functions $x\,j_0(x) = \sin x$ and $x\,y_0(x) = -\cos x$ satisfy $(xw)'' + xw = 0$.
+By \eqref{eq:hankel}, the spherical Hankel function of the first kind and order $0$ is
+\begin{equation}
+  h_0^{(1)}(x) = \frac{\sin x - \mathrm{i}\cos x}{x} = -\mathrm{i}\,\frac{e^{\mathrm{i}x}}{x},
+  \qquad x \in \reals_{>0}.
+  \label{eq:bg_hankel_example}
+\end{equation}
+The function $j_0$ is bounded on $\reals_{>0}$, whereas the modulus of $h_0^{(1)}(x)$ is $1/x$ and tends to infinity as $x \to 0$.
+\end{example}
+
+The functions in \cref{ex:bessel_order_zero} are real, and the two Hankel functions are related by complex conjugation.
+The following lemma states this for every order.
+
+\begin{lemma}[Conjugate Hankel Functions]
+\label[lemma]{lem:hankel_conjugate}
+Let $\ell \in \set{0, 1, 2, \dots}$.
+Then the spherical Hankel functions of the first and the second kind (\cref{def:bessel_hankel}) are complex conjugates of each other, and their mean is the spherical Bessel function of the first kind,
 \begin{equation}
   h_\ell^{(2)}(x) = h_\ell^{(1)}(x)^*,
   \qquad x \in \reals_{>0},
@@ -707,7 +1129,20 @@ Hence, by \eqref{eq:hankel}, the spherical Hankel functions of the first and the
   j_\ell = \tfrac{1}{2}\del{h_\ell^{(1)} + h_\ell^{(2)}}.
   \label{eq:bessel_from_hankel}
 \end{equation}
-By Olver et al.\ \cite[\S10.52]{DLMF}, for $\ell \in \set{0, 1, 2, \dots}$, the spherical Bessel and Hankel functions satisfy the asymptotic relations
+\end{lemma}
+\begin{proof}
+The proof uses that the spherical Bessel functions are real.
+By Olver et al.\ \cite[\S10.47]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ are real-valued on $\reals_{>0}$.
+Hence the two Hankel functions in \eqref{eq:hankel} have the same real part $j_\ell(x)$ and the imaginary parts $y_\ell(x)$ and $-y_\ell(x)$, which gives \eqref{eq:bg_hankel_conjugate}, and the sum of the two definitions in \eqref{eq:hankel} gives \eqref{eq:bessel_from_hankel}.
+\end{proof}
+
+The behavior of the spherical Bessel and Hankel functions near the origin and far from the origin determines which of them describes which kind of wave.
+The following lemma states this behavior.
+
+\begin{lemma}[Asymptotic Behavior of the Spherical Bessel and Hankel Functions]
+\label[lemma]{lem:bessel_asymptotics}
+Let $\ell \in \set{0, 1, 2, \dots}$.
+Then the spherical Bessel and Hankel functions (\cref{def:bessel_hankel}) satisfy the asymptotic relations (\cref{def:asymptotic_notation,def:double_factorial})
 \begin{align}
   j_\ell(x) &\sim \frac{x^\ell}{(2\ell+1)!!},
   \qquad
@@ -718,8 +1153,30 @@ By Olver et al.\ \cite[\S10.52]{DLMF}, for $\ell \in \set{0, 1, 2, \dots}$, the 
   h_\ell^{(2)}(x) \sim \mathrm{i}^{\ell+1}\,\frac{e^{-\mathrm{i}x}}{x}, & x &\to \infty.
   \label{eq:hankel_large}
 \end{align}
-Hence $j_\ell$ is regular at the origin, whereas the Hankel functions are singular at the origin, because the absolute values of $h_\ell^{(1)}(x)$ and $h_\ell^{(2)}(x)$ tend to infinity as $x \to 0$ by \eqref{eq:bg_hankel_conjugate} and \eqref{eq:bessel_small}.
-With the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{sec:notation}, the function $h_\ell^{(1)}$ describes outgoing waves and the function $h_\ell^{(2)}$ incoming waves by \eqref{eq:hankel_large}.
+\end{lemma}
+
+\noindent The lemma is not proved in this thesis; it is stated by Olver et al.\ \cite[\S10.52]{DLMF}.
+
+The relations of \cref{lem:bessel_asymptotics} distinguish the three functions $j_\ell$, $h_\ell^{(1)}$ and $h_\ell^{(2)}$.
+The following remark states what they mean for the waves that these functions describe.
+
+\begin{remark}[Kinds of Waves]
+\label[remark]{rem:regular_singular}
+Let $\ell \in \set{0, 1, 2, \dots}$.
+By \cref{lem:bessel_asymptotics}, $j_\ell$ is regular at the origin, whereas the Hankel functions are singular at the origin, because the absolute values of $h_\ell^{(1)}(x)$ and $h_\ell^{(2)}(x)$ tend to infinity as $x \to 0$ by \eqref{eq:bg_hankel_conjugate} and \eqref{eq:bessel_small}.
+With the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{def:time_harmonic}, the function $h_\ell^{(1)}$ describes outgoing waves and the function $h_\ell^{(2)}$ incoming waves by \eqref{eq:hankel_large}, in the sense of \cref{rem:propagation_direction}: the phase of $e^{\pm\mathrm{i}x}$ in \eqref{eq:hankel_large} is that of the fields $\vect{E}^{\pm}$ of \cref{ex:outgoing_incoming} with $x = kr$.
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_bessel}
+  \caption{The spherical Bessel functions of the first kind $j_0$, $j_1$, $j_2$ (left) and of the second kind $y_0$, $y_1$, $y_2$ (right) on the interval from $0$ to $15$.
+    The functions $j_\ell$ are bounded and vanish at the origin for $\ell \in \mathbb{N}$, whereas the functions $y_\ell$ tend to $-\infty$ at the origin.
+    For large arguments, all six functions oscillate, and their absolute values are at most the modulus of $h_\ell^{(1)}(x)$, which is asymptotically equivalent to $1/x$ by \cref{lem:bessel_asymptotics}.}
+  \label{fig:bg_bessel}
+\end{figure}
+
+\Cref{fig:bg_bessel} illustrates \cref{ex:bessel_order_zero} and the behavior near the origin and far from the origin stated in \cref{lem:bessel_asymptotics}.
 
 The thesis uses three kinds of fields: fields without singularity at the origin, outgoing fields and incoming fields (\cref{def:outgoing_incoming}).
 The following definition introduces radial functions and thereby specifies which of the functions $j_\ell$, $h_\ell^{(1)}$ and $h_\ell^{(2)}$ belongs to each of these three kinds.
@@ -738,9 +1195,10 @@ For $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, the radial function o
 \end{equation}
 \end{definition}
 
-By \eqref{eq:bessel_small} and \eqref{eq:hankel_large}, the radial function $z^{\mathrm{reg}}_\ell$ is regular at the origin, $z^{\mathrm{out}}_\ell$ describes outgoing waves, and $z^{\mathrm{in}}_\ell$ describes incoming waves.
+By \cref{rem:regular_singular}, the radial function $z^{\mathrm{reg}}_\ell$ is regular at the origin, $z^{\mathrm{out}}_\ell$ describes outgoing waves, and $z^{\mathrm{in}}_\ell$ describes incoming waves.
 
-The following lemma shows that the spherical Hankel function of the first kind and the derivative of its product with the argument have no zeros on $\reals_{>0}$.
+A quotient with the spherical Hankel function of the first kind, or with the derivative of its product with the argument, in the denominator is defined only where this function has no zero.
+The following lemma shows that these functions have no zeros on $\reals_{>0}$.
 
 \begin{lemma}[No Zeros of the Hankel Functions]
 \label[lemma]{lem:hankel_nonzero}
@@ -814,16 +1272,21 @@ For each $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the functions $\
 
 Statements written with $\vect{M}^s_{\ell m}$, $\vect{N}^s_{\ell m}$ and $\vect{L}^s_{\ell m}$ hold for all three kinds $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$.
 The multipoles of kind $s$ depend on the distance to the origin through the radial function of kind $s$, so the regular multipoles describe waves without singularity at the origin, the outgoing multipoles outgoing waves, and the incoming multipoles incoming waves.
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the definitions \eqref{eq:scalar_wave_functions} and \eqref{eq:multipoles} are linear in the radial function, so \eqref{eq:bessel_from_hankel} gives
+The following remark relates the three kinds.
+
+\begin{remark}[Regular Multipoles from Outgoing and Incoming Multipoles]
+\label[remark]{rem:regular_from_out_in}
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+The definitions \eqref{eq:scalar_wave_functions} and \eqref{eq:multipoles} are linear in the radial function, so \eqref{eq:bessel_from_hankel} of \cref{lem:hankel_conjugate} gives
 \begin{equation}
   \vect{M}\regular_{\ell m} = \tfrac{1}{2}\del{\vect{M}\outgoing_{\ell m} + \vect{M}\incoming_{\ell m}},
   \qquad
   \vect{N}\regular_{\ell m} = \tfrac{1}{2}\del{\vect{N}\outgoing_{\ell m} + \vect{N}\incoming_{\ell m}}.
   \label{eq:regular_from_out_in}
 \end{equation}
+\end{remark}
 
 The following lemma collects the differential equations that the multipoles satisfy and expresses the multipoles by the vector spherical harmonics (\cref{def:vsh}).
-Properties of this type are stated by Tai \cite{Tai1994} and Chew \cite{Chew1990} and, in terms of vector spherical harmonics, by Jackson \cite[Section~9.7]{Jackson1999}.
 
 \begin{lemma}[Properties of the Multipoles]
 \label[lemma]{lem:multipole_properties}
@@ -870,7 +1333,24 @@ With $x \define kr$, the electric multipole is
 \end{equation}
 \end{lemma}
 
+\noindent The lemma is not proved in this thesis; properties of this type are stated by Tai \cite{Tai1994} and Chew \cite{Chew1990} and, in terms of vector spherical harmonics, by Jackson \cite[Section~9.7]{Jackson1999}.
+
 By \eqref{eq:bg_M_vsh}, the magnetic multipoles are tangential, and by \eqref{eq:N_explicit}, the electric multipoles have a tangential part along $\vPsi_{\ell m}$ and a radial part.
+
+\begin{example}[Multipoles of Degree One and Order Zero]
+\label[example]{ex:multipoles_dipole}
+Let $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, let $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ have the polar angle $\theta \in (0,\pi)$, and let $x \define kr$.
+By \eqref{eq:bg_M_vsh}, \eqref{eq:N_explicit}, \eqref{eq:bg_vsh_example} and \eqref{eq:bg_Ylm_example}, and since $\sqrt{2}\,(3/(4\pi))^{1/2} = 2\,(3/(8\pi))^{1/2}$, the multipoles of degree $1$ and order $0$ are
+\begin{equation}
+  \begin{aligned}
+    \vect{M}^s_{10}(\vect{r}) &= \sqrt{\frac{3}{8\pi}}\; z^s_1(x)\,\sin\theta\;\hat{\boldsymbol{\phi}}, \\
+    \vect{N}^s_{10}(\vect{r}) &= \sqrt{\frac{3}{8\pi}} \del{ 2\,\frac{z^s_1(x)}{x}\,\cos\theta\;\hat{\vect{r}} - \frac{\del{x z^s_1(x)}'}{x}\,\sin\theta\;\hat{\boldsymbol{\theta}} }.
+  \end{aligned}
+  \label{eq:bg_multipole_example}
+\end{equation}
+The magnetic multipole $\vect{M}^s_{10}$ is directed along the circles of latitude, and the electric multipole $\vect{N}^s_{10}$ lies in the plane spanned by $\vect{r}$ and the third coordinate axis.
+\end{example}
+
 The following lemma determines the leading terms of the outgoing multipoles as the distance to the origin tends to infinity.
 
 \begin{lemma}[Far Field of the Outgoing Multipoles]
@@ -917,22 +1397,36 @@ with the coefficients $a_{\ell m}, b_{\ell m} \in \complexset$ for $\ell \in \ma
 \end{definition}
 
 The multipole expansion represents the radiated field as a superposition of outgoing multipoles, and the coefficients $a_{\ell m}$ and $b_{\ell m}$ are the weights of the magnetic and the electric multipoles of degree $\ell$ and order $m$.
-By Colton and Kress \cite{ColtonKress2019}, outside $B_a$ the field radiated by every current density $\vect{J} \in \currents$ has an expansion \eqref{eq:multipole_expansion_out}, and, more generally, every outgoing, divergence-free solution of \eqref{eq:source_free_wave_equation} outside a ball has such an expansion.
-Incoming fields are expanded in the same way in $\vect{M}\incoming_{\ell m}$ and $\vect{N}\incoming_{\ell m}$, and fields without sources in $B_R$ in $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$.
+The definition presupposes that such coefficients exist.
 
-In addition, the system is assumed to contain only dipole currents.
-Their radiated field consists only of the dipole terms of degree one of the multipole expansion \eqref{eq:multipole_expansion_out}, that is, of the magnetic dipoles $\vect{M}\outgoing_{1m}$ and the electric dipoles $\vect{N}\outgoing_{1m}$ for $m \in \set{-1,0,1}$,
+\begin{remark}[Existence of the Multipole Expansion]
+\label[remark]{rem:multipole_expansion_exists}
+Let $\vect{J} \in \currents$.
+By Colton and Kress \cite{ColtonKress2019}, outside $B_a$ the field radiated by $\vect{J}$ has an expansion \eqref{eq:multipole_expansion_out}, and, more generally, every outgoing, divergence-free solution of \eqref{eq:source_free_wave_equation} outside a ball has such an expansion.
+Incoming fields are expanded in the same way in $\vect{M}\incoming_{\ell m}$ and $\vect{N}\incoming_{\ell m}$, and fields without sources in $B_R$ in $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$.
+\end{remark}
+
+The terms of degree one of the multipole expansion are the dipole terms.
+The following definition introduces dipole currents and thereby specifies the current densities whose radiated field consists only of these terms.
+
+\begin{definition}[Dipole Currents]
+\label{def:dipole_currents}
+Let $\vect{J} \in \currents$, let $\vect{E}\outgoing$ be its radiated field, and let $a_{\ell m}, b_{\ell m} \in \complexset$ be the coefficients of its multipole expansion (\cref{def:multipole_expansion}).
+The current density $\vect{J}$ is a dipole current if its radiated field consists only of the magnetic dipoles $\vect{M}\outgoing_{1m}$ and the electric dipoles $\vect{N}\outgoing_{1m}$ for $m \in \set{-1,0,1}$,
 \begin{equation}
   \vect{E}\outgoing(\vect{r}) = \sum_{m=-1}^{1} \del{ a_{1m}\,\vect{M}\outgoing_{1m}(\vect{r}) + b_{1m}\,\vect{N}\outgoing_{1m}(\vect{r}) },
   \qquad r > a.
   \label{eq:dipole_assumption}
 \end{equation}
+\end{definition}
+
+In addition, the system is assumed to contain only dipole currents (\cref{def:dipole_currents}).
 \misspar{Rethink: dipole currents only?}
 
 \section{Plane Wave Expansion}
 \label{sec:plane_wave_expansion}
 
-The regular multipoles (\cref{def:multipoles}) are built from the spherical Bessel functions $j_\ell$, which are regular at the origin by \eqref{eq:bessel_small}.
+The regular multipoles (\cref{def:multipoles}) are built from the spherical Bessel functions $j_\ell$, which are regular at the origin by \cref{rem:regular_singular}.
 This section expands the fields of constant amplitude whose phase changes linearly along one direction in regular multipoles.
 
 The following definition introduces plane waves and thereby specifies these fields.
@@ -961,6 +1455,19 @@ For a polarization $\vect{E}_0 \in \complexset^3$ for the direction $\hat{\vect{
 \end{definition}
 
 The plane wave has the constant amplitude $\vect{E}_0$ at every point of $\reals^3$, and its phase $\ip{\vect{k}}{\vect{r}}$ is constant on every plane orthogonal to $\hat{\vect{k}}$.
+Two such planes on which the phase differs by $2\pi$ have the distance $2\pi/k$, and the polarization $\vect{E}_0$ is parallel to these planes by \eqref{eq:bg_polarization}.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_plane_wave}
+  \caption{A plane wave with wave vector $\vect{k} = k\hat{\vect{k}}$ and polarization $\vect{E}_0$, in a plane that contains $\hat{\vect{k}}$ and a real polarization $\vect{E}_0$.
+    The lines are planes of constant phase at the distance $2\pi/k$ from each other.
+    The polarization is orthogonal to the direction $\hat{\vect{k}}$ and hence parallel to the planes of constant phase.
+    The phase at a point $\vect{r}$ is $\ip{\vect{k}}{\vect{r}}$, the product of $k$ and the signed length of the projection of $\vect{r}$ onto the line through $\vect{0}$ in the direction $\hat{\vect{k}}$ (dashed line).}
+  \label{fig:bg_plane_wave}
+\end{figure}
+
+\Cref{fig:bg_plane_wave} illustrates a plane wave (\cref{def:plane_wave}).
 The plane wave has no singularity in $\reals^3$, so it is expanded in regular multipoles.
 The following lemma first expands its scalar factor in products of spherical Bessel functions and spherical harmonics.
 
@@ -1140,8 +1647,15 @@ The near-field operator is the map $\nearop : \currents \to \fields$ that sends 
 \end{equation}
 \end{definition}
 
-For every $\vect{J} \in \currents$, the function $\nearop\vect{J}$ is continuous and bounded on $S_R$ and hence an element of the field space $\fields$ (\cref{def:field_space}), because the dyadic Green's function is continuous on the compact set $S_R \times B_a$, on which $\vect{r} \neq \vect{r}'$, and $\vect{J}$ is integrable on $B_a$.
+The near-field operator assigns to a current density the field that a measurement on the sphere $S_R$ observes.
+The following remark shows that its values lie in the field space.
+
+\begin{remark}[Values of the Near-Field Operator]
+\label[remark]{rem:near_field_operator}
+Let $R \in \reals$ with $R > a$, and let $\vect{J} \in \currents$.
+The function $\nearop\vect{J}$ is continuous and bounded on $S_R$ and hence an element of the field space $\fields$ (\cref{def:field_space,rem:bounded_fields}), because the dyadic Green's function is continuous on the compact set $S_R \times B_a$, on which $\vect{r} \neq \vect{r}'$, and $\vect{J}$ is integrable on $B_a$.
 The near-field operator is linear, and $\nearop\vect{J}$ is the radiated field $\vect{E}\outgoing$ of $\vect{J}$ restricted to $S_R$ by \eqref{eq:radiated_field}.
+\end{remark}
 
 The radiated field on the measurement sphere depends on the radius $R$.
 For this reason, the radiated field at large distances is described by a single function on the unit sphere.
@@ -1161,9 +1675,16 @@ where $\matr{P}_{\hat{\vect{r}}}$ is the tangential projection (\cref{def:tangen
 For $\vect{J} \in \currents$, the far field of $\vect{J}$ is the function $\farop\vect{J}$.
 \end{definition}
 
-The two expressions for $c$ agree by \eqref{eq:omega_mu}.
-For every $\vect{J} \in \currents$, the far field $\farop\vect{J}$ is an element of the far-field space $\farfields$ (\cref{def:far_field_space}), because it is continuous and bounded on $S^2$, since the integrand in \eqref{eq:far_field_operator} is continuous in $\hat{\vect{r}}$ and bounded by $\abs{\vect{J}}$, and it is tangential by \eqref{eq:bg_tangential_projection_basis}.
-The square root of $Z$ in the denominator of $c$ normalizes the far field to the radiated power.
+The far field of a current density depends only on the direction, and the square root of $Z$ in the denominator of $c$ normalizes the far field to the radiated power.
+The following remark shows that the far-field operator is well defined.
+
+\begin{remark}[Values of the Far-Field Operator]
+\label[remark]{rem:far_field_operator}
+Let $\vect{J} \in \currents$.
+The two expressions for $c$ in \eqref{eq:far_field_operator} agree by \eqref{eq:omega_mu}.
+The far field $\farop\vect{J}$ is an element of the far-field space $\farfields$ (\cref{def:far_field_space}), because it is continuous and bounded on $S^2$, since the integrand in \eqref{eq:far_field_operator} is continuous in $\hat{\vect{r}}$ and bounded by $\abs{\vect{J}}$, and it is tangential by \cref{lem:tangential_projection}.
+\end{remark}
+
 The far fields of the current densities with norm at most one form a subset of $\farfields$.
 The following definition introduces the set of far fields and thereby specifies this subset.
 
@@ -1181,7 +1702,27 @@ An element of the far-field space $\farfields$ lies in the set of far fields $\f
 \subsection{From the Near Field to the Far Field}
 
 This subsection expresses the far field (\cref{def:far_field_operator}) as a limit of the radiated field (\cref{def:radiated_field}).
-Let $\vect{J} \in \currents$ and let $\vect{E}\outgoing$ be its radiated field \eqref{eq:radiated_field}.
+For an observation point far from the ball $B_a$, the distance to a source point in $B_a$ is expanded in powers of the inverse of the distance to the origin.
+The following lemma inserts this expansion into the radiated field and identifies the far field as its leading term.
+
+\begin{lemma}[Far Field as a Limit of the Radiated Field]
+\label[lemma]{lem:far_from_near}
+Let $\vect{J} \in \currents$, let $\vect{E}\outgoing$ be its radiated field (\cref{def:radiated_field}), and let $\farop$ and $\nearop$ be the far-field and the near-field operator (\cref{def:far_field_operator,def:near_field_operator}).
+Then, as $r \to \infty$,
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \sqrt{Z}\,\frac{e^{\mathrm{i}kr}}{r}\,(\farop\vect{J})(\hat{\vect{r}}) + O(r^{-2}),
+  \label{eq:far_from_radiated}
+\end{equation}
+and for every $\hat{\vect{r}} \in S^2$,
+\begin{equation}
+  (\farop\vect{J})(\hat{\vect{r}}) = \frac{1}{\sqrt{Z}}\lim_{R\to\infty} R\, e^{-\mathrm{i}kR}\, (\nearop\vect{J})(R\hat{\vect{r}}).
+  \label{eq:far_from_near_limit}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof expands the Green's functions for large $r$ and inserts the expansion into the radiated field.
+
+\proofstep{Distance.}
 For $r \to \infty$ and $\vect{r}' \in B_a$, the Taylor expansion of the square root at $1$ gives
 \begin{equation}
   \norm{\vect{r}-\vect{r}'}
@@ -1190,7 +1731,9 @@ For $r \to \infty$ and $\vect{r}' \in B_a$, the Taylor expansion of the square r
   \label{eq:distance_far}
 \end{equation}
 where the term in $O(r^{-1})$ is bounded uniformly in $\vect{r}' \in B_a$, because the ball $B_a$ is bounded.
-Hence
+
+\proofstep{Green's Functions.}
+By \eqref{eq:distance_far} and \eqref{eq:greens_function},
 \begin{equation}
   \begin{aligned}
     g(\vect{r},\vect{r}') &= \frac{e^{\mathrm{i}kr}}{4\pi r}\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} + O(r^{-2}), \\
@@ -1199,37 +1742,56 @@ Hence
   \label{eq:greens_far}
 \end{equation}
 uniformly in $\vect{r}' \in B_a$, because each derivative in $\nabla\nabla\T$ contributes a factor $\mathrm{i}k\hat{\vect{r}}$ up to terms in $O(r^{-2})$, so that the matrix operator in front of $g$ in \eqref{eq:greens_function} acts on $g$ as the tangential projection \eqref{eq:tangential_projection} up to terms in $O(r^{-2})$.
-Inserting \eqref{eq:greens_far} into \eqref{eq:radiated_field} and using the definition of $c$ in \eqref{eq:far_field_operator} gives
-\begin{equation}
-  \vect{E}\outgoing(\vect{r}) = \sqrt{Z}\,\frac{e^{\mathrm{i}kr}}{r}\,(\farop\vect{J})(\hat{\vect{r}}) + O(r^{-2}).
-  \label{eq:far_from_radiated}
-\end{equation}
-Since $\nearop\vect{J}$ is the restriction of $\vect{E}\outgoing$ to $S_R$ by \eqref{eq:near_field_operator}, evaluating \eqref{eq:far_from_radiated} at $\vect{r} = R\hat{\vect{r}}$ gives, for $\hat{\vect{r}} \in S^2$,
-\begin{equation}
-  (\farop\vect{J})(\hat{\vect{r}}) = \frac{1}{\sqrt{Z}}\lim_{R\to\infty} R\, e^{-\mathrm{i}kR}\, (\nearop\vect{J})(R\hat{\vect{r}}).
-  \label{eq:far_from_near_limit}
-\end{equation}
+
+\proofstep{Radiated Field and Near Field.}
+Inserting \eqref{eq:greens_far} into \eqref{eq:radiated_field} and using the definition of $c$ in \eqref{eq:far_field_operator}, whose product with $\sqrt{Z}$ is $\mathrm{i}\omega\mu/(4\pi)$, gives \eqref{eq:far_from_radiated}.
+Since $\nearop\vect{J}$ is the restriction of $\vect{E}\outgoing$ to $S_R$ by \eqref{eq:near_field_operator}, evaluating \eqref{eq:far_from_radiated} at $\vect{r} = R\hat{\vect{r}}$ and multiplying by $R\,e^{-\mathrm{i}kR}/\sqrt{Z}$ gives \eqref{eq:far_from_near_limit}.
+\end{proof}
+
 Thus the far field is the limit, as $R \to \infty$, of the near field on the measurement sphere $S_R$, multiplied by the factor in \eqref{eq:far_from_near_limit} that removes the decay and the phase of the outgoing spherical wave.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/bg_far_field}
+  \caption{The approximation of the distance in the proof of \cref{lem:far_from_near}.
+    A source point $\vect{r}'$ in the ball $B_a$ and the origin are connected to a distant observation point $\vect{r} = r\hat{\vect{r}}$.
+    By \eqref{eq:distance_far}, the distance $\norm{\vect{r}-\vect{r}'}$ is equal to $r - \ip{\hat{\vect{r}}}{\vect{r}'}$ up to a term in $O(r^{-1})$, where $\ip{\hat{\vect{r}}}{\vect{r}'}$ is the signed length of the projection of $\vect{r}'$ onto the direction $\hat{\vect{r}}$.}
+  \label{fig:bg_far_field}
+\end{figure}
+
+\Cref{fig:bg_far_field} illustrates the expansion \eqref{eq:distance_far} in the proof of \cref{lem:far_from_near}, which leads to the phase factor $e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}}$ in the far-field operator (\cref{def:far_field_operator}).
 
 \subsection{Near and Far Field in Terms of Multipoles}
 
-This subsection relates the near-field operator (\cref{def:near_field_operator}) and the far-field operator (\cref{def:far_field_operator}) exactly through the multipole expansion \eqref{eq:multipole_expansion_out}.
-Let $R \in \reals$ with $R > a$, let $\vect{J} \in \currents$, and let $a_{\ell m}, b_{\ell m} \in \complexset$ be the coefficients of the multipole expansion of its radiated field (\cref{def:multipole_expansion}).
+This subsection relates the near-field operator (\cref{def:near_field_operator}) and the far-field operator (\cref{def:far_field_operator}) exactly through the multipole expansion (\cref{def:multipole_expansion}).
 In this subsection, a sum over $\ell, m$ runs over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and a function on $S_R$ is identified with a function on $S^2$ by $\vect{r} = R\hat{\vect{r}}$.
-By \cref{lem:multipole_far_field} and \eqref{eq:far_from_radiated}, and by \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit}, the far field and the tangential field on $S_R$ are
+The following lemma expresses both fields by the coefficients of the multipole expansion.
+
+\begin{lemma}[Near and Far Field in Multipoles]
+\label[lemma]{lem:near_far_multipoles}
+Let $R \in \reals$ with $R > a$, let $\vect{J} \in \currents$, and let $a_{\ell m}, b_{\ell m} \in \complexset$ be the coefficients of the multipole expansion of its radiated field (\cref{def:multipole_expansion}).
+Then the far field and the tangential field on $S_R$ are
 \begin{align}
   \farop\vect{J} &= \frac{1}{k\sqrt{Z}}\sum_{\ell,m} \del{ -(-\mathrm{i})^{\ell+1} a_{\ell m}\,\vPhi_{\ell m} + (-\mathrm{i})^{\ell}\, b_{\ell m}\,\vPsi_{\ell m} },
   \label{eq:far_field_multipoles} \\
   \matr{P}_{\hat{\vect{r}}}\,\nearop\vect{J} &= \sum_{\ell,m} \del{ -h_\ell^{(1)}(kR)\, a_{\ell m}\,\vPhi_{\ell m} + \frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{kR}\, b_{\ell m}\,\vPsi_{\ell m} }.
   \label{eq:near_field_multipoles}
 \end{align}
-By \cref{lem:vsh_orthonormal}, the coefficients follow from the far field as
+and the coefficients follow from the far field as
 \begin{equation}
   a_{\ell m} = -k\sqrt{Z}\,\mathrm{i}^{\ell+1} \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields},
   \qquad
   b_{\ell m} = k\sqrt{Z}\,\mathrm{i}^{\ell} \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}.
   \label{eq:multipole_coefficients}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof inserts the representations of the outgoing multipoles into the multipole expansion \eqref{eq:multipole_expansion_out}.
+By \cref{lem:multipole_far_field} and \eqref{eq:far_from_radiated} of \cref{lem:far_from_near}, the leading terms of the outgoing multipoles as $r \to \infty$ give \eqref{eq:far_field_multipoles}.
+By \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} of \cref{lem:multipole_properties} at $r = R$, the magnetic multipoles are tangential and the tangential part of the electric multipoles is the term with $\vPsi_{\ell m}$, which gives \eqref{eq:near_field_multipoles}, since $\nearop\vect{J}$ is the radiated field on $S_R$ (\cref{rem:near_field_operator}).
+By \cref{lem:vsh_orthonormal}, the inner products of \eqref{eq:far_field_multipoles} with $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in $\farfields$ are the coefficients of these functions, and solving for $a_{\ell m}$ and $b_{\ell m}$ with $(-\mathrm{i})^{-1} = \mathrm{i}$ gives \eqref{eq:multipole_coefficients}.
+\end{proof}
+
 The coefficients of the tangential near field in \eqref{eq:near_field_multipoles} differ from those of the far field in \eqref{eq:far_field_multipoles} by factors that depend only on the degree $\ell$ and the radius $R$.
 The following theorem collects these factors in one operator.
 
@@ -1268,6 +1830,12 @@ Applying $\mathcal{T}_R$ to \eqref{eq:far_field_multipoles} and using that the p
 The diagonal entries of $\mathcal{T}_R$ in \eqref{eq:translation_operator} are nonzero by \cref{lem:hankel_nonzero}, so $\mathcal{T}_R$ is injective.
 \end{proof}
 
+The operator $\mathcal{T}_R$ of \cref{thm:near_far} depends on the radius $R$ of the measurement sphere.
+The following remark compares it with the limit in \cref{lem:far_from_near}.
+
+\begin{remark}[Large Measurement Spheres]
+\label[remark]{rem:translation_large}
+Let $\ell \in \mathbb{N}$, and let $\mathcal{T}_R$ be the operator of \cref{thm:near_far} for $R \in \reals$ with $R > a$.
 By \eqref{eq:bg_hankel_large_remainder}, both diagonal entries of $\mathcal{T}_R$ in \eqref{eq:translation_operator} satisfy, as $R \to \infty$,
 \begin{equation}
   k\sqrt{Z}\,\mathrm{i}^{\ell+1} h_\ell^{(1)}(kR) \sim \sqrt{Z}\,\frac{e^{\mathrm{i}kR}}{R},
@@ -1275,4 +1843,5 @@ By \eqref{eq:bg_hankel_large_remainder}, both diagonal entries of $\mathcal{T}_R
   \sqrt{Z}\,\mathrm{i}^{\ell}\,\frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{R} \sim \sqrt{Z}\,\frac{e^{\mathrm{i}kR}}{R},
   \label{eq:bg_translation_operator_large}
 \end{equation}
-which recovers \eqref{eq:far_from_near_limit}.
+which recovers \eqref{eq:far_from_near_limit} of \cref{lem:far_from_near}.
+\end{remark}

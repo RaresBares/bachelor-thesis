@@ -1,0 +1,68 @@
+% Spherical coordinates of a point r = r rhat on a sphere of radius r, with the
+% polar angle theta, the azimuth phi and the local orthonormal basis
+% rhat, thetahat, phihat at r (def:spherical_coords, lem:spherical_basis).
+% Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex
+% (Section Spherical Coordinates, after lem:spherical_basis).
+%
+% Orthographic projection from the azimuth A = 30 deg and the elevation
+% E = 15 deg: the unit vectors of the first, second and third coordinate axis
+% appear as (-sin A, -sin E cos A) = (-0.5000, -0.2241),
+% (cos A, -sin E sin A) = (0.8660, -0.1294) and (0, cos E) = (0, 0.9659),
+% times the radius 2.4cm; the sphere appears as a circle of radius 2.4cm.
+% Check (2026-11-29, python3): the point has theta = 35 deg, phi = 60 deg and
+% appears at (0.287, 0.663), at the distance 0.72 from the center (inner
+% product with the viewing direction 0.69, front side). On the page, the
+% basis vectors point in the directions 67 deg (rhat), -61 deg (thetahat) and
+% 8 deg (phihat), so any two differ by at least 59 deg; their projected
+% lengths are 0.72, 0.84 and 0.88 times the drawn length 0.45. The projection
+% of the point onto the plane of the first two axes appears at
+% (0.287, -0.129), directly below the point. Visible parts (front solid, back
+% dashed): equator for phi in (-60, 120) deg, latitude circle through the
+% point for phi in (-82.5, 142.5) deg. Labels checked in the PDF.
+\tikzset{bg spherical coords/.pic={
+  \begin{scope}[x={(-1.2cm,-0.5379cm)}, y={(2.0785cm,-0.3106cm)}, z={(0cm,2.3182cm)}]
+    \def\th{35}  \def\ph{60}  \def\bl{0.45}
+    % sphere: outline, equator (front solid, back dashed)
+    \draw[td/medium] (0,0,0) circle[radius=2.4cm];
+    \draw[td/medium] plot[domain=-60:120, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+    \draw[td/hidden] plot[domain=120:300, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+    % latitude circle through the point (front solid, back dashed)
+    \draw[td/narrow] plot[domain=-82:142, samples=80, variable=\t]
+      ({sin(\th)*cos(\t)}, {sin(\th)*sin(\t)}, {cos(\th)});
+    \draw[td/narrow, dash pattern=on 1.2mm off 0.8mm] plot[domain=142:278, samples=50, variable=\t]
+      ({sin(\th)*cos(\t)}, {sin(\th)*sin(\t)}, {cos(\th)});
+    % coordinate axes
+    \tdAxis{(0,0,0)}{(1.6,0,0)}
+    \tdAxis{(0,0,0)}{(0,1.45,0)}
+    \tdAxis{(0,0,0)}{(0,0,1.35)}
+    % the point and its projection onto the plane of the first two axes
+    \coordinate (O) at (0,0,0);
+    \coordinate (P) at ({sin(\th)*cos(\ph)}, {sin(\th)*sin(\ph)}, {cos(\th)});
+    \coordinate (Q) at ({sin(\th)*cos(\ph)}, {sin(\th)*sin(\ph)}, 0);
+    \draw[td/narrow, dash pattern=on 1.2mm off 0.8mm] (P) -- (Q);
+    \draw[td/narrow] (O) -- (Q);
+    \tdVector{(O)}{(P)}
+    \fill (P) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=west, inner sep=2pt] at ($(O)!0.4!(P)$) {$\vect{r}$};
+    % polar angle and azimuth
+    \draw[td/narrow] plot[domain=0:\th, samples=30, variable=\t]
+      ({0.42*sin(\t)*cos(\ph)}, {0.42*sin(\t)*sin(\ph)}, {0.42*cos(\t)});
+    \node[anchor=south, inner sep=1.5pt] at ({0.42*sin(\th/2)*cos(\ph)}, {0.42*sin(\th/2)*sin(\ph)}, {0.42*cos(\th/2)}) {$\theta$};
+    \draw[td/narrow] plot[domain=0:\ph, samples=30, variable=\t]
+      ({0.45*cos(\t)}, {0.45*sin(\t)}, 0);
+    \node[anchor=north, inner sep=2pt] at ({0.45*cos(\ph/2)}, {0.45*sin(\ph/2)}, 0) {$\phi$};
+    % local orthonormal basis at the point (tips P + bl e, computed in 3D)
+    \coordinate (Tr) at ({(1+\bl)*sin(\th)*cos(\ph)}, {(1+\bl)*sin(\th)*sin(\ph)}, {(1+\bl)*cos(\th)});
+    \coordinate (Tt) at ({(sin(\th)+\bl*cos(\th))*cos(\ph)}, {(sin(\th)+\bl*cos(\th))*sin(\ph)}, {cos(\th)-\bl*sin(\th)});
+    \coordinate (Tp) at ({sin(\th)*cos(\ph)-\bl*sin(\ph)}, {sin(\th)*sin(\ph)+\bl*cos(\ph)}, {cos(\th)});
+    \tdVector{(P)}{(Tr)}
+    \tdVector{(P)}{(Tt)}
+    \tdVector{(P)}{(Tp)}
+    \node[anchor=south west, inner sep=1pt] at (Tr) {$\hat{\vect{r}}$};
+    \node[anchor=north west, inner sep=1pt] at (Tt) {$\hat{\boldsymbol{\theta}}$};
+    \node[anchor=west, inner sep=2pt] at (Tp) {$\hat{\boldsymbol{\phi}}$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{bg spherical coords}
+\end{tikzpicture}

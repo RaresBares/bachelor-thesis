@@ -6,7 +6,7 @@
 % The result chapters (Far Fields, Near Fields, Sampling of Far Fields,
 % Description Complexity) are generated from proofs/*.tex by .latexmkrc on
 % every build (build/proofs_index.tex), grouped by the "Part" field.
-\Cref{ch:background} introduces the notation, the setting, spherical harmonics, spherical Bessel and Hankel functions, multipoles, the near-field and far-field operators, and the set of far fields that are used in the thesis, each object in a numbered definition.
+\Cref{ch:background} introduces the notation, the setting, Maxwell's equations, spherical coordinates, spherical harmonics, spherical Bessel and Hankel functions, multipoles, plane waves, and the near-field and far-field operators that are used in the thesis, each object in a numbered definition.
 It precedes the four chapters that contain the results of the thesis.
 \Cref{ch:far_fields} treats far fields, \cref{ch:near_fields} treats near fields, \cref{ch:sampling_of_far_fields} treats the sampling of far fields, and \cref{ch:description_complexity} treats the optimal exponent of combined classes.
 Known results are stated in these chapters without proof, and their proofs are given in Appendix~\ref{app:proofs} or are cited.
@@ -15,8 +15,9 @@ Each of the first three result chapters ends with an overview of its results.
   \input{figures/roadmap}
 \end{center}
 The preceding figure shows the dependencies between the results of these four chapters.
-Each box represents a section with results and contains the number of this section.
-An arrow points from a section to a section that uses its results.
+Each box represents a section with results and contains the number and the title of this section.
+An arrow points from a section to a later section that uses its results, and not every use is shown by an arrow.
+Section~\ref{app:proof_11b_NearFieldCrashCourse} introduces the objects of the near fields and contains no results.
 
 % Background: notation, setting and all definitions the result chapters use.
 \input{chapters/02_background}

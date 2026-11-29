@@ -1,0 +1,62 @@
+% Tangential projection at a direction rhat on the unit sphere S^2: a real
+% vector v attached at rhat is the sum of its radial part (rhat . v) rhat and
+% its tangential part P_rhat v in the tangent plane spanned by thetahat and
+% phihat (def:tangential_projection, lem:tangential_projection).
+% Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex
+% (Section Spherical Coordinates, after lem:tangential_projection).
+%
+% Orthographic projection as in figures/bg_spherical_coords.tex (azimuth
+% 30 deg, elevation 15 deg), radius 2.4cm. The direction has theta = 50 deg
+% and phi = -40 deg and appears at (-0.720, 0.553) (inner product with the
+% viewing direction 0.42, front side). With the local basis
+%   rhat = (0.5868, -0.4924, 0.6428), thetahat = (0.4924, -0.4132, -0.7660),
+%   phihat = (0.6428, 0.7660, 0),
+% the vector is v = 0.6 rhat - 0.5 thetahat + 0.4 phihat, so rhat . v = 0.6 and
+% P_rhat v = -0.5 thetahat + 0.4 phihat. Check (2026-11-29, python3):
+% rhat . P_rhat v = 0 and v - P_rhat v = 0.6 rhat up to 1e-16; on the page the
+% radial part points to the upper left (143 deg), P_rhat v to the upper right
+% (34 deg) and v upwards (89 deg). The tangent plane is the parallelogram
+% rhat + s thetahat + t phihat with s in [-0.85, 0.4] and t in [-0.45, 0.95],
+% which contains the tip of P_rhat v (s = -0.5, t = 0.4) and its label. The
+% plane is drawn before the sphere, so that the outline of the sphere, on
+% which rhat lies, stays visible.
+% Labels checked in the PDF for overlaps.
+\tikzset{bg tangential projection/.pic={
+  \begin{scope}[x={(-1.2cm,-0.5379cm)}, y={(2.0785cm,-0.3106cm)}, z={(0cm,2.3182cm)}]
+    % local basis at the direction theta = 50 deg, phi = -40 deg
+    \def\rx{0.5868}  \def\ry{-0.4924} \def\rz{0.6428}
+    \def\tx{0.4924}  \def\ty{-0.4132} \def\tz{-0.7660}
+    \def\px{0.6428}  \def\py{0.7660}  \def\pz{0}
+    % tangent plane rhat + s thetahat + t phihat (drawn first, so that the
+    % outline of the sphere stays visible)
+    \draw[td/narrow, fill=black!8]
+      ({\rx-0.85*\tx-0.45*\px}, {\ry-0.85*\ty-0.45*\py}, {\rz-0.85*\tz-0.45*\pz}) --
+      ({\rx+0.4*\tx-0.45*\px},  {\ry+0.4*\ty-0.45*\py},  {\rz+0.4*\tz-0.45*\pz}) --
+      ({\rx+0.4*\tx+0.95*\px},  {\ry+0.4*\ty+0.95*\py},  {\rz+0.4*\tz+0.95*\pz}) --
+      ({\rx-0.85*\tx+0.95*\px}, {\ry-0.85*\ty+0.95*\py}, {\rz-0.85*\tz+0.95*\pz}) -- cycle;
+    % unit sphere: outline, equator (front solid, back dashed)
+    \draw[td/medium] (0,0,0) circle[radius=2.4cm];
+    \draw[td/medium] plot[domain=-60:120, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+    \draw[td/hidden] plot[domain=120:300, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+    \node[anchor=west, inner sep=2pt] at (2.45cm, -1.3cm) {$S^2$};
+    % the direction, the vector v and its two parts
+    \coordinate (P) at (\rx, \ry, \rz);
+    \coordinate (N) at ({1.6*\rx}, {1.6*\ry}, {1.6*\rz});
+    \coordinate (T) at ({\rx-0.5*\tx+0.4*\px}, {\ry-0.5*\ty+0.4*\py}, {\rz-0.5*\tz+0.4*\pz});
+    \coordinate (V) at ({1.6*\rx-0.5*\tx+0.4*\px}, {1.6*\ry-0.5*\ty+0.4*\py}, {1.6*\rz-0.5*\tz+0.4*\pz});
+    \draw[td/narrow, dash pattern=on 1.2mm off 0.8mm] (N) -- (V) -- (T);
+    \tdVector{(P)}{(N)}
+    \tdVector{(P)}{(T)}
+    \tdVector{(P)}{(V)}
+    \fill (P) circle[radius=\tdvalue{leader dot radius}];
+    % labels
+    \node[anchor=north, inner sep=3pt] at (P) {$\hat{\vect{r}}$};
+    \node[anchor=east, inner sep=2pt] at (N) {$(\hat{\vect{r}}\cdot\vect{v})\,\hat{\vect{r}}$};
+    \node[anchor=south, inner sep=2pt] at (V) {$\vect{v}$};
+    \node[anchor=south west, inner sep=1pt] at (0.1cm, 3.05cm) {$\matr{P}_{\hat{\vect{r}}}\vect{v}$};
+    \tdLabelLine{($(T)+(0.06cm,0.08cm)$)}{(0.1cm, 3.1cm)}{-0.1}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{bg tangential projection}
+\end{tikzpicture}
