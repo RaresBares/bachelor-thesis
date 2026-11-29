@@ -5,8 +5,8 @@
 
 \proofsection{lem:BesselBounds}{Bounds for Spherical Bessel Functions}
 \begin{proof}
-The proof derives part (i) from a bound for the Bessel function of the first kind, part (ii) from the power series of the spherical Bessel function, and part (iii) from part (i) and the recurrence \eqref{eq:xf_derivative}.
-Let $x \in \reals_{>0}$, let $j_\ell$ denote the spherical Bessel function of the first kind of degree $\ell \in \mathbb{N}_0$ (\cref{def:bessel_hankel}), and let the double factorial be defined as in \eqref{eq:DoubleFactorial}.
+The proof derives part (i) from a bound for the Bessel function of the first kind, part (ii) from the power series of the spherical Bessel function, and part (iii) from part (i) and the recurrence \eqref{eq:xf_derivative} of \cref{lem:BesselRecurrence}.
+Let $x \in \reals_{>0}$, let $j_\ell$ denote the spherical Bessel function of the first kind of degree $\ell \in \mathbb{N}_0$ (\cref{def:bessel_hankel}), and let $n!!$ denote the double factorial of $n \in \mathbb{N}_0 \cup \set{-1}$ (\cref{def:double_factorial}).
 
 \proofstep{Part (i).}
 Let $\ell \in \mathbb{N}_0$.
@@ -94,7 +94,7 @@ This is \eqref{eq:BesselDerivBound}.
 
 \proofsection{lem:HankelBounds}{Bounds for Spherical Hankel Functions}
 \begin{proof}
-The proof derives part (i) from a closed formula for the sum of the squares of the two spherical Bessel functions and part (ii) from part (i) and the recurrence \eqref{eq:xf_derivative}.
+The proof derives part (i) from a closed formula for the sum of the squares of the two spherical Bessel functions and part (ii) from part (i) and the recurrence \eqref{eq:xf_derivative} of \cref{lem:BesselRecurrence}.
 Let $x \in \reals_{>0}$, and for $\ell \in \mathbb{N}_0$ let $h_\ell^{(1)}$ and $h_\ell^{(2)}$ denote the spherical Hankel functions of degree $\ell$ (\cref{def:bessel_hankel}).
 
 \proofstep{Part (i).}
@@ -204,7 +204,7 @@ This is \eqref{eq:HankelDerivBound}.
 \proofsection{prop:FFSingularValueBounds}{Bounds for the Far-Field Singular Values}
 \begin{proof}
 The proof inserts the bounds of \cref{lem:BesselBounds} into the norms of the regular multipoles (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms}.
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, and let $\ell \in \mathbb{N}$.
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let $\ell \in \mathbb{N}$.
 
 \proofstep{Part (i), Magnetic Multipoles.}
 By \eqref{eq:norm_M_reg} and \eqref{eq:BesselBound} with the argument $kr$,
@@ -307,7 +307,7 @@ Taking square roots in \eqref{eq:MregNormBound} and \eqref{eq:NregNormBound} and
 \proofsection{cor:FFSingularValuesGeometric}{Geometric Decay of the Far-Field Singular Values}
 \begin{proof}
 The proof starts from the bounds \eqref{eq:FFSVBound} of \cref{prop:FFSingularValueBounds}, replaces the double factorials by the factorial $\ell!$, and bounds the quotient of $(ka)^\ell$ and $\ell!$ by the exponential series.
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $q \in \reals$ with $0 < q < 1$, and let $\ell \in \mathbb{N}$.
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, let $q \in \reals$ with $0 < q < 1$, and let $\ell \in \mathbb{N}$.
 Both $(2\ell-1)!!$ and $\ell!$ are products of $\ell$ factors.
 For every $j \in \set{1, \dots, \ell}$, the $j$-th factor $2j-1$ of $(2\ell-1)!!$ is at least the $j$-th factor $j$ of $\ell!$,
 \begin{equation}

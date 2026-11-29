@@ -63,25 +63,31 @@ For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector s
 
 The VSH dictionary lists first the normalized vector spherical harmonics of degree $1$, then those of degree $2$, and so on.
 For every $\ell \in \mathbb{N}$, it contains $2(2\ell+1)$ elements of degree $\ell$, namely $2\ell+1$ elements of each of the two types $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
-Since the sum of the first $L \in \mathbb{N}$ positive integers is $L(L+1)/2$, for every $L \in \mathbb{N}$ the first
+The following remark counts the elements up to a given degree.
+
+\begin{remark}[Number of Elements up to a Degree]
+\label[remark]{rem:VSHDictionaryCount}
+For every $L \in \mathbb{N}$, the first
 \begin{equation}
   2L(L+2) = \sum_{\ell=1}^{L} 2(2\ell+1)
   \label{eq:VSHDictionaryCount}
 \end{equation}
-elements of the VSH dictionary are exactly those of degree at most $L$.
+elements of the VSH dictionary (\cref{def:VSHDictionary}) are exactly those of degree at most $L$.
+The identity in \eqref{eq:VSHDictionaryCount} holds because the sum of the first $L$ positive integers is half of $L(L+1)$, and the statement on the elements holds because the VSH dictionary is ordered by increasing degree and contains $2(2\ell+1)$ elements of each degree $\ell \in \mathbb{N}$.
+\end{remark}
 
 \subsection{Effective Rate and Optimality}
 
 As shown in \cref{cor:FFSingularValuesGeometric}, the singular values of the far-field operator are bounded by a constant multiple of every geometric sequence in the degree whose ratio lies strictly between zero and one.
 This subsection uses this bound to determine the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}).
 
-By \eqref{eq:VSHDictionaryCount}, the first elements of the VSH dictionary are the normalized vector spherical harmonics up to a degree that grows with the number of elements.
+By \cref{rem:VSHDictionaryCount}, the first elements of the VSH dictionary are the normalized vector spherical harmonics up to a degree that grows with the number of elements.
 For this reason, the series of a far field, truncated after this degree, is a linear combination of the first elements of the VSH dictionary, and its error is bounded by the largest singular value of a larger degree.
 The following theorem states that the VSH dictionary attains the optimal exponent of the set of far fields of the unit ball.
 
 \begin{theorem}[Effective Rate of the Far Fields and Optimality of the VSH]
 \label{thm:EffectiveExponentFF}
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $\farset$ be the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}).
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, let $\farset$ be the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}).
 Then
 \begin{equation}
   \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).
@@ -219,18 +225,31 @@ Together with \eqref{eq:FFEffectiveRate}, this proves \eqref{eq:EffectiveExponen
 By \cref{def:optimal_dictionary}, the set $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
 \end{proof}
 
-The approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} uses the first $M$ elements of the VSH dictionary for every $f \in \farset$, and its coefficients are those of $f$.
-The following remark introduces a name for approximations of this kind.
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_vsh_truncation}
+  \caption{The first $30$ elements of the VSH dictionary, grouped by their degrees $\ell \in \set{1, 2, 3}$, and the approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} for $M = 20$.
+    Since $2L(L+2)$ is $16$ for $L = 2$ and $30$ for $L = 3$, the truncation degree is $L_M = 2$.
+    The approximation uses the $16$ elements of degree at most $2$ with the coefficients of $f$ (gray) and the indices $17$ to $20$ with the coefficient $0$, so that its index set is $\set{1, \dots, M}$.}
+  \label{fig:VSHTruncation}
+\end{figure}
+
+\Cref{fig:VSHTruncation} illustrates the approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} for $M = 20$.
+This approximation uses the first $M$ elements of the VSH dictionary for every $f \in \farset$, and its coefficients are those of $f$.
+The following remark states that it therefore requires no selection of dictionary elements that depends on $f$.
 
 \begin{remark}[Linear Truncation Suffices]
 \label[remark]{rem:EffectiveExponentFF}
-A linear truncation is an approximation by the first $M \in \mathbb{N}$ elements of a dictionary whose coefficients depend linearly on the approximated element.
-The approximation in the proof of \cref{thm:EffectiveExponentFF} is a linear truncation, because the VSH dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
-In particular, its index set $\set{1, \dots, M}$ is the same for all $f \in \farset$, so the approximation does not require a selection of dictionary elements that depends on $f$.
+For $M \in \mathbb{N}$ with $M \geq 6$, the approximation $f_M$ of $f \in \farset$ in \eqref{eq:FFTruncation} is the truncation of the series of $f$ after the degree $L_M$, and its coefficients depend linearly on $f$, because the VSH dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
+Its index set $\set{1, \dots, M}$ is the same for all $f \in \farset$, so the approximation does not require a selection of dictionary elements that depends on $f$.
 \end{remark}
 
 \subsection{Discussion}
 
+The following remarks summarize the results of this section and state what they mean.
+
+\begin{remark}[Decay of the Error]
+\label[remark]{rem:FFEffectiveDecay}
 Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}), let $\pi$ be the polynomial of \eqref{eq:FFPolynomial}, and let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
 As shown in \cref{thm:EffectiveExponentFF} and in its proof, every $M \in \mathbb{N}$ with $M \geq 6$ satisfies
 \begin{equation}
@@ -242,4 +261,9 @@ As shown in \cref{thm:EffectiveExponentFF} and in its proof, every $M \in \mathb
 The error decays faster than every power of $M$ for two reasons.
 First, the singular values decay faster than every geometric sequence in the degree (\cref{cor:FFSingularValuesGeometric}).
 Second, the number of elements of the VSH dictionary up to the degree $L \in \mathbb{N}$ is the quadratic polynomial \eqref{eq:VSHDictionaryCount} in $L$, so the truncation degree $L_M$ in the proof of \cref{thm:EffectiveExponentFF} is bounded from below by $\sqrt{M/2} - 2$ by \eqref{eq:FFTruncationDegree}.
+\end{remark}
+
+\begin{remark}[No Distinction among Dictionaries]
+\label[remark]{rem:FFEffectiveNoDistinction}
 Since the optimal exponent of $\farset$ is infinite, the identity \eqref{eq:EffectiveExponentFF} holds for every dictionary in which the effective best $M$-term approximation rate of $\farset$ is infinite, and it does not single out the VSH dictionary among these dictionaries.
+\end{remark}
