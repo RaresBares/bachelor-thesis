@@ -43,7 +43,7 @@
     \draw[td/narrow] (O) -- (Q);
     \tdVector{(O)}{(P)}
     \fill (P) circle[radius=\tdvalue{leader dot radius}];
-    \node[anchor=west, inner sep=2pt] at ($(O)!0.4!(P)$) {$\vect{r}$};
+    \node[anchor=east, fill=white, inner sep=0.8pt, xshift=-0.8pt] at ($(O)!0.36!(P)$) {$\vect{r}$};
     % polar angle and azimuth
     \draw[td/narrow] plot[domain=0:\th, samples=30, variable=\t]
       ({0.42*sin(\t)*cos(\ph)}, {0.42*sin(\t)*sin(\ph)}, {0.42*cos(\t)});
