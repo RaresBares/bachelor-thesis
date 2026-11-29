@@ -22,3 +22,18 @@ Larger semi axes give a larger ellipsoid, so the result is an approximate upper 
 % (6) From the derivation for R > a (TM), before the choice of q:
 Simply dropping the polynomial factor does not work here, because $\ell^{1/2} \geq 1$ would make the semi axes smaller.
 Instead we give up a little of the geometric decay.
+
+% Removed during the second round (grid, 2026-11-29).
+% (7) From the notation: the right singular vectors are no longer used for R = a.
+The right singular vectors $\vect{v}^s_{\ell m}$ are the normalized regular multipoles \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} in the space of current densities, so they do not depend on $R$.
+
+% (8) Before the volume heuristic, replaced by def:VolumeHeuristic.
+For an ellipsoid with semi axes $\sigma_n \in \reals_{>0}$, $n \in \mathbb{N}$, this volume heuristic reads
+
+% (9) Naming in running text, replaced by def:NearFieldSets.
+In this ellipsoid, every degree $\ell \in \mathbb{N}$ contributes $2\ell+1$ semi axes of length $\sigma^s_\ell$, one for each order $m$.
+The ellipsoid for $s = \mathrm{TE}$ is called the set of TE near fields, and the ellipsoid for $s = \mathrm{TM}$ is called the set of TM near fields.
+
+% (10) From the derivations: the description of the set, replaced by a reference to def:NearFieldSets.
+The set of TE near fields is the ellipsoid with the semi axes $\sigma\TE_\ell$, and for every $\ell \in \mathbb{N}$ the degree $\ell$ contributes $2\ell+1$ semi axes of length $\sigma\TE_\ell$.
+As for TE, the set of TM near fields is the ellipsoid with the semi axes $\sigma\TM_\ell$, and for every $\ell \in \mathbb{N}$ the degree $\ell$ contributes $2\ell+1$ semi axes of length $\sigma\TM_\ell$.

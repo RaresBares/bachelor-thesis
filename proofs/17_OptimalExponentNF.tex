@@ -52,12 +52,12 @@ The set of all pairs of a degree $\ell$ and an order $m$ is denoted by
 \end{equation}
 For $(\ell, m) \in \Lambda$ and $R \in \reals$ with $R > a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$, the right singular vectors $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$, and the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ of the near-field operator $\nearop$ (\cref{def:near_field_operator}) are those of \cref{thm:NFSingularValues}.
 For $R = a$, the symbols $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ denote the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} evaluated at $R = a$, and the symbols $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on $S_a$.
-All statements with the $O$-notation refer to the limits $\varepsilon \to 0$ and $\delta \to 0$ of the variables $\varepsilon, \delta \in \reals_{>0}$.
+All statements with the $O$-notation (\cref{def:asymptotic_notation}) refer to the limits $\varepsilon \to 0$ and $\delta \to 0$ of the variables $\varepsilon, \delta \in \reals_{>0}$.
 
 \subsection{Near-Field Classes}
 
 As shown in \cref{cor:FarFieldEllipsoid}, the set $\farset$ of far fields (\cref{def:far_field_set}) is the ellipsoid whose semi axes are the singular values of the far-field operator along its left singular vectors.
-The near-field operator has the analogous singular value decomposition \eqref{eq:NF_svd_series}, and for $R = a$ the singular values and the left singular vectors are given by the formulas fixed in the notation of this section.
+The near-field operator has the analogous singular value decomposition of \cref{thm:NFSingularValues}, and for $R = a$ the singular values and the left singular vectors are given by the formulas fixed in the notation of this section.
 The following definition introduces the near-field classes and thereby specifies the sets of near fields on $S_R$ whose minimax code length (\cref{def:CodeLength}) is bounded in this section.
 
 \begin{definition}[Near-Field Classes]
@@ -76,12 +76,32 @@ where the coefficients satisfy $x_{\ell m} \in \complexset$ for every $(\ell, m)
 \misspar{Justify that $\mathcal{K}\TE_a$ is the limit $R \to a$ of the TE part of $\mathcal{K}_R$}
 \end{definition}
 
-For $R > a$, the TE near-field class consists of the near fields of the current densities in $\unitball$ that are series along the right singular vectors $\vect{v}\TE_{\ell m}$, and likewise for TM.
-Indeed, by \eqref{eq:NF_svd_series}, the near-field operator maps a series along the right singular vectors $\vect{v}\TE_{\ell m}$ with coefficients $x_{\ell m}$ to the series along the left singular vectors $\vect{u}\TE_{\ell m}$ with the coefficients $\sigma\TE_\ell(R)\,x_{\ell m}$, and the squared norm of such a current density is the sum of the squared absolute values of its coefficients, because the right singular vectors are orthonormal (\cref{thm:NFSingularValues}).
+The TE and TM near-field classes are defined by series, whereas the near-field class $\mathcal{K}_R$ is defined by the near-field operator.
+The following remark relates the two definitions for $R > a$.
+
+\begin{remark}[Near-Field Classes as Sets of Near Fields]
+\label[remark]{rem:NearFieldClassesImages}
+Let $R \in \reals$ with $R > a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The class $\mathcal{K}^s_R$ consists of the near fields of the current densities in $\unitball$ that are series along the right singular vectors $\vect{v}^s_{\ell m}$, $(\ell, m) \in \Lambda$, because by \eqref{eq:NF_svd_series} the near-field operator maps such a series with the coefficients $x_{\ell m}$ to the series along the left singular vectors $\vect{u}^s_{\ell m}$ with the coefficients $\sigma^s_\ell(R)\,x_{\ell m}$.
+The squared norm of such a current density is the sum of the squared absolute values of its coefficients, because the right singular vectors are orthonormal (\cref{thm:NFSingularValues}).
+\end{remark}
+
 For $R = a$, the near-field operator is not defined (\cref{def:near_field_operator}), and the TE and TM near-field classes are defined directly by the series in \cref{def:NearFieldClasses}.
 
-The singular values are positive, because they are positive multiples of products of the norms of two nonzero multipoles (\cref{thm:NFSingularValues}), and the spherical Hankel function $h_\ell^{(1)}$, $\ell \in \mathbb{N}$, has no zeros on the positive real axis.
-Indeed, by Olver et al.\ \cite[(10.47.3), (10.47.4)]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ (\cref{def:bessel_hankel}) are, on the positive real axis, real multiples of the Bessel functions of the first and the second kind of half-integer order, and by Olver et al.\ \cite[\S10.2(ii)]{DLMF}, these Bessel functions are real-valued there.
+The semi axes of the near-field classes are the singular values.
+For $R > a$, these are positive by \cref{def:SingularSystem}, whereas for $R = a$ they are defined by explicit formulas whose positivity requires that the spherical Hankel function has no zero.
+The following lemma shows both.
+
+\begin{lemma}[Positivity of the Singular Values]
+\label[lemma]{lem:NFSingularValuesPositive}
+Let $\ell \in \mathbb{N}$.
+Then the spherical Hankel function $h_\ell^{(1)}$ (\cref{def:bessel_hankel}) has no zero on the positive real axis, and $\sigma^s_\ell(R) \in \reals_{>0}$ for every $s \in \set{\mathrm{TE}, \mathrm{TM}}$ and every $R \in \reals$ with $R \geq a$.
+\end{lemma}
+\begin{proof}
+The proof shows with the Wronskian of the spherical Bessel functions that $h_\ell^{(1)}$ has no zero and inserts this into the explicit forms of the singular values.
+
+\proofstep{Zeros of the Hankel Function.}
+By Olver et al.\ \cite[(10.47.3), (10.47.4)]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ (\cref{def:bessel_hankel}) are, on the positive real axis, real multiples of the Bessel functions of the first and the second kind of half-integer order, and by Olver et al.\ \cite[\S10.2(ii)]{DLMF}, these Bessel functions are real-valued there.
 By Olver et al.\ \cite[(10.50.1)]{DLMF}, their Wronskian satisfies
 \begin{equation}
   j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x) = x^{-2} \neq 0
@@ -90,28 +110,92 @@ By Olver et al.\ \cite[(10.50.1)]{DLMF}, their Wronskian satisfies
 \end{equation}
 so $j_\ell$ and $y_\ell$ have no common zero on the positive real axis, and hence $h_\ell^{(1)} = j_\ell + \mathrm{i}\,y_\ell$ (\cref{def:bessel_hankel}) has no zero there.
 
-Let $R \in \reals$ with $R \geq a$ and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that $\sigma^s_\ell(R)$ tends to zero as $\ell \to \infty$.
-As in \cref{cor:FarFieldEllipsoid}, the class $\mathcal{K}^s_R$ is an ellipsoid in the sense of \eqref{eq:ellipsoid}.
-Its semi axes are the singular values, and for every $\ell \in \mathbb{N}$ the degree $\ell$ contributes the $2\ell+1$ semi axes $\sigma^s_\ell(R)$ along $\vect{u}^s_{\ell m}$ with $m \in \set{-\ell, \dots, \ell}$.
-Since the semi axes are positive and tend to zero, only finitely many of them exceed each positive number, so they can be arranged in nonincreasing order.
-The sequence $(\sigma_n)_{n\in\mathbb{N}}$ denotes the semi axes of the class under consideration in this order, so $\sigma_1$ is the largest of them.
-If both types satisfy the condition on the singular values and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, and its semi axes are those of both types.
+\proofstep{Positivity.}
+By \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, which hold for $R > a$ by \cref{thm:NFSingularValues} and define the singular values for $R = a$, each singular value is a positive constant times the square root of an integral times a factor that contains $h_\ell^{(1)}(kR)$.
+The integrals are the squared norm \eqref{eq:norm_M_reg} and $k^2$ times the squared norm \eqref{eq:norm_N_reg} of regular multipoles, which are positive, because the regular multipoles are nonzero (\cref{thm:NFSingularValues}).
+The factor $R\,\abs{h_\ell^{(1)}(kR)}$ in \eqref{eq:NF_sv_TE} is positive by the first step, and the factor with the square root in \eqref{eq:NF_sv_TM} is at least $\sqrt{\ell(\ell+1)}\,\abs{h_\ell^{(1)}(kR)}$, which is positive as well.
+\end{proof}
 
-For $\delta \in \reals_{>0}$, the counting function $n(\delta)$ (\cref{def:Ellipsoid}) is the number of semi axes larger than $\delta$.
-For every $p \in \mathbb{N}_0$, the number of semi axes of one type with degree at most $p$ follows from the formula $(p+1)^2$ for the sum of the first $p+1$ odd numbers,
+The bounds of \cref{cor:EllipsoidEntropy} on the covering number of an ellipsoid depend on its semi axes in nonincreasing order and on its counting function (\cref{def:Ellipsoid}).
+The following definition introduces these objects for the TE and TM near-field classes.
+
+\begin{definition}[Semi Axes of a Near-Field Class]
+\label{def:NFClassSemiAxes}
+Let $R \in \reals$ with $R \geq a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that $\sigma^s_\ell(R)$ tends to zero as $\ell \to \infty$.
+The semi axes of $\mathcal{K}^s_R$ are the singular values $\sigma^s_\ell(R)$, where every degree $\ell \in \mathbb{N}$ contributes the $2\ell+1$ semi axes $\sigma^s_\ell(R)$ along the left singular vectors $\vect{u}^s_{\ell m}$, $m \in \set{-\ell, \dots, \ell}$.
+The sequence $(\sigma_n)_{n\in\mathbb{N}}$ lists these semi axes in nonincreasing order, so that $\sigma_1$ is the largest of them.
+For $\delta \in \reals_{>0}$, the counting function of $\mathcal{K}^s_R$ is the number of semi axes larger than $\delta$,
+\begin{equation}
+  n(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta},
+  \label{eq:NFClassCountingFunction}
+\end{equation}
+as in \eqref{eq:counting_function}.
+\end{definition}
+
+The semi axes are positive by \cref{lem:NFSingularValuesPositive}, and since they tend to zero, only finitely many of them exceed each positive number, so they can be arranged in nonincreasing order and the counting function is finite.
+The following remark compares the near-field classes with the ellipsoids of \cref{def:Ellipsoid}.
+
+\begin{remark}[Near-Field Classes as Ellipsoids]
+\label[remark]{rem:NFClassEllipsoid}
+Let $R$ and $s$ be as in \cref{def:NFClassSemiAxes}.
+As in \cref{cor:FarFieldEllipsoid}, the class $\mathcal{K}^s_R$ is an ellipsoid in the sense of \eqref{eq:ellipsoid}, with the semi axes $\sigma_n$ of \cref{def:NFClassSemiAxes} along the corresponding left singular vectors, and its counting function is that of \eqref{eq:counting_function}.
+If both types satisfy the condition of \cref{def:NFClassSemiAxes} and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, and its semi axes are those of both types.
+\end{remark}
+
+\begin{example}[Semi Axes of Small Degree]
+\label[example]{ex:NFClassSemiAxes}
+Let $R$ and $s$ be as in \cref{def:NFClassSemiAxes}, and assume that the singular values decrease with the degree, $\sigma^s_1(R) > \sigma^s_2(R) > \sigma^s_3(R) > \dots$.
+Then the sequence of semi axes begins with the three semi axes of degree $1$ and the five semi axes of degree $2$,
+\begin{equation}
+  \sigma_1 = \sigma_2 = \sigma_3 = \sigma^s_1(R),
+  \qquad
+  \sigma_4 = \dots = \sigma_8 = \sigma^s_2(R),
+  \label{eq:NFClassSemiAxesExample}
+\end{equation}
+and every $\delta \in \reals$ with $\sigma^s_2(R) \leq \delta < \sigma^s_1(R)$ satisfies $n(\delta) = 3$.
+\end{example}
+
+The counting function counts semi axes, and every degree contributes $2\ell+1$ of them, so the number of semi axes of bounded degree is a sum of odd numbers.
+The following lemma evaluates this sum.
+
+\begin{lemma}[Number of Semi Axes of Bounded Degree]
+\label[lemma]{lem:NFClassDegreeSum}
+Let $p \in \mathbb{N}_0$.
+Then the number of pairs $(\ell, m) \in \Lambda$ with $\ell \leq p$ is
 \begin{equation}
   \sum_{\ell=1}^{p} (2\ell+1) = (p+1)^2 - 1 = p\,(p+2).
   \label{eq:NFClassDegreeSum}
 \end{equation}
+\end{lemma}
+\begin{proof}
+The proof counts the orders of each degree and evaluates the resulting sum of odd numbers as a telescoping sum.
+For every $\ell \in \mathbb{N}$, the pairs $(\ell, m) \in \Lambda$ with the degree $\ell$ are the $2\ell+1$ pairs with $m \in \set{-\ell, \dots, \ell}$, which gives the sum in \eqref{eq:NFClassDegreeSum}.
+For every $j \in \mathbb{N}_0$, the odd number $2j+1$ is the difference of $(j+1)^2$ and $j^2$, so the sum of the first $p+1$ odd numbers is
+\begin{equation}
+  \sum_{j=0}^{p} (2j+1) = \sum_{j=0}^{p} \del{(j+1)^2 - j^2} = (p+1)^2.
+  \label{eq:NFClassOddSum}
+\end{equation}
+Omitting the term $1$ for $j = 0$ gives \eqref{eq:NFClassDegreeSum}.
+\end{proof}
+
+Hence, for $R$ and $s$ as in \cref{def:NFClassSemiAxes}, the class $\mathcal{K}^s_R$ has $p\,(p+2)$ semi axes of degree at most $p$, one for each such pair.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/nf2_index_set}
+  \caption{The pairs $(\ell, m) \in \Lambda$ with $\ell \leq 6$, one dot for each pair.
+    The column of the degree $\ell$ contains the $2\ell+1$ orders $m \in \set{-\ell, \dots, \ell}$, and the number above the column is $2\ell+1$.
+    The filled dots are the $p\,(p+2) = 15$ pairs with $\ell \leq p = 3$ of \cref{lem:NFClassDegreeSum}, and the open dots are the pairs of larger degree.}
+  \label{fig:NFIndexSet}
+\end{figure}
+
+\Cref{fig:NFIndexSet} illustrates \cref{lem:NFClassDegreeSum} for $p = 3$.
 
 \subsection{TE Near Fields}
 
-As shown in \cref{cor:CodeLengthCovering}, every nonempty compact set $\mathcal{C} \subseteq \fields$ and every $\varepsilon \in \reals_{>0}$ satisfy
-\begin{equation}
-  \log\covnum(2\varepsilon;\mathcal{C}) \leq \codelen(\varepsilon,\mathcal{C}) \leq 1 + \log\covnum(\varepsilon;\mathcal{C}).
-\end{equation}
-Furthermore, as shown in \cref{lem:EllipsoidLower,lem:EllipsoidUpper}, the covering number (\cref{def:CoveringNumber}) of an ellipsoid is bounded from below and from above in terms of its semi axes and its counting function.
-This subsection combines these bounds with the number \eqref{eq:NFClassDegreeSum} of semi axes of bounded degree.
+As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
+Furthermore, as shown in \cref{lem:EllipsoidLower,lem:EllipsoidUpper}, the covering number of an ellipsoid (\cref{def:Ellipsoid}) is bounded from below and from above in terms of its semi axes and its counting function.
+This subsection combines these bounds with the number of semi axes of bounded degree (\cref{lem:NFClassDegreeSum}).
 The following theorem determines the optimal exponent of the TE near-field class in both cases $R > a$ and $R = a$.
 
 \begin{theorem}[Optimal Exponent of the TE Near Fields]
@@ -148,7 +232,7 @@ In both cases, the proof bounds the semi axes of $\mathcal{K}\TE_R$, counts the 
 In this case, the base $a/R$ of the geometric factor in \eqref{eq:NFSVBoundTE} is smaller than $1$.
 
 \proofstep{Compactness.}
-The semi axes $\sigma\TE_\ell(R)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_R$ is an ellipsoid with semi axes that tend to zero.
+The semi axes $\sigma\TE_\ell(R)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
 As shown in \cref{cor:EllipsoidEntropy}, every ellipsoid (\cref{def:Ellipsoid}) is compact, and hence $\mathcal{K}\TE_R$ is compact.
 An alternative argument for relative compactness uses the operator.
 The TE part of $\nearop$, which is the first of the two terms in \eqref{eq:NearFieldOp}, has a smooth kernel on $S_R \times B_a$.
@@ -184,7 +268,8 @@ By \eqref{eq:NFClassGeometric}, a degree $\ell \in \mathbb{N}$ with a semi axis 
   \ell < p_\delta \define \frac{\log(C/\delta)}{\log(1/q)}.
   \label{eq:NFClassThreshold}
 \end{equation}
-Every degree $\ell$ contributes $2\ell+1$ semi axes, and the degrees $\ell \in \mathbb{N}$ with $\ell < p_\delta$ are the degrees $1, \dots, p$ for some $p \in \mathbb{N}_0$ with $p < p_\delta$, and the number of their semi axes is $p\,(p+2) \leq (p+1)^2$ by \eqref{eq:NFClassDegreeSum}, so
+The degrees $\ell \in \mathbb{N}$ with $\ell < p_\delta$ are the degrees $1, \dots, p$ for some $p \in \mathbb{N}_0$ with $p < p_\delta$.
+By \cref{lem:NFClassDegreeSum}, these degrees have $p\,(p+2) \leq (p+1)^2$ semi axes, as \cref{fig:NFIndexSet} illustrates for $p = 3$, so
 \begin{equation}
   n(\delta)
   \overset{\eqref{eq:NFClassThreshold}}{\leq} \sum_{\ell\in\mathbb{N}:\,\ell < p_\delta} (2\ell+1)
@@ -234,7 +319,7 @@ Together with the step Compactness and \eqref{eq:NFClassLengthOut}, this proves 
 In this case, the geometric factor in \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVLowerTE} is equal to $1$.
 
 \proofstep{Compactness.}
-The semi axes $\sigma\TE_\ell(a)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_a$ is an ellipsoid with semi axes that tend to zero.
+The semi axes $\sigma\TE_\ell(a)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_a$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
 By \cref{cor:EllipsoidEntropy}, the class $\mathcal{K}\TE_a$ is therefore compact.
 
 \proofstep{Two-Sided Bounds for the Semi Axes.}
@@ -282,7 +367,7 @@ Hence every $\ell \in \mathbb{N}$ with $\ell \geq \ell_0$ satisfies
 
 \proofstep{Lower Bound on the Semi Axes of Small Degree.}
 The degrees $\ell \in \mathbb{N}$ with $\ell < \ell_0$ do not satisfy the hypothesis of \cref{prop:NFSVLowerTE}.
-There are finitely many of them, and their singular values are positive, so
+There are finitely many of them, and their singular values are positive by \cref{lem:NFSingularValuesPositive}, so
 \begin{equation}
   c_0 \define \min_{\ell\in\mathbb{N}:\,\ell < \ell_0} \sigma\TE_\ell(a)\,\ell^{3/2} > 0,
 \end{equation}
@@ -458,6 +543,49 @@ By \eqref{eq:OptimalExponent}, every $\gamma \in \reals$ with $0 < \gamma < 3/4$
 Together with the step Compactness and \eqref{eq:OptimalExponentNF_length}, this proves statement (ii) of the theorem.
 \end{proof}
 
+The proof of \cref{thm:OptimalExponentNF} bounds the counting function of $\mathcal{K}\TE_a$ in \eqref{eq:NFBoundaryCount} by multiples of the power $4/3$ of $1/\delta$.
+The following corollary expresses this bound in terms of the semi axes in nonincreasing order.
+
+\begin{corrolary}[Ordered Semi Axes on the Boundary]
+\label[corrolary]{cor:NFBoundaryOrderedSemiAxes}
+Let $(\sigma_n)_{n\in\mathbb{N}}$ be the semi axes of $\mathcal{K}\TE_a$ in nonincreasing order (\cref{def:NFClassSemiAxes}), let $c_1, c_2 \in \reals_{>0}$ be the constants of the two-sided bound \eqref{eq:NF_boundary_twosided} in the proof of \cref{thm:OptimalExponentNF}, and let $n \in \mathbb{N}$ satisfy $\sigma_n \leq c_1/2^{3/2}$.
+Then
+\begin{equation}
+  2^{-3/2}\, c_1\, n^{-3/4} \leq \sigma_n \leq 2^{3/2}\, c_2\, n^{-3/4}.
+  \label{eq:NFBoundaryOrderedSemiAxes}
+\end{equation}
+\end{corrolary}
+\begin{proof}
+The proof evaluates the bounds \eqref{eq:NFBoundaryCount} on the counting function at thresholds close to $\sigma_n$ and solves them for these thresholds.
+
+\proofstep{Upper Bound.}
+Let $\delta \in \reals$ with $0 < \delta < \sigma_n$.
+The semi axes $\sigma_1, \dots, \sigma_n$ are larger than $\delta$, so $n(\delta) \geq n$, and $\delta < \sigma_n \leq c_1/2^{3/2}$, so \eqref{eq:NFBoundaryCount} applies and gives
+\begin{equation}
+  n \leq n(\delta) \overset{\eqref{eq:NFBoundaryCount}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}.
+\end{equation}
+Solving for $\delta$ gives $\delta \leq 2^{3/2}\, c_2\, n^{-3/4}$, and letting $\delta$ tend to $\sigma_n$ gives the upper bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
+
+\proofstep{Lower Bound.}
+At most $n-1$ semi axes are larger than $\sigma_n$, so $n(\sigma_n) \leq n$, and \eqref{eq:NFBoundaryCount} with $\delta = \sigma_n$ gives
+\begin{equation}
+  \frac{1}{4}\del{\frac{c_1}{\sigma_n}}^{4/3} \overset{\eqref{eq:NFBoundaryCount}}{\leq} n(\sigma_n) \leq n.
+\end{equation}
+Solving for $\sigma_n$ gives the lower bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/nf2_ordered_semi_axes}
+  \caption{The semi axes $\sigma_n$ of $\mathcal{K}\TE_a$ in nonincreasing order for $ka = 1/2$, divided by $kZa^{3/2}$ together with the constants, on logarithmic axes.
+    The step of the degree $\ell$ covers the $2\ell+1$ indices $n$ with $\ell^2 \leq n \leq \ell^2 + 2\ell$, so the steps become longer as $\ell$ increases.
+    The two lines are the bounds of \cref{cor:NFBoundaryOrderedSemiAxes}, drawn for the indices $n \geq 25$, for which the semi axes lie below the dotted threshold $c_1/2^{3/2}$.
+    The semi axes decay as the power $3/4$ of $1/n$, although $\sigma\TE_\ell(a)$ decays as the power $3/2$ of $1/\ell$.}
+  \label{fig:NFBoundaryOrderedSemiAxes}
+\end{figure}
+
+\Cref{fig:NFBoundaryOrderedSemiAxes} illustrates \cref{cor:NFBoundaryOrderedSemiAxes} for $ka = 1/2$.
+
 \subsection{TM Near Fields}
 
 As shown in \cref{thm:OptimalExponentNF}, the optimal exponent (\cref{def:CodeLength}) of the TE near-field class (\cref{def:NearFieldClasses}) is infinite for $R > a$ and equal to $3/4$ for $R = a$.
@@ -502,7 +630,7 @@ Hence there exists a constant $C \in \reals_{>0}$ such that
   \qquad\text{for all } \ell \in \mathbb{N}.
   \label{eq:NFClassGeometricTM}
 \end{equation}
-In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero, and it is compact by \cref{cor:EllipsoidEntropy}.
+In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
 The steps Counting, Minimax Code Length and Optimal Exponent of Case 1 of the proof of \cref{thm:OptimalExponentNF} use only the bound \eqref{eq:NFClassGeometric}, the compactness of the class and the multiplicity $2\ell+1$ of the semi axes of degree $\ell$.
 Hence they apply with TM in place of TE and with \eqref{eq:NFClassGeometricTM} in place of \eqref{eq:NFClassGeometric}, and they prove statement (i).
 
@@ -540,6 +668,10 @@ This proves statement (ii).
 
 \subsection{Discussion}
 
+The following remarks summarize the optimal exponents of the near-field classes and compare the measurement spheres outside the ball $B_a$ with the sphere on its boundary.
+
+\begin{remark}[Optimal Exponents of the Near-Field Classes]
+\label[remark]{rem:OptimalExponentNFSummary}
 Let $R \in \reals$ with $R > a$, and let $\mathcal{K}\TE_R$, $\mathcal{K}\TM_R$, $\mathcal{K}\TE_a$ and $\mathcal{K}\TM_a$ be the near-field classes of \cref{def:NearFieldClasses}.
 As shown in \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, their optimal exponents and minimax code lengths (\cref{def:CodeLength}) satisfy
 \begin{equation}
@@ -554,28 +686,13 @@ As shown in \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, their optimal 
   \label{eq:OptimalExponentNFSummary}
 \end{equation}
 Hence the optimal exponent distinguishes the sphere on the boundary of the ball $B_a$ from every measurement sphere outside this ball.
-The following remark compares the two cases $R > a$ and $R = a$ and relates the value $3/4$ of the optimal exponent to the decay of the semi axes.
+\end{remark}
 
 \begin{remark}[Jump of the Optimal Exponent]
 \label[remark]{rem:OptimalExponentNF}
 For $R \in \reals$ with $R > a$, the minimax code lengths of $\mathcal{K}\TE_R$ and $\mathcal{K}\TM_R$ are in $O\del{\log^3(1/\varepsilon)}$ by \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, as is the minimax code length of the far fields by \cref{thm:OptimalExponentFF}.
+Since the semi axes decay geometrically, this bound is smaller than every positive power of $1/\varepsilon$ for all sufficiently small $\varepsilon$ by \eqref{eq:NFClassLogAgainstPower}.
 For $R = a$, the minimax code length of $\mathcal{K}\TE_a$ is bounded from below by a multiple of $\varepsilon^{-4/3}$ by \eqref{eq:OptimalExponentNF_length}, and the optimal exponent of this class is finite.
-
-The value $3/4$ results from the decay of $\sigma\TE_\ell(a)$ in \eqref{eq:NF_boundary_twosided} together with the multiplicity $2\ell+1$.
-Indeed, let $R = a$, let $c_1, c_2$ be the constants of \eqref{eq:NF_boundary_twosided}, and let $n \in \mathbb{N}$ be so large that the $n$-th largest semi axis $\sigma_n$ of $\mathcal{K}\TE_a$ is at most $c_1/2^{3/2}$.
-Every $\delta \in \reals$ with $0 < \delta < \sigma_n$ satisfies $n(\delta) \geq n$, and at most $n-1$ semi axes are larger than $\sigma_n$, so
-\begin{equation}
-  n \leq n(\delta) \overset{\eqref{eq:NFBoundaryCount}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}
-\end{equation}
-and
-\begin{equation}
-  \frac{1}{4}\del{\frac{c_1}{\sigma_n}}^{4/3} \overset{\eqref{eq:NFBoundaryCount}}{\leq} n(\sigma_n) \leq n.
-\end{equation}
-Solving for $\delta$ and $\sigma_n$ and letting $\delta$ tend to $\sigma_n$ shows that the $n$-th largest semi axis is bounded from below and from above by a multiple of the same power of $n$,
-\begin{equation}
-  2^{-3/2}\, c_1\, n^{-3/4} \leq \sigma_n \leq 2^{3/2}\, c_2\, n^{-3/4}.
-\end{equation}
+As shown in \cref{cor:NFBoundaryOrderedSemiAxes}, the $n$-th largest semi axis of $\mathcal{K}\TE_a$ is bounded from below and from above by constant multiples of the power $3/4$ of $1/n$, and the optimal exponent of this class has the same value $3/4$.
+This value results from the decay of $\sigma\TE_\ell(a)$ as the power $3/2$ of $1/\ell$ in \eqref{eq:NF_boundary_twosided} together with the multiplicity $2\ell+1$, by which the degrees up to $\ell$ contribute $\ell\,(\ell+2)$ semi axes (\cref{lem:NFClassDegreeSum}).
 \end{remark}
-
-By \cref{rem:OptimalExponentNF}, the $n$-th largest semi axis of $\mathcal{K}\TE_a$ is bounded from below and from above by constant multiples of the power $3/4$ of $1/n$, and the optimal exponent of this class has the same value $3/4$.
-For $R > a$, in contrast, the semi axes decay geometrically, and the minimax code length is bounded by a constant multiple of the third power of $\log(1/\varepsilon)$, which is smaller than every positive power of $1/\varepsilon$ for all sufficiently small $\varepsilon$ by \eqref{eq:NFClassLogAgainstPower}.
