@@ -1,0 +1,52 @@
+% The normalized vector spherical harmonics PsiHat_10 (left) and PhiHat_10
+% (right) on the unit sphere (ex:vsh): PsiHat_10 = -c sin(theta) thetahat and
+% PhiHat_10 = -c sin(theta) phihat with c = (3/(8 pi))^(1/2).
+% Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex
+% (Subsection Vector Spherical Harmonics, after ex:vsh).
+%
+% Orthographic projection from the azimuth 30 deg and the elevation 20 deg:
+% the unit vectors of the coordinate axes appear as (-0.5000, -0.2962),
+% (0.8660, -0.1710) and (0, 0.9397), times the radius 1.8cm. Each arrow starts
+% at a point with polar angle theta and azimuth phi and is -0.32 sin(theta)
+% thetahat (left) or -0.32 sin(theta) phihat (right), that is, the field times
+% 0.32/c; the arrows are drawn for theta in {30, 60, 90} deg with phi in
+% {-20, 10, 50, 80} deg and for theta = 120 deg with phi in {10, 50} deg,
+% symmetric about the vertical line through the center of each sphere
+% (phi = 30 deg), which carries the third axis.
+% Check (2026-11-29, python3): all 14 points lie on the front half (inner
+% product of the point with the viewing direction at least 0.59), and all
+% arrow tips lie inside the outline (largest distance of a tip from the
+% center 0.981 < 1); no point lies on the vertical line (smallest horizontal
+% distance 0.17); on the equator the arrows of the left sphere have the
+% length 0.32 and point upwards, those of the right sphere point to the left.
+% Labels checked in the PDF for overlaps.
+\tikzset{bg vsh/.pic={
+  \tdset{signal tip length=1.6mm, signal tip width=1.1mm}
+  \foreach \side in {0, 1} {
+    \begin{scope}[xshift=\side*4.8cm,
+                  x={(-0.9cm,-0.5332cm)}, y={(1.5588cm,-0.3078cm)}, z={(0cm,1.6914cm)}]
+      % sphere: outline, equator (front solid, back dashed), third axis
+      \draw[td/medium] (0,0,0) circle[radius=1.8cm];
+      \draw[td/medium] plot[domain=-60:120, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+      \draw[td/hidden] plot[domain=120:300, samples=73, variable=\t] ({cos(\t)}, {sin(\t)}, 0);
+      \tdAxis{(0,0,-1)}{(0,0,1.35)}
+      % tangential arrows
+      \foreach \t/\p in {30/-20, 30/10, 30/50, 30/80,
+                         60/-20, 60/10, 60/50, 60/80,
+                         90/-20, 90/10, 90/50, 90/80, 120/10, 120/50} {
+        \ifnum\side=0
+          \tdVector[td/narrow]{({sin(\t)*cos(\p)}, {sin(\t)*sin(\p)}, {cos(\t)})}
+            {({sin(\t)*cos(\p)*(1-0.32*cos(\t))}, {sin(\t)*sin(\p)*(1-0.32*cos(\t))}, {cos(\t)+0.32*sin(\t)^2})}
+        \else
+          \tdVector[td/narrow]{({sin(\t)*cos(\p)}, {sin(\t)*sin(\p)}, {cos(\t)})}
+            {({sin(\t)*(cos(\p)+0.32*sin(\p))}, {sin(\t)*(sin(\p)-0.32*cos(\p))}, {cos(\t)})}
+        \fi
+      }
+    \end{scope}
+  }
+  \node[anchor=north] at (0, -1.95cm) {$\vPsi_{10}$};
+  \node[anchor=north] at (4.8cm, -1.95cm) {$\vPhi_{10}$};
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{bg vsh}
+\end{tikzpicture}

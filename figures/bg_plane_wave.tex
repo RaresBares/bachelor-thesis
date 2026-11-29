@@ -1,0 +1,43 @@
+% A plane wave with wave vector k = k khat and polarization E_0 (def:plane_wave),
+% drawn in a plane that contains khat and a real polarization E_0.
+% Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex
+% (Section Plane Wave Expansion, after def:plane_wave).
+%
+% Geometry (lengths in mm): the direction khat makes the angle 20 deg with
+% the horizontal; the planes of constant phase are lines orthogonal to khat
+% at the distances 9, 18, 27 and 36 from the origin, that is, the distance
+% 2 pi/k is drawn as 9mm; each line has the length 40 and is centered on the
+% line through the origin in the direction khat (chain line). E_0 is attached
+% on the third line and points in the direction 110 deg, orthogonal to khat
+% (cos(20) cos(110) + sin(20) sin(110) = cos(90) = 0). The point r lies at the
+% distance 13.5 along khat (halfway between the first and the second line)
+% and 11 to the right of the chain line; the dashed line from r meets the
+% chain line at a right angle at the distance 13.5, so the phase at r is
+% 1.5 times 2 pi. The arrows of the dimension 2 pi/k end on the third and the
+% fourth line, 15 to the right of the chain line (inside the lines, which end
+% at 20), and its value is set below the ends of the lines.
+% Labels checked in the PDF for overlaps.
+\tikzset{bg plane wave/.pic={
+  \coordinate (O) at (0,0);
+  % axis through the origin in the direction khat, planes of constant phase
+  \draw[td/chain] (200:6mm) -- (20:46mm);
+  \tdPlaneWave[td/narrow][9mm]{(O)}{1}{4}{20}{40mm}
+  % wave vector and polarization
+  \tdVector{(O)}{(20:14mm)}
+  \node[anchor=south, inner sep=2pt] at ($(20:4.5mm)+(110:0.5mm)$) {$\vect{k}$};
+  \tdVector{(20:27mm)}{($(20:27mm)+(110:12mm)$)}
+  \node[anchor=west, inner sep=2pt] at ($(20:27mm)+(110:10mm)$) {$\vect{E}_0$};
+  % a point and its projection onto the axis
+  \coordinate (R) at ($(20:13.5mm)+(-70:11mm)$);
+  \draw[td/narrow, dash pattern=on 1.2mm off 0.8mm] (R) -- (20:13.5mm);
+  \fill (R) circle[radius=\tdvalue{leader dot radius}];
+  \node[anchor=west, inner sep=2pt] at (R) {$\vect{r}$};
+  \fill (O) circle[radius=\tdvalue{leader dot radius}];
+  \node[anchor=north, inner sep=3pt] at (O) {$\vect{0}$};
+  % distance of two planes on which the phase differs by 2 pi
+  \draw[td/narrow, td/dim arrows] ($(20:27mm)+(-70:15mm)$) -- ($(20:36mm)+(-70:15mm)$);
+  \node[anchor=north, inner sep=1pt] at ($(20:31.5mm)+(-70:21.5mm)$) {$2\pi/k$};
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{bg plane wave}
+\end{tikzpicture}
