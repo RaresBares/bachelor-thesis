@@ -57,7 +57,7 @@ This subsection expresses the set $\farset$ as an ellipsoid in the sense of \cre
 
 The ellipsoids of \cref{def:Ellipsoid} consist of series with real coefficients, whereas the coefficients of the series in \eqref{eq:FarFieldEllipsoid} are complex.
 For this reason, the far-field space is regarded as a vector space over the real numbers, in which every complex coefficient is replaced by its real part and its imaginary part.
-The minimax code length (\cref{def:CodeLength}) and the covering number (\cref{def:CoveringNumber}) depend on the Hilbert space only through its norm, so they are not affected by this change as long as the norm is kept.
+The minimax code length (\cref{def:CodeLength}) and the covering number (\cref{def:CoveringNumber}) are defined in terms of the elements of the Hilbert space and its norm.
 The following definition introduces the real far-field space and thereby specifies how the far-field space is regarded as a Hilbert space over the real numbers with the same norm.
 
 \begin{definition}[Real Far-Field Space]
@@ -71,25 +71,61 @@ The real far-field space $\farfields^{\reals}$ is the set $\farfields$ with the 
 \end{definition}
 
 The real far-field space has the same elements as $\farfields$, but only real multiples of its elements are formed in it.
-The inner product \eqref{eq:RealInnerProduct} is symmetric, because $\ip{\vect{F}_2}{\vect{F}_1}_{\farfields}$ is the complex conjugate of $\ip{\vect{F}_1}{\vect{F}_2}_{\farfields}$, and it is linear over $\reals$ in each argument, because the inner product of $\farfields$ is linear in the first and conjugate linear in the second argument (\cref{sec:notation}).
-For every $\vect{F} \in \farfields$, the number $\ip{\vect{F}}{\vect{F}}_{\farfields}$ is real, so
+The following lemma states that it is a real Hilbert space with the norm of $\farfields$ and that the minimax code length, the covering number and compactness are the same in both spaces.
+
+\begin{lemma}[Real Far-Field Space as a Hilbert Space]
+\label[lemma]{lem:RealFarFieldSpace}
+The real far-field space $\farfields^{\reals}$ (\cref{def:RealFarFieldSpace}) is a real Hilbert space, and every $\vect{F} \in \farfields$ satisfies
 \begin{equation}
   \ip{\vect{F}}{\vect{F}}_{\farfields^{\reals}} = \norm{\vect{F}}_{\farfields}^2.
   \label{eq:RealNorm}
 \end{equation}
+For every nonempty set $\mathcal{C} \subseteq \farfields$ and every $\varepsilon \in \reals_{>0}$, the minimax code length $\codelen(\varepsilon,\mathcal{C})$ (\cref{def:CodeLength}) and the covering number $\covnum(\varepsilon;\mathcal{C})$ (\cref{def:CoveringNumber}) are the same in $\farfields$ and in $\farfields^{\reals}$, and $\mathcal{C}$ is compact in $\farfields$ if and only if it is compact in $\farfields^{\reals}$.
+\end{lemma}
+\begin{proof}
+The proof verifies the properties of an inner product and compares the norms and the distances of the two spaces.
+The inner product \eqref{eq:RealInnerProduct} is symmetric, because $\ip{\vect{F}_2}{\vect{F}_1}_{\farfields}$ is the complex conjugate of $\ip{\vect{F}_1}{\vect{F}_2}_{\farfields}$, and it is linear over $\reals$ in each argument, because the inner product of $\farfields$ is linear in the first and conjugate linear in the second argument.
+For every $\vect{F} \in \farfields$, the number $\ip{\vect{F}}{\vect{F}}_{\farfields}$ is real, which gives \eqref{eq:RealNorm}.
 Hence the inner product \eqref{eq:RealInnerProduct} is positive definite and induces the norm of $\farfields$, and $\farfields^{\reals}$ is complete, because $\farfields$ is complete with respect to the same norm.
 Thus $\farfields^{\reals}$ is a real Hilbert space with the same norm and the same distances as $\farfields$.
 The minimax code length (\cref{def:CodeLength}) and the covering number (\cref{def:CoveringNumber}) of a nonempty set depend only on its elements and on the distances between elements of the Hilbert space, and so does compactness.
-Hence, for every nonempty set $\mathcal{C} \subseteq \farfields$ and every $\varepsilon \in \reals_{>0}$, the numbers $\codelen(\varepsilon,\mathcal{C})$ and $\covnum(\varepsilon;\mathcal{C})$ are the same in $\farfields$ and in $\farfields^{\reals}$, and $\mathcal{C}$ is compact in $\farfields$ if and only if it is compact in $\farfields^{\reals}$.
+This proves the last statement of the lemma.
+\end{proof}
 
-For every $\vect{u} \in \farfields$ with norm $1$, the elements $\vect{u}$ and $\mathrm{i}\vect{u}$ of $\farfields^{\reals}$ are orthogonal, because the inner product of $\vect{u}$ and $\mathrm{i}\vect{u}$ in $\farfields$ is $-\mathrm{i}$, whose real part is zero.
-Hence every direction of the ellipsoid of \cref{cor:FarFieldEllipsoid} gives two orthogonal directions of $\farfields^{\reals}$ with the same semi axis.
-The ellipsoids of \cref{def:Ellipsoid} have nonincreasing semi axes, and \cref{cor:FarFieldEllipsoid} holds for every numbering of the modes (\cref{app:proof_07_FarFieldRepresentation}).
+The ellipsoid of \cref{cor:FarFieldEllipsoid} has one complex coefficient along each of its directions, whereas an ellipsoid of \cref{def:Ellipsoid} has one real coefficient along each of its directions.
+The following remark describes the two directions of $\farfields^{\reals}$ that replace one direction of $\farfields$.
+
+\begin{remark}[Two Real Directions for One Complex Direction]
+\label[remark]{rem:RealDirections}
+Let $\vect{u} \in \farfields$ with $\norm{\vect{u}}_{\farfields} = 1$, and let $\sigma \in \reals_{>0}$.
+The elements $\vect{u}$ and $\mathrm{i}\vect{u}$ of $\farfields^{\reals}$ are orthonormal, because both have norm $1$ by \eqref{eq:RealNorm}, and the inner product of $\vect{u}$ and $\mathrm{i}\vect{u}$ in $\farfields$ is $-\mathrm{i}$, whose real part is zero.
+Every $c \in \complexset$ satisfies
+\begin{equation}
+  c\,\vect{u} = (\operatorname{Re} c)\,\vect{u} + (\operatorname{Im} c)\,\mathrm{i}\vect{u},
+  \qquad
+  \abs{c}^2 = (\operatorname{Re} c)^2 + (\operatorname{Im} c)^2,
+  \label{eq:RealDirections}
+\end{equation}
+so the set of the elements $c\,\vect{u}$ with $c \in \complexset$ and $\abs{c} \leq \sigma$ is the disc of radius $\sigma$ in the real plane spanned by $\vect{u}$ and $\mathrm{i}\vect{u}$, that is, the ellipse with the semi axis $\sigma$ along both $\vect{u}$ and $\mathrm{i}\vect{u}$.
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_real_directions}
+  \caption{The set of the elements $c\,\vect{u}$ with $c \in \complexset$ and $\abs{c} \leq \sigma$ in the real plane spanned by the orthonormal elements $\vect{u}$ and $\mathrm{i}\vect{u}$ of $\farfields^{\reals}$ (\cref{rem:RealDirections}).
+    The set is the disc of radius $\sigma$, so its semi axes along $\vect{u}$ and along $\mathrm{i}\vect{u}$ are both equal to $\sigma$.
+    The element $c\,\vect{u}$ has the coordinates $\operatorname{Re} c$ and $\operatorname{Im} c$ along $\vect{u}$ and $\mathrm{i}\vect{u}$.}
+  \label{fig:RealDirections}
+\end{figure}
+
+\Cref{fig:RealDirections} illustrates \cref{rem:RealDirections}.
+By \cref{rem:RealDirections}, every direction of the ellipsoid of \cref{cor:FarFieldEllipsoid} gives two orthogonal directions of $\farfields^{\reals}$ with the same semi axis.
+The ellipsoids of \cref{def:Ellipsoid} have nonincreasing semi axes, and \cref{cor:FarFieldEllipsoid} holds for every numbering of the modes (\cref{def:FarFieldModes}).
 For this reason, the following lemma uses a numbering of the modes with nonincreasing singular values, and it records for each semi axis the degree of the mode to which it belongs.
 
 \begin{lemma}[Far Fields as an Ellipsoid with Real Coefficients]
 \label[lemma]{lem:FarFieldRealEllipsoid}
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}.
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, and let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}.
 Then there exist an orthonormal sequence $(\vect{e}_j)_{j\in\mathbb{N}}$ in the real far-field space $\farfields^{\reals}$ (\cref{def:RealFarFieldSpace}), a sequence $(\tau_j)_{j\in\mathbb{N}}$ of real numbers with
 \begin{equation}
   \tau_1 \geq \tau_2 \geq \dots > 0,
@@ -153,7 +189,7 @@ For $n \in \mathbb{N}$, let $\ell(n) \in \mathbb{N}$ be the degree of the $n$-th
   \label{eq:FFRealCoordinates}
 \end{equation}
 For $n, m \in \mathbb{N}$, let $\delta_{nm}$ be $1$ if $n = m$ and $0$ otherwise.
-Since the inner product of $\farfields$ is linear in the first and conjugate linear in the second argument (\cref{sec:notation}), the orthonormality of $(\vect{u}_n)_{n\in\mathbb{N}}$ in $\farfields$ gives
+Since the inner product of $\farfields$ is linear in the first and conjugate linear in the second argument, the orthonormality of $(\vect{u}_n)_{n\in\mathbb{N}}$ in $\farfields$ gives
 \begin{equation}
   \begin{aligned}
     \ip{\vect{e}_{2n-1}}{\vect{e}_{2m-1}}_{\farfields^{\reals}}
@@ -197,7 +233,7 @@ For every $n \in \mathbb{N}$, \eqref{eq:FFRealCoordinates} and \eqref{eq:FFRealC
   \label{eq:FFRealSplit}
 \end{equation}
 By the second identity in \eqref{eq:FFRealSplit}, the condition on $(x_n)_{n\in\mathbb{N}}$ in \eqref{eq:FarFieldEllipsoid} holds if and only if the condition on $(\alpha_j)_{j\in\mathbb{N}}$ in \eqref{eq:ellipsoid} holds.
-Under these conditions, the series in \eqref{eq:ellipsoid} converges in $\farfields^{\reals}$, as shown after \cref{def:Ellipsoid} by \eqref{eq:EllipsoidBounded}.
+Under these conditions, the series in \eqref{eq:ellipsoid} converges in $\farfields^{\reals}$ by \cref{rem:EllipsoidWellDefined}.
 By the first identity in \eqref{eq:FFRealSplit}, the partial sum of the series in \eqref{eq:FarFieldEllipsoid} up to the index $N \in \mathbb{N}$ is equal to the partial sum of the series in \eqref{eq:ellipsoid} up to the index $2N$.
 Since $\farfields$ and $\farfields^{\reals}$ have the same norm by \eqref{eq:RealNorm}, the two series converge to the same element.
 Hence $\farset = \mathcal{E}$ by \eqref{eq:FarFieldEllipsoid} and \eqref{eq:ellipsoid}, which is property (i).
@@ -218,7 +254,7 @@ The following theorem states that the set of far fields is compact, bounds its m
 
 \begin{theorem}[Optimal Exponent of the Far Fields]
 \label{thm:OptimalExponentFF}
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}.
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, and let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}.
 Then the set $\farset$ of far fields (\cref{def:far_field_set}) is compact, and its minimax code length (\cref{def:CodeLength}) satisfies
 \begin{equation}
   \codelen(\varepsilon,\farset) \in O\del{\log^3(1/\varepsilon)},
@@ -238,7 +274,7 @@ The proof bounds the number of semi axes of $\farset$ that are larger than one q
 Let $(\vect{e}_j)_{j\in\mathbb{N}}$, $(\tau_j)_{j\in\mathbb{N}}$ and $(\ell_j)_{j\in\mathbb{N}}$ be as in \cref{lem:FarFieldRealEllipsoid}, so that $\farset$ is the ellipsoid in $\farfields^{\reals}$ with semi axes $\tau_j$ along $\vect{e}_j$.
 For $\delta \in \reals_{>0}$, let $n(\delta)$ be the number of semi axes $\tau_j$, $j \in \mathbb{N}$, that are larger than $\delta$, which is the counting function of this ellipsoid (\cref{def:Ellipsoid}).
 For $j \in \mathbb{N}$, the number $\ell_j$ is called the degree of the semi axis $\tau_j$.
-By \cref{cor:EllipsoidEntropy}, the set $\farset$ is compact in $\farfields^{\reals}$, and hence compact in $\farfields$, because both spaces have the same norm by \eqref{eq:RealNorm}.
+By \cref{cor:EllipsoidEntropy}, the set $\farset$ is compact in $\farfields^{\reals}$, and hence compact in $\farfields$ by \cref{lem:RealFarFieldSpace}.
 The set $\farset$ is nonempty, because it contains the far field $\farop\vect{0} = \vect{0}$ of the current density $\vect{0} \in \unitball$.
 
 \proofstep{Bound on the Semi Axes.}
@@ -297,7 +333,7 @@ Hence
 
 \proofstep{Code Length.}
 The upper bound in \eqref{eq:EllipsoidEntropy} is nondecreasing in $n(\varepsilon/4)$ and in the largest semi axis.
-As shown after \cref{def:RealFarFieldSpace}, the minimax code length and the covering number of $\farset$ are the same in $\farfields$ and in $\farfields^{\reals}$.
+By \cref{lem:RealFarFieldSpace}, the minimax code length and the covering number of $\farset$ are the same in $\farfields$ and in $\farfields^{\reals}$.
 Since $\farset$ is nonempty and compact, \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy} in $\farfields^{\reals}$ and the bounds \eqref{eq:FFLargestSemiAxis} and \eqref{eq:FFCountBound} give
 \begin{align}
   \codelen(\varepsilon,\farset)
@@ -351,7 +387,7 @@ For every such $\varepsilon$, \eqref{eq:FFCodeLengthBound} gives
   \codelen(\varepsilon,\farset) \leq 5 \log^3\frac{1}{\varepsilon}.
   \label{eq:FFCodeLengthFive}
 \end{equation}
-By the definition of the $O$-notation (\cref{sec:notation}), \eqref{eq:FFCodeLengthFive} is \eqref{eq:OptimalExponentFF_length}.
+By the definition of the $O$-notation (\cref{def:asymptotic_notation}), \eqref{eq:FFCodeLengthFive} is \eqref{eq:OptimalExponentFF_length}.
 
 \proofstep{Optimal Exponent.}
 Let $\gamma \in \reals_{>0}$, and for $\varepsilon \in \reals$ with $0 < \varepsilon < 1$ let $t \define \log(1/\varepsilon)$, so that $\varepsilon = 2^{-t}$, and $t$ tends to infinity as $\varepsilon \to 0$.
@@ -390,6 +426,10 @@ This is \eqref{eq:OptimalExponentFF}.
 
 \subsection{Discussion}
 
+The following remarks summarize the bounds of this section on the minimax code length of the set of far fields and state what they mean.
+
+\begin{remark}[Directions and Bits per Direction]
+\label[remark]{rem:FFDirectionsBits}
 Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\tau_1$ be the largest semi axis and $n(\cdot)$ the counting function (\cref{def:Ellipsoid}) of the ellipsoid of \cref{lem:FarFieldRealEllipsoid}, and let $C \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
 As shown in \cref{thm:OptimalExponentFF} and in its proof, every $\varepsilon \in \reals$ with $0 < \varepsilon < \tau_1$ satisfies
 \begin{equation}
@@ -400,13 +440,11 @@ As shown in \cref{thm:OptimalExponentFF} and in its proof, every $\varepsilon \i
   \label{eq:FFDiscussionBounds}
 \end{equation}
 and the optimal exponent (\cref{def:CodeLength}) of $\farset$ is infinite.
-
-The first bound in \eqref{eq:FFDiscussionBounds} is the product of a number of directions and a number of bits per direction, plus one.
-In the proof of \cref{lem:EllipsoidUpper}, every element of an ellipsoid is rounded to a grid point in the real linear span of the $n(\varepsilon/4)$ directions whose semi axes are larger than $\varepsilon/4$.
-Each coordinate of a grid point takes one of finitely many values, and the logarithm in the first bound in \eqref{eq:FFDiscussionBounds} is the logarithm of a bound on the number of these values.
-For the far fields, the number of directions is bounded by the second bound in \eqref{eq:FFDiscussionBounds}, because a semi axis of degree $\ell \in \mathbb{N}$ is bounded by \eqref{eq:FFSemiAxisBound}, and the number of semi axes of degree at most $\ell$ is a quadratic polynomial in $\ell$ by \eqref{eq:FFCountBound}.
+The first bound in \eqref{eq:FFDiscussionBounds} is the number $n(\varepsilon/4)$ of directions in which the proof of \cref{lem:EllipsoidUpper} places a grid, multiplied by the logarithm of a bound on the number of grid values per direction, plus one.
+The number of directions is bounded by the second bound in \eqref{eq:FFDiscussionBounds}, because the semi axes decrease geometrically in the degree by \eqref{eq:FFSemiAxisBound} and the number of semi axes of degree at most $\ell \in \mathbb{N}$ is a quadratic polynomial in $\ell$ by \eqref{eq:FFCountBound}.
 The number of bits per direction is at most the logarithm in \eqref{eq:FFSecondLogLimit}, whose quotient with $\log(1/\varepsilon)$ tends to one as $\varepsilon \to 0$.
 Hence the third power of the logarithm in \eqref{eq:OptimalExponentFF_length} is the product of the second power, which bounds the number of directions, and the first power, which bounds the number of bits per direction.
+\end{remark}
 
 \begin{remark}[Meaning of an Infinite Optimal Exponent]
 \label[remark]{rem:OptimalExponentFF}
@@ -423,3 +461,13 @@ By \eqref{eq:OptimalExponent}, it is infinite whenever the minimax code length i
 For every $p \in \reals_{>0}$, a bound by a constant multiple of $\log^p(1/\varepsilon)$ has this property, because the argument of \eqref{eq:FFExpSqueeze} applies with the term of the exponential series of an order larger than $p$.
 Hence the identity \eqref{eq:OptimalExponentFF} does not determine the power of the logarithm in \eqref{eq:OptimalExponentFF_length}.
 \end{remark}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_log_cubed}
+  \caption{The third power $\log^3(1/\varepsilon)$ of the logarithm to base $2$ (thick) and the powers $\varepsilon^{-1/\gamma}$ for $\gamma \in \set{1, 2, 3}$ as functions of $1/\varepsilon$ on logarithmic axes.
+    Each power $\varepsilon^{-1/\gamma}$ is a straight line, and it exceeds $\log^3(1/\varepsilon)$ for every $1/\varepsilon$ larger than $10^{3}$, $10^{9}$ and $10^{16}$ for $\gamma = 1$, $2$ and $3$, respectively.}
+  \label{fig:LogCubed}
+\end{figure}
+
+\Cref{fig:LogCubed} compares the growth $\log^3(1/\varepsilon)$ of the bound in \eqref{eq:OptimalExponentFF_length} with the powers of $1/\varepsilon$ in the definition \eqref{eq:OptimalExponent} of the optimal exponent.

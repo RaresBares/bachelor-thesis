@@ -237,7 +237,7 @@ As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:Co
 This subsection bounds the metric entropy of an ellipsoid in terms of its semi axes.
 Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.
 
-The following definition introduces ellipsoids in $\mathcal{H}$, the coefficients of their elements, and the counting function of their semi axes.
+The following definition introduces ellipsoids in $\mathcal{H}$, the coefficients of their elements and the counting function of their semi axes, and thereby specifies the sets whose metric entropy is bounded in this subsection.
 
 \begin{definition}[Ellipsoid and Counting Function]
 \label{def:Ellipsoid}
@@ -265,7 +265,14 @@ For $\delta \in \reals_{>0}$, the counting function $n(\delta)$ is the number of
 \end{equation}
 \end{definition}
 
-The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and
+An element of $\mathcal{E}$ is a series along the orthonormal sequence $(\vect{e}_n)_{n\in\mathbb{N}}$ whose coefficients, divided by the corresponding semi axes, have squares with sum at most one.
+The counting function $n(\delta)$ is the number of directions $\vect{e}_n$ whose semi axis is larger than $\delta$.
+The following remark verifies that the series in \eqref{eq:ellipsoid} converges and that the counting function is finite.
+
+\begin{remark}[Convergence and Finiteness of the Counting Function]
+\label[remark]{rem:EllipsoidWellDefined}
+Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
+The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and the coefficients $\alpha_n$ in \eqref{eq:ellipsoid} satisfy
 \begin{equation}
   \sum_{n=1}^{\infty} \alpha_n^2
   \leq \sigma_1^2 \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2}
@@ -273,17 +280,42 @@ The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e
   \label{eq:EllipsoidBounded}
 \end{equation}
 By \eqref{eq:SemiAxes}, the counting function is finite, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
+\end{remark}
+
+The bounds of this subsection depend on how the semi axes compare with the radius of the balls of a covering.
+The following example covers a two-dimensional section of an ellipsoid whose second semi axis is smaller than this radius.
+
+\begin{example}[Ellipse with a Small Semi Axis]
+\label[example]{ex:ThinEllipse}
+Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$ (\cref{def:Ellipsoid}), with $\sigma_1 = 3$ and $\sigma_2 = 1$, and let $\varepsilon \define 3/2$.
+The set $\mathcal{E}_2$ of the elements of $\mathcal{E}$ whose coefficients $\alpha_n$ vanish for every $n \in \mathbb{N}$ with $n \geq 3$ is the ellipse
+\begin{equation}
+  \mathcal{E}_2 = \set*{ \alpha_1\vect{e}_1 + \alpha_2\vect{e}_2 : \alpha_1, \alpha_2 \in \reals,\ \frac{\alpha_1^2}{9} + \alpha_2^2 \leq 1 }.
+  \label{eq:ThinEllipse}
+\end{equation}
+Every element $\alpha_1\vect{e}_1 + \alpha_2\vect{e}_2$ of $\mathcal{E}_2$ satisfies $\alpha_1 \in [-3, 3]$ and $\alpha_2 \in [-1, 1]$, so there is a $c \in \set{-2, 0, 2}$ with $\alpha_1 \in [c-1, c+1]$, and the orthonormality of $\vect{e}_1$ and $\vect{e}_2$ gives
+\begin{equation}
+  \norm{\alpha_1\vect{e}_1 + \alpha_2\vect{e}_2 - c\,\vect{e}_1}^2
+  = (\alpha_1 - c)^2 + \alpha_2^2
+  \leq 2
+  < \varepsilon^2.
+  \label{eq:ThinEllipseDistance}
+\end{equation}
+Hence the three elements $-2\vect{e}_1$, $\vect{0}$ and $2\vect{e}_1$ of $\mathcal{E}_2$ form an $\varepsilon$-covering of $\mathcal{E}_2$ (\cref{def:CoveringNumber}).
+The centers of these three balls lie on the first axis, and the semi axis $\sigma_2$, which is smaller than $\varepsilon$, requires no further centers.
+\end{example}
 
 \begin{figure}[H]
   \centering
   \input{figures/thin_ellipse_cover}
-  \caption{An ellipse with semi axes $\sigma_1 = 4$ and $\sigma_2 = 1$, covered by discs of radius $\varepsilon = 1.5$.
-    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so four discs centered on the first axis cover the ellipse.}
+  \caption{The ellipse $\mathcal{E}_2$ of \cref{ex:ThinEllipse} with the semi axes $\sigma_1 = 3$ and $\sigma_2 = 1$, covered by three discs of radius $\varepsilon = 3/2$ (dashed) whose centers lie on the first axis.
+    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so no centers off the first axis are required.}
   \label{fig:ThinEllipseCover}
 \end{figure}
 
-The following two lemmas bound the covering number of an ellipsoid by the semi axes that are larger than a constant multiple of $\varepsilon$.
-The remaining semi axes do not contribute, because the balls that cover the other directions also cover a direction with a semi axis smaller than $\varepsilon$, see \cref{fig:ThinEllipseCover}.
+\Cref{fig:ThinEllipseCover} illustrates \cref{ex:ThinEllipse}.
+In this example, all centers lie in the direction $\vect{e}_1$ of the semi axis that is larger than $\varepsilon$.
+The following two lemmas bound the covering number (\cref{def:CoveringNumber}) of an ellipsoid by the semi axes that are larger than a constant multiple of $\varepsilon$.
 
 \begin{lemma}[Lower Bound on the Covering Number of an Ellipsoid]
 \label[lemma]{lem:EllipsoidLower}
@@ -306,14 +338,13 @@ If $\mathcal{E}$ has no $\varepsilon$-covering, then \eqref{eq:EllipsoidEntropyL
 Otherwise, let $\set{c_1, \dots, c_K}$ be an $\varepsilon$-covering of $\mathcal{E}$ with $K = \covnum(\varepsilon;\mathcal{E})$ elements.
 
 \proofstep{Projection.}
-The map
+Let the map $\pi_N$ be defined by
 \begin{equation}
   \pi_N : \mathcal{E} \to \reals^N,
   \qquad
-  \pi_N(f) \define \del{\ip{f}{\vect{e}_1}, \dots, \ip{f}{\vect{e}_N}},
+  \pi_N(f) \define \del{\ip{f}{\vect{e}_1}, \dots, \ip{f}{\vect{e}_N}}.
 \end{equation}
-does not increase distances.
-Indeed, for $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, $n \in \mathbb{N}$, the orthonormality of $(\vect{e}_n)_{n\in\mathbb{N}}$ gives
+For $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, $n \in \mathbb{N}$, the orthonormality of $(\vect{e}_n)_{n\in\mathbb{N}}$ gives
 \begin{equation}
   \norm{\pi_N(f) - \pi_N(c)}_2^2
   = \sum_{n=1}^{N} (\alpha_n - \gamma_n)^2
@@ -322,6 +353,7 @@ Indeed, for $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, 
   \label{eq:ProjectionContraction}
 \end{equation}
 where $\norm{\cdot}_2$ is the Euclidean norm on $\reals^N$.
+Hence $\pi_N$ does not increase distances.
 
 \proofstep{Covering in $\reals^N$.}
 Every element $t$ of the set
@@ -403,11 +435,12 @@ and hence
 
 \proofstep{Centers in the Ellipsoid.}
 The grid points need not lie in $\mathcal{E}$.
-For every grid point $g$ with distance at most $\varepsilon/2$ to $\mathcal{E}$, choose $c_g \in \mathcal{E}$ with
+For every grid point $g$ for which an element of $\mathcal{E}$ with distance at most $\varepsilon/2$ to $g$ exists, choose such an element $c_g \in \mathcal{E}$, so that
 \begin{equation}
   \norm{g - c_g} \leq \frac{\varepsilon}{2}.
 \end{equation}
-By \eqref{eq:EllipsoidRounding} and the triangle inequality, every $f \in \mathcal{E}$ has distance at most $\varepsilon$ to some $c_g$, so the elements $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$ with at most $T^N$ elements.
+By \eqref{eq:EllipsoidRounding}, every $f \in \mathcal{E}$ has distance at most $\varepsilon/2$ to a grid point $g$, for which $c_g$ therefore exists, and by the triangle inequality $f$ has distance at most $\varepsilon$ to $c_g$.
+Hence the elements $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$ with at most $T^N$ elements.
 
 \proofstep{Counting.}
 Since rounding up increases a number by less than $1$,
@@ -473,13 +506,33 @@ Hence the infinite sum is at most $1$ as well, and $f \in \mathcal{E}$ by \eqref
 
 \subsection{Discussion}
 
+The following remarks combine the two corollaries of this section into bounds on the minimax code length of an ellipsoid and state what these bounds mean.
+
+\begin{remark}[Code Length of an Ellipsoid]
+\label[remark]{rem:EllipsoidCodeLength}
 Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
-As shown in \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy}, for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1/2$,
+As shown in \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy}, for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1/2$, the minimax code length (\cref{def:CodeLength}) of $\mathcal{E}$ satisfies
 \begin{equation}
   \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
   \leq \codelen(\varepsilon,\mathcal{E})
   \leq 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\;\sigma_1}{\varepsilon} + 1 }.
   \label{eq:EllipsoidCodeLength}
 \end{equation}
-Both bounds depend only on the semi axes that are larger than a constant multiple of $\varepsilon$.
-The constants $2$ and $1/4$ in these thresholds do not affect the optimal exponent (\cref{def:CodeLength}), because replacing $\varepsilon$ by a constant multiple of $\varepsilon$ changes only the constant in the $O$-notation in \eqref{eq:OptimalExponent}.
+Both bounds depend only on the semi axes that are larger than a constant multiple of $\varepsilon$, namely the lower bound on the semi axes larger than $2\varepsilon$ and the upper bound on the semi axes larger than $\varepsilon/4$.
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_ellipsoid_thresholds}
+  \caption{The semi axes $\sigma_n = 2^{1-n}$, $n \in \set{1, \dots, 10}$, of an ellipsoid on a logarithmic scale (dots), and the thresholds $2\varepsilon$ and $\varepsilon/4$ of \eqref{eq:EllipsoidCodeLength} for $\varepsilon = 0.15$ (horizontal lines).
+    The lower bound in \eqref{eq:EllipsoidCodeLength} depends on the two semi axes above $2\varepsilon$ (black), and the upper bound depends on the five semi axes above $\varepsilon/4$ (black and gray).
+    The remaining semi axes (white) enter neither bound.}
+  \label{fig:EllipsoidThresholds}
+\end{figure}
+
+\Cref{fig:EllipsoidThresholds} shows which semi axes of an ellipsoid with geometrically decreasing semi axes enter the two bounds in \eqref{eq:EllipsoidCodeLength}.
+
+\begin{remark}[Constants in the Thresholds]
+\label[remark]{rem:EllipsoidThresholds}
+The constants $2$ and $1/4$ in the thresholds of \eqref{eq:EllipsoidCodeLength} do not affect the optimal exponent (\cref{def:CodeLength}), because replacing $\varepsilon$ by a constant multiple of $\varepsilon$ changes only the constant in the $O$-notation in \eqref{eq:OptimalExponent}.
+\end{remark}
