@@ -44,7 +44,7 @@ This section evaluates the sums of such factors over equispaced azimuths and the
 \subsection*{Notation}
 
 Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of integers by $\mathbb{Z}$, the set of real numbers by $\reals$, and the set of complex numbers by $\complexset$.
-The imaginary unit is denoted by $\mathrm{i}$ (\cref{sec:notation}).
+The imaginary unit is denoted by $\mathrm{i}$.
 The symbol $k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
 
 \subsection{Equispaced Points and Trigonometric Polynomials}
@@ -96,18 +96,72 @@ Moreover, for every trigonometric polynomial $g$ of degree at most $n-1$ (\cref{
 \end{lemma}
 \noindent The proof is in \cref{app:proof_of_lem:DiscreteOrthogonality}.
 
-The points $\phi_0, \dots, \phi_{n-1}$ of \eqref{eq:EquispacedPoints} are $n$ equispaced points of the interval $[0, 2\pi)$.
-For a function $g : \reals \to \complexset$ with period $2\pi$, the values at the end points $\phi_0 = 0$ and $2\pi$ of the interval $[0, 2\pi]$ agree, so the trapezoidal rule with $n$ subintervals of $[0, 2\pi]$ satisfies
+\begin{figure}[H]
+  \centering
+  \input{figures/sa1_roots_of_unity}
+  \caption{The sum \eqref{eq:DiscreteOrthogonality} for $n = 5$ and the frequencies $p \in \set{1, 2, 5}$ in the complex plane.
+    Each arrow represents one term $e^{\mathrm{i}p\phi_k}$, $k \in \set{0, \dots, 4}$, as a vector of length $1$, and the arrows are placed head to tail, starting at $0$ with the term $e^{\mathrm{i}p\phi_0} = 1$, so that the end point of the last arrow is the sum.
+    For $p = 1$ and $p = 2$, the terms are the same five complex numbers in different orders, the arrows form a closed regular pentagon and a closed pentagram, and the sum is $0$.
+    For $p = 5$, every term is $1$, and the sum is $5$.}
+  \label{fig:RootsOfUnity}
+\end{figure}
+
+\Cref{fig:RootsOfUnity} illustrates the sum \eqref{eq:DiscreteOrthogonality} for $n = 5$.
+The following example evaluates this sum for $n = 4$.
+
+\begin{example}[Four Points]
+\label[example]{ex:DiscreteOrthogonalityFour}
+Let $n = 4$.
+The equispaced points \eqref{eq:EquispacedPoints} are $\phi_0 = 0$, $\phi_1 = \pi/2$, $\phi_2 = \pi$ and $\phi_3 = 3\pi/2$, and the terms of the sum \eqref{eq:DiscreteOrthogonality} for the frequencies $p \in \set{1, 2, 4}$ are
+\begin{equation}
+  \del{e^{\mathrm{i}\phi_k}}_{k=0}^{3} = (1, \mathrm{i}, -1, -\mathrm{i}),
+  \quad
+  \del{e^{2\mathrm{i}\phi_k}}_{k=0}^{3} = (1, -1, 1, -1),
+  \quad
+  \del{e^{4\mathrm{i}\phi_k}}_{k=0}^{3} = (1, 1, 1, 1).
+  \label{eq:DiscreteOrthogonalityFour}
+\end{equation}
+The sums of these terms are $0$, $0$ and $4$, in accordance with \eqref{eq:DiscreteOrthogonality}, because only the frequency $4$ is a multiple of $n$.
+\end{example}
+
+The points $\phi_0, \dots, \phi_{n-1}$ of \cref{lem:DiscreteOrthogonality} are $n$ equispaced points of the interval $[0, 2\pi)$, and the weighted sum on the left-hand side of \eqref{eq:TrapezoidExact} uses only the values at these points.
+The following remark identifies this weighted sum with a classical quadrature rule.
+
+\begin{remark}[Trapezoidal Rule]
+\label[remark]{rem:TrapezoidalRule}
+Let $n \in \mathbb{N}$, let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points of \eqref{eq:EquispacedPoints}, and let $g : \reals \to \complexset$ have the period $2\pi$.
+The values of $g$ at the end points $\phi_0 = 0$ and $2\pi$ of the interval $[0, 2\pi]$ agree, so the trapezoidal rule with $n$ subintervals of $[0, 2\pi]$ satisfies
 \begin{equation}
   \frac{2\pi}{n}\sbr{\frac{1}{2}\,g(\phi_0) + \sum_{k=1}^{n-1} g(\phi_k) + \frac{1}{2}\,g(2\pi)}
   = \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k).
   \label{eq:TrapezoidalRule}
 \end{equation}
-Hence the left-hand side of \eqref{eq:TrapezoidExact} is the trapezoidal rule with $n$ subintervals, and \eqref{eq:TrapezoidExact} states that this rule is exact for trigonometric polynomials of degree at most $n-1$.
-This property of the trapezoidal rule is also stated by Trefethen and Weideman \cite{TrefethenWeideman2014}.
+Hence the left-hand side of \eqref{eq:TrapezoidExact} is the trapezoidal rule with $n$ subintervals, and by \cref{lem:DiscreteOrthogonality} this rule is exact for trigonometric polynomials of degree at most $n-1$, which is also stated by Trefethen and Weideman \cite{TrefethenWeideman2014}.
+\end{remark}
+
+The following example applies the exactness of the trapezoidal rule to the square of the cosine.
+
+\begin{example}[Square of the Cosine]
+\label[example]{ex:TrapezoidCosineSquare}
+Let $n = 3$, so that the equispaced points \eqref{eq:EquispacedPoints} are $\phi_0 = 0$, $\phi_1 = 2\pi/3$ and $\phi_2 = 4\pi/3$.
+The function $g : \reals \to \complexset$ with $g(\phi) = \cos^2\phi$ for $\phi \in \reals$ is a trigonometric polynomial of degree at most $2$, because every $\phi \in \reals$ satisfies
+\begin{equation}
+  \cos^2\phi = \frac{1}{4}\,e^{-2\mathrm{i}\phi} + \frac{1}{2} + \frac{1}{4}\,e^{2\mathrm{i}\phi}.
+  \label{eq:CosineSquareTrig}
+\end{equation}
+The degree $2$ is $n - 1$, and the values of $g$ at the three points are $1$, $1/4$ and $1/4$, so \eqref{eq:TrapezoidExact} reads
+\begin{equation}
+  \frac{2\pi}{3}\del{1 + \frac{1}{4} + \frac{1}{4}} = \pi = \int_0^{2\pi} \cos^2\phi \dif\phi.
+  \label{eq:CosineSquareQuadrature}
+\end{equation}
+\end{example}
 
 \subsection{Discussion}
 
+The following remarks summarize the comparison of the integral with the weighted sum over equispaced points and show that the degree in \cref{lem:DiscreteOrthogonality} cannot be increased.
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:DiscreteOrthogonalityInterpretation}
 Let $n \in \mathbb{N}$, and let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points of \eqref{eq:EquispacedPoints}.
 As shown in \cref{lem:DiscreteOrthogonality}, every trigonometric polynomial $g$ of degree at most $n-1$ (\cref{def:TrigonometricPolynomial}) satisfies
 \begin{equation}
@@ -115,6 +169,12 @@ As shown in \cref{lem:DiscreteOrthogonality}, every trigonometric polynomial $g$
   \label{eq:DiscreteOrthogonalitySummary}
 \end{equation}
 Hence the integral of such a trigonometric polynomial over one period is determined by its values at the $n$ equispaced points.
-The degree $n-1$ cannot be replaced by $n$.
-Indeed, the complex exponential with the frequency $n$ is a trigonometric polynomial of degree at most $n$ with the value $1$ at every point $\phi_k$, because $n\phi_k$ is a multiple of $2\pi$, so the right-hand side of \eqref{eq:DiscreteOrthogonalitySummary} is $2\pi$ for this function.
+\end{remark}
+
+\begin{remark}[Sharpness of the Degree]
+\label[remark]{rem:DiscreteOrthogonalitySharp}
+Let $n \in \mathbb{N}$, and let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points of \eqref{eq:EquispacedPoints}.
+The complex exponential with the frequency $n$ is a trigonometric polynomial of degree at most $n$ with the value $1$ at every point $\phi_k$, because $n\phi_k$ is a multiple of $2\pi$, so the right-hand side of \eqref{eq:DiscreteOrthogonalitySummary} is $2\pi$ for this function.
 Its integral over $[0, 2\pi]$ is zero, because it has an antiderivative with period $2\pi$.
+Hence the degree $n-1$ in \eqref{eq:DiscreteOrthogonalitySummary} cannot be replaced by $n$.
+\end{remark}
