@@ -1,0 +1,55 @@
+% The values of the normalized vector spherical harmonics of degree 1 and
+% order 0 at one direction (ex:ElectricDipole). Included from
+% proofs/03_ElectricMultipoles.tex.
+% Parallel projection of the unit sphere S^2, seen from
+% the elevation 35 deg: a point p is drawn at
+% (p_1, p_2 sin 35 deg + p_3 cos 35 deg). The unit of the drawing is 1.3 mm and
+% the outline has the radius 16 units (20.8 mm); all numbers below are in units. The equator has the half axes 16
+% and 16 sin 35 deg = 9.1772; its lower half is visible. The meridian
+% through the drawn direction (azimuth 315 deg) is the curve
+% (11.31371 sin t, -6.48928 sin t + 13.10643 cos t), t = polar angle, which is
+% visible for t < 135.281 deg; only this visible part is drawn, and it ends on
+% the outline.
+% The drawn direction r_hat has the polar angle 90 deg and the azimuth 315 deg
+% and lies at (11.3137, -6.4893). At r_hat, the projections of r_hat,
+% theta_hat and phi_hat have the lengths 0.815, 0.819 and 0.815 (equal
+% foreshortening). The square patch of the tangent plane (side 9) has the
+% corners (14.4957, -0.9780),
+% (8.1317, -4.6282), (8.1317, -12.0006) and (14.4957, -8.3504).
+% By (eq:ex_Psi10) and (eq:ex_Phi10), Psi_10(r_hat) and Phi_10(r_hat) are
+% negative multiples of theta_hat and phi_hat with the same length, so the
+% arrows are the images of 8 * (-theta_hat) = 8 * e_3 and 8 * (-phi_hat): (0, 6.5532) and (-5.6569, -3.2446). Checked:
+% r_hat x (-theta_hat) = -phi_hat, that is, Phi_10 = r_hat x Psi_10.
+% The arrow of r_hat is the image of 9 * r_hat: (6.3640, -3.6502).
+% The label of Phi_10 lies in the box [-2.5, 6.0] x [-13.4, -10.3], between the
+% visible equator (y >= -9.18) and the outline (y <= -14.8 there).
+% Labels checked in the PDF for overlaps.
+\tikzset{ff1 vsh frame/.pic={
+  \begin{scope}[x=1.3mm, y=1.3mm]
+    % unit sphere, equator and meridian through the drawn direction
+    \draw[td/wide] (0,0) circle[radius=16];
+    \draw[td/narrow] (16,0) arc[start angle=0, end angle=-180, x radius=16, y radius=9.1772];
+    \draw[td/hidden] (16,0) arc[start angle=0, end angle=180, x radius=16, y radius=9.1772];
+    \draw[td/narrow] plot[domain=0:135.281, samples=60, smooth]
+      ({11.31371*sin(\x)}, {-6.48928*sin(\x) + 13.10643*cos(\x)});
+    % patch of the tangent plane at the direction
+    \draw[td/narrow, fill=black!8]
+      (14.4957,-0.9780) -- (8.1317,-4.6282) -- (8.1317,-12.0006) -- (14.4957,-8.3504) -- cycle;
+    % direction and the two vector spherical harmonics
+    \coordinate (P) at (11.3137,-6.4893);
+    \tdVector{(P)}{($(P)+(6.3640,-3.6502)$)}
+    \tdVector{(P)}{($(P)+(0,6.5532)$)}
+    \tdVector{(P)}{($(P)+(-5.6569,-3.2446)$)}
+    \fill (P) circle[radius=\tdvalue{leader dot radius}];
+    % labels
+    \node[anchor=north west, inner sep=1pt] at ($(P)+(6.5,-3.9)$) {$\hat{\vect{r}}$};
+    \node[anchor=west, inner sep=1pt] at (20,6) {$\vPsi_{10}(\hat{\vect{r}})$};
+    \tdLabelLine*{(19.9,6)}{($(P)+(0.3,5.2)$)}{0.1}
+    \node[anchor=north east, inner sep=1pt] at (6.0,-10.3) {$\vPhi_{10}(\hat{\vect{r}})$};
+    \node[anchor=south east, inner sep=1pt] at (-14,15) {$S^2$};
+    \tdLabelLine{(-14.1,15)}{(-11.5,11.12)}{0.1}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff1 vsh frame}
+\end{tikzpicture}

@@ -1,0 +1,48 @@
+% The far-field operator and its adjoint on the normalized vector spherical
+% harmonics and the regular multipoles on the ball (rem:FFAdjVSHCoupling).
+% Included from proofs/04_FFAdjVSH.tex.
+% Left box: the far-field space H_inf with Phi_lm and Psi_lm; right box: the
+% space of current densities J with M_lm^reg and N_lm^reg. The upper arrow of
+% each pair is the adjoint far-field operator, the lower one the far-field
+% operator; each arrow maps the element at its tail to a scalar multiple of
+% the element at its head:
+%   FF* Phi_lm = k sqrt(Z) i^(l+1) M_lm^reg,  FF* Psi_lm = k sqrt(Z) i^(l+2) N_lm^reg
+%   (eq:FFAdjVSH),
+%   FF M_lm^reg = k sqrt(Z) i^-(l+1) ||M_lm^reg||^2 Phi_lm,
+%   FF N_lm^reg = k sqrt(Z) i^-(l+2) ||N_lm^reg||^2 Psi_lm  (eq:FFMultipoles).
+% Checked against the two equations; no arrow connects Phi_lm with N_lm^reg
+% or Psi_lm with M_lm^reg, in accordance with eq:FFAdjVSH_summary.
+% The bent arrows (td/medium, bending 3.5 mm) have their apexes at the heights
+% 17, 7, -7 and -17 mm; the operator labels sit 1.2 mm outside the apexes
+% (the arrow heads extend 0.9 mm), and the two middle labels are separated
+% by the gap between the heights -2.7 and 2.7 mm.
+% Note: \colon and a control space in a node of this pic make pdflatex hang,
+% so the labels contain only the operator symbols.
+% Labels checked in the PDF for overlaps.
+\tikzset{ff1 adjoint mapping/.pic={
+  \begin{scope}[x=1mm, y=1mm]
+    % the two spaces
+    \draw[td/narrow, rounded corners=2mm] (-9,-23) rectangle (9,23);
+    \draw[td/narrow, rounded corners=2mm] (53,-23) rectangle (71,23);
+    \node[anchor=south, inner sep=2pt] at (0,23) {$\farfields$};
+    \node[anchor=south, inner sep=2pt] at (62,23) {$\currents$};
+    % elements
+    \node at (0,12) {$\vPhi_{\ell m}$};
+    \node at (0,-12) {$\vPsi_{\ell m}$};
+    \node at (62,12) {$\vect{M}\regular_{\ell m}$};
+    \node at (62,-12) {$\vect{N}\regular_{\ell m}$};
+    % adjoint far-field operator (upper arrows) and far-field operator
+    % (lower arrows)
+    \tdBentEdge{(6,13.5)}{(55.5,13.5)}{3.5mm}
+    \tdBentEdge{(55.5,10.5)}{(6,10.5)}{3.5mm}
+    \tdBentEdge{(6,-10.5)}{(55.5,-10.5)}{3.5mm}
+    \tdBentEdge{(55.5,-13.5)}{(6,-13.5)}{3.5mm}
+    \node[anchor=south, inner sep=2pt] at (30.75,18.2) {$\faradj$};
+    \node[anchor=north, inner sep=2pt] at (30.75,5.8) {$\farop$};
+    \node[anchor=south, inner sep=2pt] at (30.75,-5.8) {$\faradj$};
+    \node[anchor=north, inner sep=2pt] at (30.75,-18.2) {$\farop$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff1 adjoint mapping}
+\end{tikzpicture}
