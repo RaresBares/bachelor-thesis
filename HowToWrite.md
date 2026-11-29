@@ -334,7 +334,7 @@ Keine Umgangssprache, keine Metaphern, keine vermenschlichten Objekte und keine 
   - Eine offene mathematische Frage, die sich nicht ohne neue Mathematik schließen lässt, wird nicht durch eine Behauptung ersetzt. Sie bleibt im Kopf der Datei unter „Open questions“ stehen und wird gemeldet.
 - Die Mathematik (Formeln, Konstanten, Voraussetzungen, Labels) bleibt erhalten. Umgeschrieben wird die Sprache, ergänzt werden Text, Begründungen und Zitate.
 - Der Dateikopf hat `Final: yes`, wenn der Abschnitt keinen Platzhalter mehr enthält. Dann druckt der Build keinen Info-Kasten mehr.
-- „Löschen“ heißt: in das Throwaway-Kapitel verschieben (`throwaway/`, eingebunden über `appendix/throwaway.tex`), nie wirklich entfernen.
+- „Löschen“ heißt: als neue Datei im Ordner `throwaway/` ablegen, nie wirklich entfernen. Der Ordner wird nicht kompiliert und nicht mehr bearbeitet; nichts im Hauptdokument darf auf ihn verweisen.
 
 ## C.1 Checkliste vor der Abgabe eines Abschnitts
 
