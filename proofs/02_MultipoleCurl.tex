@@ -17,7 +17,7 @@
 %    - z_l is any of j_l, h_l^(1), h_l^(2)
 %
 %  Builds on:
-%    - def:multipoles, def:vsh
+%    - def:multipoles, def:vsh, def:surface_gradient, def:spherical_coords
 %
 %  Idea of the proof:
 %    curl(r psi) = grad psi x r, and only the angular part of grad psi survives the cross product with r.
@@ -45,25 +45,25 @@ This section expresses every magnetic multipole as the product of a radial funct
 
 Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
 The wavenumber $k \in \reals_{>0}$ is that of \cref{def:wavenumber}.
-For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$ (\cref{sec:notation}).
-The unit sphere is denoted by $S^2$ (\cref{def:geometry}).
+For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r$ and $\hat{\vect{r}}$.
+The unit sphere is denoted by $S^2$ (\cref{def:geometry}), and for $\hat{\vect{r}} \in S^2$, the polar angle $\theta$ and the local orthonormal basis $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ are those of \cref{def:spherical_coords}.
 
 \subsection{Factorization of the Magnetic Multipoles}
 
-For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ is defined in \eqref{eq:multipoles} as a curl, and this curl does not show how $\vect{M}^s_{\ell m}$ depends on the radius and on the direction of its argument.
-For this reason, the curl is evaluated with the decomposition \eqref{eq:surface_gradient} of the gradient into a radial part and an angular part (\cref{def:surface_gradient}).
-The angular part contains the surface gradient of the scalar spherical harmonic $Y_{\ell}^m$, which defines the vector spherical harmonics in \eqref{eq:vsh}.
+This subsection evaluates the curl in the definition of the magnetic multipoles.
+For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ is defined in \cref{def:multipoles} as a curl, and this curl does not show how $\vect{M}^s_{\ell m}$ depends on the radius and on the direction of its argument.
+For this reason, the curl is evaluated with the decomposition of the gradient into a radial part and an angular part in \cref{def:surface_gradient}, whose angular part contains the surface gradient of the scalar spherical harmonic $Y_{\ell}^m$ that defines the vector spherical harmonics in \cref{def:vsh}.
 The following lemma states the result.
 
 \begin{lemma}[Magnetic Multipoles]
 \label[lemma]{lem:MultipoleCurl}
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
-Let $z^s_\ell$ be the radial function of \eqref{eq:radial_functions}, let $Y_{\ell}^m$ be the scalar spherical harmonic of \eqref{eq:Ylm}, and let $\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
+Let $z^s_\ell$ be the radial function (\cref{def:radial_functions}), let $Y_{\ell}^m$ be the scalar spherical harmonic (\cref{def:spherical_harmonics}), and let $\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
 \begin{equation}
   \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}),
   \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
 \end{equation}
-Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ of \eqref{eq:multipoles} satisfies
+Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) satisfies
 \begin{equation}
   \vect{M}^s_{\ell m}(\vect{r})
   = \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})}
@@ -73,8 +73,57 @@ Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic m
 \end{lemma}
 \noindent The proof is in \cref{app:proof_of_lem:MultipoleCurl}.
 
+By \cref{lem:MultipoleCurl}, the magnetic multipole depends on the radius only through the factor $-z^s_\ell(kr)$ and on the direction only through the normalized vector spherical harmonic $\vPhi_{\ell m}$.
+The following example evaluates both factors for the degree one and the order zero.
+
+\begin{example}[Magnetic Multipole of Degree One and Order Zero]
+\label[example]{ex:MagneticDipole}
+Let $\ell = 1$, $m = 0$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta$.
+By \cref{def:legendre,def:spherical_harmonics}, the spherical harmonic $Y_1^0$ is the first function in \eqref{eq:ex_Y10}, and by \cref{def:surface_gradient}, its surface gradient is the second one,
+\begin{equation}
+  Y_1^0(\hat{\vect{r}}) = \sqrt{\frac{3}{4\pi}}\,\cos\theta,
+  \qquad
+  \nabla_\Omega Y_1^0(\hat{\vect{r}}) = -\sqrt{\frac{3}{4\pi}}\,\sin\theta\,\hat{\boldsymbol{\theta}}.
+  \label{eq:ex_Y10}
+\end{equation}
+By \eqref{eq:spherical_coords} and \eqref{eq:spherical_basis}, the cross product of $\hat{\vect{r}}$ and $\hat{\boldsymbol{\theta}}$ is $\hat{\boldsymbol{\phi}}$, so \cref{def:vsh} gives
+\begin{equation}
+  \vPhi_{10}(\hat{\vect{r}})
+  = \frac{1}{\sqrt{2}}\,\hat{\vect{r}}\times\nabla_\Omega Y_1^0(\hat{\vect{r}})
+  \overset{\eqref{eq:ex_Y10}}{=} -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\hat{\boldsymbol{\phi}}.
+  \label{eq:ex_Phi10}
+\end{equation}
+Hence, by \cref{lem:MultipoleCurl}, for every $\rho \in \reals_{>0}$,
+\begin{equation}
+  \vect{M}^s_{10}(\rho\hat{\vect{r}})
+  \overset{\eqref{eq:MultipoleCurl}}{=} -z^s_1(k\rho)\,\vPhi_{10}(\hat{\vect{r}})
+  \overset{\eqref{eq:ex_Phi10}}{=} \sqrt{\frac{3}{8\pi}}\; z^s_1(k\rho)\,\sin\theta\,\hat{\boldsymbol{\phi}}.
+  \label{eq:ex_M10}
+\end{equation}
+\end{example}
+
+On the sphere of radius $\rho$ centered at the origin, the field \eqref{eq:ex_M10} is directed along the circles of constant polar angle, and its absolute value is proportional to $\sin\theta$ and to the absolute value of $z^s_1(k\rho)$.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff1_magnetic_multipole}
+  \caption{The regular magnetic multipole of degree one and order zero.
+    (a) Its values on the sphere of radius $\rho$ with $k\rho = 2$ at points of the circles with the polar angles $\pi/4$, $\pi/2$ and $3\pi/4$ (arrows).
+    The values are tangential to these circles, which run around the third coordinate axis (dash-dotted), and their lengths are proportional to the sine of the polar angle.
+    (b) The spherical Bessel function $j_1$, which is the radial function of the regular multipoles of degree one.
+    The dot marks the value at $k\rho = 2$, which is positive.
+    On a sphere whose radius $\rho$ satisfies $j_1(k\rho) < 0$, the values have the direction opposite to that in (a), and on a sphere whose radius $\rho$ satisfies $j_1(k\rho) = 0$, they vanish.}
+  \label{fig:MagneticDipole}
+\end{figure}
+
+\Cref{fig:MagneticDipole} illustrates \cref{ex:MagneticDipole} for $s = \mathrm{reg}$.
+
 \subsection{Discussion}
 
+The following remarks interpret the factorization in \cref{lem:MultipoleCurl} and relate the magnetic multipoles to the electric multipoles.
+
+\begin{remark}[Magnetic Multipoles on Spheres]
+\label[remark]{rem:MultipoleCurlSphere}
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\vect{M}^s_{\ell m}$ be the magnetic multipole (\cref{def:multipoles}).
 As shown in \cref{lem:MultipoleCurl}, for every $\rho \in \reals_{>0}$ and every $\hat{\vect{r}} \in S^2$,
 \begin{equation}
@@ -82,10 +131,16 @@ As shown in \cref{lem:MultipoleCurl}, for every $\rho \in \reals_{>0}$ and every
   \label{eq:MultipoleCurl_sphere}
 \end{equation}
 Hence, on the sphere of radius $\rho$ centered at the origin, the magnetic multipole is a constant multiple of the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}), and this constant depends on $\rho$ only through the radial function $z^s_\ell$ (\cref{def:radial_functions}).
-In particular, $\vect{M}^s_{\ell m}$ is tangential to every sphere centered at the origin, because the value of $\vPhi_{\ell m}$ at $\hat{\vect{r}}$ is a multiple of a cross product with $\hat{\vect{r}}$ by \eqref{eq:vsh}.
-The electric multipole $\vect{N}^s_{\ell m}$ (\cref{def:multipoles}) is the curl of $\vect{M}^s_{\ell m}$ divided by $k$,
+In particular, $\vect{M}^s_{\ell m}$ is tangential to every sphere centered at the origin, because the value of $\vPhi_{\ell m}$ at $\hat{\vect{r}}$ is a multiple of a cross product with $\hat{\vect{r}}$ by \cref{def:vsh}.
+\end{remark}
+
+\begin{remark}[Relation to the Electric Multipoles]
+\label[remark]{rem:MultipoleCurlElectric}
+Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ be the magnetic and the electric multipole (\cref{def:multipoles}).
+By \cref{def:multipoles}, the electric multipole is the curl of the magnetic multipole divided by the wavenumber,
 \begin{equation}
-  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m},
+  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}.
   \label{eq:MultipoleCurl_electric}
 \end{equation}
-and by \eqref{eq:MultipoleCurl_sphere} it is therefore the curl of the product of a function of the radius and a function of the direction.
+By \eqref{eq:MultipoleCurl_sphere}, the electric multipole is therefore the curl of the product of a function of the radius and a function of the direction.
+\end{remark}

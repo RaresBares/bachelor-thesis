@@ -189,7 +189,7 @@ By Jackson \cite{Jackson1999}, with the Condon--Shortley phase of the spherical 
   \end{gathered}
   \label{eq:L_action}
 \end{equation}
-with the convention \eqref{eq:PhiDegree_convention} for orders of absolute value larger than $\ell$.
+with the convention \eqref{eq:PhiDegree_convention} of \cref{def:YlmLargeOrder} for orders of absolute value larger than $\ell$.
 The coefficients of these orders vanish, because
 \begin{equation}
   A_\ell^\ell = 0
@@ -311,7 +311,7 @@ Inserting \eqref{eq:FFAdjVSH_M} into \eqref{eq:FFAdjPhi_explicit} gives
   \label{eq:FFAdjVSH_Phi}
 \end{equation}
 for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$.
-Both sides of \eqref{eq:FFAdjVSH_Phi} are continuously differentiable on $\reals^3$, because $\vect{M}\regular_{\ell m}$ denotes the smooth extension of the regular multipole to $\reals^3$, and hence \eqref{eq:FFAdjVSH_Phi} holds for every $\vect{r} \in \reals^3$ by continuity.
+Both sides of \eqref{eq:FFAdjVSH_Phi} are continuously differentiable on $\reals^3$, because $\vect{M}\regular_{\ell m}$ denotes the smooth extension of the regular multipole to $\reals^3$ (\cref{def:RegularMultipolesBall}), and hence \eqref{eq:FFAdjVSH_Phi} holds for every $\vect{r} \in \reals^3$ by continuity.
 Its restriction to $B_a$ is the first line of \eqref{eq:FFAdjVSH}.
 
 \proofstep{Image of $\vPsi_{\ell m}$.}
@@ -332,9 +332,9 @@ The restriction of \eqref{eq:FFAdjVSH_Psi} to $B_a$ is the second line of \eqref
 \begin{proof}
 The proof computes the coefficients of the images of $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ under the far-field operator (\cref{def:far_field_operator}) in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ (\cref{lem:vsh_orthonormal}) with the defining relation of the adjoint far-field operator (\cref{def:AdjFFOp}).
 Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$, and let $\delta$ with two indices denote the Kronecker delta.
-A regular multipole (\cref{def:multipoles}) is identified with its restriction to $B_a$.
+The regular multipoles are those on the ball (\cref{def:RegularMultipolesBall}).
 By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, the inner product of a regular multipole with itself is the square of its norm, and these norms, written without the index $m$ as in \eqref{eq:norm_without_m}, do not depend on $m$.
-The inner products are conjugate-linear in the second argument (\cref{sec:notation}), so a constant in the second argument is conjugated, and the complex conjugate of a power of $\mathrm{i}$ is the power of $\mathrm{i}$ with the negative exponent.
+The inner products are conjugate-linear in the second argument, so a constant in the second argument is conjugated, and the complex conjugate of a power of $\mathrm{i}$ is the power of $\mathrm{i}$ with the negative exponent.
 
 \proofstep{Image of the Magnetic Multipole.}
 By the defining relation \eqref{eq:AdjFFOp_def} of the adjoint far-field operator and by \cref{lem:FFAdjVSH},
