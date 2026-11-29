@@ -1,0 +1,55 @@
+% Points in thm:GreenExpansion: the source point r' on the sphere of radius
+% |r'| (dashed), the observation point r on the sphere of radius |r| > |r'|,
+% the difference r - r', and the points at which the regular and the outgoing
+% multipoles of the series are evaluated. Redrawn with
+% tikztool/tikzdrawings.sty after figures/green_expansion_coordinates.tex,
+% which is used only in the throwaway chapter.
+% Included from proofs/12_GreenExpansion.tex after thm:GreenExpansion.
+%
+% Numerical check (units of the scope, 1 unit = 10 mm):
+%   |r'| = 1.3 < |r| = 2.7, both spheres centered at the origin.
+%   r' = 1.3 (cos 135, sin 135) = (-0.92, 0.92); the back equators at
+%   x = -0.92 are at y = 0.19 (inner) and y = 0.53 (outer), below r'.
+%   r = 2.7 (cos 10, sin 10) = (2.66, 0.47); the outer back equator at
+%   x = 2.66 is at y = 0.10, below r.
+%   r - r' = (3.58, -0.45); on 1.0 <= x <= 2.3 the segment lies at least 0.15
+%   above the outer back equator. The label r - r' (at 70 % of the segment)
+%   lies outside the inner sphere (distance 1.44 > 1.3 of its corner).
+%   The leaders of the two multipole labels end outside the outer sphere; the
+%   leader of the regular multipole runs horizontally from r' at y = 0.92,
+%   below the label r' (above r') and above the outer back equator (y <= 0.33
+%   for x <= -2.4).
+%   Labels checked in the PDF at 150 dpi for overlaps.
+\tikzset{nf1 green coordinates/.pic={
+  \begin{scope}[x=10mm, y=10mm]
+    % sphere of radius |r'| (dashed) and sphere of radius |r|
+    \draw[td/hidden] (0,0) circle[radius=1.3];
+    \draw[td/hidden] (1.3,0) arc[start angle=0, end angle=180, x radius=1.3, y radius=0.27];
+    \draw[td/narrow] (-1.3,0) arc[start angle=180, end angle=360, x radius=1.3, y radius=0.27];
+    \draw[td/wide] (0,0) circle[radius=2.7];
+    \draw[td/hidden] (2.7,0) arc[start angle=0, end angle=180, x radius=2.7, y radius=0.56];
+    \draw[td/narrow] (-2.7,0) arc[start angle=180, end angle=360, x radius=2.7, y radius=0.56];
+
+    % origin, position vectors and difference
+    \coordinate (rp) at (135:1.3);
+    \coordinate (r) at (10:2.7);
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    \tdVector{(0,0)}{($(0,0)!0.97!(rp)$)}
+    \tdVector{(0,0)}{($(0,0)!0.985!(r)$)}
+    \tdVector[td/narrow]{(rp)}{($(rp)!0.985!(r)$)}
+    \fill (rp) circle[radius=\tdvalue{leader dot radius}];
+    \fill (r) circle[radius=\tdvalue{leader dot radius}];
+
+    % point labels
+    \node[anchor=south, inner sep=2.5pt] at (rp) {$\vect{r}'$};
+    \node[anchor=south west, inner sep=1.5pt] at (r) {$\vect{r}$};
+    \node[anchor=south, inner sep=2pt] at ($(rp)!0.7!(r)$) {$\vect{r} - \vect{r}'$};
+
+    % functions evaluated at the two points
+    \tdLeader{(rp)}{(-2.95,0.92)}{left}{$\vect{M}\regular_{\ell m}(\vect{r}')$}
+    \tdLeader{(r)}{(3.25,-0.35)}{right}{$\vect{M}\outgoing_{\ell m}(\vect{r})$}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf1 green coordinates}
+\end{tikzpicture}

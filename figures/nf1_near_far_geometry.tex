@@ -1,0 +1,77 @@
+% Geometry of the near field and the far field: the ball B_a with the source
+% point r', the measurement sphere S_R with the observation point r, the
+% difference r - r', surfaces of constant phase of the spherical wave
+% g(., r') around r', and the limit R -> infinity (dashed part of a larger
+% sphere). Drawn with tikztool/tikzdrawings.sty.
+% Included from proofs/11b_NearFieldCrashCourse.tex after rem:NFIntroKernel.
+%
+% Numerical check (units of the scope, 1 unit = 10 mm):
+%   a = 1.2 < R = 2.8 < 3.7 (radius of the dashed sphere).
+%   r' = (0.60, 0.45), |r'| = 0.75 < a; the back equator of B_a at x = 0.60 is
+%   at y = 0.22, so r' lies 0.23 above it.
+%   r = R (cos 235, sin 235) = (-1.61, -2.29), |r| = R.
+%   r - r' = (-2.21, -2.74), length 3.52; its line passes the origin at the
+%   distance 0.19, so the origin dot stays free.
+%   Wavefronts: arcs around r' with radii 1.2, 1.5, 1.8 between the angles 20
+%   and 60 degrees; their points have norms between 1.93 and 2.53, so they lie
+%   between B_a (1.2) and S_R (2.8), and above the back equator of S_R
+%   (largest equator height 0.46 at the relevant x, smallest arc height 0.86).
+%   Radius a at 150 degrees, radius R at 285 degrees. The label a lies above
+%   the radius a (text box about x in [-0.77, -0.53], y in [0.45, 0.70]),
+%   inside B_a (the circle is at y = 0.92 for x = -0.77); the label B_a is
+%   centered at (-0.20, 0.80), right of it and left of the label r' (x >= 0.30).
+%   The segment r - r' runs from r' to the lower left and stays below these
+%   labels. The label R lies right of the radius R.
+%   The back half of the equator of S_R is drawn before the opaque ball B_a,
+%   so it is hidden inside B_a (it would otherwise cross the labels B_a and
+%   r'). The label r stands 6 pt left of r, so its right edge (x = -1.82) is
+%   outside S_R and 0.13 left of the outward arrow at its lower edge.
+%   Labels checked in the PDF at 150 dpi for overlaps.
+\tikzset{nf1 near far geometry/.pic={
+  \begin{scope}[x=10mm, y=10mm]
+    % back half of the equator of S_R, hidden behind the ball B_a
+    \draw[td/hidden] (2.8,0) arc[start angle=0, end angle=180, x radius=2.8, y radius=0.58];
+
+    % ball B_a (filled, opaque) with its equator
+    \fill[white] (0,0) circle[radius=1.2];
+    \fill[black!8] (0,0) circle[radius=1.2];
+    \draw[td/hidden] (1.2,0) arc[start angle=0, end angle=180, x radius=1.2, y radius=0.25];
+    \draw[td/narrow] (-1.2,0) arc[start angle=180, end angle=360, x radius=1.2, y radius=0.25];
+    \draw[td/wide] (0,0) circle[radius=1.2];
+
+    % front half of the equator of S_R and its outline
+    \draw[td/narrow] (-2.8,0) arc[start angle=180, end angle=360, x radius=2.8, y radius=0.58];
+    \draw[td/wide] (0,0) circle[radius=2.8];
+
+    % part of a sphere with a larger radius (limit R -> infinity)
+    \draw[td/hidden] (215:3.7) arc[start angle=215, end angle=255, radius=3.7];
+    \tdVector{(235:2.85)}{(235:3.6)}
+    \node[anchor=west, inner sep=2pt] at (255:3.7) {$R \to \infty$};
+
+    % origin and radii
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    \tdAxis{(0,0)}{(150:1.2)}
+    \node[anchor=south, inner sep=2pt] at (150:0.75) {$a$};
+    \tdAxis{(0,0)}{(285:2.8)}
+    \node[anchor=west, inner sep=2pt] at (285:1.75) {$R$};
+
+    % source point, observation point and their difference
+    \coordinate (rp) at (0.60,0.45);
+    \coordinate (r) at (235:2.8);
+    \tdSphericalWave[td/narrow][3mm]{(rp)}{4}{6}{20}{60}
+    \tdVector{(rp)}{(r)}
+    \fill (rp) circle[radius=\tdvalue{leader dot radius}];
+    \fill (r) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=south east, inner sep=1.5pt] at (rp) {$\vect{r}'$};
+    \node[anchor=east, inner sep=6pt] at (r) {$\vect{r}$};
+    \node[anchor=east, inner sep=2pt] at ($(rp)!0.62!(r)$) {$\vect{r} - \vect{r}'$};
+
+    % labels of the ball and of the sphere
+    \node at (-0.2,0.8) {$B_a$};
+    \tdLabelLine{(145:2.8)}{(145:3.25)}{0.1}
+    \node[anchor=south east, inner sep=1pt] at (145:3.25) {$S_R$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf1 near far geometry}
+\end{tikzpicture}
