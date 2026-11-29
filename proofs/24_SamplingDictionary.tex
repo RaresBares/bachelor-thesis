@@ -19,7 +19,12 @@
 %
 %  Builds on:
 %    - def:SincKernel, def:SpherePoints, def:InterpolationOperator, thm:SphereInterpolation, thm:InterpolationError (eq:PointwiseTailBound with L = 0), cor:FFSingularValuesGeometric, thm:OptimalExponentFF, def:effective_exponent, def:optimal_dictionary
+%    - def:far_field_operator and def:tangential_projection (continuity of the far fields, lem:SamplingFarFieldContinuous)
 %    - positivity of the Gauss-Legendre weights (DLMF 3.5(v))
+%
+%  Figures:
+%    - figures/dc_sampling_element_profile.tex (one dictionary element along a great circle)
+%    - figures/dc_sampling_dictionary_levels.tex (levels and L_M for M = 60)
 %
 %  Idea of the proof:
 %    The kernel K_L(r,p) is a matrix, so the dictionary elements are its two tangential columns at each grid point. The interpolation formula is a linear combination of the columns of level L with the coefficients w_q F_theta(p_q), w_q F_phi(p_q). Take the largest level that fits into M terms; the error is bounded by the interpolation error 2 S_L^2, which decays geometrically in L, and L ~ sqrt(M)/2.
@@ -46,17 +51,17 @@ This section determines the effective best $M$-term approximation rate (\cref{de
 Throughout this section, $\farfields$ denotes the far-field space with norm $\norm{\cdot}_{\farfields}$ (\cref{def:far_field_space}), $\unitball$ denotes the unit ball of current densities (\cref{def:currents}), and $\farop$ denotes the far-field operator (\cref{def:far_field_operator}).
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
 The unit sphere in $\reals^3$ is denoted by $S^2$ (\cref{def:geometry}).
-The bilinear dot product of two vectors in $\complexset^3$ is denoted by $\cdot$, and the modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$ (\cref{sec:notation}).
+The bilinear dot product of two vectors in $\complexset^3$ is denoted by $\cdot$, and the modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$.
 For $\ell \in \mathbb{N}$, the singular values of the far-field operator are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$ (\cref{thm:FFSingularValues}).
-A continuous tangential field on $S^2$ is a continuous function $\vect{G} : S^2 \to \complexset^3$ with $\vect{G}(\hat{\vect{r}})$ orthogonal to $\hat{\vect{r}}$ for every $\hat{\vect{r}} \in S^2$.
-For $L \in \mathbb{N}$, the vector sinc kernel is denoted by $\kernel_L$ (\cref{def:SincKernel}), the space of band-limited far fields with band limit $L$ by $\bandlim_L$ (\cref{def:BandLimited}), and the interpolation operator by $\interp_L$ (\cref{def:InterpolationOperator}).
+For $L \in \mathbb{N}$, the vector sinc kernel is denoted by $\kernel_L$ (\cref{def:SincKernel}), the space of band-limited far fields with band limit $L$ by $\bandlim_L$ (\cref{def:BandLimited}), and the interpolation operator, which acts on continuous tangential fields on $S^2$, by $\interp_L$ (\cref{def:InterpolationOperator}).
 For $L \in \mathbb{N}$, the sampling points and weights with band limit $L$ are denoted by $\hat{\vect{p}}_q$ and $w_q$ with a single index $q$ as in \cref{def:SpherePoints}, and their dependence on $L$ is not written.
-For such a sampling point $\hat{\vect{p}}_q$, the unit vectors $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ denote the vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ of \eqref{eq:spherical_basis} at the polar angle and the azimuth of $\hat{\vect{p}}_q$ (\cref{def:spherical_coords}).
+For such a sampling point $\hat{\vect{p}}_q$, the unit vectors $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ denote the vectors $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ of the local orthonormal basis at $\hat{\vect{p}}_q$ (\cref{def:spherical_coords}).
 The symbol $\pi$ with an argument or as a superscript denotes a polynomial as in \cref{def:effective_exponent}, and otherwise it denotes the circle constant.
 
 \subsection{Columns of the Vector Sinc Kernel}
 
-By \eqref{eq:InterpolationOperator}, the interpolation operator $\interp_L$ with $L \in \mathbb{N}$ multiplies the value of a continuous tangential field at every sampling point by the vector sinc kernel at this sampling point and sums the results with the weights.
+This subsection writes the interpolation operator (\cref{def:InterpolationOperator}) as a linear combination of functions on $S^2$ that do not depend on the interpolated field.
+By \cref{def:InterpolationOperator}, the interpolation operator $\interp_L$ with $L \in \mathbb{N}$ multiplies the value of a continuous tangential field at every sampling point by the vector sinc kernel at this sampling point and sums the results with the weights.
 The value of a continuous tangential field at a sampling point lies in the plane orthogonal to this point, so the kernel enters only through its products with two tangential unit vectors.
 The following definition introduces these products as functions on $S^2$ and thereby specifies a dictionary (\cref{def:effective_exponent}) that contains them for all band limits.
 
@@ -79,9 +84,86 @@ The sampling dictionary $\dict_{\mathrm{samp}}$ is the sequence of the elements 
 \end{definition}
 
 The function $\vect{d}^\theta_{L,q}$ is the vector sinc kernel with band limit $L$ and second argument $\hat{\vect{p}}_q$, applied to the unit vector $\hat{\boldsymbol{\theta}}_q$ and regarded as a function of its first argument, and likewise for $\vect{d}^\phi_{L,q}$.
-By \eqref{eq:SincKernel}, both functions are linear combinations of the normalized vector spherical harmonics (\cref{def:vsh}) of degree at most $L$, so they lie in $\bandlim_L$, and the sampling dictionary is a dictionary in $\farfields$ (\cref{def:effective_exponent}).
-By \eqref{eq:SphereWeightsSum}, the number $Q_L$ is the number $Q$ of sampling points of \cref{def:SpherePoints} with band limit $L$, so the sampling dictionary contains $2Q_L$ elements of level $L$.
+Each of the $Q_L$ sampling points with band limit $L$ thus contributes two elements of level $L$, one for each of the two tangential unit vectors at this point.
 The sampling dictionary depends neither on a far field nor on a number of terms.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/dc_sampling_element_profile}
+  \caption{The modulus of the element $\vect{d}^\theta_{L,q}$ of the sampling dictionary at the points $\hat{\vect{r}}$ of the great circle through the sampling point $\hat{\vect{p}}_q$ in the direction $\hat{\boldsymbol{\theta}}_q$, divided by its modulus at $\hat{\vect{p}}_q$, for the band limits $L \in \set{2, 4, 8}$.
+    The modulus is largest at the sampling point, and the width of this maximum decreases as the band limit increases.}
+  \label{fig:SamplingElementProfile}
+\end{figure}
+
+\Cref{fig:SamplingElementProfile} illustrates the element $\vect{d}^\theta_{L,q}$ of \cref{def:SamplingDictionary} along a great circle through its sampling point.
+The following remark states that the elements of the sampling dictionary are band-limited far fields and relates the number of elements of a level to the number of sampling points.
+
+\begin{remark}[Elements of Level $L$]
+\label[remark]{rem:SamplingDictionaryLevel}
+Let $L \in \mathbb{N}$ and $q \in \set{1, \dots, Q_L}$.
+By \eqref{eq:SincKernel}, every column of the matrix $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)$, as a function of $\hat{\vect{r}} \in S^2$, is a linear combination of the normalized vector spherical harmonics (\cref{def:vsh}) of degree at most $L$.
+Hence $\vect{d}^\theta_{L,q}$ and $\vect{d}^\phi_{L,q}$ lie in $\bandlim_L \subseteq \farfields$, and the sampling dictionary is a dictionary in $\farfields$ (\cref{def:effective_exponent}).
+The number $Q_L$ in \eqref{eq:SamplingLevelSize} is the number $Q$ of sampling points with band limit $L$ in \eqref{eq:SpherePointsNumber}, so level $L$ contains two elements for each of these sampling points.
+\end{remark}
+
+The following example determines the sampling points with band limit $1$ and the numbers of elements of the first four levels.
+
+\begin{example}[The First Levels]
+\label[example]{ex:SamplingDictionaryLevels}
+Let $L = 1$.
+By \eqref{eq:legendre}, the Legendre polynomial of degree $2$, its derivative and its two zeros $t_1$ and $t_2$ are
+\begin{equation}
+  \begin{gathered}
+    P_2(t) = \frac{3t^2 - 1}{2} = \frac{3}{2}\,(t - t_1)(t - t_2),
+    \qquad
+    P_2'(t) = 3t,
+    \\
+    t_1 = -\frac{1}{\sqrt{3}},
+    \qquad
+    t_2 = \frac{1}{\sqrt{3}},
+  \end{gathered}
+  \label{eq:SamplingExampleNodes}
+\end{equation}
+so the Gauss--Legendre nodes of order $2$ (\cref{def:GaussLegendre}) are $t_1$ and $t_2$.
+For $i, j \in \set{1, 2}$ with $i \neq j$, the Gauss--Legendre weight of $t_i$ is
+\begin{equation}
+  \lambda_i
+  \overset{\eqref{eq:GaussLegendreWeights}}{=} \int_{-1}^{1} \frac{\tfrac{3}{2}\,(t - t_i)(t - t_j)}{(t - t_i)\, 3t_i} \dif t
+  = \int_{-1}^{1} \frac{t - t_j}{2t_i} \dif t
+  = -\frac{t_j}{t_i}
+  = 1.
+  \label{eq:SamplingExampleWeights}
+\end{equation}
+Hence, by \eqref{eq:SpherePoints}, there are $Q_1 = 6$ sampling points with band limit $1$, and for $i \in \set{1, 2}$ and $k \in \set{0, 1, 2}$ the sampling point $\hat{\vect{p}}_{ik}$ has the polar angle $\theta_i$, the azimuth $\phi_k$ and the weight $w_{ik}$ given by
+\begin{equation}
+  \theta_1 = \arccos\del{-\frac{1}{\sqrt{3}}},
+  \qquad
+  \theta_2 = \arccos\del{\frac{1}{\sqrt{3}}},
+  \qquad
+  \phi_k = \frac{2\pi k}{3},
+  \qquad
+  w_{ik} = \frac{2\pi}{3}.
+  \label{eq:SamplingExamplePoints}
+\end{equation}
+Level $1$ of the sampling dictionary consists of the $12$ functions $\vect{d}^\theta_{1,q}$ and $\vect{d}^\phi_{1,q}$ with $q \in \set{1, \dots, 6}$.
+By \cref{rem:SamplingDictionaryLevel}, these functions lie in $\bandlim_1$, whose dimension is
+\begin{equation}
+  \dim\bandlim_1 \overset{\eqref{eq:BandLimited}}{=} 2\del{(1+1)^2 - 1} = 6,
+  \label{eq:SamplingExampleDimension}
+\end{equation}
+so the $12$ elements of level $1$ are linearly dependent.
+For $L \in \set{1, 2, 3, 4}$, \eqref{eq:SamplingLevelSize} gives the numbers of elements of level $L$,
+\begin{equation}
+  2Q_1 = 12,
+  \qquad
+  2Q_2 = 30,
+  \qquad
+  2Q_3 = 56,
+  \qquad
+  2Q_4 = 90.
+  \label{eq:SamplingExampleLevelSizes}
+\end{equation}
+\end{example}
 
 The interpolation operator with band limit $L \in \mathbb{N}$ evaluates a field only at the $Q_L$ sampling points with band limit $L$.
 The following lemma expresses this operator by the elements of level $L$ of the sampling dictionary.
@@ -115,7 +197,7 @@ Hence $\vect{F}(\hat{\vect{p}}_q)$ is the sum of its components in the two tange
   + \del{\hat{\boldsymbol{\phi}}_q\cdot\vect{F}(\hat{\vect{p}}_q)}\hat{\boldsymbol{\phi}}_q.
   \label{eq:SamplingTangentialComponents}
 \end{equation}
-By \eqref{eq:SphereWeightsSum}, the number $Q$ of summands in \eqref{eq:InterpolationOperator} is $Q_L$.
+By \eqref{eq:SpherePointsNumber} and \eqref{eq:SamplingLevelSize}, the number $Q$ of summands in \eqref{eq:InterpolationOperator} is $Q_L$.
 By the linearity of the matrix-vector product, every $\hat{\vect{r}} \in S^2$ therefore satisfies
 \begin{align}
   (\interp_L\vect{F})(\hat{\vect{r}})
@@ -134,18 +216,39 @@ Only the elements of level $L$ occur in \eqref{eq:InterpolationDictionaryPointwi
 
 As shown in \cref{lem:InterpolationDictionary}, the interpolation operator (\cref{def:InterpolationOperator}) with band limit $L \in \mathbb{N}$ maps every continuous tangential field on $S^2$ to a linear combination of the $2Q_L$ elements of level $L$ of the sampling dictionary (\cref{def:SamplingDictionary}).
 This subsection bounds the error of these linear combinations uniformly over the set $\farset$ of far fields (\cref{def:far_field_set}) and thereby determines the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of $\farset$ in the sampling dictionary.
+\Cref{lem:InterpolationDictionary} applies to continuous tangential fields on $S^2$, whose values at the sampling points are defined.
+The following lemma states that the far field of every current density in $\unitball$, given at every direction by \eqref{eq:far_field_operator}, is such a field.
 
-Every element of $\farset$ is a continuous tangential field on $S^2$.
-Indeed, let $\vect{J} \in \unitball$.
-By \eqref{eq:far_field_operator}, the value of $\farop\vect{J}$ at $\hat{\vect{r}} \in S^2$ is, up to a constant factor, the tangential projection (\cref{def:tangential_projection}) of an integral over $B_a$ whose integrand depends continuously on $\hat{\vect{r}}$ and has modulus $\abs{\vect{J}}$, which is integrable on the bounded set $B_a$ because $\vect{J}$ is square integrable.
-Hence the integral is continuous in $\hat{\vect{r}}$ by the dominated convergence theorem, and the tangential projection, which depends continuously on $\hat{\vect{r}}$, maps it into the plane orthogonal to $\hat{\vect{r}}$.
-For this reason, \cref{lem:InterpolationDictionary} applies to every element of $\farset$.
-The error of the interpolation operator for these elements is bounded in \cref{thm:InterpolationError} by the singular values of the far-field operator, and these singular values decay geometrically by \cref{cor:FFSingularValuesGeometric}.
+\begin{lemma}[Far Fields as Continuous Tangential Fields]
+\label[lemma]{lem:SamplingFarFieldContinuous}
+Let $\vect{J} \in \unitball$ (\cref{def:currents}).
+Then the far field $\farop\vect{J}$ (\cref{def:far_field_operator}), given at every $\hat{\vect{r}} \in S^2$ by \eqref{eq:far_field_operator}, is a continuous tangential field on $S^2$ (\cref{def:InterpolationOperator}).
+In particular, every element of the set $\farset$ of far fields (\cref{def:far_field_set}) is a continuous tangential field on $S^2$.
+\end{lemma}
+\begin{proof}
+The proof shows that the integral in \eqref{eq:far_field_operator} depends continuously on the direction and that the tangential projection maps it into the plane orthogonal to this direction.
+Let $\hat{\vect{r}} \in S^2$.
+By \eqref{eq:far_field_operator}, the value $(\farop\vect{J})(\hat{\vect{r}})$ is the product of a constant, the tangential projection $\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) and an integral over $B_a$ whose integrand depends continuously on $\hat{\vect{r}}$ and has the modulus $\abs{\vect{J}(\vect{r}')}$ at $\vect{r}' \in B_a$.
+The function $\abs{\vect{J}}$ is integrable on the bounded set $B_a$, because $\vect{J}$ is square integrable, so the integral depends continuously on $\hat{\vect{r}}$ by the dominated convergence theorem.
+The matrix $\matr{P}_{\hat{\vect{r}}}$ depends continuously on $\hat{\vect{r}}$ by \eqref{eq:tangential_projection}, and it maps every vector into the plane orthogonal to $\hat{\vect{r}}$, because $\hat{\vect{r}} \cdot \hat{\vect{r}} = 1$ and hence
+\begin{equation}
+  \hat{\vect{r}} \cdot \matr{P}_{\hat{\vect{r}}}\vect{v}
+  \overset{\eqref{eq:tangential_projection}}{=} \hat{\vect{r}} \cdot \vect{v} - (\hat{\vect{r}} \cdot \hat{\vect{r}})(\hat{\vect{r}} \cdot \vect{v})
+  = 0
+  \qquad \text{for every } \vect{v} \in \complexset^3.
+  \label{eq:SamplingTangentialProjection}
+\end{equation}
+Hence $\farop\vect{J}$ is continuous on $S^2$ and satisfies \eqref{eq:ContinuousTangentialField}.
+The second statement follows, because every element of $\farset$ is the far field of a current density in $\unitball$ by \eqref{eq:far_field_set}.
+\end{proof}
+
+By \cref{lem:SamplingFarFieldContinuous}, \cref{lem:InterpolationDictionary} applies to every element of $\farset$.
+By \cref{thm:InterpolationError}, the error of the interpolation operator for these elements is bounded by the singular values of the far-field operator, and by \cref{cor:FFSingularValuesGeometric}, these singular values decay geometrically.
 The following theorem combines these two bounds with the number of elements of each level.
 
 \begin{theorem}[Optimality of the Sampling Dictionary]
 \label{thm:SamplingDictionary}
-Let $k, Z, a \in \reals_{>0}$ be as in \cref{sec:setting}, let $\farset \subseteq \farfields$ be the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}).
+Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, let $\farset \subseteq \farfields$ be the set of far fields (\cref{def:far_field_set}), and let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}).
 Then
 \begin{equation}
   \effexp(\farset, \dict_{\mathrm{samp}}) = \infty = \optexp(\farset).
@@ -155,8 +258,8 @@ Hence $\farset$ is optimally representable by the sampling dictionary (\cref{def
 \end{theorem}
 \begin{proof}
 The proof constructs one polynomial $\pi$ and, for every $M \in \mathbb{N}$ with $M \geq 12$ and every $\vect{F} \in \farset$, an admissible linear combination (\cref{def:effective_exponent}) of elements of $\dict_{\mathrm{samp}}$.
-This linear combination is $\interp_{L_M}\vect{F}$ in the form \eqref{eq:InterpolationDictionary} for a band limit $L_M \in \mathbb{N}$ that depends only on $M$.
-The proof then bounds the error of these linear combinations uniformly over $\farset$ by a function of $M$ that is in $O(M^{-\gamma})$ for every $\gamma \in \reals$ with $\gamma \geq 0$.
+This linear combination is the interpolant of $\vect{F}$ in the form \eqref{eq:InterpolationDictionary}, with a band limit that depends only on $M$.
+The proof then bounds the error of these linear combinations uniformly over $\farset$ by a function of $M$ that is in $O(M^{-\gamma})$ (\cref{def:asymptotic_notation}) for every $\gamma \in \reals$ with $\gamma \geq 0$.
 
 By \cref{cor:FFSingularValuesGeometric} with the ratio $\tfrac{1}{2}$, there exists a constant $C \define C_{1/2} \in \reals_{>0}$ such that
 \begin{equation}
@@ -172,7 +275,8 @@ Every $\ell \in \mathbb{N}$ satisfies
   2\ell+1 \leq 3\cdot 2^{\ell-1}.
   \label{eq:SamplingDegreeBound}
 \end{equation}
-Indeed, \eqref{eq:SamplingDegreeBound} holds with equality for $\ell = 1$, and if it holds for some $\ell \in \mathbb{N}$, then it holds for $\ell+1$, because
+This follows by induction on $\ell$.
+For $\ell = 1$, both sides of \eqref{eq:SamplingDegreeBound} are equal to $3$, and if \eqref{eq:SamplingDegreeBound} holds for some $\ell \in \mathbb{N}$, then it holds for $\ell+1$, because
 \begin{equation}
   2(\ell+1)+1
   = (2\ell+1) + 2
@@ -232,7 +336,7 @@ and for $M \in \mathbb{N}$ with $M \geq 12$, where $12$ is the number $2Q_1$ of 
 \end{equation}
 The maximum in \eqref{eq:SamplingLevel} exists, because the set contains $1$ and is finite, since every $L \in \mathbb{N}$ satisfies $L \leq 2Q_L$ by \eqref{eq:SamplingLevelSize}.
 Let $M \in \mathbb{N}$ with $M \geq 12$, and let $\vect{F} \in \farset$.
-By \cref{lem:InterpolationDictionary} with $L = L_M$, the field $\interp_{L_M}\vect{F}$ is the linear combination \eqref{eq:InterpolationDictionary} of the $2Q_{L_M}$ elements of level $L_M$, and their number is at most $M$ by \eqref{eq:SamplingLevel}.
+By \cref{lem:SamplingFarFieldContinuous} and \cref{lem:InterpolationDictionary} with $L = L_M$, the field $\interp_{L_M}\vect{F}$ is the linear combination \eqref{eq:InterpolationDictionary} of the $2Q_{L_M}$ elements of level $L_M$, and their number is at most $M$ by \eqref{eq:SamplingLevel}.
 In the sampling dictionary, the elements of level $L_M$ follow those of the lower levels, and $2Q_L$ increases in $L$ by \eqref{eq:SamplingLevelSize}.
 Moreover, $L_M$ is at most $M$, because every $L \in \mathbb{N}$ satisfies $L \leq 2Q_L$.
 Hence the indices of the elements of level $L_M$ are at most
@@ -282,7 +386,7 @@ Let $\gamma \in \reals$ with $\gamma \geq 0$, and let
   \label{eq:SamplingSubstitution}
 \end{equation}
 As $M$ tends to infinity, $s$ tends to infinity.
-For every fixed exponent, the corresponding power of $s$ divided by $2^s$ tends to zero, and hence
+Every power of $s$ with a fixed exponent, divided by $2^s$, tends to zero as $s \to \infty$, and hence
 \begin{equation}
   \lim_{M\to\infty} \frac{2^{1-\sqrt{M}/4}}{M^{-\gamma}}
   \overset{\eqref{eq:SamplingSubstitution}}{=} \lim_{s\to\infty} \frac{2\,(16s^2)^\gamma}{2^s}
@@ -301,19 +405,24 @@ The set $\farset$ is nonempty, because it contains $\farop\vect{0} = \vect{0}$, 
 Together with \eqref{eq:SamplingEffectiveInfinite}, this gives \eqref{eq:SamplingDictionaryOptimal}, and hence $\farset$ is optimally representable by $\dict_{\mathrm{samp}}$ by \cref{def:optimal_dictionary}.
 \end{proof}
 
-The proof of \cref{thm:SamplingDictionary} approximates every element of $\farset$ by its interpolated field and thereby uses the sampling dictionary in the same way as the proof of \cref{thm:EffectiveExponentFF} uses the VSH dictionary (\cref{def:VSHDictionary}).
-The following remark compares the coefficients of the two approximations.
+\begin{figure}[H]
+  \centering
+  \input{figures/dc_sampling_dictionary_levels}
+  \caption{The indices of the elements of the sampling dictionary, grouped by levels, and the choice of the level $L_M$ in the proof of \cref{thm:SamplingDictionary} for $M = 60$.
+    Each block contains the elements of one level, the number inside a block is the number of its elements, and the number above the right end of a block is the index of the last element of the level.
+    The level $L_M = 3$ (gray) is the largest level whose number of elements is at most $M$, which the dimension line marks by $M$ consecutive indices.
+    The indices of its elements are at most $98$ and hence at most $M^2 = 3600$.}
+  \label{fig:SamplingDictionaryLevels}
+\end{figure}
 
-\begin{remark}[Samples as Coefficients]
-\label[remark]{rem:SamplingDictionary}
-In the approximation of an element of $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}) in the proof of \cref{thm:EffectiveExponentFF}, the coefficients are inner products of this element with normalized vector spherical harmonics, that is, integrals over the whole sphere $S^2$.
-In the sampling dictionary (\cref{def:SamplingDictionary}), the coefficients are given by \eqref{eq:SamplingCoefficients}, so they are the values of the element at the sampling points, decomposed in the directions $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ and multiplied by the weights.
-Hence they are determined by the values that a measurement of the far field at the sampling points yields.
-The proof of \cref{thm:SamplingDictionary} uses the singular values of the far-field operator only through \cref{thm:InterpolationError} and its proof and through their geometric decay \eqref{eq:SamplingSVHalf}, so the same argument applies to every ellipsoid of the form \eqref{eq:FarFieldEllipsoid} whose directions are the normalized vector spherical harmonics and whose semi axes depend only on the degree and decay geometrically in the degree.
-\end{remark}
+\Cref{fig:SamplingDictionaryLevels} illustrates the levels of the sampling dictionary and the choice of the level $L_M$ in the proof of \cref{thm:SamplingDictionary} for $M = 60$.
 
 \subsection{Discussion}
 
+The following remarks summarize the results of this section and compare the sampling dictionary with the VSH dictionary (\cref{def:VSHDictionary}).
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:SamplingDictionaryInterpretation}
 Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}), and let $C \in \reals_{>0}$ be a constant that bounds the singular values of the far-field operator as in \eqref{eq:SamplingSVHalf}, which exists by \cref{cor:FFSingularValuesGeometric}.
 As shown in \cref{thm:SamplingDictionary} and its proof, the polynomial $\pi$ of \eqref{eq:SamplingPolynomial} satisfies, for every $M \in \mathbb{N}$ with $M \geq 12$,
 \begin{equation}
@@ -322,7 +431,15 @@ As shown in \cref{thm:SamplingDictionary} and its proof, the polynomial $\pi$ of
   \effexp(\farset,\dict_{\mathrm{samp}}) = \infty = \optexp(\farset).
   \label{eq:SamplingDiscussion}
 \end{equation}
-The approximation with $M$ terms in \eqref{eq:SamplingDiscussion} is the interpolated field with the band limit $L_M$ of \eqref{eq:SamplingLevel}, so it is determined by the values of the far field at the $Q_{L_M}$ sampling points (\cref{def:SpherePoints}), and $2Q_{L_M}$ is at most $M$.
+The admissible linear combination with $M$ terms in the proof of \cref{thm:SamplingDictionary} is the interpolant with the band limit $L_M$ of \eqref{eq:SamplingLevel}, so it is determined by the values of the far field at the $Q_{L_M}$ sampling points (\cref{def:SpherePoints}), and $2Q_{L_M}$ is at most $M$.
 Hence the values of a far field at a number of sampling points that is at most half the number of terms determine an approximation whose error decays faster than every power of the number of terms, uniformly over $\farset$.
-Both the sampling dictionary and the VSH dictionary (\cref{def:VSHDictionary}) attain the optimal exponent (\cref{def:CodeLength}) of $\farset$ by \cref{thm:SamplingDictionary,thm:EffectiveExponentFF}.
-In the sampling dictionary, the coefficients are weighted values of the far field at the sampling points instead of integrals over the sphere (\cref{rem:SamplingDictionary}).
+\end{remark}
+
+\begin{remark}[Samples as Coefficients]
+\label[remark]{rem:SamplingDictionary}
+In the approximation of an element of $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}) in the proof of \cref{thm:EffectiveExponentFF}, the coefficients are inner products of this element with normalized vector spherical harmonics, that is, integrals over the whole sphere $S^2$.
+In the sampling dictionary (\cref{def:SamplingDictionary}), the coefficients are given by \eqref{eq:SamplingCoefficients}, so they are the values of the element at the sampling points, decomposed in the directions $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ and multiplied by the weights.
+Hence they are determined by the values that a measurement of the far field at the sampling points yields.
+Both dictionaries attain the optimal exponent (\cref{def:CodeLength}) of $\farset$ by \cref{thm:EffectiveExponentFF,thm:SamplingDictionary}.
+The proof of \cref{thm:SamplingDictionary} uses the singular values of the far-field operator only through \cref{thm:InterpolationError} and its proof and through their geometric decay \eqref{eq:SamplingSVHalf}, so the same argument applies to every ellipsoid in the far-field space (\cref{def:FarFieldSpaceEllipsoid}) whose directions are the normalized vector spherical harmonics and whose semi axes depend only on the degree and decay geometrically in the degree.
+\end{remark}

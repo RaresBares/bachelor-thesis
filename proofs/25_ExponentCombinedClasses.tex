@@ -11,13 +11,17 @@
 %    Optimal Exponent of Combined Classes
 %
 %  What is shown:
-%    If two classes have optimal exponents a and b, their union and their sum have optimal exponent min(a, b): the combined class is as hard to describe as the harder of the two.
+%    If two classes have optimal exponents a and b, their union and their sum have optimal exponent min(a, b): the combined class is as hard to encode as the harder of the two.
 %
 %  Assumptions:
 %    - for the sum: 0 lies in both classes (true for ellipsoids around 0)
 %
 %  Builds on:
-%    - def:CodeLength
+%    - def:CodeLength, def:asymptotic_notation
+%
+%  Figures:
+%    - figures/dc_union_sum_ellipses.tex (union and sum of two ellipses)
+%    - figures/dc_union_sum_encoders.tex (binary strings of the encoders of the union and the sum)
 %
 %  Idea of the proof:
 %    A larger class is never easier (restrict the encoder), so the exponent is at most the minimum. Conversely, encode the two parts separately and concatenate the bit strings (one extra bit for the union, accuracy eps/2 per part for the sum); constants do not change the exponent.
@@ -45,9 +49,9 @@ For $\ell \in \mathbb{N}$, the set of binary strings of length $\ell$ is denoted
 For $\ell_1, \ell_2 \in \mathbb{N}$, $s_1 \in \set{0,1}^{\ell_1}$ and $s_2 \in \set{0,1}^{\ell_2}$, the concatenation of $s_1$ and $s_2$ denotes the binary string of length $\ell_1 + \ell_2$ whose first $\ell_1$ entries are those of $s_1$ and whose last $\ell_2$ entries are those of $s_2$.
 For a nonempty subset $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon \in \reals_{>0}$, the minimax code length of $\mathcal{C}$ is denoted by $\codelen(\varepsilon,\mathcal{C})$, and the optimal exponent of $\mathcal{C}$ by $\optexp(\mathcal{C})$ (\cref{def:CodeLength}).
 
-\subsection{Union and Sum}
+\subsection{Union and Sum of Two Sets}
 
-This subsection compares the minimax code length (\cref{def:CodeLength}) of two nonempty subsets of $\mathcal{H}$ with the minimax code length of their union and of the set of sums of their elements.
+This subsection introduces the set of sums of the elements of two nonempty subsets of $\mathcal{H}$ and compares it with their union.
 The union of two subsets of $\mathcal{H}$ is defined as for arbitrary sets, whereas the set of sums of their elements uses the addition in $\mathcal{H}$.
 The following definition introduces the sum of two subsets of $\mathcal{H}$ and thereby specifies the set whose elements are the superpositions of an element of the first subset and an element of the second subset.
 
@@ -62,9 +66,163 @@ The sum of $\mathcal{C}_1$ and $\mathcal{C}_2$ is the set of all sums of an elem
 \end{definition}
 
 The sum $\mathcal{C}_1 + \mathcal{C}_2$ contains every superposition of an element of $\mathcal{C}_1$ and an element of $\mathcal{C}_2$, and an element of the sum may have more than one such decomposition.
+The following remark states when the two sets are contained in their sum.
+
+\begin{remark}[Summands in the Sum]
+\label[remark]{rem:SumContainsSummands}
+Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty.
 If $0 \in \mathcal{C}_2$, then $\mathcal{C}_1 \subseteq \mathcal{C}_1 + \mathcal{C}_2$, because every $f_1 \in \mathcal{C}_1$ is the sum of $f_1$ and $0$.
-Likewise, if $0 \in \mathcal{C}_1$, then $\mathcal{C}_2 \subseteq \mathcal{C}_1 + \mathcal{C}_2$.
-The following lemma determines the optimal exponent (\cref{def:CodeLength}) of the union and of the sum of two nonempty compact subsets of $\mathcal{H}$ in terms of their optimal exponents.
+Likewise, if $0 \in \mathcal{C}_1$, then $\mathcal{C}_2 \subseteq \mathcal{C}_1 + \mathcal{C}_2$, because every $f_2 \in \mathcal{C}_2$ is the sum of $0$ and $f_2$.
+\end{remark}
+
+The following example compares the union and the sum of two segments in the plane.
+
+\begin{example}[Two Segments in the Plane]
+\label[example]{ex:SumOfSegments}
+Let $\mathcal{H} = \reals^2$ with the Euclidean inner product, and let
+\begin{equation}
+  \mathcal{C}_1 \define \set{(t, 0) : t \in [-1,1]},
+  \qquad
+  \mathcal{C}_2 \define \set{(0, t) : t \in [-1,1]}.
+  \label{eq:SumExampleSegments}
+\end{equation}
+The union $\mathcal{C}_1 \cup \mathcal{C}_2$ consists of the two segments, whereas the sum is the square
+\begin{equation}
+  \mathcal{C}_1 + \mathcal{C}_2
+  = \set{(t_1, t_2) : t_1, t_2 \in [-1,1]},
+  \label{eq:SumExampleSquare}
+\end{equation}
+because $(t_1, t_2)$ is the sum of $(t_1, 0) \in \mathcal{C}_1$ and $(0, t_2) \in \mathcal{C}_2$ for all $t_1, t_2 \in [-1,1]$.
+This decomposition is the only one, because the first entry of an element of $\mathcal{C}_2$ and the second entry of an element of $\mathcal{C}_1$ are $0$.
+In contrast, the sum of $\mathcal{C}_1$ with itself is the segment
+\begin{equation}
+  \mathcal{C}_1 + \mathcal{C}_1 = \set{(t, 0) : t \in [-2,2]},
+  \label{eq:SumExampleSelf}
+\end{equation}
+and its element $(0,0)$ is the sum of $(t,0)$ and $(-t,0)$ for every $t \in [-1,1]$.
+\end{example}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/dc_union_sum_ellipses}
+  \caption{The union and the sum of two ellipses $\mathcal{C}_1, \mathcal{C}_2 \subseteq \reals^2$ whose centers are $0$.
+    (a) The union $\mathcal{C}_1 \cup \mathcal{C}_2$ (gray) is bounded by the parts of the two outlines that lie outside the other ellipse (thick).
+    (b) The sum $\mathcal{C}_1 + \mathcal{C}_2$ (gray) contains $\mathcal{C}_1$ and $\mathcal{C}_2$ (dashed), because $0 \in \mathcal{C}_1$ and $0 \in \mathcal{C}_2$.
+    The element $f$ of the sum is the sum of $f_1 \in \mathcal{C}_1$ and $f_2 \in \mathcal{C}_2$, and it lies neither in $\mathcal{C}_1$ nor in $\mathcal{C}_2$.}
+  \label{fig:UnionSumEllipses}
+\end{figure}
+
+\Cref{fig:UnionSumEllipses} illustrates the union and the sum (\cref{def:SumOfSets}) of two ellipses in $\reals^2$ that contain $0$, and the inclusions of \cref{rem:SumContainsSummands}.
+
+\subsection{Code Length of the Union and the Sum}
+
+This subsection bounds the minimax code length (\cref{def:CodeLength}) of the union and of the sum (\cref{def:SumOfSets}) of two nonempty subsets of $\mathcal{H}$ by the minimax code lengths of the two subsets.
+The restriction of an encoder of a set to a subset is an encoder of the subset.
+The following lemma compares, by means of these restrictions, the minimax code lengths and the optimal exponents of a nonempty subset of $\mathcal{H}$ and of a set that contains it.
+
+\begin{lemma}[Monotonicity of the Code Length]
+\label[lemma]{lem:CodeLengthMonotone}
+Let $\mathcal{C}' \subseteq \mathcal{C} \subseteq \mathcal{H}$ be nonempty.
+Then, for every $\varepsilon \in \reals_{>0}$,
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}') \leq \codelen(\varepsilon,\mathcal{C}),
+  \label{eq:CodeLengthMonotone}
+\end{equation}
+where both sides may be infinite, and the optimal exponents satisfy
+\begin{equation}
+  \optexp(\mathcal{C}) \leq \optexp(\mathcal{C}').
+  \label{eq:ExponentMonotone}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof restricts encoders of $\mathcal{C}$ to $\mathcal{C}'$.
+Let $\varepsilon \in \reals_{>0}$ and $\ell \in \mathbb{N}$.
+If a pair of a binary encoder $E : \mathcal{C} \to \set{0,1}^\ell$ and a binary decoder $D : \set{0,1}^\ell \to \mathcal{H}$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ (\cref{def:CodeLength}), then the restriction of $E$ to $\mathcal{C}'$ and the decoder $D$ achieve uniform error $\varepsilon$ over $\mathcal{C}'$, because the supremum in \eqref{eq:UniformError} over $\mathcal{C}'$ is at most the supremum over $\mathcal{C}$.
+Hence \eqref{eq:CodeLength} gives \eqref{eq:CodeLengthMonotone}.
+By \eqref{eq:CodeLengthMonotone}, every $\gamma \in \reals_{>0}$ with
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}) \in O(\varepsilon^{-1/\gamma})
+  \quad\text{also satisfies}\quad
+  \codelen(\varepsilon,\mathcal{C}') \in O(\varepsilon^{-1/\gamma}),
+  \qquad \varepsilon \to 0.
+  \label{eq:RateMonotone}
+\end{equation}
+Hence the set in \eqref{eq:OptimalExponent} for $\mathcal{C}$ is contained in the set for $\mathcal{C}'$, and the suprema of these sets satisfy \eqref{eq:ExponentMonotone}.
+\end{proof}
+
+\Cref{def:CodeLength} admits arbitrary maps as encoders and decoders, so the binary strings of encoders of two sets can be combined into one binary string.
+The following two lemmas bound in this way the minimax code length of the union and of the sum of two nonempty subsets of $\mathcal{H}$.
+
+\begin{lemma}[Code Length of a Union]
+\label[lemma]{lem:CodeLengthUnion}
+Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty, and let $\varepsilon \in \reals_{>0}$ be such that $\codelen(\varepsilon,\mathcal{C}_1)$ and $\codelen(\varepsilon,\mathcal{C}_2)$ are finite.
+Then
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}_1 \cup \mathcal{C}_2)
+  \leq 1 + \max\del{\codelen(\varepsilon,\mathcal{C}_1),\, \codelen(\varepsilon,\mathcal{C}_2)}.
+  \label{eq:CodeLengthUnionBound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof constructs an encoder of the union whose first entry indicates one of the two sets and whose next entries are the binary string of an encoder of this set.
+For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon,\mathcal{C}_i)$, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon$ over $\mathcal{C}_i$, which exist by \eqref{eq:CodeLength}.
+Let $\ell \in \mathbb{N}$ be one plus the larger of $\ell_1$ and $\ell_2$.
+For $f \in \mathcal{C}_1 \cup \mathcal{C}_2$, let $i_f \define 1$ if $f \in \mathcal{C}_1$ and $i_f \define 2$ otherwise, so that $f \in \mathcal{C}_{i_f}$.
+The encoder $E : \mathcal{C}_1 \cup \mathcal{C}_2 \to \set{0,1}^\ell$ maps $f$ to the binary string whose first entry is $0$ if $i_f = 1$ and $1$ if $i_f = 2$, whose next $\ell_{i_f}$ entries form $E_{i_f}(f)$, and whose remaining entries are $0$.
+The decoder $D : \set{0,1}^\ell \to \mathcal{H}$ maps a binary string $s$ whose first entry is $0$ to the value of $D_1$ at the entries $2$ to $\ell_1 + 1$ of $s$, and a binary string $s$ whose first entry is $1$ to the value of $D_2$ at the entries $2$ to $\ell_2 + 1$ of $s$.
+Hence, for every $f \in \mathcal{C}_1 \cup \mathcal{C}_2$,
+\begin{equation}
+  D(E(f)) = D_{i_f}(E_{i_f}(f)),
+  \qquad
+  \norm{D(E(f)) - f} \leq \varepsilon,
+  \label{eq:CombinedUnionDecoding}
+\end{equation}
+so the pair $(E,D)$ achieves uniform error $\varepsilon$ over the union, and \eqref{eq:CodeLength} gives \eqref{eq:CodeLengthUnionBound}.
+\end{proof}
+
+\begin{lemma}[Code Length of a Sum]
+\label[lemma]{lem:CodeLengthSum}
+Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty, and let $\varepsilon \in \reals_{>0}$ be such that $\codelen(\varepsilon/2,\mathcal{C}_1)$ and $\codelen(\varepsilon/2,\mathcal{C}_2)$ are finite.
+Then the sum $\mathcal{C}_1 + \mathcal{C}_2$ (\cref{def:SumOfSets}) satisfies
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{C}_1 + \mathcal{C}_2)
+  \leq \codelen(\varepsilon/2,\mathcal{C}_1) + \codelen(\varepsilon/2,\mathcal{C}_2).
+  \label{eq:CodeLengthSumBound}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof constructs an encoder of the sum that concatenates the binary strings of encoders of the two summands.
+For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon/2,\mathcal{C}_i)$, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon/2$ over $\mathcal{C}_i$, which exist by \eqref{eq:CodeLength}.
+For every $f \in \mathcal{C}_1 + \mathcal{C}_2$, choose $f_1 \in \mathcal{C}_1$ and $f_2 \in \mathcal{C}_2$ with $f = f_1 + f_2$, which exist by \eqref{eq:SumOfClasses}.
+The encoder $E : \mathcal{C}_1 + \mathcal{C}_2 \to \set{0,1}^{\ell_1+\ell_2}$ maps $f$ to the concatenation of $E_1(f_1)$ and $E_2(f_2)$.
+The decoder $D : \set{0,1}^{\ell_1+\ell_2} \to \mathcal{H}$ maps a binary string to the sum of the value of $D_1$ at its first $\ell_1$ entries and the value of $D_2$ at its last $\ell_2$ entries.
+Hence $D(E(f))$ is the sum of $D_1(E_1(f_1))$ and $D_2(E_2(f_2))$, and the triangle inequality gives
+\begin{equation}
+  \norm{D(E(f)) - f}
+  \leq \norm{D_1(E_1(f_1)) - f_1} + \norm{D_2(E_2(f_2)) - f_2}
+  \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2}
+  = \varepsilon.
+  \label{eq:CodeSumError}
+\end{equation}
+Therefore the pair $(E,D)$ achieves uniform error $\varepsilon$ over the sum, and \eqref{eq:CodeLength} gives \eqref{eq:CodeLengthSumBound}.
+\end{proof}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/dc_union_sum_encoders}
+  \caption{The binary strings of the encoders in the proofs of \cref{lem:CodeLengthUnion,lem:CodeLengthSum}, drawn for $\ell_1 = 5$ and $\ell_2 = 3$, with one cell for each entry.
+    (a) The encoder of the union writes the entry $0$ for $f \in \mathcal{C}_1$ and the entry $1$ for $f \in \mathcal{C}_2 \setminus \mathcal{C}_1$, followed by $E_1(f)$ or $E_2(f)$ and by zeros up to the length $\ell$, which is one plus the larger of $\ell_1$ and $\ell_2$.
+    (b) The encoder of the sum writes the concatenation of $E_1(f_1)$ and $E_2(f_2)$, whose length is $\ell_1 + \ell_2$.}
+  \label{fig:UnionSumEncoders}
+\end{figure}
+
+\Cref{fig:UnionSumEncoders} illustrates the binary strings of the encoders in the proofs of \cref{lem:CodeLengthUnion,lem:CodeLengthSum}.
+
+\subsection{Optimal Exponent of the Union and the Sum}
+
+As shown in \cref{lem:CodeLengthUnion,lem:CodeLengthSum}, the minimax code length (\cref{def:CodeLength}) of the union of two nonempty subsets of $\mathcal{H}$ is at most one plus the larger of their minimax code lengths, and the minimax code length of their sum is at most the sum of their minimax code lengths for half the error.
+This subsection determines from these bounds and from \cref{lem:CodeLengthMonotone} the optimal exponent of the union and of the sum (\cref{def:SumOfSets}).
+The following lemma states that the union and the sum have the smaller of the two optimal exponents.
 
 \begin{lemma}[Optimal Exponent of Combined Classes]
 \label[lemma]{lem:ExponentCombinedClasses}
@@ -90,33 +248,12 @@ Then the following two statements hold.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-The proof bounds the optimal exponent of the union and of the sum from above by restricting encoders to subsets, and from below by concatenating the binary strings of encoders of $\mathcal{C}_1$ and $\mathcal{C}_2$.
+The proof bounds the optimal exponent of the union and of the sum from above by \cref{lem:CodeLengthMonotone} and from below by \cref{lem:CodeLengthUnion,lem:CodeLengthSum}.
 Let $\mathcal{C}$ denote the union $\mathcal{C}_1 \cup \mathcal{C}_2$ in case (i) and the sum $\mathcal{C}_1 + \mathcal{C}_2$ in case (ii).
 
 \proofstep{Upper Bound.}
-Let $\mathcal{C}' \subseteq \mathcal{C}$ be nonempty, let $\varepsilon \in \reals_{>0}$, and let $\ell \in \mathbb{N}$.
-If a pair of a binary encoder $E : \mathcal{C} \to \set{0,1}^\ell$ and a binary decoder $D : \set{0,1}^\ell \to \mathcal{H}$ achieves uniform error $\varepsilon$ over $\mathcal{C}$ (\cref{def:CodeLength}), then the restriction of $E$ to $\mathcal{C}'$ and the decoder $D$ achieve uniform error $\varepsilon$ over $\mathcal{C}'$, because the supremum in \eqref{eq:UniformError} over $\mathcal{C}'$ is at most the supremum over $\mathcal{C}$.
-Hence \eqref{eq:CodeLength} gives
-\begin{equation}
-  \codelen(\varepsilon,\mathcal{C}') \leq \codelen(\varepsilon,\mathcal{C}),
-  \label{eq:CodeLengthMonotone}
-\end{equation}
-where both sides may be infinite.
-By \eqref{eq:CodeLengthMonotone}, every $\gamma \in \reals_{>0}$ with
-\begin{equation}
-  \codelen(\varepsilon,\mathcal{C}) \in O(\varepsilon^{-1/\gamma})
-  \quad\text{also satisfies}\quad
-  \codelen(\varepsilon,\mathcal{C}') \in O(\varepsilon^{-1/\gamma}),
-  \qquad \varepsilon \to 0.
-  \label{eq:RateMonotone}
-\end{equation}
-Hence the set in \eqref{eq:OptimalExponent} for $\mathcal{C}$ is contained in the set for $\mathcal{C}'$, and the suprema of these sets satisfy
-\begin{equation}
-  \optexp(\mathcal{C}) \leq \optexp(\mathcal{C}').
-  \label{eq:ExponentMonotone}
-\end{equation}
 The sets $\mathcal{C}_1$ and $\mathcal{C}_2$ are contained in the union.
-In case (ii), they are contained in the sum as well, because every $f_1 \in \mathcal{C}_1$ is the sum of $f_1$ and $0 \in \mathcal{C}_2$, and every $f_2 \in \mathcal{C}_2$ is the sum of $0 \in \mathcal{C}_1$ and $f_2$.
+In case (ii), they are contained in the sum as well by \cref{rem:SumContainsSummands}, because $0 \in \mathcal{C}_1$ and $0 \in \mathcal{C}_2$.
 Hence \eqref{eq:ExponentMonotone} with $\mathcal{C}' = \mathcal{C}_1$ and with $\mathcal{C}' = \mathcal{C}_2$ gives
 \begin{equation}
   \optexp(\mathcal{C}) \leq a,
@@ -126,7 +263,7 @@ Hence \eqref{eq:ExponentMonotone} with $\mathcal{C}' = \mathcal{C}_1$ and with $
 \end{equation}
 
 \proofstep{Lower Bound.}
-This step shows that
+This step and the following two steps show that
 \begin{equation}
   \optexp(\mathcal{C}) \geq \min(a, b).
   \label{eq:ExponentCombinedLower}
@@ -148,7 +285,7 @@ For $i \in \set{1, 2}$, the exponent $1/\gamma_i$ is smaller than $1/\gamma$, so
   \qquad \text{for } \varepsilon \in \reals \text{ with } 0 < \varepsilon < 1.
   \label{eq:CombinedPowerMonotone}
 \end{equation}
-By \eqref{eq:CombinedRates}, \eqref{eq:CombinedPowerMonotone} and the definition of the $O$-notation (\cref{sec:notation}), applied with the larger of the two constants for $i = 1$ and $i = 2$ and with the smaller of the two neighborhoods of $0$, there exist constants $K \in \reals_{>0}$ and $\varepsilon_0 \in \reals$ with $0 < \varepsilon_0 < 1$ such that
+By \eqref{eq:CombinedRates}, \eqref{eq:CombinedPowerMonotone} and the definition of the $O$-notation (\cref{def:asymptotic_notation}), applied with the larger of the two constants for $i = 1$ and $i = 2$ and with the smaller of the two neighborhoods of $0$, there exist constants $K \in \reals_{>0}$ and $\varepsilon_0 \in \reals$ with $0 < \varepsilon_0 < 1$ such that
 \begin{equation}
   \codelen(\varepsilon,\mathcal{C}_i) \leq K\,\varepsilon^{-1/\gamma},
   \qquad i \in \set{1, 2},
@@ -156,47 +293,21 @@ By \eqref{eq:CombinedRates}, \eqref{eq:CombinedPowerMonotone} and the definition
 \end{equation}
 for every $\varepsilon \in \reals$ with $0 < \varepsilon < \varepsilon_0$.
 Let $\varepsilon \in \reals$ with $0 < \varepsilon < \varepsilon_0$.
-In both cases, the proof constructs an encoder that concatenates binary strings of encoders of $\mathcal{C}_1$ and $\mathcal{C}_2$, which is permitted because \cref{def:CodeLength} admits arbitrary maps as encoders and decoders.
 
-\proofstep{Encoder for the Union.}
-For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon,\mathcal{C}_i)$, which is finite by \eqref{eq:CombinedRateBound}, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon$ over $\mathcal{C}_i$, which exist by \eqref{eq:CodeLength}.
-Let $\ell \in \mathbb{N}$ be one plus the larger of $\ell_1$ and $\ell_2$.
-For $f \in \mathcal{C}_1 \cup \mathcal{C}_2$, let $i_f \define 1$ if $f \in \mathcal{C}_1$ and $i_f \define 2$ otherwise.
-The encoder $E : \mathcal{C}_1 \cup \mathcal{C}_2 \to \set{0,1}^\ell$ maps $f$ to the binary string whose first entry is $0$ if $i_f = 1$ and $1$ if $i_f = 2$, whose next $\ell_{i_f}$ entries form $E_{i_f}(f)$, and whose remaining entries are $0$.
-The decoder $D : \set{0,1}^\ell \to \mathcal{H}$ maps a binary string $s$ whose first entry is $0$ to the value of $D_1$ at the entries $2$ to $\ell_1 + 1$ of $s$, and a binary string $s$ whose first entry is $1$ to the value of $D_2$ at the entries $2$ to $\ell_2 + 1$ of $s$.
-Hence, for every $f \in \mathcal{C}_1 \cup \mathcal{C}_2$,
-\begin{equation}
-  D(E(f)) = D_{i_f}(E_{i_f}(f)),
-  \qquad
-  \norm{D(E(f)) - f} \leq \varepsilon,
-  \label{eq:CombinedUnionDecoding}
-\end{equation}
-so the pair $(E,D)$ achieves uniform error $\varepsilon$ over the union.
-By \eqref{eq:CodeLength},
+\proofstep{Code Length of the Union.}
+By \eqref{eq:CombinedRateBound}, the minimax code lengths $\codelen(\varepsilon,\mathcal{C}_1)$ and $\codelen(\varepsilon,\mathcal{C}_2)$ are finite, so \cref{lem:CodeLengthUnion} applies and gives
 \begin{equation}
   \codelen(\varepsilon,\mathcal{C}_1 \cup \mathcal{C}_2)
-  \leq 1 + \max\del{\codelen(\varepsilon,\mathcal{C}_1),\, \codelen(\varepsilon,\mathcal{C}_2)}
+  \overset{\eqref{eq:CodeLengthUnionBound}}{\leq} 1 + \max\del{\codelen(\varepsilon,\mathcal{C}_1),\, \codelen(\varepsilon,\mathcal{C}_2)}
   \overset{\eqref{eq:CombinedRateBound}}{\leq} 1 + K\,\varepsilon^{-1/\gamma}.
   \label{eq:CodeLengthUnion}
 \end{equation}
 
-\proofstep{Encoder for the Sum.}
-For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon/2,\mathcal{C}_i)$, which is finite by \eqref{eq:CombinedRateBound} because $\varepsilon/2 < \varepsilon_0$, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon/2$ over $\mathcal{C}_i$.
-For every $f \in \mathcal{C}_1 + \mathcal{C}_2$, choose $f_1 \in \mathcal{C}_1$ and $f_2 \in \mathcal{C}_2$ with $f = f_1 + f_2$, which exist by \eqref{eq:SumOfClasses}.
-The encoder $E : \mathcal{C}_1 + \mathcal{C}_2 \to \set{0,1}^{\ell_1+\ell_2}$ maps $f$ to the concatenation of $E_1(f_1)$ and $E_2(f_2)$.
-The decoder $D : \set{0,1}^{\ell_1+\ell_2} \to \mathcal{H}$ maps a binary string to the sum of the value of $D_1$ at its first $\ell_1$ entries and the value of $D_2$ at its last $\ell_2$ entries.
-Hence $D(E(f))$ is the sum of $D_1(E_1(f_1))$ and $D_2(E_2(f_2))$, and the triangle inequality gives
-\begin{equation}
-  \norm{D(E(f)) - f}
-  \leq \norm{D_1(E_1(f_1)) - f_1} + \norm{D_2(E_2(f_2)) - f_2}
-  \leq \frac{\varepsilon}{2} + \frac{\varepsilon}{2}
-  = \varepsilon.
-  \label{eq:CodeSumError}
-\end{equation}
-Therefore the pair $(E,D)$ achieves uniform error $\varepsilon$ over the sum, and \eqref{eq:CodeLength} gives
+\proofstep{Code Length of the Sum.}
+Since $\varepsilon/2 < \varepsilon_0$, the minimax code lengths $\codelen(\varepsilon/2,\mathcal{C}_1)$ and $\codelen(\varepsilon/2,\mathcal{C}_2)$ are finite by \eqref{eq:CombinedRateBound}, so \cref{lem:CodeLengthSum} applies and gives
 \begin{equation}
   \codelen(\varepsilon,\mathcal{C}_1 + \mathcal{C}_2)
-  \leq \codelen(\varepsilon/2,\mathcal{C}_1) + \codelen(\varepsilon/2,\mathcal{C}_2)
+  \overset{\eqref{eq:CodeLengthSumBound}}{\leq} \codelen(\varepsilon/2,\mathcal{C}_1) + \codelen(\varepsilon/2,\mathcal{C}_2)
   \overset{\eqref{eq:CombinedRateBound}}{\leq} 2K\,2^{1/\gamma}\,\varepsilon^{-1/\gamma}.
   \label{eq:CodeLengthSum}
 \end{equation}
@@ -220,6 +331,10 @@ The inequalities \eqref{eq:ExponentCombinedUpper} and \eqref{eq:ExponentCombined
 
 \subsection{Discussion}
 
+The following remarks summarize the result of this section and apply it to the set of far fields (\cref{def:far_field_set}).
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:ExponentCombinedClasses}
 Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty and compact with $0 \in \mathcal{C}_1$ and $0 \in \mathcal{C}_2$.
 As shown in \cref{lem:ExponentCombinedClasses}, the union and the sum (\cref{def:SumOfSets}) of these sets have the same optimal exponent (\cref{def:CodeLength}),
 \begin{equation}
@@ -230,7 +345,13 @@ As shown in \cref{lem:ExponentCombinedClasses}, the union and the sum (\cref{def
 \end{equation}
 A larger optimal exponent corresponds to a slower growth of the minimax code length as the error tends to zero.
 Hence, in the sense of \eqref{eq:OptimalExponent}, the minimax code length of the union and of the sum grows as fast as the minimax code length of the set with the smaller optimal exponent.
-The proof of \cref{lem:ExponentCombinedClasses} combines encoders of the two sets, for the union at the cost of one additional bit by \eqref{eq:CodeLengthUnion}, and for the sum by encoding both summands up to half the error by \eqref{eq:CodeLengthSum}.
+The encoders of \cref{lem:CodeLengthUnion,lem:CodeLengthSum} combine encoders of the two sets, for the union at the cost of one additional bit, and for the sum by encoding both summands up to half the error.
 Both changes affect only the constant in the $O$-notation in \eqref{eq:OptimalExponent}, so they leave the optimal exponent unchanged.
-For example, the set $\farset$ of far fields (\cref{def:far_field_set}) contains $\farop\vect{0} = \vect{0}$, and by \cref{thm:OptimalExponentFF} it is compact and its optimal exponent is infinite.
-Hence, by \eqref{eq:CombinedDiscussion}, for every nonempty compact set $\mathcal{C} \subseteq \farfields$ with $0 \in \mathcal{C}$, the sum $\farset + \mathcal{C}$ has the same optimal exponent as $\mathcal{C}$.
+\end{remark}
+
+\begin{remark}[Sum with the Set of Far Fields]
+\label[remark]{rem:CombinedFarFields}
+Let $\farset$ be the set of far fields (\cref{def:far_field_set}), and let $\mathcal{C} \subseteq \farfields$ be nonempty and compact with $0 \in \mathcal{C}$.
+The set $\farset$ contains $\farop\vect{0} = \vect{0}$, and by \cref{thm:OptimalExponentFF} it is compact and its optimal exponent is infinite.
+Hence, by \eqref{eq:CombinedDiscussion} with $\mathcal{H} = \farfields$, the sum $\farset + \mathcal{C}$ has the same optimal exponent as $\mathcal{C}$.
+\end{remark}
