@@ -1,0 +1,27 @@
+% Removed from proofs/24_SamplingDictionary.tex during round 2 (grid, backward
+% references, figures; agent I, 2026-11-29). Not compiled.
+
+% Notation: the definition of a continuous tangential field was repeated here; it is
+% now referenced to def:InterpolationOperator.
+A continuous tangential field on $S^2$ is a continuous function $\vect{G} : S^2 \to \complexset^3$ with $\vect{G}(\hat{\vect{r}})$ orthogonal to $\hat{\vect{r}}$ for every $\hat{\vect{r}} \in S^2$.
+
+% Explanation after def:SamplingDictionary (claims with reasons, now
+% rem:SamplingDictionaryLevel). The reference eq:SphereWeightsSum was wrong; the
+% number of sampling points is eq:SpherePointsNumber.
+By \eqref{eq:SincKernel}, both functions are linear combinations of the normalized vector spherical harmonics (\cref{def:vsh}) of degree at most $L$, so they lie in $\bandlim_L$, and the sampling dictionary is a dictionary in $\farfields$ (\cref{def:effective_exponent}).
+By \eqref{eq:SphereWeightsSum}, the number $Q_L$ is the number $Q$ of sampling points of \cref{def:SpherePoints} with band limit $L$, so the sampling dictionary contains $2Q_L$ elements of level $L$.
+
+% Running text before thm:SamplingDictionary (now lem:SamplingFarFieldContinuous).
+Every element of $\farset$ is a continuous tangential field on $S^2$.
+Indeed, let $\vect{J} \in \unitball$.
+By \eqref{eq:far_field_operator}, the value of $\farop\vect{J}$ at $\hat{\vect{r}} \in S^2$ is, up to a constant factor, the tangential projection (\cref{def:tangential_projection}) of an integral over $B_a$ whose integrand depends continuously on $\hat{\vect{r}}$ and has modulus $\abs{\vect{J}}$, which is integrable on the bounded set $B_a$ because $\vect{J}$ is square integrable.
+Hence the integral is continuous in $\hat{\vect{r}}$ by the dominated convergence theorem, and the tangential projection, which depends continuously on $\hat{\vect{r}}$, maps it into the plane orthogonal to $\hat{\vect{r}}$.
+For this reason, \cref{lem:InterpolationDictionary} applies to every element of $\farset$.
+
+% Transition before rem:SamplingDictionary (the remark is now in the Discussion).
+The proof of \cref{thm:SamplingDictionary} approximates every element of $\farset$ by its interpolated field and thereby uses the sampling dictionary in the same way as the proof of \cref{thm:EffectiveExponentFF} uses the VSH dictionary (\cref{def:VSHDictionary}).
+The following remark compares the coefficients of the two approximations.
+
+% Last two sentences of the old Discussion (now in rem:SamplingDictionary).
+Both the sampling dictionary and the VSH dictionary (\cref{def:VSHDictionary}) attain the optimal exponent (\cref{def:CodeLength}) of $\farset$ by \cref{thm:SamplingDictionary,thm:EffectiveExponentFF}.
+In the sampling dictionary, the coefficients are weighted values of the far field at the sampling points instead of integrals over the sphere (\cref{rem:SamplingDictionary}).

@@ -1,0 +1,48 @@
+% Indices of the elements of the sampling dictionary (def:SamplingDictionary),
+% grouped by levels, and the level L_M of eq:SamplingLevel for M = 60 in the
+% proof of thm:SamplingDictionary (gray). The dimension line marks M = 60
+% consecutive indices, starting at the first element of level L_M.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/24_SamplingDictionary.tex.
+% Check (python3, 2026-11-28): by eq:SamplingLevelSize, 2 Q_L = 2 (L+1)(2L+1)
+% = 12, 30, 56, 90 for L = 1, 2, 3, 4, so the last indices of the levels are
+% 12, 42, 98, 188. For M = 60, 2 Q_3 = 56 <= 60 < 90 = 2 Q_4, so L_M = 3 by
+% eq:SamplingLevel, and the indices 43, ..., 98 of level 3 satisfy
+% eq:SamplingIndexBound: 98 <= L_M 2 Q_{L_M} = 168 <= M^2 = 3600. Moreover
+% M = 60 < 2 Q_4 <= 4 (L_M + 2)^2 = 100 (eq:SamplingLevelMaximal) and
+% L_M = 3 > sqrt(60)/2 - 2 = 1.87 (eq:SamplingLevelLower).
+% Scale: 0.6 mm per index, so the blocks are 7.2, 18, 33.6 and 54 mm wide.
+% Labels checked in the PDF for overlaps: the extension lines of the dimension
+% line lie at 25.2 mm and 61.2 mm, outside the label of level 3 (centred at
+% 42 mm) and the label of level 2 (centred at 16.2 mm).
+\tikzset{dc sampling dictionary levels/.pic={
+  \begin{scope}[x=0.6mm, y=1mm]
+    % level L_M = 3 for M = 60
+    \fill[black!15] (42,0) rectangle (98,6);
+    % the levels 1 to 4 as blocks of consecutive indices
+    \foreach \a/\b in {0/12, 12/42, 42/98, 98/188} {
+      \draw[td/medium] (\a,0) rectangle (\b,6);
+    }
+    % further levels
+    \draw[td/hidden] (188,0) -- (206,0);
+    \draw[td/hidden] (188,6) -- (206,6);
+    % numbers of elements of the levels
+    \node[font=\small] at (6,3) {$12$};
+    \node[font=\small] at (27,3) {$30$};
+    \node[font=\small] at (70,3) {$56$};
+    \node[font=\small] at (143,3) {$90$};
+    % index of the last element of each level
+    \foreach \b in {12, 42, 98, 188} {
+      \node[anchor=south, font=\small, inner sep=1.5pt] at (\b,6) {$\b$};
+    }
+    % levels
+    \node[anchor=north, inner sep=2pt] at (6,-0.5) {$L = 1$};
+    \node[anchor=north, inner sep=2pt] at (27,-0.5) {$L = 2$};
+    \node[anchor=north, inner sep=2pt] at (70,-0.5) {$L = L_M = 3$};
+    \node[anchor=north, inner sep=2pt] at (143,-0.5) {$L = 4$};
+    % M consecutive indices, starting at the first element of level L_M
+    \tdDim{(42,0)}{(102,0)}{(42,-12)}{(102,-12)}{north}{$M = 60$}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{dc sampling dictionary levels}
+\end{tikzpicture}
