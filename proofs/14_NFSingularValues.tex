@@ -39,6 +39,13 @@
 %    - the derivative relations in lem:LargeOrder are proved with explicit relative errors instead of inserting asymptotic relations into differences
 %    - the uniformity of the derivative relation in the radius is proved, and the insertion into the integrals is justified
 %
+%  Corrections in round 2 (grid, 2026-11-28):
+%    - the asymptotic equivalence of sequences is def:SequenceAsymptoticEquivalence (was a convention in the Notation), and the numbers sigma^s_l(a) are def:NFSingularValuesBoundary (was a sentence in running text)
+%    - the positivity of the multipole norms is lem:NFNormsPositive (was running text); the uniformity in the radius of the proof of cor:NFSingularValuesAsymptotic is lem:NFUniformBounds, with the same equations and labels
+%    - new blocks: rem:SingularSystemEigenvalues, ex:SingularSystemDiagonal, rem:NFSingularValuesInterpretation, rem:NFSingularValuesFarField; figures fig:NFMultiplicity and fig:NFSingularValueDecay
+%    - references to sections and to running-text equations of Section 2.9 replaced by def:adjoint, def:double_factorial and def:asymptotic_notation
+%    - structural note (not changed): the proof of lem:NFUniformBounds uses the bounds eq:LargeOrderBesselRelativeError, eq:LargeOrderBesselDerivative and eq:LargeOrderBesselDerivativeError, which are proved in the proof of lem:LargeOrder but are not part of its statement
+%
 %  Open questions:
 %    - "Wieso ist sigma endlich?" For a = R, sigma^TM grows like sqrt(l), so the near-field operator is unbounded on TM modes. Only TE stays bounded; see rem:NF_a_eq_R. The placeholder "Rethink: why is sigma finite? Measuring the E-field, TE behaves differently" stays there.
 %    - for R = a, the near-field operator is not defined (def:near_field_operator requires R > a); rem:NF_a_eq_R speaks of it nevertheless
@@ -52,21 +59,16 @@ This section determines the factors with which the near-field operator maps norm
 \subsection*{Notation}
 
 Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-The radius $a$ of the ball $B_a$ (\cref{def:geometry}), the wavenumber $k$ and the wave impedance $Z$ (\cref{def:wavenumber}) are positive real numbers.
-The space of current densities is denoted by $\currents$ (\cref{def:currents}), and, for $R \in \reals$ with $R > a$, the field space on the measurement sphere $S_R$ by $\fields$ (\cref{def:field_space}) and the adjoint of the near-field operator $\nearop : \currents \to \fields$ by $\nearop^* : \fields \to \currents$.
+The radius $a \in \reals_{>0}$ of the ball $B_a$ is that of \cref{def:geometry}, and the wavenumber $k \in \reals_{>0}$ and the wave impedance $Z \in \reals_{>0}$ are those of \cref{def:wavenumber}.
+The space of current densities is denoted by $\currents$ (\cref{def:currents}), and, for $R \in \reals$ with $R > a$, the field space on the measurement sphere $S_R$ by $\fields$ (\cref{def:field_space}) and the adjoint (\cref{def:adjoint}) of the near-field operator $\nearop : \currents \to \fields$, which exists by \cref{lem:NearFieldOpBounded}, by $\nearop^* : \fields \to \currents$.
 The symbol $s$ denotes one of the two types $\mathrm{TE}$ and $\mathrm{TM}$.
 For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ of the regular and of the outgoing multipoles (\cref{def:multipoles}) without the index $m$ are those of \cref{lem:MultipoleNorms}.
-The double factorial is defined in \eqref{eq:DoubleFactorial}.
-For $\ell \in \mathbb{N}_0$, the derivatives of the functions that map $x \in \reals_{>0}$ to $x j_\ell(x)$ and to $x h_\ell^{(1)}(x)$ (\cref{def:bessel_hankel}) are denoted by $(x j_\ell)'$ and $(x h_\ell^{(1)})'$, as in \eqref{eq:xf_derivative}.
-For sequences $(f_\ell)_{\ell\in\mathbb{N}}$ and $(g_\ell)_{\ell\in\mathbb{N}}$ of real numbers with $g_\ell \neq 0$ for all sufficiently large $\ell$, the notation $f_\ell \simeq g_\ell$, also written $f_\ell \sim g_\ell$, means
-\begin{equation}
-  \frac{f_\ell}{g_\ell} \to 1
-  \qquad \text{as } \ell \to \infty.
-  \label{eq:LargeOrderAsymptoticEquivalence}
-\end{equation}
+The double factorial is that of \cref{def:double_factorial}, and, for integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
+For $\ell \in \mathbb{N}_0$, the derivatives of the functions that map $x \in \reals_{>0}$ to $x j_\ell(x)$ and to $x h_\ell^{(1)}(x)$ (\cref{def:bessel_hankel}) are denoted by $(x j_\ell)'$ and $(x h_\ell^{(1)})'$.
 
 \subsection{Singular Value Decomposition}
 
+This subsection describes the near-field operator by orthonormal families of multipoles.
 The expansion \eqref{eq:NearFieldOp} of the near-field operator (\cref{cor:NearFieldOp}) contains the multipoles together with their norms, so its coefficients do not show by which factor the near-field operator multiplies the norm of a current density.
 For this reason, the near-field operator is described by an orthonormal family in $\currents$, an orthonormal family in $\fields$, and positive factors that relate the two families.
 As shown in \cref{thm:FFSingularValues}, the far-field operator (\cref{def:far_field_operator}) is described in this way by normalized regular multipoles and normalized vector spherical harmonics.
@@ -75,7 +77,7 @@ It follows Colton and Kress \cite{ColtonKress2019}, who state it for compact ope
 
 \begin{definition}[Singular System]
 \label{def:SingularSystem}
-Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ be a bounded linear operator with adjoint $\mathcal{A}^*$ (\cref{sec:notation}).
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ be a bounded linear operator with the adjoint $\mathcal{A}^*$ (\cref{def:adjoint}).
 A sequence $(\sigma_n, \vect{v}_n, \vect{u}_n)_{n\in\mathbb{N}}$ of triples of a number $\sigma_n \in \reals_{>0}$, an element $\vect{v}_n \in \mathcal{X}$ and an element $\vect{u}_n \in \mathcal{Y}$ is a singular system of $\mathcal{A}$ if the sequences $(\vect{v}_n)_{n\in\mathbb{N}}$ and $(\vect{u}_n)_{n\in\mathbb{N}}$ are orthonormal, if
 \begin{equation}
   \mathcal{A}\vect{v}_n = \sigma_n\,\vect{u}_n
@@ -93,13 +95,53 @@ The numbers $\sigma_n$ are then called the singular values of $\mathcal{A}$, the
 \end{definition}
 
 By \eqref{eq:SingularSystemExpansion}, the operator $\mathcal{A}$ maps the component of $\vect{x} \in \mathcal{X}$ along each right singular vector $\vect{v}_n$ to the left singular vector $\vect{u}_n$, multiplied by the singular value $\sigma_n$.
+The following remark relates the singular values to the operator $\mathcal{A}^*\mathcal{A}$.
+
+\begin{remark}[Singular Values and Eigenvalues]
+\label[remark]{rem:SingularSystemEigenvalues}
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $(\sigma_n, \vect{v}_n, \vect{u}_n)_{n\in\mathbb{N}}$ be a singular system of a bounded linear operator $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ (\cref{def:SingularSystem}).
 By \eqref{eq:SingularSystemPairs}, the square of each singular value $\sigma_n$ is an eigenvalue of $\mathcal{A}^*\mathcal{A}$ with the eigenvector $\vect{v}_n$.
+\end{remark}
+
+The singular values of a singular system are positive.
+If an operator multiplies the elements of an orthonormal basis by negative numbers, the signs therefore appear in the left singular vectors, as the following example shows.
+
+\begin{example}[Diagonal Operator with Negative Entries]
+\label[example]{ex:SingularSystemDiagonal}
+Let $\mathcal{X}$ be a Hilbert space with an orthonormal basis $(\vect{e}_n)_{n\in\mathbb{N}}$, and let $(\lambda_n)_{n\in\mathbb{N}}$ be a bounded sequence of negative real numbers.
+The operator $\mathcal{A} : \mathcal{X} \to \mathcal{X}$ given by
+\begin{equation}
+  \mathcal{A}\vect{x} \define \sum_{n\in\mathbb{N}} \lambda_n \ip{\vect{x}}{\vect{e}_n}_{\mathcal{X}}\, \vect{e}_n
+  \label{eq:SingularSystemDiagonal}
+\end{equation}
+is linear, bounded and equal to its adjoint, because the numbers $\lambda_n$ are real and bounded.
+Every number $\lambda_n$ is the negative of its absolute value, so that
+\begin{equation}
+  \mathcal{A}\vect{e}_n = \abs{\lambda_n}\,(-\vect{e}_n),
+  \qquad
+  \mathcal{A}^*(-\vect{e}_n) = \abs{\lambda_n}\,\vect{e}_n
+  \qquad\text{for every } n \in \mathbb{N},
+  \label{eq:SingularSystemDiagonalPairs}
+\end{equation}
+and \eqref{eq:SingularSystemDiagonal} is the expansion \eqref{eq:SingularSystemExpansion} with the numbers $\abs{\lambda_n}$ and the elements $\vect{e}_n$ and $-\vect{e}_n$.
+Both sequences $(\vect{e}_n)_{n\in\mathbb{N}}$ and $(-\vect{e}_n)_{n\in\mathbb{N}}$ are orthonormal, so $(\abs{\lambda_n}, \vect{e}_n, -\vect{e}_n)_{n\in\mathbb{N}}$ is a singular system of $\mathcal{A}$ (\cref{def:SingularSystem}), whose left singular vectors are the negatives of its right singular vectors.
+\end{example}
 
 The normalization of the multipoles requires positive norms.
-For $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$, the four norms of the multipoles of degree $\ell$ in \cref{lem:MultipoleNorms} are positive.
-Indeed, by Olver et al.\ \cite[(10.53.1)]{DLMF}, the spherical Bessel function $j_\ell$ is given by a power series and is therefore continuous, and by Olver et al.\ \cite[(10.52.1)]{DLMF}, it is asymptotically equivalent to a positive multiple of the $\ell$-th power of its argument as the argument tends to $0$.
+The following lemma shows that the norms of the multipoles in \cref{lem:MultipoleNorms} are positive.
+
+\begin{lemma}[Positivity of the Multipole Norms]
+\label[lemma]{lem:NFNormsPositive}
+Let $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$.
+Then the norms $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ of \cref{lem:MultipoleNorms} are positive.
+\end{lemma}
+\begin{proof}
+The proof shows that the integrands of the norms of the regular multipoles are not identically zero and that the modulus of $h_\ell^{(1)}(kR)$ is positive.
+By Olver et al.\ \cite[(10.53.1)]{DLMF}, the spherical Bessel function $j_\ell$ is given by a power series and is therefore continuous, and by Olver et al.\ \cite[(10.52.1)]{DLMF}, it is asymptotically equivalent to a positive multiple of the $\ell$-th power of its argument as the argument tends to $0$.
 Hence $j_\ell$ is not identically zero on the interval $(0, ka)$, and the integrals in \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} are positive.
-Furthermore, by \eqref{eq:NFIntroHankelModulus}, the squared modulus of $h_\ell^{(1)}(kR)$ is a sum of positive terms, so the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} are positive.
+Furthermore, by \eqref{eq:NFIntroHankelModulus} in \cref{lem:HankelGrowth}, the squared modulus of $h_\ell^{(1)}(kR)$ is a sum of positive terms, so the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} are positive.
+\end{proof}
+
 The following theorem divides the multipoles by their norms and shows that the near-field operator maps each normalized regular multipole to a positive multiple of the negative of the normalized outgoing multipole with the same indices.
 
 \begin{theorem}[Singular Values of the Near-Field Operator]
@@ -242,7 +284,7 @@ By the definitions \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_sv_product}, every 
 and, by \eqref{eq:NF_vectors_TM} and \eqref{eq:NF_sv_product}, every term of the second sum satisfies the same identity with $\mathrm{TM}$ and $\vect{N}$ in place of $\mathrm{TE}$ and $\vect{M}$.
 Hence the terms of the two series in \eqref{eq:NearFieldOp} are exactly the terms of the series in \eqref{eq:NF_svd_series}.
 These terms are pairwise orthogonal in $\fields$, because the left singular vectors are orthonormal.
-Moreover, by (i) and the definition of the adjoint, the coefficient of every term satisfies
+Moreover, by (i) and the definition of the adjoint (\cref{def:adjoint}), the coefficient of every term satisfies
 \begin{equation}
   \sigma_n \ip{\vect{J}}{\vect{v}_n}_{\currents}
   = \ip{\vect{J}}{\nearop^*\vect{u}_n}_{\currents}
@@ -257,15 +299,43 @@ For fixed $\ell$ and $s$, the singular value $\sigma^s_\ell(R)$ does not depend 
 This proves (iv).
 
 \proofstep{Singular Values.}
-The numbers $\sigma^s_\ell(R)$ are positive, because the norms in \eqref{eq:NF_sv_product} are positive.
+The numbers $\sigma^s_\ell(R)$ are positive, because the norms in \eqref{eq:NF_sv_product} are positive by \cref{lem:NFNormsPositive}.
 Together with the orthonormality of the singular vectors, (i) and (iv), the enumeration $(\sigma_n, \vect{v}_n, \vect{u}_n)_{n\in\mathbb{N}}$ is therefore a singular system of $\nearop$ (\cref{def:SingularSystem}), which proves (ii).
 \end{proof}
+
+As in \cref{ex:SingularSystemDiagonal}, the left singular vectors $\vect{u}^s_{\ell m}$ in \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} are the negatives of the normalized outgoing multipoles, because the near-field operator maps every normalized regular multipole to a negative multiple of the outgoing multipole with the same indices, as the first line of \eqref{eq:NF_forward_TE} shows for the magnetic multipoles.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_mode_multiplicity}
+  \caption{The pairs $(\ell,m)$ of degrees $\ell \in \set{1,2,3}$ and orders $m \in \set{-\ell, \dots, \ell}$ of the singular vectors of one type $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+    The $2\ell+1$ right singular vectors $\vect{v}^s_{\ell m}$ of degree $\ell$ (one row) share the singular value $\sigma^s_\ell(R)$, so this singular value has multiplicity $2\ell+1$, as stated in \cref{thm:NFSingularValues}~(iv).}
+  \label{fig:NFMultiplicity}
+\end{figure}
+
+\Cref{fig:NFMultiplicity} illustrates statement~(iv) of \cref{thm:NFSingularValues} for the degrees $1$, $2$ and $3$.
 
 \subsection{Asymptotic Behavior}
 
 As shown in \cref{thm:NFSingularValues}, the singular values of the near-field operator are given by \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, so they depend on the degree through the spherical Bessel and Hankel functions (\cref{def:bessel_hankel}).
 These formulas do not show directly how fast the singular values change with the degree.
-For this reason, the following lemma determines the spherical Bessel and Hankel functions for a fixed argument and large degrees, in terms of the double factorials \eqref{eq:DoubleFactorial}.
+For this reason, the spherical Bessel and Hankel functions are compared, for a fixed argument and large degrees, with quotients of powers of the argument and double factorials (\cref{def:double_factorial}).
+The following definition introduces asymptotic equivalence of sequences and thereby specifies this comparison.
+It extends the asymptotic equivalence of functions (\cref{def:asymptotic_notation}) to sequences.
+
+\begin{definition}[Asymptotic Equivalence of Sequences]
+\label{def:SequenceAsymptoticEquivalence}
+Let $(f_\ell)_{\ell\in\mathbb{N}}$ and $(g_\ell)_{\ell\in\mathbb{N}}$ be sequences of real numbers with $g_\ell \neq 0$ for all sufficiently large $\ell$.
+The sequence $(f_\ell)_{\ell\in\mathbb{N}}$ is asymptotically equivalent to $(g_\ell)_{\ell\in\mathbb{N}}$, written $f_\ell \simeq g_\ell$ or $f_\ell \sim g_\ell$, if the quotients of their terms tend to $1$,
+\begin{equation}
+  \frac{f_\ell}{g_\ell} \to 1
+  \qquad \text{as } \ell \to \infty.
+  \label{eq:LargeOrderAsymptoticEquivalence}
+\end{equation}
+\end{definition}
+
+Two sequences are asymptotically equivalent if the relative difference of their terms tends to zero.
+The following lemma determines the spherical Bessel and Hankel functions of large degree in this sense, together with explicit bounds for the relative errors.
 
 \begin{lemma}[Spherical Bessel and Hankel Functions of Large Order]
 \label[lemma]{lem:LargeOrder}
@@ -343,7 +413,7 @@ For $n \in \mathbb{N}$, the relative error of the first relation in \eqref{eq:La
   \abs{\delta_n(x)} \overset{\eqref{eq:LargeOrderBesselError}}{\leq} e^{x^2/(2(2n+3))} - 1.
   \label{eq:LargeOrderBesselRelativeError}
 \end{equation}
-By the recurrence \eqref{eq:xf_derivative}, which follows from Olver et al.\ \cite[(10.51.2)]{DLMF}, and by the definition of the double factorial,
+By the recurrence \eqref{eq:xf_derivative}, which follows from Olver et al.\ \cite[(10.51.2)]{DLMF}, and by the definition of the double factorial (\cref{def:double_factorial}),
 \begin{equation}
   (x j_\ell)'(x) = x\,j_{\ell-1}(x) - \ell\,j_\ell(x),
   \qquad
@@ -444,7 +514,7 @@ Moreover, the $j$ factors of the second denominator are all larger than $\ell$.
 The last inequality follows from the exponential series without its term with $j = 0$.
 Hence \eqref{eq:LargeOrderHankelError} holds, and, since the modulus is the square root of the squared modulus, the first relation in \eqref{eq:LargeOrderHankel} follows.
 
-By the recurrence \eqref{eq:xf_derivative}, which follows from Olver et al.\ \cite[(10.51.2)]{DLMF}, and by the definition of the double factorial,
+By the recurrence \eqref{eq:xf_derivative}, which follows from Olver et al.\ \cite[(10.51.2)]{DLMF}, and by the definition of the double factorial (\cref{def:double_factorial}),
 \begin{equation}
   (x h_\ell^{(1)})'(x) = x\,h_{\ell-1}^{(1)}(x) - \ell\,h_\ell^{(1)}(x),
   \qquad
@@ -480,8 +550,67 @@ By \eqref{eq:LargeOrderHankelSandwich}, the quotient of $\abs{(x h_\ell^{(1)})'(
 Hence the second relation in \eqref{eq:LargeOrderHankel} holds.
 \end{proof}
 
-The following corollary inserts \cref{lem:LargeOrder} into the explicit form of the singular values in \cref{thm:NFSingularValues}.
-For $R = a$, the numbers $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$ are defined by the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}.
+The integrals in \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} contain the spherical Bessel functions at the arguments $x = kr$ for all $r \in (0, a]$, whereas the relations of \cref{lem:LargeOrder} hold for a fixed argument.
+The following lemma bounds the squares of $j_\ell(kr)$ and of the derivative of $r j_\ell(kr)$ with respect to $r$ by the squares of their approximations, uniformly in $r \in (0, a]$.
+
+\begin{lemma}[Uniform Bounds for the Integrands]
+\label[lemma]{lem:NFUniformBounds}
+For $\ell \in \mathbb{N}$ with $\ell \geq 2$, let
+\begin{equation}
+  \varepsilon_\ell \define 3\del{e^{(ka)^2/(2(2\ell+1))} - 1}.
+  \label{eq:LargeOrderUniformErrorDerivative}
+\end{equation}
+Then $\varepsilon_\ell \to 0$ as $\ell \to \infty$, and, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$ and $\varepsilon_\ell < 1$ and every $r \in (0, a]$,
+\begin{align}
+  \del{1 - \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}
+  &\leq j_\ell(kr)^2
+  \leq \del{1 + \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2},
+  \label{eq:NFUniformSquaresBessel} \\
+  \del{1 - \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}
+  &\leq \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2
+  \leq \del{1 + \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}.
+  \label{eq:NFUniformSquaresDerivative}
+\end{align}
+\end{lemma}
+\begin{proof}
+The proof evaluates the error bounds of \cref{lem:LargeOrder} and of its proof at the arguments $x = kr$ with $r \in (0, a]$ and bounds them independently of $r$.
+
+\proofstep{Derivatives.}
+The formula \eqref{eq:NF_sv_TM} contains derivatives with respect to $r$ and $R$, whereas \cref{lem:LargeOrder} refers to derivatives with respect to $x$.
+By the chain rule, they are equal,
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)} = (x j_\ell)'(x)\big|_{x = kr},
+  \qquad
+  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
+  \label{eq:NFChainRule}
+\end{equation}
+so \cref{lem:LargeOrder} can also be inserted for both derivatives.
+
+\proofstep{Uniformity in the Radius.}
+For $r \in (0, a]$, the argument $x = kr$ takes the values in $(0, ka]$, and the bounds \eqref{eq:LargeOrderBesselError} and \eqref{eq:LargeOrderBesselDerivativeError} increase with $x$, so they are largest at $x = ka$.
+Hence, for every $\ell \in \mathbb{N}$, the relative error of the first relation in \eqref{eq:LargeOrderBessel} is on the whole interval at most
+\begin{equation}
+  e^{(ka)^2/(2(2\ell+3))} - 1,
+  \label{eq:LargeOrderUniformError}
+\end{equation}
+and, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$, the relative error $\eta_\ell(x)$ of the second relation is on the whole interval at most $\varepsilon_\ell$.
+Neither \eqref{eq:LargeOrderUniformError} nor \eqref{eq:LargeOrderUniformErrorDerivative} depends on $r$, both tend to $0$ as $\ell \to \infty$, and \eqref{eq:LargeOrderUniformError} is at most $\varepsilon_\ell$.
+
+\proofstep{Squares.}
+Let $\ell \in \mathbb{N}$ with $\ell \geq 2$ and $\varepsilon_\ell < 1$.
+Since a number whose relative error is at most $\varepsilon_\ell$ has a square between the factors $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the square of its approximation, \eqref{eq:LargeOrderBesselRelativeError}, \eqref{eq:LargeOrderBesselDerivative} and \eqref{eq:NFChainRule} give \eqref{eq:NFUniformSquaresBessel} and \eqref{eq:NFUniformSquaresDerivative} for every $r \in (0, a]$.
+\end{proof}
+
+The explicit forms \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} are also defined for $R = a$, whereas the near-field operator and its singular values are defined only for $R > a$ (\cref{def:near_field_operator,thm:NFSingularValues}).
+The following definition introduces the numbers that the explicit forms give for $R = a$ and thereby specifies the singular value formulas on the boundary of the ball $B_a$.
+
+\begin{definition}[Singular Value Formulas for $R = a$]
+\label{def:NFSingularValuesBoundary}
+For $\ell \in \mathbb{N}$, the numbers $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ are the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} with $R = a$.
+\end{definition}
+
+The numbers $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ are defined by formulas and not as singular values, because the near-field operator is defined only for $R > a$.
+The following corollary inserts \cref{lem:LargeOrder,lem:NFUniformBounds} into the explicit forms of the singular values in \cref{thm:NFSingularValues} for $R > a$ and into \cref{def:NFSingularValuesBoundary} for $R = a$.
 
 \begin{corrolary}[Decay of the Singular Values]
 \label[corrolary]{cor:NFSingularValuesAsymptotic}
@@ -499,44 +628,10 @@ Then, as $\ell \to \infty$,
 \begin{proof}
 The proof inserts \cref{lem:LargeOrder} into \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, with $x = kr$ for $j_\ell$ and $x = kR$ for $h_\ell^{(1)}$.
 
-\proofstep{Derivatives.}
-The formula \eqref{eq:NF_sv_TM} contains derivatives with respect to $r$ and $R$, whereas \cref{lem:LargeOrder} refers to derivatives with respect to $x$.
-By the chain rule, they are equal,
-\begin{equation}
-  \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)} = (x j_\ell)'(x)\big|_{x = kr},
-  \qquad
-  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
-  \label{eq:NFChainRule}
-\end{equation}
-so \cref{lem:LargeOrder} can also be inserted for both derivatives.
-
-\proofstep{Uniformity in the Radius.}
-In the integrals, the argument $x = kr$ takes the values in $(0, ka]$, and the bounds \eqref{eq:LargeOrderBesselError} and \eqref{eq:LargeOrderBesselDerivativeError} increase with $x$, so they are largest at $x = ka$.
-Hence, for every $\ell \in \mathbb{N}$, the relative error of the first relation in \eqref{eq:LargeOrderBessel} is on the whole interval at most
-\begin{equation}
-  e^{(ka)^2/(2(2\ell+3))} - 1,
-  \label{eq:LargeOrderUniformError}
-\end{equation}
-and, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$, the relative error $\eta_\ell(x)$ of the second relation is on the whole interval at most
-\begin{equation}
-  \varepsilon_\ell \define 3\del{e^{(ka)^2/(2(2\ell+1))} - 1}.
-  \label{eq:LargeOrderUniformErrorDerivative}
-\end{equation}
-Neither \eqref{eq:LargeOrderUniformError} nor \eqref{eq:LargeOrderUniformErrorDerivative} depends on $r$, both tend to $0$ as $\ell \to \infty$, and \eqref{eq:LargeOrderUniformError} is at most $\varepsilon_\ell$.
-Let $\ell \geq 2$ with $\varepsilon_\ell < 1$.
-Since a number whose relative error is at most $\varepsilon_\ell$ has a square between the factors $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the square of its approximation, \eqref{eq:LargeOrderBesselRelativeError}, \eqref{eq:LargeOrderBesselDerivative} and \eqref{eq:NFChainRule} give, for every $r \in (0, a]$,
-\begin{align}
-  \del{1 - \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}
-  &\leq j_\ell(kr)^2
-  \leq \del{1 + \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2},
-  \label{eq:NFUniformSquaresBessel} \\
-  \del{1 - \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}
-  &\leq \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2
-  \leq \del{1 + \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}.
-  \label{eq:NFUniformSquaresDerivative}
-\end{align}
+\proofstep{Insertion.}
+Let $\varepsilon_\ell$ with $\ell \in \mathbb{N}$ and $\ell \geq 2$ be the numbers of \cref{lem:NFUniformBounds}, and let $\ell \geq 2$ with $\varepsilon_\ell < 1$.
 Integrating \eqref{eq:NFUniformSquaresBessel} with the weight $r^2$, and the sum of \eqref{eq:NFUniformSquaresDerivative} and $\ell(\ell+1)$ times \eqref{eq:NFUniformSquaresBessel}, over $r \in (0,a]$ bounds the integrals in \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} from below and above by $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the integrals of the approximations.
-Since both factors tend to $1$, the approximations of \cref{lem:LargeOrder} can be inserted into the integrands.
+Since both factors tend to $1$ by \cref{lem:NFUniformBounds}, the approximations of \cref{lem:LargeOrder} can be inserted into the integrands.
 At the fixed argument $x = kR$, the relations \eqref{eq:LargeOrderHankel} can be inserted into the sum in \eqref{eq:NF_sv_TM}, because the quotient of a sum of two positive numbers and the sum of their approximations lies between the two quotients of the summands and their approximations.
 Square roots and products preserve the relation $\simeq$.
 
@@ -584,12 +679,28 @@ For $a < R$, both families of singular values decay geometrically, because by \c
   \label{eq:NFGeometricFactor}
 \end{equation}
 For $a = R$, the factor \eqref{eq:NFGeometricFactor} is $1$.
-By \cref{cor:NFSingularValuesAsymptotic}, the TE singular values are then asymptotically equivalent to a constant multiple of $\ell^{-3/2}$, whereas the TM singular values are asymptotically equivalent to a constant multiple of $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
+By \cref{cor:NFSingularValuesAsymptotic}, the numbers $\sigma\TE_\ell(a)$ of \cref{def:NFSingularValuesBoundary} are then asymptotically equivalent to a constant multiple of $\ell^{-3/2}$, whereas the numbers $\sigma\TM_\ell(a)$ are asymptotically equivalent to a constant multiple of $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
 \misspar{Rethink: why is sigma finite? Measuring the E-field, TE behaves differently}
 \end{remark}
 
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_singular_value_decay}
+  \caption{The TE singular values (left) and the TM singular values (right) of the near-field operator for $ka = 2$ and $R/a = 1$, $1.5$ and $3$, each divided by its value for $\ell = 1$, against the degree $\ell$, on a logarithmic scale.
+    For $R = a$, the numbers of \cref{def:NFSingularValuesBoundary} are shown.
+    The singular values of the far-field operator (\cref{thm:FFSingularValues}), divided by their values for $\ell = 1$, are shown for comparison.
+    For $R > a$, both families decay with the factor $(a/R)^\ell$ (\cref{cor:NFSingularValuesAsymptotic}), and, for $R = a$, the TE numbers decrease, whereas the TM numbers increase from the degree $2$ on, in accordance with \cref{rem:NF_a_eq_R}.}
+  \label{fig:NFSingularValueDecay}
+\end{figure}
+
+\Cref{fig:NFSingularValueDecay} illustrates \cref{cor:NFSingularValuesAsymptotic} and \cref{rem:NF_a_eq_R}.
+
 \subsection{Discussion}
 
+The following remarks summarize the singular value decomposition of the near-field operator and compare it with that of the far-field operator.
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:NFSingularValuesInterpretation}
 Let $R \in \reals$ with $R > a$, and let $\sigma^s_\ell(R)$ with $\ell \in \mathbb{N}$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be the singular values of the near-field operator $\nearop$ (\cref{thm:NFSingularValues}).
 As shown in \cref{thm:NFSingularValues,cor:NFSingularValuesAsymptotic}, $\nearop$ maps each normalized regular multipole to the singular value times the negative of the normalized outgoing multipole of the same type, degree and order, and, as $\ell \to \infty$,
 \begin{equation}
@@ -599,6 +710,12 @@ As shown in \cref{thm:NFSingularValues,cor:NFSingularValuesAsymptotic}, $\nearop
   \label{eq:NF_sv_Discussion}
 \end{equation}
 Both families of singular values decay geometrically in the degree, with the ratio of the radius of the ball $B_a$ to the radius of the measurement sphere as the base, so a measurement sphere with a larger radius corresponds to a faster decay.
-In contrast to the singular values of the far-field operator (\cref{thm:FFSingularValues}), which are proportional to the norms of the regular multipoles alone, the singular values of the near-field operator contain the norms of the outgoing multipoles on $S_R$ as a second factor.
-For the magnetic multipoles, this factor is the product of $R$ and the modulus of $h_\ell^{(1)}(kR)$ (\cref{lem:MultipoleNorms}), which increases with the degree by \eqref{eq:NFIntroHankelModulus}.
-As shown in \cref{cor:NFSingularValuesAsymptotic}, the numbers defined by the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} for $R = a$ satisfy the relations \eqref{eq:NF_sv_Discussion} with the factor $a/R$ equal to $1$, so that the TE and the TM numbers behave differently, as stated in \cref{rem:NF_a_eq_R}.
+As shown in \cref{cor:NFSingularValuesAsymptotic}, the numbers $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ of \cref{def:NFSingularValuesBoundary} satisfy the relations \eqref{eq:NF_sv_Discussion} with the factor $a/R$ equal to $1$, so that the TE and the TM numbers behave differently, as stated in \cref{rem:NF_a_eq_R}.
+\end{remark}
+
+\begin{remark}[Comparison with the Far Fields]
+\label[remark]{rem:NFSingularValuesFarField}
+Let $R \in \reals$ with $R > a$, and let $\ell \in \mathbb{N}$.
+As shown in \cref{thm:FFSingularValues,thm:NFSingularValues}, the singular values of the far-field operator are proportional to the norms of the regular multipoles alone, whereas the singular values of the near-field operator contain the norms of the outgoing multipoles on $S_R$ as a second factor.
+For the magnetic multipoles, this factor is the product of $R$ and the modulus of $h_\ell^{(1)}(kR)$ (\cref{lem:MultipoleNorms}), which increases with the degree by \cref{lem:HankelGrowth}.
+\end{remark}

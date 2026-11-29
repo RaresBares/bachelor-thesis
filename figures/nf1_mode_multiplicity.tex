@@ -1,0 +1,36 @@
+% Index set of the singular vectors of one type s in thm:NFSingularValues (iv):
+% the pairs (l, m) with l in {1, 2, 3} and m in {-l, ..., l}; the 2l+1 pairs
+% of a row share the singular value sigma^s_l(R).
+% Drawn with tikztool/tikzdrawings.sty. Included from
+% proofs/14_NFSingularValues.tex after thm:NFSingularValues.
+%
+% Numerical check: row l has the dots m = -l, ..., l, that is 3, 5 and 7 dots
+% (2l+1 for l = 1, 2, 3, in total 15 = 3 + 5 + 7). Units: 9 mm between the
+% columns m and 8 mm between the rows. The frame of row l spans
+% m in [-l-0.35, l+0.35] and lies 0.3 units above and below the row, so the
+% frames of neighboring rows are 0.4 units (3.2 mm) apart. The labels l = ...
+% end at m = -4.0, left of the widest frame (left edge at m = -3.35), and
+% the singular values at m = 3.75 (0.4 units = 3.6 mm right of the widest
+% frame, whose right edge is at m = 3.35).
+% Labels checked in the PDF at 150 dpi for overlaps.
+\tikzset{nf1 mode multiplicity/.pic={
+  \begin{scope}[x=9mm, y=8mm]
+    \foreach \l in {1,2,3} {
+      \draw[td/narrow, rounded corners=1.5mm]
+        (-\l-0.35,-\l+0.3) rectangle (\l+0.35,-\l-0.3);
+      \foreach \m in {-\l,...,\l} {
+        \fill (\m,-\l) circle[radius=0.6mm];
+      }
+      \node[anchor=east] at (-4.0,-\l) {$\ell = \l$};
+      \node[anchor=west] at (3.75,-\l) {$\sigma^s_{\l}(R)$};
+    }
+    % orders
+    \foreach \m in {-3,...,3} {
+      \node[anchor=north, inner sep=1pt] at (\m,-3.45) {$\m$};
+    }
+    \node[anchor=north, inner sep=1pt] at (4.0,-3.45) {$m$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf1 mode multiplicity}
+\end{tikzpicture}

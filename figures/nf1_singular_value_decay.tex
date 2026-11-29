@@ -1,0 +1,73 @@
+% Decay of the singular values of the near-field operator (cor:NFSingularValuesAsymptotic,
+% rem:NF_a_eq_R) compared with the far-field singular values (thm:FFSingularValues):
+% sigma^s_l(R) / sigma^s_1(R) for ka = 2 and R/a = 1, 1.5, 3 (for R = a the
+% numbers of def:NFSingularValuesBoundary), and sigma^s_l / sigma^s_1 of the far
+% field, for l = 1, ..., 15; left TE, right TM.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/14_NFSingularValues.tex
+% after rem:NF_a_eq_R.
+%
+% Values computed with python3 (decimal, 80 digits), k = 2, a = 1, rounded to 4 digits:
+%   ||M^reg_l||^2 = int_0^a j_l(kr)^2 r^2 dr = (a^3/2) [j_l(ka)^2 - j_{l-1}(ka) j_{l+1}(ka)],
+%   ||N^reg_l||^2 = [(l+1) I_{l-1} + l I_{l+1}] / (2l+1) with I_n = ||M^reg_n||^2,
+%   ||M^out_l||^2 = R^2 |h_l(kR)|^2, ||N^out_l||^2 = R^2 [(l+1)|h_{l-1}|^2 + l |h_{l+1}|^2] / (2l+1),
+%   |h_n(x)|^2 from the positive sum of DLMF 10.49.18; then eq:NF_sv_product
+%   and eq:FF_sv_TE, eq:FF_sv_TM. The constants k^2 Z and k sqrt(Z) cancel in
+%   the quotients, so the curves depend only on ka and R/a.
+% Checks (2026-11-28): the closed forms of the two TM norms agree with Simpson
+%   integration of eq:norm_N_reg and with the recurrence formula for
+%   (x h_l)' in eq:norm_N_out (relative differences below 1e-6); the Lommel
+%   form of ||M^reg_l||^2 agrees with Simpson integration (below 1e-6).
+%   The quotient exact/asymptotic of cor:NFSingularValuesAsymptotic is
+%   1.026 (TE) and 1.009 (TM) at l = 10 and 1.0018 (TE), 1.0006 (TM) at l = 40
+%   for ka = 2, R = a, and 1.081 (TE), 1.078 (TM) at l = 40 for ka = 2, R = 2a,
+%   so the relations of the corollary hold numerically. For R = 1.5 a, the
+%   quotient of the TE values at l = 15 and l = 14 is 0.600, close to
+%   (a/R) (2l+1) sqrt(2l+3) / ((2l+3) sqrt(2l+5)) = 0.604 at l = 14.
+%   For R = a the TE values decrease, and the TM values decrease from l = 1 to
+%   l = 2 (0.939) and increase for l >= 2 (0.939, 0.950, 1.028, ...).
+%   The legend lies in the lower left of the TM panel, where every curve is
+%   above 2e-4 for l <= 7.
+\tikzset{nf1 singular value decay/.pic={
+  \pgfplotsset{
+    nf1 sv axis/.style={
+      width=5.2cm, height=4.8cm, scale only axis,
+      xmin=0.5, xmax=15.5, ymin=1e-14, ymax=10,
+      xtick={1,5,10,15},
+      ytick={1e-12,1e-8,1e-4,1},
+      xlabel={degree $\ell$},
+      grid=major,
+      major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+      axis line style={draw=black, line width=\tdvalue{fine width}},
+      tick style={draw=black, line width=\tdvalue{fine width}},
+      title style={font=\small, yshift=-1mm},
+      every axis plot/.append style={mark size=1pt},
+    },
+    nf1 sv a/.style={black, line width=\tdvalue{narrow width}, mark=*},
+    nf1 sv b/.style={black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt, mark=o, mark options={solid}},
+    nf1 sv c/.style={black, line width=\tdvalue{narrow width}, dash pattern=on 1pt off 1.6pt, mark=square*, mark options={solid}},
+    nf1 sv ff/.style={black!45, line width=\tdvalue{wide width}},
+  }
+  \begin{semilogyaxis}[nf1 sv axis, name=te, title={$s = \mathrm{TE}$},
+      ylabel={$\sigma^s_\ell / \sigma^s_1$}]
+    \addplot[nf1 sv a] coordinates {(1,1) (2,0.4909) (3,0.252) (4,0.1565) (5,0.1114) (6,0.08527) (7,0.06824) (8,0.05632) (9,0.04756) (10,0.04089) (11,0.03565) (12,0.03146) (13,0.02804) (14,0.02519) (15,0.02281)};
+    \addplot[nf1 sv b] coordinates {(1,1) (2,0.4115) (3,0.1431) (4,0.05136) (5,0.02142) (6,0.01016) (7,0.005186) (8,0.00277) (9,0.001526) (10,0.0008602) (11,0.0004935) (12,0.0002872) (13,0.0001691) (14,0.0001005) (15,6.026e-05)};
+    \addplot[nf1 sv c] coordinates {(1,1) (2,0.3718) (3,0.1027) (4,0.02307) (5,0.004517) (6,0.0008303) (7,0.0001567) (8,3.261e-05) (9,7.558e-06) (10,1.892e-06) (11,4.974e-07) (12,1.353e-07) (13,3.77e-08) (14,1.071e-08) (15,3.09e-09)};
+    \addplot[nf1 sv ff] coordinates {(1,1) (2,0.3609) (3,0.09482) (4,0.01961) (5,0.00335) (6,0.0004875) (7,6.182e-05) (8,6.95e-06) (9,7.017e-07) (10,6.431e-08) (11,5.396e-09) (12,4.175e-10) (13,2.997e-11) (14,2.007e-12) (15,1.26e-13)};
+  \end{semilogyaxis}
+  \begin{semilogyaxis}[nf1 sv axis, at={(te.south east)}, anchor=south west, xshift=5mm,
+      title={$s = \mathrm{TM}$}, yticklabels={},
+      legend pos=south west, legend cell align=left,
+      legend style={draw=black, line width=\tdvalue{fine width}, fill=white, font=\small}]
+    \addplot[nf1 sv a] coordinates {(1,1) (2,0.9391) (3,0.95) (4,1.028) (5,1.117) (6,1.205) (7,1.288) (8,1.366) (9,1.441) (10,1.513) (11,1.581) (12,1.647) (13,1.71) (14,1.771) (15,1.831)};
+    \addlegendentry{$R = a$}
+    \addplot[nf1 sv b] coordinates {(1,1) (2,0.658) (3,0.3611) (4,0.2148) (5,0.1416) (6,0.09686) (7,0.0669) (8,0.04628) (9,0.032) (10,0.02209) (11,0.01523) (12,0.01048) (13,0.007198) (14,0.004938) (15,0.003382)};
+    \addlegendentry{$R = 1.5\,a$}
+    \addplot[nf1 sv c] coordinates {(1,1) (2,0.5621) (3,0.2093) (4,0.05977) (5,0.0146) (6,0.003415) (7,0.0008564) (8,0.0002397) (9,7.242e-05) (10,2.277e-05) (11,7.313e-06) (12,2.379e-06) (13,7.802e-07) (14,2.574e-07) (15,8.529e-08)};
+    \addlegendentry{$R = 3\,a$}
+    \addplot[nf1 sv ff] coordinates {(1,1) (2,0.5442) (3,0.1913) (4,0.04952) (5,0.01015) (6,0.001722) (7,0.0002494) (8,3.151e-05) (9,3.532e-06) (10,3.557e-07) (11,3.253e-08) (12,2.725e-09) (13,2.106e-10) (14,1.51e-11) (15,1.01e-12)};
+    \addlegendentry{far field}
+  \end{semilogyaxis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf1 singular value decay}
+\end{tikzpicture}

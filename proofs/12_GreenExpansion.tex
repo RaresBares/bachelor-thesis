@@ -37,6 +37,10 @@
 %    - conjugation: projections use Phi* and the result is (M^reg)^H e_j
 %    - the step "curl D = sum ... Phi" (yellow note) is replaced by a complete argument: Step 4 below
 %
+%  Corrections in round 2 (grid, 2026-11-28):
+%    - the Discussion consists of rem:GreenExpansionDifference and rem:GreenExpansionInterpretation; the agreement with the divergences refers to lem:NFIntroGreenDivergence and lem:NFIntroGradientDivergence instead of equation numbers
+%    - the Hermitian transpose is plain notation (no reference to a section); figure fig:GreenExpansionPoints added
+%
 %  Open questions:
 %    - cite the scalar addition theorem and the convergence statement (only needed for the old proof in the throwaway chapter)
 %    - Kuang, Miller and Miller, IEEE TAP 2025, Eq. (8), was suggested as a further source; it is not cited, because its bibliographic data could not be checked
@@ -50,17 +54,17 @@ This section states expansions of the dyadic Green's function in products of mul
 
 Throughout this section, $g$ and $\matr{G}$ denote the scalar and the dyadic Green's function (\cref{def:greens_function}), and $\matr{I}$ denotes the $3\times3$ identity matrix.
 The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-The wavenumber $k \in \reals_{>0}$ is that of \cref{def:wavenumber}, and $\Herm$ denotes the Hermitian transpose (\cref{sec:notation}).
+The wavenumber $k \in \reals_{>0}$ is that of \cref{def:wavenumber}, and the superscript $\Herm$ denotes the Hermitian transpose.
 For $\ell \in \mathbb{N}_0$ and $m \in \set{-\ell, \dots, \ell}$, the regular and the outgoing gradients $\vect{L}\regular_{\ell m}$ and $\vect{L}\outgoing_{\ell m}$, and, for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the regular and the outgoing multipoles $\vect{M}\regular_{\ell m}$, $\vect{N}\regular_{\ell m}$, $\vect{M}\outgoing_{\ell m}$ and $\vect{N}\outgoing_{\ell m}$ are those of \cref{def:multipoles}.
 A sum with the index $\ell\geq1,\,m$ extends over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and a sum with the index $\ell\geq0,\,m$ over all $\ell \in \mathbb{N}_0$ and $m \in \set{-\ell, \dots, \ell}$.
 
 \subsection{Expansion of the Green's Functions}
 
-The scalar and the dyadic Green's function depend on the observation point and on the source point only through their difference, so they do not separate the two points.
+This subsection expands the scalar and the dyadic Green's function in products of functions of the observation point and functions of the source point.
+Both Green's functions depend on the observation point and on the source point only through their difference, so they do not separate the two points.
 For this reason, the following theorem expands the product of $\matr{I}$ and $g$ into a series whose terms are products of a function of the observation point and a function of the source point.
 These functions are the multipoles and the gradients of the scalar spherical wave functions (\cref{def:multipoles}), outgoing ones at the observation point and regular ones at the source point.
-The theorem is a classical result and is stated without proof.
-Expansions of this type are given by Tai \cite{Tai1994} and by Chew \cite{Chew1990}, up to the normalization of the multipoles.
+The theorem is a classical result and is stated without proof, and expansions of this type are given by Tai \cite{Tai1994} and by Chew \cite{Chew1990}, up to the normalization of the multipoles.
 
 \begin{theorem}[Multipole Expansion of $\matr{I}g$]
 \label{thm:GreenExpansion}
@@ -79,8 +83,19 @@ Then
 Every term of the series in \eqref{eq:Ig_expansion} is the product of a column vector that depends only on the observation point $\vect{r}$ and a row vector that depends only on the source point $\vect{r}'$.
 The outgoing functions are evaluated at the point with the larger norm and the regular functions at the point with the smaller norm, so the series separates the two points.
 
-By \cref{def:greens_function}, the dyadic Green's function is the sum of $\matr{I}g$ and the term with the second derivatives of $g$ in \eqref{eq:greens_function}.
-This term cancels the series of the gradients in \eqref{eq:Ig_expansion}, as the following corollary states.
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_green_coordinates}
+  \caption{The source point $\vect{r}'$ on the sphere of radius $\norm{\vect{r}'}$ (dashed) and the observation point $\vect{r}$ on the sphere of the larger radius $\norm{\vect{r}}$, as in \cref{thm:GreenExpansion}.
+    The Green's functions depend only on the difference $\vect{r} - \vect{r}'$.
+    In each term of the series \eqref{eq:Ig_expansion}, the outgoing multipole, for example $\vect{M}\outgoing_{\ell m}$, is evaluated at $\vect{r}$, and the regular multipole, for example $\vect{M}\regular_{\ell m}$, is evaluated at $\vect{r}'$.}
+  \label{fig:GreenExpansionPoints}
+\end{figure}
+
+\Cref{fig:GreenExpansionPoints} illustrates the hypothesis of \cref{thm:GreenExpansion} and the points at which the functions in \eqref{eq:Ig_expansion} are evaluated.
+
+By \cref{def:greens_function}, the dyadic Green's function is the sum of $\matr{I}g$ and the matrix of the second derivatives of $g$, divided by $k^2$.
+The following corollary states that the expansion of the dyadic Green's function contains no gradients, so that this matrix cancels the series of the gradients in \eqref{eq:Ig_expansion}.
 The corollary is a classical result as well, it is stated without proof, and expansions of this type are given by Tai \cite{Tai1994} and by Chew \cite{Chew1990}, up to the normalization of the multipoles.
 
 \begin{corrolary}[Multipole Expansion of the Dyadic Green's Function]
@@ -96,6 +111,10 @@ Then
 
 \subsection{Discussion}
 
+The following remarks compare the expansions of \cref{thm:GreenExpansion,cor:GreenExpansionG} and relate them to the divergence of the kernel.
+
+\begin{remark}[Expansion of the Second Derivatives]
+\label[remark]{rem:GreenExpansionDifference}
 Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
 As shown in \cref{thm:GreenExpansion,cor:GreenExpansionG}, the expansions of the product of $\matr{I}$ and the scalar Green's function $g$ and of the dyadic Green's function $\matr{G}$ (\cref{def:greens_function}) differ only by the series of the gradients.
 Subtracting \eqref{eq:Ig_expansion} from \eqref{eq:G_expansion} and inserting \eqref{eq:greens_function} gives
@@ -105,6 +124,12 @@ Subtracting \eqref{eq:Ig_expansion} from \eqref{eq:G_expansion} and inserting \e
   = -\frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm.
   \label{eq:GreenExpansionDifference}
 \end{equation}
-Every term of the series in \eqref{eq:G_expansion} is the product of an outgoing multipole at the observation point and the Hermitian transpose of the regular multipole of the same type, degree and order at the source point.
+\end{remark}
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:GreenExpansionInterpretation}
+Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
+As shown in \cref{cor:GreenExpansionG}, every term of the series in \eqref{eq:G_expansion} is the product of an outgoing multipole at the observation point and the Hermitian transpose of the regular multipole of the same type, degree and order at the source point.
 The gradients of the scalar spherical wave functions do not occur in this series.
-This agrees with \eqref{eq:NFIntroDivergence}, by which every column of $\matr{G}$ is divergence-free with respect to $\vect{r}$, and with \eqref{eq:NFIntroGradientDivergence}, by which the gradients are not divergence-free.
+This agrees with \cref{lem:NFIntroGreenDivergence}, by which every column of $\matr{G}$ is divergence-free with respect to $\vect{r}$, and with \cref{lem:NFIntroGradientDivergence}, by which the gradients are not divergence-free.
+\end{remark}
