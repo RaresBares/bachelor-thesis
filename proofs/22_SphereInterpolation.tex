@@ -20,7 +20,6 @@
 %  Builds on:
 %    - lem:SincKernelReproducing, lem:SphereQuadrature (which uses lem:DiscreteOrthogonality)
 %    - hyperinterpolation: Sloan 1995 (the interpolation operator is its vector-valued form)
-%    - figure: figures/sa2_sinc_kernel_trace.tex
 %
 %  Idea of the proof:
 %    Reproducing property + exact quadrature of each component of the integral (each row of the kernel is the conjugate transpose of an element of V_L). Inner product: insert the interpolation formula and use the reproducing property again.
@@ -115,17 +114,8 @@ The second equality holds, because the index $q$ enumerates the pairs $(i,k)$ by
 
 By \eqref{eq:SphereInterpolation}, a band-limited far field is the weighted sum of the vector sinc kernel at the sampling points, applied to the values of the far field at these points.
 Each summand depends on $\hat{\vect{r}} \in S^2$ through the kernel with the second argument at one sampling point.
+\Cref{fig:SincKernelTrace} shows the trace of this kernel for one fixed second argument as a function of the angle between the two arguments.
 
-\begin{figure}[H]
-  \centering
-  \input{figures/sa2_sinc_kernel_trace}
-  \caption{The trace of the vector sinc kernel $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})$ (\cref{def:SincKernel}) for $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$, divided by its value $\dim\bandlim_L/(4\pi)$ at $\hat{\vect{r}} = \hat{\vect{s}}$ given by \eqref{eq:SincKernelTrace}, as a function of the angle between $\hat{\vect{r}}$ and $\hat{\vect{s}}$, for the band limits $L \in \set{4, 8, 16}$.
-    The values are computed from \eqref{eq:SincKernel}.
-    The trace is largest at the angle $0$ and oscillates with small amplitude away from it, and the interval of angles around $0$ in which it is positive becomes shorter as $L$ increases.}
-  \label{fig:SincKernelTrace}
-\end{figure}
-
-\Cref{fig:SincKernelTrace} shows the trace of the vector sinc kernel as a function of the angle between its two arguments.
 The right-hand side of \eqref{eq:SphereInterpolation} depends only on the values of $\vect{F}$ at the $Q$ sampling points.
 For this reason, the right-hand side is also defined for functions on $S^2$ that are not band-limited, provided that they have a value at every point of $S^2$, as continuous functions do.
 The following definition introduces continuous tangential fields, their interpolants and the interpolation operator and thereby specifies the function that the interpolation formula assigns to such a field.
