@@ -1,0 +1,47 @@
+% The decomposition eq:ErrorDecomposition in the proof of
+% thm:InterpolationError, drawn schematically: the plane is the subspace V_L
+% of the far-field space, F_{<=L} is the orthogonal projection of F onto V_L,
+% F_{>L} = F - F_{<=L} is orthogonal to V_L, and R_L F = F_{<=L} + R_L F_{>L}
+% with R_L F_{>L} in V_L (eq:InterpolationLowPart, eq:InterpolationProjection).
+% Hence F - R_L F = F_{>L} - R_L F_{>L} is the hypotenuse of a right triangle
+% with the legs F_{>L} (cut-off) and R_L F_{>L} (aliasing).
+% Included from proofs/23_InterpolationError.tex, after thm:InterpolationError.
+% Drawn with tikztool/tikzdrawings.sty.
+%
+% Geometry check: the plane is the parallelogram (0,0), (70,0), (88,22),
+% (18,22) mm; F_{<=L} = (34,8) and R_L F = (60,14) lie inside it (the left
+% and right edges are x = 18 y/22 and x = 70 + 18 y/22, so 6.5 < 34 and
+% 60 < 81.5 at y = 8 and 14); F = (34,41) lies above F_{<=L}, so the leg
+% F_{>L} is drawn in the direction normal to the plane. The right-angle mark
+% is the parallelogram spanned by 3 mm along the two legs. Labels checked in
+% the PDF at 150 dpi for overlaps.
+\tikzset{sa2 error decomposition/.pic={
+  \begin{scope}[x=1mm, y=1mm]
+    \coordinate (Fle) at (34,8);
+    \coordinate (RF) at (60,14);
+    \coordinate (F) at (34,41);
+    % the subspace V_L
+    \fill[black!8] (0,0) -- (70,0) -- (88,22) -- (18,22) -- cycle;
+    \draw[td/narrow] (0,0) -- (70,0) -- (88,22) -- (18,22) -- cycle;
+    \node[anchor=south east, inner sep=2pt] at (66,0.5) {$\bandlim_L$};
+    % right angle between the two legs
+    \draw[td/narrow] ($(Fle)!3mm!(F)$) -- ($($(Fle)!3mm!(F)$)+($(Fle)!3mm!(RF)$)-(Fle)$) -- ($(Fle)!3mm!(RF)$);
+    % the two legs and the hypotenuse
+    \tdVector{(Fle)}{(F)}
+    \tdVector{(Fle)}{(RF)}
+    \tdVector{(RF)}{(F)}
+    \node[anchor=east, inner sep=3pt] at ($(Fle)!0.55!(F)$) {$\vect{F}_{>L}$};
+    \node[anchor=north, inner sep=3pt] at ($(Fle)!0.5!(RF)+(1,-0.5)$) {$\interp_L\vect{F}_{>L}$};
+    \node[anchor=west, inner sep=2pt] at ($(RF)!0.5!(F)+(3,0)$) {$\vect{F} - \interp_L\vect{F}$};
+    % the three points
+    \fill (Fle) circle[radius=0.6mm];
+    \fill (RF) circle[radius=0.6mm];
+    \fill (F) circle[radius=0.6mm];
+    \node[anchor=north east, inner sep=2pt] at (Fle) {$\vect{F}_{\leq L}$};
+    \node[anchor=north west, inner sep=2pt] at (RF) {$\interp_L\vect{F}$};
+    \node[anchor=south, inner sep=3pt] at (F) {$\vect{F}$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa2 error decomposition}
+\end{tikzpicture}

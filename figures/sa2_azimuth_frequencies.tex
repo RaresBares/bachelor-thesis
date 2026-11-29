@@ -1,0 +1,50 @@
+% The two sides of eq:AzimuthExactness for the band limit L = 2 and the
+% frequencies p = -7, ..., 7: the integral of e^{i p phi} over [0, 2 pi]
+% (first row) and the weighted sums (2 pi/n) sum_j e^{i p phi_j^{(n)}} over
+% n = 4 and n = 5 equispaced azimuths (second and third row).
+% Included from proofs/21_SphereQuadrature.tex, after lem:AzimuthExactness.
+% Drawn with tikztool/tikzdrawings.sty.
+%
+% Values: a filled dot is the value 2 pi, an open circle the value 0. By
+% eq:PhiIntegral the integral is 2 pi only for p = 0; by eq:PhiSumGeneral the
+% weighted sum is 2 pi exactly for the multiples of n, that is, for
+% p in {-4, 0, 4} if n = 4 and p in {-5, 0, 5} if n = 5. Check (python3):
+% the sums (2 pi/n) sum_{j=0}^{n-1} exp(2 pi i p j/n) were evaluated for
+% n = 4, 5 and p = -7, ..., 7 and are 2 pi or 0 up to 2e-15, as drawn.
+% The gray band contains the frequencies with |p| <= 2L = 4; the rings mark
+% the frequencies p = -4 and p = 4, at which the row n = 4 differs from the
+% first row inside the band. Labels checked in the PDF at 150 dpi.
+\tikzset{sa2 azimuth frequencies/.pic={
+  \begin{scope}[x=6.9mm, y=8mm]
+    % band of the frequencies with |p| <= 2L
+    \fill[black!8] (-4.5,-2.55) rectangle (4.5,0.55);
+    \node[anchor=south, inner sep=2pt] at (0,0.55) {$\abs{p} \leq 2L$};
+    % rows: integral, n = 4, n = 5
+    % value 0: open circles; value 2 pi: filled dots at the listed frequencies
+    \foreach \row/\hits in {0/{0}, -1/{-4,0,4}, -2/{-5,0,5}} {
+      \draw[td/fine] (-7.4,\row) -- (7.4,\row);
+      \foreach \p in {-7,...,7} {
+        \draw[td/narrow, fill=white] (\p,\row) circle[radius=1mm];
+      }
+      \foreach \p in \hits {
+        \fill (\p,\row) circle[radius=1.1mm];
+      }
+    }
+    % rows that differ inside the band
+    \foreach \p in {-4, 4} {
+      \draw[td/narrow] (\p,-1) circle[radius=2.1mm];
+    }
+    % names of the rows
+    \node[anchor=east, inner sep=2pt] at (-7.6,0) {$\int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi$};
+    \node[anchor=east, inner sep=2pt] at (-7.6,-1) {$n = 4$};
+    \node[anchor=east, inner sep=2pt] at (-7.6,-2) {$n = 5$};
+    % frequencies
+    \foreach \p in {-7,...,7} {
+      \node[anchor=north, inner sep=1pt] at (\p,-2.6) {$\p$};
+    }
+    \node[anchor=west, inner sep=2pt] at (7.4,-2.85) {$p$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa2 azimuth frequencies}
+\end{tikzpicture}

@@ -1,0 +1,125 @@
+% Sampling points of def:SpherePoints for the band limit L = 3 (Q = 28):
+% (a) on the unit sphere, (b) in the rectangle of polar angles and azimuths.
+% Included from proofs/21_SphereQuadrature.tex, after ex:SpherePointsOne.
+% Drawn with tikztool/tikzdrawings.sty.
+%
+% Construction and check (python3, standard library):
+% - Gauss-Legendre nodes of order 4 (zeros of P_4 by Newton's method):
+%   t = -0.861136, -0.339981, 0.339981, 0.861136, with |P_4(t_i)| < 2e-16;
+%   weights 0.347855, 0.652145, 0.652145, 0.347855, which agree with the
+%   integral eq:GaussLegendreWeights to 1e-10 and sum to 2. Hence
+%   theta_i = arccos t_i = 149.444, 109.876, 70.124, 30.556 deg, and the
+%   azimuths are phi_k = 360 k/7 deg. With these points and weights, the
+%   Gram matrix of the normalized vector spherical harmonics with l <= 3 is
+%   the identity up to 7e-16 (lem:SphereQuadrature).
+% - (a) Orthographic view from elevation e = 17.5 deg above the equator and
+%   azimuth 13 deg: the point with polar angle th and azimuth ph is drawn at
+%   (sin th sin(ph-13), cos th cos e - sin th sin e cos(ph-13)), and it lies
+%   on the visible half if sin th cos e cos(ph-13) + cos th sin e > 0.
+%   14 points are visible and 14 hidden; projected points are at least
+%   0.097 radii apart and at least 0.11 radii from the polar axis and from
+%   the two poles; no point is closer than 0.047 radii to the outline.
+%   The circle of polar angle th is the ellipse with centre (0, cos th cos e)
+%   and semi axes sin th and sin th sin e; its visible arc is the parameter
+%   range (-90 - psi0, -90 + psi0) with psi0 = arccos(-cot th tan e).
+% - (b) The points (phi_k, theta_i) with theta increasing downward; the ring
+%   marks the point with i = 3 and k = 1, which is labelled in (a).
+% - Labels checked in the PDF at 150 dpi for overlaps.
+\tikzset{sa2 sampling points/.pic={
+  \def\elev{17.5}
+  \def\view{13}
+  % ---------------------------------------------------------------- (a)
+  \begin{scope}[x=22mm, y=22mm]
+    % hidden arcs of the four circles of constant polar angle
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \pgfmathsetmacro{\st}{sqrt(1-\t*\t)}
+      \pgfmathsetmacro{\psz}{acos(-\t/\st*tan(\elev))}
+      \draw[td/hidden] plot[domain={-90+\psz}:{270-\psz}, samples=72, variable=\x]
+        ({\st*cos(\x)}, {\t*cos(\elev) + \st*sin(\elev)*sin(\x)});
+    }
+    % hidden sampling points
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\st}{sqrt(1-\t*\t)}
+        \pgfmathsetmacro{\ps}{360*\k/7-\view}
+        \pgfmathtruncatemacro{\front}{(\st*cos(\elev)*cos(\ps) + \t*sin(\elev)) > 0}
+        \ifnum\front=0
+          \fill[black!40] ({\st*sin(\ps)}, {\t*cos(\elev) - \st*sin(\elev)*cos(\ps)})
+            circle[radius=0.55mm];
+        \fi
+      }
+    }
+    % polar axis and outline of the sphere
+    \draw[td/chain] (0,-1.17) -- (0,1.17);
+    \draw[td/wide] (0,0) circle[radius=1];
+    % label of the point with i = 3 and k = 1 (drawn before the visible
+    % points, so that its halo does not cover the point)
+    \tdLabelLine*{(0.5845,0.1027)}{(1.2,0.03)}{0.1}
+    \node[anchor=west, inner sep=1pt] at (1.2,0.03) {$\hat{\vect{p}}_{31}$};
+    % visible arcs of the four circles
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \pgfmathsetmacro{\st}{sqrt(1-\t*\t)}
+      \pgfmathsetmacro{\psz}{acos(-\t/\st*tan(\elev))}
+      \draw[td/narrow] plot[domain={-90-\psz}:{-90+\psz}, samples=72, variable=\x]
+        ({\st*cos(\x)}, {\t*cos(\elev) + \st*sin(\elev)*sin(\x)});
+    }
+    % visible sampling points
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \foreach \k in {0,...,6} {
+        \pgfmathsetmacro{\st}{sqrt(1-\t*\t)}
+        \pgfmathsetmacro{\ps}{360*\k/7-\view}
+        \pgfmathtruncatemacro{\front}{(\st*cos(\elev)*cos(\ps) + \t*sin(\elev)) > 0}
+        \ifnum\front=1
+          \fill ({\st*sin(\ps)}, {\t*cos(\elev) - \st*sin(\elev)*cos(\ps)})
+            circle[radius=0.65mm];
+        \fi
+      }
+    }
+    % the two poles (the south pole lies on the hidden half)
+    \draw[td/narrow, fill=white] (0,{cos(\elev)}) circle[radius=0.75mm];
+    \draw[td/narrow, draw=black!40, fill=white] (0,{-cos(\elev)}) circle[radius=0.75mm];
+    \node[anchor=north west, inner sep=0pt] at (-1.15,1.17) {(a)};
+  \end{scope}
+  % ---------------------------------------------------------------- (b)
+  % x: azimuth in rad (2 pi -> 62 mm), y: polar angle in rad (pi -> 44 mm)
+  \begin{scope}[shift={(49mm,22mm)}, x=9.8676mm, y=-14.0056mm]
+    % rows and columns of the grid
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \draw[td/fine, draw=\tdvalue{grid color}] (0,{acos(\t)*pi/180}) -- ({2*pi},{acos(\t)*pi/180});
+    }
+    \foreach \k in {1,...,6} {
+      \draw[td/fine, draw=\tdvalue{grid color}] ({2*pi*\k/7},0) -- ({2*pi*\k/7},{pi});
+    }
+    \draw[td/narrow] (0,0) rectangle ({2*pi},{pi});
+    % the sampling points
+    \foreach \t in {-0.861136, -0.339981, 0.339981, 0.861136} {
+      \foreach \k in {0,...,6} {
+        \fill ({2*pi*\k/7},{acos(\t)*pi/180}) circle[radius=0.65mm];
+      }
+    }
+    \draw[td/narrow] ({2*pi/7},{acos(0.339981)*pi/180}) circle[radius=1.5mm];
+    % ticks and labels of the polar angle
+    \foreach \y/\lab in {{pi/2}/{$\pi/2$}, {pi}/{$\pi$}} {
+      \draw[td/fine] (0,\y) -- ++(-1mm,0);
+      \node[anchor=east, inner sep=1.5pt] at ($(0,\y)+(-1mm,0)$) {\lab};
+    }
+    \node[anchor=east, inner sep=1.5pt] at ($(0,{pi/4})+(-1mm,0)$) {$\theta$};
+    % ticks and labels of the azimuth
+    \foreach \x/\lab in {0/{$0$}, {pi}/{$\pi$}, {2*pi}/{$2\pi$}} {
+      \draw[td/fine] (\x,{pi}) -- ++(0,-1mm);
+      \node[anchor=north, inner sep=1.5pt] at ($(\x,{pi})+(0,-1mm)$) {\lab};
+    }
+    \node[anchor=north, inner sep=1.5pt] at ($({pi*1.5},{pi})+(0,-1mm)$) {$\phi$};
+    % names of the rows and of the columns
+    \foreach \t/\i in {-0.861136/1, -0.339981/2, 0.339981/3, 0.861136/4} {
+      \node[anchor=west, inner sep=1.5pt] at ({2*pi},{acos(\t)*pi/180}) {$\theta_{\i}$};
+    }
+    \foreach \k in {0,...,6} {
+      \node[anchor=south, inner sep=1.5pt] at ({2*pi*\k/7},0) {$\phi_{\k}$};
+    }
+    \node[anchor=north west, inner sep=0pt] at ($(0,0)+(-11mm,4.6mm)$) {(b)};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa2 sampling points}
+\end{tikzpicture}

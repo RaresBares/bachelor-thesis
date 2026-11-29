@@ -19,6 +19,8 @@
 %
 %  Builds on:
 %    - lem:SincKernelReproducing, lem:SphereQuadrature (which uses lem:DiscreteOrthogonality)
+%    - hyperinterpolation: Sloan 1995 (the interpolation operator is its vector-valued form)
+%    - figure: figures/sa2_sinc_kernel_trace.tex
 %
 %  Idea of the proof:
 %    Reproducing property + exact quadrature of each component of the integral (each row of the kernel is the conjugate transpose of an element of V_L). Inner product: insert the interpolation formula and use the reproducing property again.
@@ -45,11 +47,12 @@ This section shows that a band-limited far field is determined by its values at 
 \subsection*{Notation}
 
 Throughout this section, $\farfields$ denotes the far-field space with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{def:far_field_space}).
-The set of positive integers is denoted by $\mathbb{N}$, and the set of complex numbers by $\complexset$.
-The superscripts $\T$ and $\Herm$ denote the transpose and the Hermitian transpose, and $^*$ denotes the complex conjugate (\cref{sec:notation}).
+The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, and the set of complex numbers by $\complexset$.
+The superscripts $\T$ and $\Herm$ denote the transpose and the Hermitian transpose, $^*$ denotes the complex conjugate, and the trace of a square matrix is denoted by $\tr$.
 The unit sphere is denoted by $S^2$, and its surface element by $\dif\Omega$ (\cref{def:geometry}).
 For $L \in \mathbb{N}$, the space of band-limited far fields with band limit $L$ is denoted by $\bandlim_L$ (\cref{def:BandLimited}), and the vector sinc kernel by $\kernel_L$ (\cref{def:SincKernel}).
 For $L \in \mathbb{N}$, every element of $\bandlim_L$ is identified with its finite linear combination of normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), so that its value at every point of $S^2$ is defined.
+For $\ell \in \mathbb{N}_0$, the Legendre polynomial of degree $\ell$ is denoted by $P_\ell$ (\cref{def:legendre}), and $\theta$ denotes the polar angle of a point of $S^2$ (\cref{def:spherical_coords}).
 In this section, the symbol $k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
 For $j \in \set{1, 2, 3}$, the $j$-th standard unit vector of $\complexset^3$ is denoted by $\vect{e}_j$.
 
@@ -110,6 +113,19 @@ Since \eqref{eq:InterpolationComponent} holds for every component $j \in \set{1,
 The second equality holds, because the index $q$ enumerates the pairs $(i,k)$ by \eqref{eq:SpherePointsSingleIndex}.
 \end{proof}
 
+By \eqref{eq:SphereInterpolation}, a band-limited far field is the weighted sum of the vector sinc kernel at the sampling points, applied to the values of the far field at these points.
+Each summand depends on $\hat{\vect{r}} \in S^2$ through the kernel with the second argument at one sampling point.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/sa2_sinc_kernel_trace}
+  \caption{The trace of the vector sinc kernel $\kernel_L(\hat{\vect{r}},\hat{\vect{s}})$ (\cref{def:SincKernel}) for $\hat{\vect{r}}, \hat{\vect{s}} \in S^2$, divided by its value $\dim\bandlim_L/(4\pi)$ at $\hat{\vect{r}} = \hat{\vect{s}}$ given by \eqref{eq:SincKernelTrace}, as a function of the angle between $\hat{\vect{r}}$ and $\hat{\vect{s}}$, for the band limits $L \in \set{4, 8, 16}$.
+    The values are computed from \eqref{eq:SincKernel}.
+    The trace is largest at the angle $0$ and oscillates with small amplitude away from it, and the interval of angles around $0$ in which it is positive becomes shorter as $L$ increases.}
+  \label{fig:SincKernelTrace}
+\end{figure}
+
+\Cref{fig:SincKernelTrace} shows the trace of the vector sinc kernel as a function of the angle between its two arguments.
 The right-hand side of \eqref{eq:SphereInterpolation} depends only on the values of $\vect{F}$ at the $Q$ sampling points.
 For this reason, the right-hand side is also defined for functions on $S^2$ that are not band-limited, provided that they have a value at every point of $S^2$, as continuous functions do.
 The following definition introduces continuous tangential fields, their interpolants and the interpolation operator and thereby specifies the function that the interpolation formula assigns to such a field.
@@ -132,17 +148,51 @@ The interpolation operator $\interp_L$ is the map that assigns to every continuo
 \end{definition}
 
 The interpolant of a continuous tangential field depends only on the values of this field at the $Q$ sampling points.
-The interpolation operator is linear, because the right-hand side of \eqref{eq:InterpolationOperator} is linear in $\vect{G}$.
-Every element of $\bandlim_L$ is a continuous tangential field, because the normalized vector spherical harmonics are continuous and tangential (\cref{def:vsh}).
-For every $L \in \mathbb{N}$ and every continuous tangential field $\vect{G}$ on $S^2$,
+The interpolation operator is the vector-valued form of the hyperinterpolation operator that Sloan \cite{Sloan1995} introduces for scalar functions.
+The following lemma states that the interpolation operator maps every continuous tangential field to a band-limited far field and leaves every band-limited far field unchanged.
+
+\begin{lemma}[Range of the Interpolation Operator]
+\label[lemma]{lem:InterpolationProjection}
+Let $L \in \mathbb{N}$, and let $\interp_L$ be the interpolation operator (\cref{def:InterpolationOperator}).
+Then $\interp_L$ is linear, every element of $\bandlim_L$ is a continuous tangential field on $S^2$, and every continuous tangential field $\vect{G}$ on $S^2$ satisfies
 \begin{equation}
   \interp_L\vect{G} \in \bandlim_L,
   \qquad
   \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L.
   \label{eq:InterpolationProjection}
 \end{equation}
-The first statement holds, because, by \eqref{eq:SincKernel}, for every $q \in \set{1, \dots, Q}$ the function that maps $\hat{\vect{r}} \in S^2$ to $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)$ is the linear combination of the functions $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ with $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ with the coefficients $\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ and $\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$.
-The second statement is \cref{thm:SphereInterpolation}.
+\end{lemma}
+\begin{proof}
+The proof derives the statements from \eqref{eq:InterpolationOperator} and from \cref{thm:SphereInterpolation}.
+The interpolation operator is linear, because the right-hand side of \eqref{eq:InterpolationOperator} is linear in $\vect{G}$.
+Every element of $\bandlim_L$ is a continuous tangential field, because the normalized vector spherical harmonics are continuous and tangential (\cref{def:vsh}).
+By \eqref{eq:SincKernel}, for every $q \in \set{1, \dots, Q}$, the function that maps $\hat{\vect{r}} \in S^2$ to $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)$ is the linear combination of the functions $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ with $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ with the coefficients $\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ and $\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$.
+Hence $\interp_L\vect{G}$ is a finite linear combination of these functions and lies in $\bandlim_L$ by \eqref{eq:BandLimited}, which is the first statement in \eqref{eq:InterpolationProjection}.
+The second statement is \cref{thm:SphereInterpolation}, because for $\vect{F} \in \bandlim_L$ the right-hand sides of \eqref{eq:InterpolationOperator} and \eqref{eq:SphereInterpolation} agree.
+\end{proof}
+
+By \cref{lem:InterpolationProjection}, the interpolation operator maps onto $\bandlim_L$ and is the identity on $\bandlim_L$.
+For a continuous tangential field that is not band-limited, the values at the sampling points need not determine the field.
+The following example shows a continuous tangential field that is not zero and whose interpolant is zero.
+
+\begin{example}[A Field with Vanishing Samples]
+\label[example]{ex:VanishingSamples}
+Let $L \in \mathbb{N}$, and let $\vect{G} : S^2 \to \complexset^3$ be given by
+\begin{equation}
+  \vect{G}(\hat{\vect{r}}) \define P_{L+1}(\cos\theta)\,\vPsi_{10}(\hat{\vect{r}}),
+  \label{eq:VanishingSamplesField}
+\end{equation}
+where $\theta$ is the polar angle of $\hat{\vect{r}}$.
+The field $\vect{G}$ is continuous and tangential, because $\cos\theta$ is the third coordinate of $\hat{\vect{r}}$ by \eqref{eq:spherical_coords} and $\vPsi_{10}$ is continuous and tangential (\cref{def:vsh}).
+By \eqref{eq:SpherePoints}, the cosine of the polar angle of every sampling point is a Gauss--Legendre node of order $L+1$ and hence a zero of $P_{L+1}$ by \eqref{eq:GaussLegendreNodes}.
+Hence $\vect{G}$ vanishes at every sampling point, and its interpolant \eqref{eq:InterpolationOperator} is the zero function.
+However, $\vect{G}$ is not zero, because, by \eqref{eq:Ylm}, \eqref{eq:vsh}, \eqref{eq:vsh_normalized} and \eqref{eq:surface_gradient} with $P_1^0(t) = t$, its value at a point with polar angle $\theta \in (0,\pi)$ is
+\begin{equation}
+  \vect{G}(\hat{\vect{r}}) = -\frac{N_{10}}{\sqrt{2}}\,P_{L+1}(\cos\theta)\,\sin\theta\,\hat{\boldsymbol{\theta}},
+  \label{eq:VanishingSamplesValue}
+\end{equation}
+which is nonzero unless $\cos\theta$ is one of the $L+1$ zeros of $P_{L+1}$ (\cref{lem:LegendreZeros}).
+\end{example}
 
 \subsection{Discrete Inner Product}
 
@@ -183,6 +233,10 @@ Alternatively, \eqref{eq:DiscreteInnerProduct} follows directly from \cref{lem:S
 
 \subsection{Discussion}
 
+The following remarks summarize the reconstruction of band-limited far fields from their values at the sampling points and the interpolation of continuous tangential fields.
+
+\begin{remark}[Reconstruction from the Samples]
+\label[remark]{rem:SphereInterpolationSummary}
 Let $L \in \mathbb{N}$, let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}, and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
 As shown in \cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}, all band-limited far fields $\vect{F}, \vect{X}, \vect{Y} \in \bandlim_L$ (\cref{def:BandLimited}) and all $\hat{\vect{r}} \in S^2$ satisfy
 \begin{equation}
@@ -192,5 +246,12 @@ As shown in \cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}, all band-li
   \label{eq:SphereInterpolationDiscussion}
 \end{equation}
 Hence a band-limited far field with band limit $L$ is determined at every point of $S^2$ by its values at the $Q$ sampling points, and it is reconstructed from these values by a weighted sum of the vector sinc kernel at the sampling points.
-The interpolation operator (\cref{def:InterpolationOperator}) applies the same weighted sum to every continuous tangential field.
-By \eqref{eq:InterpolationProjection}, the interpolant of every continuous tangential field lies in $\bandlim_L$, and the interpolant of every element of $\bandlim_L$ is this element itself.
+\end{remark}
+
+\begin{remark}[Interpolation of Continuous Tangential Fields]
+\label[remark]{rem:InterpolationContinuousFields}
+Let $L \in \mathbb{N}$, and let $\interp_L$ be the interpolation operator (\cref{def:InterpolationOperator}).
+The interpolation operator applies the weighted sum of \eqref{eq:SphereInterpolationDiscussion} to every continuous tangential field.
+As shown in \cref{lem:InterpolationProjection}, the interpolant of every continuous tangential field lies in $\bandlim_L$, and the interpolant of every element of $\bandlim_L$ is this element itself.
+For a field that is not band-limited, the interpolant can differ from the field, and by \cref{ex:VanishingSamples} it can be zero although the field is not zero.
+\end{remark}

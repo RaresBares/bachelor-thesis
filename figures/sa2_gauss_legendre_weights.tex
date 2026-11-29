@@ -1,0 +1,48 @@
+% Gauss-Legendre nodes t_i and weights lambda_i of the orders n = 4, 8, 16
+% (def:GaussLegendre), one mark per pair (t_i, lambda_i).
+% Included from proofs/21_SphereQuadrature.tex, after ex:GaussLegendreTwo.
+% Drawn with tikztool/tikzdrawings.sty (pgfplots in the line styles of the
+% toolbox, as in figures/covering_number_growth.tex).
+%
+% Computation and check (python3, standard library): the nodes are the zeros
+% of P_n, computed by Newton's method with P_n from the three-term recurrence
+% (which agrees with the Rodrigues formula eq:legendre to 6e-14 for n <= 11);
+% |P_n(t_i)| < 3e-15. The weights are lambda_i = 2/((1-t_i^2) P_n'(t_i)^2);
+% the integral eq:GaussLegendreWeights, evaluated directly by Simpson's rule,
+% agrees with them to 1e-10. For each order the weights sum to 2, and the
+% rule integrates the monomials of degree at most 2n-1 over [-1,1] with an
+% error below 5e-16 (lem:GaussLegendreExactness).
+% The legend lies in the empty upper right corner (all marks with t > 0.5
+% have lambda < 0.35).
+\tikzset{sa2 gauss legendre weights/.pic={
+  \begin{axis}[
+    width=9.5cm, height=4.6cm, scale only axis,
+    xmin=-1, xmax=1, ymin=0, ymax=0.75,
+    xtick={-1,-0.5,0,0.5,1}, ytick={0,0.2,0.4,0.6},
+    xlabel={$t_i$},
+    ylabel={$\lambda_i$},
+    grid=major,
+    major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+    axis line style={draw=black, line width=\tdvalue{fine width}},
+    tick style={draw=black, line width=\tdvalue{fine width}},
+    legend pos=north east, legend cell align=left,
+    legend style={draw=black, line width=\tdvalue{fine width}, fill=white, font=\small},
+  ]
+    \addplot[only marks, mark=*, mark size=2.2pt, black] coordinates {
+      (-0.861136,0.347855) (-0.339981,0.652145) (0.339981,0.652145) (0.861136,0.347855)};
+    \addlegendentry{$n = 4$}
+    \addplot[only marks, mark=o, mark size=2.2pt, black, mark options={line width=\tdvalue{narrow width}}] coordinates {
+      (-0.960290,0.101229) (-0.796666,0.222381) (-0.525532,0.313707) (-0.183435,0.362684)
+      (0.183435,0.362684) (0.525532,0.313707) (0.796666,0.222381) (0.960290,0.101229)};
+    \addlegendentry{$n = 8$}
+    \addplot[only marks, mark=square*, mark size=1.3pt, black] coordinates {
+      (-0.989401,0.027152) (-0.944575,0.062254) (-0.865631,0.095159) (-0.755404,0.124629)
+      (-0.617876,0.149596) (-0.458017,0.169157) (-0.281604,0.182603) (-0.095013,0.189451)
+      (0.095013,0.189451) (0.281604,0.182603) (0.458017,0.169157) (0.617876,0.149596)
+      (0.755404,0.124629) (0.865631,0.095159) (0.944575,0.062254) (0.989401,0.027152)};
+    \addlegendentry{$n = 16$}
+  \end{axis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa2 gauss legendre weights}
+\end{tikzpicture}

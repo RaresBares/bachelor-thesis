@@ -1,0 +1,143 @@
+% Removed from proofs/21_SphereQuadrature.tex in round 2 (agent H, 2026-11-29). Not compiled.
+% Original wording (state of commit 1d21b66) of the running-text passages that
+% were restructured into numbered blocks (lemmas, remarks, examples) or reworded.
+% All formulas and labels are still in the section; the labels below are
+% commented out so that this file never defines a label twice.
+
+% ----------------------------------------------------------------------------
+% Introduction of the subsection Points and Weights (cited fact in running text, now lem:LegendreZeros)
+% ----------------------------------------------------------------------------
+This subsection introduces finitely many points of $S^2$ and a weight for each of these points.
+The points lie on circles of constant polar angle.
+On each of these circles, the azimuths of the points are equispaced, so that \cref{lem:DiscreteOrthogonality} applies to sums over them.
+The cosines of the polar angles are the nodes of a quadrature rule on the interval $[-1,1]$, which is built from the zeros of a Legendre polynomial.
+By Olver et al.\ \cite[Table~18.3.1 and \S18.2(vi)]{DLMF}, for $n \in \mathbb{N}$, the Legendre polynomial $P_n$ has $n$ zeros, and all of them are simple and lie in the open interval $(-1,1)$.
+The following definition introduces Gauss--Legendre nodes and weights and thereby specifies a quadrature rule on the interval $[-1,1]$.
+It is stated in the form given by Olver et al.\ \cite[\S3.5(v)]{DLMF}.
+
+% ----------------------------------------------------------------------------
+% After def:GaussLegendre (now rem:GaussLegendreIntegrand and lem:GaussLegendreExactness)
+% ----------------------------------------------------------------------------
+The integrand in \eqref{eq:GaussLegendreWeights} is this polynomial, because $P_n$ is a constant multiple of the product of the $n$ factors $t - t_j$ with $j \in \set{1, \dots, n}$, and because $P_n'(t_i) \neq 0$ for the simple zero $t_i$.
+By Olver et al.\ \cite[\S3.5(v)]{DLMF}, the Gauss--Legendre weights are positive, and the weighted sum of the values of a polynomial at the Gauss--Legendre nodes of order $n$ is equal to the integral of this polynomial over $[-1,1]$ if its degree is at most $2n-1$.
+That is, for every $i \in \set{1, \dots, n}$ and every polynomial $u$ with $\deg u \leq 2n-1$,
+\begin{equation}
+  \lambda_i \in \reals_{>0}
+  \qquad\text{and}\qquad
+  \int_{-1}^{1} u(t) \dif t = \sum_{j=1}^{n} \lambda_j\, u(t_j).
+  %\label{eq:GaussLegendreExactness}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+% After def:SpherePoints (now lem:SpherePointsProperties)
+% ----------------------------------------------------------------------------
+The sampling points lie on $L+1$ circles of constant polar angle, and each of these circles contains $2L+1$ sampling points with equispaced azimuths.
+By \eqref{eq:GaussLegendreNodes}, the Gauss--Legendre nodes are distinct and lie in $(-1,1)$, so the polar angles $\theta_1, \dots, \theta_{L+1}$ are distinct and lie in $(0,\pi)$, because $\arccos$ is injective and maps $(-1,1)$ onto $(0,\pi)$.
+Hence no sampling point is one of the two poles of $S^2$, and the $Q$ sampling points are distinct.
+Since the Gauss--Legendre weights are positive by \eqref{eq:GaussLegendreExactness}, the weights $w_q$ with $q \in \set{1, \dots, Q}$ are positive.
+By \eqref{eq:GaussLegendreExactness} with $n = L+1$ for the constant polynomial with value $1$, the sum of the weights is
+\begin{equation}
+  \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}
+  \overset{\eqref{eq:SpherePoints}}{=} 2\pi \sum_{i=1}^{L+1} \mathrm{weight}^{\mathrm{Gauss}}_i
+  \overset{\eqref{eq:GaussLegendreExactness}}{=} 2\pi \int_{-1}^{1} 1 \dif t
+  = 4\pi.
+  %\label{eq:SphereWeightsSum}
+\end{equation}
+
+% ----------------------------------------------------------------------------
+% Introduction of the subsection Degrees in the Polar Angle
+% ----------------------------------------------------------------------------
+By \eqref{eq:GaussLegendreExactness}, the Gauss--Legendre nodes and weights of order $n \in \mathbb{N}$ integrate every polynomial of degree at most $2n-1$ over $[-1,1]$ exactly.
+By \cref{def:spherical_harmonics,def:vsh}, the vector spherical harmonics are formed from associated Legendre functions, evaluated at the cosine of the polar angle, and from their derivatives.
+For this reason, the pointwise inner product of two vector spherical harmonics depends on the polar angle through products of two associated Legendre functions and of their derivatives.
+This subsection bounds the polynomial degree of three such products in the cosine of the polar angle.
+The following lemma states these bounds for two associated Legendre functions of the same order.
+
+% ----------------------------------------------------------------------------
+% Introduction of the subsection Exactness of the Quadrature
+% ----------------------------------------------------------------------------
+As shown in \cref{lem:ThetaDegrees}, three functions that are formed from two associated Legendre functions (\cref{def:legendre}) of the same order and of the degrees $\ell, \ell' \in \mathbb{N}_0$ coincide on $(-1,1)$ with polynomials of degree at most $\ell+\ell'$.
+This subsection combines this bound with \eqref{eq:GaussLegendreExactness} in the cosine of the polar angle and with \cref{lem:DiscreteOrthogonality} in the azimuth.
+The following lemma states that the sampling points and weights (\cref{def:SpherePoints}) integrate the pointwise inner product of two band-limited far fields (\cref{def:BandLimited}) exactly.
+
+% ----------------------------------------------------------------------------
+% Proof steps Integral over the Azimuth and Number of Azimuths (now lem:AzimuthExactness) and Conclusion for the phi-Part
+% ----------------------------------------------------------------------------
+\proofstep{Integral over the Azimuth.}
+Let $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$.
+For $p \neq 0$, the integrand has the antiderivative
+\begin{equation}
+  \phi \mapsto \frac{e^{\mathrm{i}p\phi}}{\mathrm{i}p},
+  \qquad \phi \in \reals,
+  %\label{eq:PhiAntiderivative}
+\end{equation}
+which has the same value at $0$ and at $2\pi$, so the integral is zero.
+For $p = 0$, the integrand is $1$, and the integral is the length $2\pi$ of the interval.
+Hence
+\begin{equation}
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\,\delta_{p0}.
+  %\label{eq:PhiIntegral}
+\end{equation}
+
+\proofstep{Number of Azimuths.}
+This step shows that $2L+1$ is the smallest number of equispaced azimuths for which the weighted sum over the azimuths is equal to the integral \eqref{eq:PhiIntegral} for every $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$.
+Let $n \in \mathbb{N}$ and consider the $n$ equispaced azimuths
+\begin{equation}
+  \phi^{(n)}_j \define \frac{2\pi j}{n},
+  \qquad j \in \set{0, \dots, n-1}.
+  %\label{eq:QuadAzimuths}
+\end{equation}
+By \cref{lem:DiscreteOrthogonality}, every $p \in \mathbb{Z}$ satisfies
+\begin{equation}
+  \frac{2\pi}{n}\sum_{j=0}^{n-1} e^{\mathrm{i}p\phi^{(n)}_j}
+  \overset{\eqref{eq:DiscreteOrthogonality}}{=} \begin{cases}
+      2\pi, & \text{if } p \text{ is a multiple of } n, \\
+      0, & \text{otherwise}.
+    \end{cases}
+  %\label{eq:PhiSumGeneral}
+\end{equation}
+The right-hand sides of \eqref{eq:PhiIntegral} and \eqref{eq:PhiSumGeneral} are equal for every $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$ if and only if no $p \in \mathbb{Z}$ with $0 < \abs{p} \leq 2L$ is a multiple of $n$.
+If $n \leq 2L$, then $p = n$ is such a multiple.
+Hence equality for all these $p$ requires
+\begin{equation}
+  n \geq 2L+1.
+  %\label{eq:AzimuthCountLower}
+\end{equation}
+\Cref{def:SpherePoints} uses the smallest such number, namely $n = 2L+1$, for which $p = 0$ is the only multiple of $n$ in the set $\set{-2L, \dots, 2L}$.
+Therefore, every $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$ satisfies
+\begin{equation}
+  \frac{2\pi}{2L+1}\sum_{k=0}^{2L} e^{\mathrm{i}p\phi_k}
+  \overset{\eqref{eq:DiscreteOrthogonality}}{=} \frac{2\pi}{2L+1}\cdot(2L+1)\,\delta_{p0}
+  = 2\pi\,\delta_{p0}.
+  %\label{eq:PhiSum}
+\end{equation}
+
+\proofstep{Conclusion for the $\phi$-Part.}
+By \eqref{eq:FrequencyRange}, \eqref{eq:PhiIntegral} and \eqref{eq:PhiSum}, the frequency $p = m'-m$ of \eqref{eq:QuadProductForm} satisfies
+\begin{equation}
+  \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = \frac{2\pi}{2L+1}\sum_{k=0}^{2L} e^{\mathrm{i}p\phi_k}
+  = \begin{cases}
+      0, & m \neq m', \\
+      2\pi, & m = m'.
+    \end{cases}
+  %\label{eq:PhiQuadratureExact}
+\end{equation}
+Hence, for $m \neq m'$, the integral \eqref{eq:QuadSplitIntegral} and the sum \eqref{eq:QuadSplitSum} both vanish for every function $A$, and for $m = m'$ it remains to compare the $\theta$-parts.
+
+% ----------------------------------------------------------------------------
+% Discussion (now rem:SphereQuadratureSummary and rem:SphereQuadratureCounts)
+% ----------------------------------------------------------------------------
+\subsection{Discussion}
+
+Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+As shown in \cref{lem:SphereQuadrature}, all band-limited far fields $\vect{F}, \vect{G} \in \bandlim_L$ (\cref{def:BandLimited}) satisfy
+\begin{equation}
+  \ip{\vect{F}}{\vect{G}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q),
+  \qquad
+  Q = (L+1)(2L+1).
+  %\label{eq:SphereQuadratureDiscussion}
+\end{equation}
+Hence the inner product of two band-limited far fields with band limit $L$ is determined by their values at the $Q$ sampling points.
+In the cosine of the polar angle, the pointwise inner product of two such far fields leads to polynomials of degree at most $2L$ by \eqref{eq:ThetaFactorDegree}, and the Gauss--Legendre quadrature with $L+1$ nodes (\cref{def:GaussLegendre}) is exact for polynomials of degree at most $2L+1$.
+In the azimuth, $2L+1$ is the smallest number of equispaced azimuths for which the weighted sum over the azimuths of every complex exponential with frequency $p \in \mathbb{Z}$, $\abs{p} \leq 2L$, is equal to its integral, by \eqref{eq:AzimuthCountLower}.
+
