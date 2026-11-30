@@ -305,15 +305,8 @@ The norm $\norm{\vect{J}}_{\currents}$ measures the strength of the current dens
 
 \begin{remark}[Space of Current Densities as a Hilbert Space]
 \label[remark]{rem:currents_hilbert}
-Let $\mathcal{P} : L^2(B_a;\complexset^3) \to L^2(B_a;\complexset^3)$ be the linear operator that sets a function to zero on $\Omega$ and leaves it unchanged on $B_a \setminus \Omega$.
-The set $\currents$ of \cref{def:currents} is the kernel of $\mathcal{P}$, so it is a linear subspace of $L^2(B_a;\complexset^3)$.
-The operator $\mathcal{P}$ does not increase the norm, so it is bounded with $C = 1$ (\cref{def:bounded_operator}).
-If a sequence $(\vect{J}_n)_{n\in\mathbb{N}}$ in $\currents$ converges to $\vect{J} \in L^2(B_a;\complexset^3)$, then, for every $n \in \mathbb{N}$,
-\begin{equation}
-  \norm{\mathcal{P}\vect{J}} = \norm{\mathcal{P}(\vect{J} - \vect{J}_n)} \leq \norm{\vect{J} - \vect{J}_n},
-  \label{eq:bg_currents_closed}
-\end{equation}
-and the right-hand side tends to zero, so $\mathcal{P}\vect{J} = \vect{0}$ and $\vect{J} \in \currents$.
+The set $\currents$ of \cref{def:currents} is a linear subspace of $L^2(B_a;\complexset^3)$, because a linear combination of two functions that vanish everywhere on $B_a \setminus \Omega$ vanishes everywhere on $B_a \setminus \Omega$.
+It is closed, because every sequence that converges in $L^2(B_a;\complexset^3)$ has a subsequence that converges everywhere to the limit by Rudin \cite[Theorem~3.12]{Rudin1987}, so the limit of a sequence in $\currents$ vanishes everywhere on $B_a \setminus \Omega$.
 Hence $\currents$ with the inner product \eqref{eq:ip_currents} is a Hilbert space.
 \end{remark}
 
