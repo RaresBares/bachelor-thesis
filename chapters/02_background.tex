@@ -732,12 +732,7 @@ Both families are tangential, and
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof inserts the spherical harmonics into the surface gradient and uses the right-handed orthonormal basis of \cref{lem:spherical_basis}.
-By \eqref{eq:Ylm}, the derivative of $Y_{\ell}^m$ with respect to $\phi$ is $\mathrm{i}m\,Y_{\ell}^m$, so \eqref{eq:surface_gradient} gives the first line of \eqref{eq:vsh_components}.
-By \cref{lem:spherical_basis}, $\hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$, and hence $\hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}}$ by the expansion of the double cross product $\hat{\vect{r}}\times(\hat{\vect{r}}\times\hat{\boldsymbol{\theta}})$, so the cross product of $\hat{\vect{r}}$ with the first line of \eqref{eq:vsh_components} is the second line, as required by \eqref{eq:vsh}.
-Both families are tangential, because $\hat{\boldsymbol{\theta}}$ and $\hat{\boldsymbol{\phi}}$ are orthogonal to $\hat{\vect{r}}$.
-The first identity in \eqref{eq:vsh_cross} follows from \eqref{eq:vsh} and \eqref{eq:vsh_normalized}.
-The second one follows from the first, because the cross product with $\hat{\vect{r}}$ maps $\hat{\boldsymbol{\theta}}$ to $\hat{\boldsymbol{\phi}}$ and $\hat{\boldsymbol{\phi}}$ to $-\hat{\boldsymbol{\theta}}$, so applying it twice gives the negative of every vector orthogonal to $\hat{\vect{r}}$.
+The statement follows by inserting \eqref{eq:Ylm} into \eqref{eq:surface_gradient} and \eqref{eq:vsh}, with $\hat{\vect{r}}\times\hat{\boldsymbol{\theta}} = \hat{\boldsymbol{\phi}}$ and $\hat{\vect{r}}\times\hat{\boldsymbol{\phi}} = -\hat{\boldsymbol{\theta}}$ (\cref{lem:spherical_basis}).
 \end{proof}
 
 \begin{example}[Vector Spherical Harmonics of Degree One and Order Zero]
@@ -988,8 +983,32 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-By \eqref{eq:hankel}, the real and the imaginary part of $h_\ell^{(1)}(x)$ are $j_\ell(x)$ and $y_\ell(x)$, and those of $\del{x h_\ell^{(1)}(x)}'$ are $\del{x j_\ell(x)}'$ and $\del{x y_\ell(x)}'$.
-The statement follows from the Wronskians of these pairs of real functions in Olver et al.\ \cite[\S10.50]{DLMF}, which have no zero, so neither pair has a common zero.
+The proof shows that a zero of either function would be a common zero of two real functions whose Wronskian has no zero.
+By Olver et al.\ \cite[\S10.47]{DLMF}, both $j_\ell(x)$ and $y_\ell(x)$ are real, and by Olver et al.\ \cite[\S10.50]{DLMF}, their Wronskian is
+\begin{equation}
+  j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x) = x^{-2} \neq 0.
+  \label{eq:wronskian_bessel}
+\end{equation}
+By \eqref{eq:hankel}, a zero of $h_\ell^{(1)}$ would be a common zero of $j_\ell$ and $y_\ell$, which contradicts \eqref{eq:wronskian_bessel}.
+Let $\psi_\ell$ and $\chi_\ell$ be the Riccati--Bessel functions
+\begin{equation}
+  \psi_\ell(x) \define x j_\ell(x),
+  \qquad
+  \chi_\ell(x) \define x y_\ell(x).
+\end{equation}
+By the product rule, the terms $x\,j_\ell(x)\,y_\ell(x)$ cancel in their Wronskian, and
+\begin{equation}
+  \psi_\ell(x)\,\chi_\ell'(x) - \psi_\ell'(x)\,\chi_\ell(x)
+  = x^2\del{j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x)}
+  \overset{\eqref{eq:wronskian_bessel}}{=} 1,
+  \label{eq:wronskian_riccati}
+\end{equation}
+so $\psi_\ell'$ and $\chi_\ell'$ have no common zero.
+By \eqref{eq:hankel},
+\begin{equation}
+  \del{x h_\ell^{(1)}(x)}' = \psi_\ell'(x) + \mathrm{i}\,\chi_\ell'(x)
+\end{equation}
+with real $\psi_\ell'(x)$ and $\chi_\ell'(x)$, so the second inequality in \eqref{eq:hankel_nonzero} follows.
 \end{proof}
 
 \section{Multipoles}
