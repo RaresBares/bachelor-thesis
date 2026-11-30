@@ -188,7 +188,7 @@ The reader is advised to read the remainder of this chapter alongside this sketc
 
 This subsection specifies the sets in space that occur in the thesis and the medium that fills space.
 The antennas whose fields are studied in this thesis occupy a bounded region of space, which is called the system.
-The following definition introduces the space, balls, the system and the unit sphere and thereby specifies the region of space in which currents can flow and the set of directions in space.
+The following definition introduces the space, balls, the system and the unit sphere and thereby specifies the region of space in which currents are assumed to flow and the set of measurement-positions.
 
 \begin{definition}[Space, Balls, System and Unit Sphere]
 \label{def:geometry}
@@ -209,7 +209,7 @@ The unit sphere is the set of points of $\reals^3$ with norm one,
   S^2 \define \set{\hat{\vect{r}} \in \reals^3 : \norm{\hat{\vect{r}}} = 1},
   \label{eq:unit_sphere}
 \end{equation}
-and its elements are called directions.
+and its elements are used in this thesis as directions.
 Integration with respect to the surface measure on $S^2$ is denoted by $\dif\Omega$.\footnote{The notation $\dif\Omega$ follows Jackson \cite{Jackson1999}, where it denotes the element of solid angle. The solid angle of a set of directions is the area of this set on the unit sphere $S^2$, so the element of solid angle is the element of surface area on $S^2$. The symbol $\Omega$ in $\dif\Omega$ does not refer to the system $\Omega$.}
 Throughout the thesis, the radius $a$, the ball $B_a$ and the system $\Omega$ are fixed.
 \end{definition}
@@ -275,11 +275,12 @@ They express the product of the angular frequency and the permeability as
 
 This subsection specifies the space of the sources of the fields.
 The sources are square-integrable vector fields on the ball $B_a$ (\cref{def:geometry}).
-The following definition introduces the space of current densities and its unit ball and thereby specifies the set of sources with norm at most one.
+The following definition introduces the space of current densities.
 
 \begin{definition}[Space of Current Densities and Unit Ball]
 \label{def:currents}
-The space of current densities is the Hilbert space of square-integrable functions from the ball $B_a$ to $\complexset^3$, extended by zero outside $\Omega$,
+Currents flow only in the system $\Omega$ and vanish outside it.
+The space of current densities is the Hilbert space of square-integrable functions from the ball $B_a$ to $\complexset^3$,\footnote{A current density of the system is a function on $\Omega$. It is extended by zero from $\Omega$ to the ball $B_a \supseteq \Omega$, so that every current density is a function on a ball whose shape does not depend on $\Omega$. This extension simplifies the mathematics of the following chapters.}
 \begin{equation}
   \currents \define L^2(B_a;\complexset^3),
   \label{eq:bg_currents}
