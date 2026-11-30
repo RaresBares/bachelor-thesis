@@ -282,7 +282,7 @@ The following definition introduces the space of current densities.
 Currents flow only in the system $\Omega$ and vanish outside it.
 The space of current densities is the set of square-integrable functions from the ball\footnote{A current density of the system is a function on $\Omega$. It is extended by zero from $\Omega$ to the ball $B_a \supseteq \Omega$, so that every current density is a function on a ball whose shape does not depend on $\Omega$. This extension simplifies the mathematics of the following chapters.} $B_a$ to $\complexset^3$ that vanish outside the system $\Omega$,
 \begin{equation}
-  \currents \define \set{\vect{J} \in L^2(B_a;\complexset^3) : \vect{J}(\vect{r}) = \vect{0} \text{ for almost every } \vect{r} \in B_a \setminus \Omega},
+  \currents \define \set{\vect{J} \in L^2(B_a;\complexset^3) : \vect{J}(\vect{r}) = \vect{0} \text{ for every } \vect{r} \in B_a \setminus \Omega},
   \label{eq:bg_currents}
 \end{equation}
 with the inner product and the induced norm
@@ -300,13 +300,20 @@ The unit ball of current densities is the set of current densities with norm at 
 \end{equation}
 \end{definition}
 
-A current density $\vect{J} \in \currents$ assigns to almost every point of the ball $B_a$ the complex vector amplitude of the current at this point.
+A current density $\vect{J} \in \currents$ assigns to every point of the ball $B_a$ the complex vector amplitude of the current at this point.
 The norm $\norm{\vect{J}}_{\currents}$ measures the strength of the current density, and the unit ball $\unitball$ contains exactly the current densities whose strength is at most one.
 
 \begin{remark}[Space of Current Densities as a Hilbert Space]
 \label[remark]{rem:currents_hilbert}
-The set $\currents$ of \cref{def:currents} is a linear subspace of $L^2(B_a;\complexset^3)$, because a linear combination of two functions that vanish almost everywhere on $B_a \setminus \Omega$ vanishes almost everywhere on $B_a \setminus \Omega$.
-It is closed, because every sequence that converges in $L^2(B_a;\complexset^3)$ has a subsequence that converges almost everywhere to the limit by Rudin \cite[Theorem~3.12]{Rudin1987}, so the limit of a sequence in $\currents$ vanishes almost everywhere on $B_a \setminus \Omega$.
+Let $\mathcal{P} : L^2(B_a;\complexset^3) \to L^2(B_a;\complexset^3)$ be the linear operator that sets a function to zero on $\Omega$ and leaves it unchanged on $B_a \setminus \Omega$.
+The set $\currents$ of \cref{def:currents} is the kernel of $\mathcal{P}$, so it is a linear subspace of $L^2(B_a;\complexset^3)$.
+The operator $\mathcal{P}$ does not increase the norm, so it is bounded with $C = 1$ (\cref{def:bounded_operator}).
+If a sequence $(\vect{J}_n)_{n\in\mathbb{N}}$ in $\currents$ converges to $\vect{J} \in L^2(B_a;\complexset^3)$, then, for every $n \in \mathbb{N}$,
+\begin{equation}
+  \norm{\mathcal{P}\vect{J}} = \norm{\mathcal{P}(\vect{J} - \vect{J}_n)} \leq \norm{\vect{J} - \vect{J}_n},
+  \label{eq:bg_currents_closed}
+\end{equation}
+and the right-hand side tends to zero, so $\mathcal{P}\vect{J} = \vect{0}$ and $\vect{J} \in \currents$.
 Hence $\currents$ with the inner product \eqref{eq:ip_currents} is a Hilbert space.
 \end{remark}
 
@@ -333,7 +340,7 @@ with the inner product and the induced norm
 \end{equation}
 \end{definition}
 
-An element of the field space $\fields$ assigns to almost every point of the measurement sphere $S_R$ a complex vector, the value of a field at this point.
+An element of the field space $\fields$ assigns to every point of the measurement sphere $S_R$ a complex vector, the value of a field at this point.
 
 \begin{remark}[Bounded Fields]
 \label[remark]{rem:bounded_fields}
@@ -341,7 +348,7 @@ Let $R \in \reals$ with $R > a$.
 The field space $\fields$ of \cref{def:field_space} contains every bounded measurable vector field on the measurement sphere $S_R$, because $S_R$ has finite surface measure.
 \end{remark}
 
-In addition to the field space on $S_R$, the thesis uses a space of vector fields on the unit sphere $S^2$ (\cref{def:geometry}) whose value at almost every direction is orthogonal to this direction.
+In addition to the field space on $S_R$, the thesis uses a space of vector fields on the unit sphere $S^2$ (\cref{def:geometry}) whose value at every direction is orthogonal to this direction.
 The following definition introduces tangential functions and the far-field space and thereby specifies this space.
 
 \begin{definition}[Far-Field Space]
@@ -349,7 +356,7 @@ The following definition introduces tangential functions and the far-field space
 A function $\vect{F} \in L^2(S^2;\complexset^3)$ is tangential if
 \begin{equation}
   \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}}) = 0
-  \qquad \text{for almost every } \hat{\vect{r}} \in S^2.
+  \qquad \text{for every } \hat{\vect{r}} \in S^2.
   \label{eq:tangential}
 \end{equation}
 The far-field space is the space of tangential functions in $L^2(S^2;\complexset^3)$,
@@ -366,7 +373,7 @@ with the inner product and the induced norm
 \end{equation}
 \end{definition}
 
-A tangential function assigns to almost every direction $\hat{\vect{r}} \in S^2$ a vector that is orthogonal to $\hat{\vect{r}}$.
+A tangential function assigns to every direction $\hat{\vect{r}} \in S^2$ a vector that is orthogonal to $\hat{\vect{r}}$.
 The name Hilbert space in \cref{def:far_field_space} requires that the far-field space is complete.
 The following lemma shows this.
 
