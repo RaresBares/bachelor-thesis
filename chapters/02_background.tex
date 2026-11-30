@@ -1122,10 +1122,7 @@ By \cref{lem:hankel_conjugate}, $h_\ell^{(2)}$ is the complex conjugate of $h_\e
 \section{Plane Wave Expansion}
 \label{sec:plane_wave_expansion}
 
-The regular multipoles (\cref{def:multipoles}) are built from the spherical Bessel functions $j_\ell$, which are regular at the origin by \cref{lem:bessel_asymptotics}.
-This section expands the fields of constant amplitude whose phase changes linearly along one direction in regular multipoles.
-
-The following definition introduces plane waves and thereby specifies these fields.
+The following definition introduces plane waves.
 It follows Jackson \cite{Jackson1999}.
 
 \begin{definition}[Plane Wave]
@@ -1150,9 +1147,6 @@ For a polarization $\vect{E}_0 \in \complexset^3$ for the direction $\hat{\vect{
 \end{equation}
 \end{definition}
 
-The plane wave has the constant amplitude $\vect{E}_0$ at every point of $\reals^3$, and its phase $\ip{\vect{k}}{\vect{r}}$ is constant on every plane orthogonal to $\hat{\vect{k}}$.
-Two such planes on which the phase differs by $2\pi$ have the distance $2\pi/k$, and the polarization $\vect{E}_0$ is parallel to these planes by \eqref{eq:bg_polarization}.
-
 \begin{figure}[H]
   \centering
   \input{figures/bg_plane_wave}
@@ -1164,8 +1158,7 @@ Two such planes on which the phase differs by $2\pi$ have the distance $2\pi/k$,
 \end{figure}
 
 \Cref{fig:bg_plane_wave} illustrates a plane wave (\cref{def:plane_wave}).
-The plane wave has no singularity in $\reals^3$, so it is expanded in regular multipoles.
-The following lemma first expands its scalar factor in products of spherical Bessel functions and spherical harmonics.
+The following lemma expands its scalar factor in spherical Bessel functions and spherical harmonics.
 
 \begin{lemma}[Scalar Plane Wave Expansion]
 \label[lemma]{lem:plane_wave_scalar}
@@ -1183,145 +1176,13 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof combines an expansion of the exponential function in Legendre polynomials with the addition theorem.
-By Olver et al.\ \cite[\S10.60]{DLMF}, for $x \in \reals_{>0}$ and $t \in [-1,1]$,
+By Olver et al.\ \cite[(10.60.7)]{DLMF}, for $x \in \reals_{>0}$ and $t \in [-1,1]$,
 \begin{equation}
   e^{\mathrm{i}xt} = \sum_{\ell=0}^{\infty} (2\ell+1)\,\mathrm{i}^{\ell}\, j_\ell(x)\, P_\ell(t).
   \label{eq:bg_plane_wave_legendre}
 \end{equation}
-With $x \define kr$ and $t \define \ip{\hat{\vect{k}}}{\hat{\vect{r}}}$, the product $xt$ is $\ip{\vect{k}}{\vect{r}}$, and \cref{lem:addition_theorem} with the directions $\hat{\vect{k}}$ and $\hat{\vect{r}}$ gives
-\begin{equation}
-  (2\ell+1)\,P_\ell\del{\ip{\hat{\vect{k}}}{\hat{\vect{r}}}}
-  \overset{\eqref{eq:addition_theorem}}{=} 4\pi \sum_{m=-\ell}^{\ell} Y_{\ell}^m(\hat{\vect{k}})\, Y_{\ell}^{m*}(\hat{\vect{r}}).
-\end{equation}
-Inserting this into \eqref{eq:bg_plane_wave_legendre} gives the first line of \eqref{eq:plane_wave_scalar}.
-The sum over $m$ is real by \cref{lem:addition_theorem}, so it is equal to its complex conjugate, which gives the second line of \eqref{eq:plane_wave_scalar}.
-\end{proof}
-
-The scalar factor $e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}$ multiplies the polarization in \eqref{eq:plane_wave}.
-The following lemma expands the plane wave itself in regular magnetic and electric multipoles.
-
-\begin{lemma}[Vector Plane Wave Expansion]
-\label[lemma]{lem:plane_wave_vector}
-Let $\hat{\vect{k}} \in S^2$, let $\vect{k} \define k\hat{\vect{k}}$, and let $\vect{E}_0 \in \complexset^3$ be a polarization for the direction $\hat{\vect{k}}$ (\cref{def:plane_wave}).
-Then, for $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$,
-\begin{equation}
-  \vect{E}_0\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}
-  = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}
-  \del{ p_{\ell m}\, \vect{M}\regular_{\ell m}(\vect{r}) + q_{\ell m}\, \vect{N}\regular_{\ell m}(\vect{r}) }
-  \label{eq:plane_wave_vector}
-\end{equation}
-with the coefficients
-\begin{equation}
-  p_{\ell m} = -4\pi\,\mathrm{i}^{\ell}\, \vPhi_{\ell m}^*(\hat{\vect{k}})\cdot\vect{E}_0,
-  \qquad
-  q_{\ell m} = -4\pi\,\mathrm{i}^{\ell+1}\, \vPsi_{\ell m}^*(\hat{\vect{k}})\cdot\vect{E}_0.
-  \label{eq:plane_wave_coefficients}
-\end{equation}
-\end{lemma}
-\begin{proof}
-The proof determines the coefficients of the expansion from the radial components of the plane wave and of its curl, as in the derivation of the multipole coefficients by Jackson \cite[Section~9.7]{Jackson1999}.
-Let $\vect{F}$ denote the plane wave \eqref{eq:plane_wave}, and let a sum over $\ell, m$ run over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-
-\proofstep{Form of the Expansion.}
-The plane wave is divergence-free and each of its Cartesian components solves the Helmholtz equation \eqref{eq:helmholtz}, because by \eqref{eq:bg_wave_vector} and \eqref{eq:bg_polarization}
-\begin{equation}
-  \nabla\cdot\vect{F}(\vect{r}) = \mathrm{i}k\,\hat{\vect{k}}\cdot\vect{E}_0\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}} = 0,
-  \qquad
-  \nabla^2 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}} = -k^2 e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}.
-\end{equation}
-By Jackson \cite[Section~9.7]{Jackson1999}, such a field without singularity in $\reals^3$ is a series of regular magnetic and electric multipoles of the form \eqref{eq:plane_wave_vector} with coefficients $p_{\ell m}, q_{\ell m} \in \complexset$, and these coefficients are determined by the radial components of the field and of its curl.
-By \eqref{eq:bg_M_vsh}, the magnetic multipoles are tangential, and by \eqref{eq:N_explicit} with $s = \mathrm{reg}$, the radial part of $\vect{N}\regular_{\ell m}$ is the second term in the first line of \eqref{eq:N_explicit}.
-Hence, with \eqref{eq:multipole_curls}, the radial components of the series and of its curl are
-\begin{equation}
-  \begin{aligned}
-    \vect{r}\cdot\vect{F}(\vect{r}) &= \sum_{\ell,m} q_{\ell m}\,\frac{\sqrt{\ell(\ell+1)}}{k}\, j_\ell(kr)\, Y_{\ell}^m(\hat{\vect{r}}), \\
-    \vect{r}\cdot\del{\nabla\times\vect{F}}(\vect{r}) &= \sum_{\ell,m} p_{\ell m}\,\sqrt{\ell(\ell+1)}\, j_\ell(kr)\, Y_{\ell}^m(\hat{\vect{r}}).
-  \end{aligned}
-  \label{eq:bg_plane_wave_radial_series}
-\end{equation}
-By \cref{lem:Ylm_orthonormal}, the coefficient of $Y_{\ell}^m$ in these two series determines $q_{\ell m}$ and $p_{\ell m}$ for every $r \in \reals_{>0}$ with $j_\ell(kr) \neq 0$, and such $r$ exist by \eqref{eq:bessel_small}.
-
-\proofstep{Radial Component of a Plane Wave.}
-Let $\vect{E} \in \complexset^3$ be a polarization for the direction $\hat{\vect{k}}$, let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $r \in \reals_{>0}$.
-This step shows
-\begin{equation}
-  \int_{S^2} r\,\hat{\vect{r}}\cdot\vect{E}\; e^{\mathrm{i}\ip{\vect{k}}{r\hat{\vect{r}}}}\, Y_{\ell}^{m*}(\hat{\vect{r}}) \dif\Omega
-  = -\frac{4\pi\,\mathrm{i}^{\ell+1}}{k}\,\sqrt{\ell(\ell+1)}\; j_\ell(kr)\; \vPsi^*_{\ell m}(\hat{\vect{k}})\cdot\vect{E}.
-  \label{eq:bg_plane_wave_radial}
-\end{equation}
-For a variable wave vector $\boldsymbol{\kappa} \in \reals^3 \setminus \set{\vect{0}}$ with norm $\kappa$ and direction $\hat{\boldsymbol{\kappa}}$, let $\nabla_{\boldsymbol{\kappa}}$ denote the gradient with respect to $\boldsymbol{\kappa}$ and let $\vect{L}_{\boldsymbol{\kappa}}$ denote the angular momentum operator \eqref{eq:angular_momentum} acting on $\boldsymbol{\kappa}$.
-For $\vect{r} \in \reals^3$,
-\begin{equation}
-  \vect{L}_{\boldsymbol{\kappa}}\, e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{\vect{r}}}
-  = -\mathrm{i}\,\boldsymbol{\kappa}\times\nabla_{\boldsymbol{\kappa}} e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{\vect{r}}}
-  = -\mathrm{i}\,\boldsymbol{\kappa}\times\del{\mathrm{i}\vect{r}\, e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{\vect{r}}}}
-  = (\boldsymbol{\kappa}\times\vect{r})\, e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{\vect{r}}}.
-\end{equation}
-At $\boldsymbol{\kappa} = \vect{k}$, the identity for the dot product of two cross products and \eqref{eq:bg_polarization} give
-\begin{equation}
-  (\hat{\vect{k}}\times\vect{E})\cdot(\vect{k}\times\vect{r})
-  = (\hat{\vect{k}}\cdot\vect{k})(\vect{E}\cdot\vect{r}) - (\hat{\vect{k}}\cdot\vect{r})(\vect{E}\cdot\vect{k})
-  \overset{\eqref{eq:bg_polarization}}{=} k\,\vect{r}\cdot\vect{E},
-\end{equation}
-and hence
-\begin{equation}
-  \vect{r}\cdot\vect{E}\; e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}}
-  = \frac{1}{k}\,(\hat{\vect{k}}\times\vect{E})\cdot\del{\vect{L}_{\boldsymbol{\kappa}}\, e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{\vect{r}}}}\Big|_{\boldsymbol{\kappa}=\vect{k}}.
-  \label{eq:bg_plane_wave_radial_L}
-\end{equation}
-The proof of \cref{lem:plane_wave_scalar} uses only that the wavenumber is positive, so the second line of \eqref{eq:plane_wave_scalar} also holds with $\boldsymbol{\kappa}$ in place of $\vect{k}$ and $\kappa$ in place of $k$.
-With \cref{lem:Ylm_orthonormal}, this gives
-\begin{equation}
-  \int_{S^2} e^{\mathrm{i}\ip{\boldsymbol{\kappa}}{r\hat{\vect{r}}}}\, Y_{\ell}^{m*}(\hat{\vect{r}}) \dif\Omega
-  = 4\pi\,\mathrm{i}^{\ell}\, j_\ell(\kappa r)\, Y_{\ell}^{m*}(\hat{\boldsymbol{\kappa}}).
-  \label{eq:bg_plane_wave_coefficient_scalar}
-\end{equation}
-The angular momentum operator $\vect{L}_{\boldsymbol{\kappa}}$ commutes with the integral over the compact set $S^2$, because the integrand is smooth in $\boldsymbol{\kappa}$.
-It annihilates the factor $j_\ell(\kappa r)$, because the gradient of a function of $\kappa$ is parallel to $\boldsymbol{\kappa}$, and its cross product with $\boldsymbol{\kappa}$ vanishes.
-Since $\boldsymbol{\kappa}$ is real, the complex conjugate of \eqref{eq:bg_vsh_angular_momentum_derivation} with $\boldsymbol{\kappa}$ in place of $\vect{r}$ gives
-\begin{equation}
-  \vect{L}_{\boldsymbol{\kappa}}\, Y_{\ell}^{m*}(\hat{\boldsymbol{\kappa}})
-  = -\mathrm{i}\,\boldsymbol{\kappa}\times\nabla_{\boldsymbol{\kappa}} Y_{\ell}^{m*}(\hat{\boldsymbol{\kappa}})
-  \overset{\eqref{eq:bg_vsh_angular_momentum_derivation}}{=} -\mathrm{i}\,\vect{\Phi}_{\ell m}^*(\hat{\boldsymbol{\kappa}}).
-\end{equation}
-Hence integrating \eqref{eq:bg_plane_wave_radial_L} against $Y_{\ell}^{m*}$ gives
-\begin{equation}
-  \int_{S^2} r\,\hat{\vect{r}}\cdot\vect{E}\; e^{\mathrm{i}\ip{\vect{k}}{r\hat{\vect{r}}}}\, Y_{\ell}^{m*}(\hat{\vect{r}}) \dif\Omega
-  \overset{\eqref{eq:bg_plane_wave_coefficient_scalar}}{=} -\frac{4\pi\,\mathrm{i}^{\ell+1}}{k}\, j_\ell(kr)\,(\hat{\vect{k}}\times\vect{E})\cdot\vect{\Phi}_{\ell m}^*(\hat{\vect{k}}).
-\end{equation}
-Since $\hat{\vect{k}}$ is real, the cyclic property of the scalar triple product and \eqref{eq:vsh_cross} give
-\begin{equation}
-  (\hat{\vect{k}}\times\vect{E})\cdot\vect{\Phi}_{\ell m}^*(\hat{\vect{k}})
-  = -\vect{E}\cdot\del{\hat{\vect{k}}\times\vect{\Phi}_{\ell m}(\hat{\vect{k}})}^*
-  \overset{\eqref{eq:vsh_cross}}{=} \vect{E}\cdot\vect{\Psi}_{\ell m}^*(\hat{\vect{k}})
-  \overset{\eqref{eq:vsh_normalized}}{=} \sqrt{\ell(\ell+1)}\;\vPsi_{\ell m}^*(\hat{\vect{k}})\cdot\vect{E},
-\end{equation}
-which proves \eqref{eq:bg_plane_wave_radial}.
-
-\proofstep{Coefficients.}
-Let $r \in \reals_{>0}$ with $j_\ell(kr) \neq 0$.
-By \eqref{eq:bg_plane_wave_radial} with $\vect{E} = \vect{E}_0$, the coefficient of $Y_{\ell}^m$ in the first series of \eqref{eq:bg_plane_wave_radial_series} is
-\begin{equation}
-  q_{\ell m}\,\frac{\sqrt{\ell(\ell+1)}}{k}\, j_\ell(kr)
-  = -\frac{4\pi\,\mathrm{i}^{\ell+1}}{k}\,\sqrt{\ell(\ell+1)}\; j_\ell(kr)\; \vPsi^*_{\ell m}(\hat{\vect{k}})\cdot\vect{E}_0,
-\end{equation}
-which gives $q_{\ell m}$ in \eqref{eq:plane_wave_coefficients}.
-The curl of the plane wave is
-\begin{equation}
-  \nabla\times\vect{F}(\vect{r}) = \mathrm{i}k\,(\hat{\vect{k}}\times\vect{E}_0)\, e^{\mathrm{i}\ip{\vect{k}}{\vect{r}}},
-\end{equation}
-and $\hat{\vect{k}}\times\vect{E}_0$ is a polarization for the direction $\hat{\vect{k}}$.
-By \eqref{eq:bg_plane_wave_radial} with $\vect{E} = \hat{\vect{k}}\times\vect{E}_0$ and by \eqref{eq:vsh_cross}, the coefficient of $Y_{\ell}^m$ in the second series of \eqref{eq:bg_plane_wave_radial_series} is
-\begin{equation}
-  \begin{aligned}
-    p_{\ell m}\,\sqrt{\ell(\ell+1)}\, j_\ell(kr)
-    &= 4\pi\,\mathrm{i}^{\ell}\,\sqrt{\ell(\ell+1)}\; j_\ell(kr)\; \vPsi^*_{\ell m}(\hat{\vect{k}})\cdot(\hat{\vect{k}}\times\vect{E}_0) \\
-    &= -4\pi\,\mathrm{i}^{\ell}\,\sqrt{\ell(\ell+1)}\; j_\ell(kr)\; \vPhi^*_{\ell m}(\hat{\vect{k}})\cdot\vect{E}_0,
-  \end{aligned}
-\end{equation}
-where the last step uses the cyclic property of the scalar triple product and the first identity in \eqref{eq:vsh_cross}.
-This gives $p_{\ell m}$ in \eqref{eq:plane_wave_coefficients}.
+Inserting $x = kr$ and $t = \ip{\hat{\vect{k}}}{\hat{\vect{r}}}$ and replacing $(2\ell+1)P_\ell(t)$ by the sum of \cref{lem:addition_theorem} gives the first line of \eqref{eq:plane_wave_scalar}, and the second line follows because this sum is real.
+This form is also given in Wikipedia \cite{WikipediaPlaneWave}.
 \end{proof}
 
 \section{Near-Field and Far-Field Operators}
