@@ -1,4 +1,4 @@
-% Sketch of the setting: space R^3 (frame, half width 5.4 > 4.15 + antenna size), system Omega with inner antennas (currents J),
+% Sketch of the setting: space R^3 (label only, no frame), system Omega with inner antennas (currents J),
 % enclosing ball B_a, measurement sphere S_R and outer antennas.
 % Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex.
 % Geometry check (units of the scope): a = 1.5 < R = 3; the support points of
@@ -11,9 +11,8 @@
 % overlaps.
 \tikzset{setting/.pic={
   \begin{scope}[x=7.4mm, y=7.4mm]
-    % the space R^3 (frame)
-    \draw[td/narrow] (-5.4,-5.4) rectangle (5.4,5.4);
-    \node[anchor=north east, inner sep=3pt] at (5.4,5.4) {$\reals^3$};
+    % the space R^3 (label in the upper right corner)
+    \node[anchor=north east, inner sep=0pt] at (4.6,4.6) {$\reals^3$};
 
     % measurement sphere S_R and enclosing ball B_a
     \draw[td/chain] (0,0) circle[radius=3];
