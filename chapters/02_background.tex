@@ -1167,9 +1167,9 @@ The near-field operator is the map $\nearop : \currents \to \fields$ that sends 
 
 \begin{remark}[Values of the Near-Field Operator]
 \label[remark]{rem:near_field_operator}
-Let $R \in \reals$ with $R > a$, and let $\vect{J} \in \currents$.
-The function $\nearop\vect{J}$ is continuous and bounded on $S_R$ and hence an element of the field space $\fields$ (\cref{def:field_space,rem:bounded_fields}), because the dyadic Green's function is continuous on the compact set $S_R \times B_a$, on which $\vect{r} \neq \vect{r}'$, and $\vect{J}$ is integrable on $B_a$.
-The near-field operator is linear, and $\nearop\vect{J}$ is the radiated field $\vect{E}\outgoing$ of $\vect{J}$ restricted to $S_R$ by \eqref{eq:radiated_field}.
+Let $R \in \reals$ with $R > a$.
+The dyadic Green's function is continuous on the compact set $S_R \times B_a$, on which $\vect{r} \neq \vect{r}'$.
+By Kress \cite{Kress2014}, an integral operator with a kernel that is continuous on a compact set is a bounded linear operator, so the near-field operator is a bounded linear operator from $\currents$ to $\fields$ (\cref{def:bounded_operator}).
 \end{remark}
 
 The radiated field on the measurement sphere depends on the radius $R$, whereas its leading term at large distances is described by a single function on the unit sphere.
