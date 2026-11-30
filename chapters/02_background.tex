@@ -832,7 +832,7 @@ Hence, by \cref{lem:Ylm_orthonormal,lem:vsh_orthonormal}, the radial vector fiel
 \section{Spherical Bessel and Hankel Functions}
 \label{sec:bessel_hankel}
 
-The following definition introduces the functions of the distance to the origin that are used in this thesis.
+The following definition introduces the functions of distance to the origin that will be used to describe the radial dependency of some fields.
 It follows Olver et al.\ \cite[\S10.47]{DLMF}.
 
 \begin{definition}[Spherical Bessel and Hankel Functions]
@@ -895,8 +895,8 @@ Then the spherical Bessel and Hankel functions (\cref{def:bessel_hankel}) satisf
 
 \noindent The lemma is not proved in this thesis; it is stated by Olver et al.\ \cite[\S10.52]{DLMF}.
 
-The thesis uses three kinds of fields: fields without singularity at the origin, outgoing fields and incoming fields (\cref{def:outgoing_incoming}).
-The following definition assigns one of the functions $j_\ell$, $h_\ell^{(1)}$ and $h_\ell^{(2)}$ to each of these kinds.
+The thesis uses three kinds of fields: fields without singularity at the origin, outgoing fields and incoming fields (\cref{def:outgoing_incoming}). Which are described in their radial part using spherical hankel and Bessel functions.
+The following definition assigns one of the functions $j_\ell$, $h_\ell^{(1)}$ and $h_\ell^{(2)}$ to each of these desired attrivutes.
 
 \begin{definition}[Radial Functions]
 \label{def:radial_functions}
@@ -922,20 +922,6 @@ For $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, the radial function o
 \end{figure}
 
 \Cref{fig:bg_bessel} shows the spherical Bessel functions of the first and the second kind for the orders $0$, $1$ and $2$.
-
-\begin{remark}[Kinds of Radial Functions]
-\label[remark]{rem:regular_singular}
-Let $\ell \in \set{0, 1, 2, \dots}$, and let $z^{\mathrm{reg}}_\ell$, $z^{\mathrm{out}}_\ell$ and $z^{\mathrm{in}}_\ell$ be the radial functions of \cref{def:radial_functions}, evaluated at $x = kr$ with the wavenumber $k$ (\cref{def:wavenumber}) and the distance $r$ to the origin.
-The three kinds describe the following fields.
-\begin{itemize}
-  \item The function $z^{\mathrm{reg}}_\ell = j_\ell$ is bounded near the origin by \eqref{eq:bessel_small} and \Cref{fig:bg_bessel}.
-    It describes fields without singularity at the origin, that is, fields in a ball around the origin that contains no sources.
-  \item The function $z^{\mathrm{out}}_\ell = h_\ell^{(1)}$ is singular at the origin, because $y_\ell$ is singular there (\Cref{fig:bg_bessel}), and by \eqref{eq:hankel_large} it behaves like $e^{\mathrm{i}kr}/r$ for large $r$.
-    With the time dependence $e^{-\mathrm{i}\omega t}$ of \cref{def:time_harmonic}, the phase $kr - \omega t$ is constant on spheres whose radius grows with $t$, so $z^{\mathrm{out}}_\ell$ describes waves that propagate away from the origin, such as the fields radiated by sources in a ball, outside this ball.
-  \item The function $z^{\mathrm{in}}_\ell = h_\ell^{(2)}$ is the complex conjugate of $z^{\mathrm{out}}_\ell$ by \eqref{eq:bg_hankel_conjugate} and behaves like $e^{-\mathrm{i}kr}/r$ for large $r$, so it describes waves that propagate towards the origin.
-\end{itemize}
-By \eqref{eq:bessel_from_hankel}, $z^{\mathrm{reg}}_\ell$ is the mean of $z^{\mathrm{out}}_\ell$ and $z^{\mathrm{in}}_\ell$, so a field without singularity at the origin is the superposition of an incoming and an outgoing wave of equal strength.
-\end{remark}
 
 A quotient with $h_\ell^{(1)}$, or with the derivative of its product with the argument, in the denominator is defined only where this function has no zero.
 The following lemma shows that these functions have no zeros on $\reals_{>0}$.
@@ -1154,7 +1140,7 @@ In addition, the system is assumed to contain only dipole currents (\cref{def:di
 \section{Plane Wave Expansion}
 \label{sec:plane_wave_expansion}
 
-The regular multipoles (\cref{def:multipoles}) are built from the spherical Bessel functions $j_\ell$, which are regular at the origin by \cref{rem:regular_singular}.
+The regular multipoles (\cref{def:multipoles}) are built from the spherical Bessel functions $j_\ell$, which are regular at the origin by \cref{lem:bessel_asymptotics}.
 This section expands the fields of constant amplitude whose phase changes linearly along one direction in regular multipoles.
 
 The following definition introduces plane waves and thereby specifies these fields.
