@@ -19,7 +19,13 @@ For $\vect{a}, \vect{b} \in \complexset^3$, the bilinear dot product, the cross 
   \qquad
   \vect{a}\vect{b}\Herm.
 \end{equation}
-Inner products are linear in the first and conjugate-linear in the second argument.
+Inner products are linear in the first and conjugate-linear in the second argument, that is, for elements $x, x', y$ of a space with an inner product and for $\alpha, \beta \in \complexset$,
+\begin{equation}
+  \ip{\alpha x + \beta x'}{y} = \alpha\ip{x}{y} + \beta\ip{x'}{y},
+  \qquad
+  \ip{y}{\alpha x + \beta x'} = \alpha^*\ip{y}{x} + \beta^*\ip{y}{x'}.
+  \label{eq:ip_sesquilinear}
+\end{equation}
 For example, the inner product of $\vect{a}, \vect{b} \in \complexset^3$ is
 \begin{equation}
   \ip{\vect{a}}{\vect{b}} = \vect{b}\Herm\vect{a} = \vect{a}\cdot\vect{b}^*.
@@ -44,8 +50,36 @@ For integers $i$ and $j$, the Kronecker delta $\delta_{ij}$ is $1$ if $i$ and $j
 For a measure space $X$, the space $L^2(X;\complexset^3)$ consists of the measurable functions from $X$ to $\complexset^3$ whose norm is square integrable, where functions that agree almost everywhere are identified, and the space $L^2(X;\complexset)$ is denoted by $L^2(X)$.
 Integration with respect to the Lebesgue measure on $\reals^3$ is denoted by $\dif V$, and by $\dif V'$ if the variable of integration is $\vect{r}'$.
 
-The operators of this thesis map between Hilbert spaces, and their properties are expressed by inner products in both spaces.
-The following definition introduces the adjoint of a bounded linear operator and thereby specifies how an inner product in the image space is expressed by an inner product in the domain.
+The operators of this thesis map between Hilbert spaces.
+The following definition introduces linear operators, bounded linear operators and the operator norm and thereby specifies the class of operators that occurs in the thesis.
+It follows Kreyszig \cite[Sections~2.6 and~2.7]{Kreyszig1978}.
+
+\begin{definition}[Linear and Bounded Operators]
+\label{def:bounded_operator}
+Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces over $\complexset$ with the norms $\norm{\cdot}_{\mathcal{X}}$ and $\norm{\cdot}_{\mathcal{Y}}$ induced by their inner products, and let $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ be a map.
+The map $\mathcal{A}$ is a linear operator if it maps every linear combination to the same linear combination of the images,
+\begin{equation}
+  \mathcal{A}(\alpha x + \beta x') = \alpha\,\mathcal{A}x + \beta\,\mathcal{A}x'
+  \qquad \text{for all } x, x' \in \mathcal{X} \text{ and } \alpha, \beta \in \complexset.
+  \label{eq:linear_operator}
+\end{equation}
+A linear operator $\mathcal{A}$ is bounded if there exists a constant $C \in \reals_{>0}$ such that
+\begin{equation}
+  \norm{\mathcal{A}x}_{\mathcal{Y}} \leq C\,\norm{x}_{\mathcal{X}}
+  \qquad \text{for all } x \in \mathcal{X}.
+  \label{eq:bounded_operator}
+\end{equation}
+The operator norm of a bounded linear operator $\mathcal{A}$ is the infimum of the constants that satisfy \eqref{eq:bounded_operator},
+\begin{equation}
+  \norm{\mathcal{A}} \define \inf\set{C \in \reals_{>0} : \norm{\mathcal{A}x}_{\mathcal{Y}} \leq C\,\norm{x}_{\mathcal{X}} \text{ for all } x \in \mathcal{X}}.
+  \label{eq:operator_norm}
+\end{equation}
+\end{definition}
+
+
+
+The properties of the operators of this thesis are expressed by inner products in both spaces.
+The following definition introduces the adjoint of a bounded linear operator (\cref{def:bounded_operator}) and thereby specifies how an inner product in the image space is expressed by an inner product in the domain.
 It follows Kreyszig \cite[Section~3.9]{Kreyszig1978}.
 
 \begin{definition}[Adjoint Operator]
