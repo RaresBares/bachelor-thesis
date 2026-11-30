@@ -375,17 +375,29 @@ The following lemma shows this.
 The far-field space $\farfields$ (\cref{def:far_field_space}) is a closed subspace of $L^2(S^2;\complexset^3)$ and hence a Hilbert space with the inner product \eqref{eq:ip_far_fields}.
 \end{lemma}
 \begin{proof}
-The proof writes the far-field space as the kernel of a bounded linear map.
-Let $\mathcal{N}$ be the linear map that sends $\vect{F} \in L^2(S^2;\complexset^3)$ to the function $\hat{\vect{r}} \mapsto \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})$.
-By the Cauchy--Schwarz inequality,
+The proof shows that the far-field space is the kernel of a bounded linear operator.
+Let $\mathcal{N} : L^2(S^2;\complexset^3) \to L^2(S^2)$ be the linear operator
 \begin{equation}
-  \abs{\hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})} \leq \abs{\vect{F}(\hat{\vect{r}})},
-  \qquad \hat{\vect{r}} \in S^2,
+  (\mathcal{N}\vect{F})(\hat{\vect{r}}) \define \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}}),
+  \qquad \hat{\vect{r}} \in S^2.
+  \label{eq:bg_normal_component}
+\end{equation}
+
+\proofstep{Boundedness of $\mathcal{N}$.}
+By the Cauchy--Schwarz inequality and $\norm{\hat{\vect{r}}} = 1$, every $\vect{F} \in L^2(S^2;\complexset^3)$ satisfies
+\begin{equation}
+  \norm{\mathcal{N}\vect{F}}^2
+  \overset{\eqref{eq:bg_normal_component}}{=} \int_{S^2} \abs{\hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})}^2 \dif\Omega
+  \leq \int_{S^2} \abs{\vect{F}(\hat{\vect{r}})}^2 \dif\Omega
+  = \norm{\vect{F}}^2,
   \label{eq:bg_tangential_bound}
 \end{equation}
-so $\mathcal{N}$ maps $L^2(S^2;\complexset^3)$ to $L^2(S^2)$ and is bounded.
-By \eqref{eq:tangential}, the far-field space is the kernel of $\mathcal{N}$, and the kernel of a bounded linear map is a closed subspace.
-A closed subspace of a Hilbert space is complete, so $\farfields$ is a Hilbert space with the inner product of $L^2(S^2;\complexset^3)$, which is \eqref{eq:ip_far_fields}.
+so $\mathcal{N}$ is bounded with $C = 1$ (\cref{def:bounded_operator}).
+
+\proofstep{Kernel and Completeness.}
+By \eqref{eq:tangential}, the far-field space $\farfields$ is the kernel of $\mathcal{N}$.
+The kernel of a bounded linear operator is a closed subspace, and a closed subspace of the Hilbert space $L^2(S^2;\complexset^3)$ is complete.
+Hence $\farfields$ is a Hilbert space with the inner product of $L^2(S^2;\complexset^3)$, which is \eqref{eq:ip_far_fields}.
 \end{proof}
 
 \subsection{Outgoing and Incoming Fields}
