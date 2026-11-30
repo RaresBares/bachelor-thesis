@@ -1,16 +1,20 @@
-% Sketch of the setting: system Omega with inner antennas (currents J),
+% Sketch of the setting: space R^3 (frame, half width 5.4 > 4.15 + antenna size), system Omega with inner antennas (currents J),
 % enclosing ball B_a, measurement sphere S_R and outer antennas.
 % Drawn with tikztool/tikzdrawings.sty. Included from chapters/02_background.tex.
 % Geometry check (units of the scope): a = 1.5 < R = 3; the support points of
 % the outline of Omega have norm at most 1.24 < 1.5, so Omega lies in B_a; the
 % inner antennas (branch points (-0.55,0.15) and (0.15,0.6)) lie inside Omega;
-% the outer antennas lie at radius 4.45 > 3, outside S_R. The radius line R
+% the outer antennas lie at radius 4.15 > 3, outside S_R. The radius line R
 % (angle 125 deg) passes the left inner antenna at a distance of at least 0.14,
 % and the radius line a (angle -80 deg) and its label lie in the gap between
 % the outline of Omega and the circle of B_a. Labels checked in the PDF for
 % overlaps.
 \tikzset{setting/.pic={
-  \begin{scope}[x=8.5mm, y=8.5mm]
+  \begin{scope}[x=7.4mm, y=7.4mm]
+    % the space R^3 (frame)
+    \draw[td/narrow] (-5.4,-5.4) rectangle (5.4,5.4);
+    \node[anchor=north east, inner sep=3pt] at (5.4,5.4) {$\reals^3$};
+
     % measurement sphere S_R and enclosing ball B_a
     \draw[td/chain] (0,0) circle[radius=3];
     \draw[td/hidden] (0,0) circle[radius=1.5];
@@ -38,18 +42,18 @@
 
     % outgoing waves of the system
     \foreach \a in {30, 210, 320} {
-      \tdSphericalWave[td/narrow][2.5mm]{(0,0)}{7}{9}{\a-16}{\a+16}
+      \tdSphericalWave[td/narrow][2.2mm]{(0,0)}{7}{9}{\a-16}{\a+16}
       \tdVector{(\a:1.65)}{(\a:2.85)}
     }
     \node at (4:2.3) {$\vect{E}\outgoing$};
 
     % antennas outside the measurement sphere and their incoming waves
     \foreach \a in {100, 250, 350} {
-      \pic[rotate=\a+90] at (\a:4.45) {td antenna};
-      \tdSphericalWave[td/narrow][2.2mm]{(\a:4.45)}{1}{3}{\a+180-25}{\a+180+25}
-      \tdVector{(\a:4.3)}{(\a:3.1)}
+      \pic[rotate=\a+90] at (\a:4.15) {td antenna};
+      \tdSphericalWave[td/narrow][2.2mm]{(\a:4.15)}{1}{3}{\a+180-25}{\a+180+25}
+      \tdVector{(\a:4.0)}{(\a:3.1)}
     }
-    \node[anchor=east, inner sep=2pt] at (110:3.95) {$\vect{E}\incoming$};
+    \node[anchor=east, inner sep=2pt] at (108:3.75) {$\vect{E}\incoming$};
 
     % labels of the sphere and of the ball
     \node[anchor=south west, inner sep=1pt] at (62:3.45) {$S_R$};

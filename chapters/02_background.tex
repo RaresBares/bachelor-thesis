@@ -3,6 +3,16 @@
 
 This chapter introduces the notation, the setting and the mathematical objects that are used throughout the thesis.
 
+\begin{figure}[H]
+  \centering
+  \input{figures/setting}
+  \caption{The setting of the thesis. The space $\reals^3$ contains the system $\Omega$, the ball $B_a$ of radius $a$ that contains the system, and the measurement sphere $S_R$ of radius $R$ that encloses this ball. Antennas inside the system $\Omega \subseteq B_a$ carry the current density $\vect{J}$ and generate the outgoing field $\vect{E}\outgoing$. Antennas outside the measurement sphere $S_R$ generate the incoming field $\vect{E}\incoming$.}
+  \label{fig:setting}
+\end{figure}
+
+\Cref{fig:setting} gives an overview of the geometric objects of this chapter and of the fields between them.
+These objects are introduced one after the other in the course of the chapter, and it is recommended to read the chapter with this figure at hand.
+
 \section{Notation}
 \label{sec:notation}
 
@@ -102,7 +112,6 @@ Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $\mathcal{A} : \m
 By Kreyszig \cite[Section~3.9]{Kreyszig1978}, the adjoint $\mathcal{A}^*$ of \cref{def:adjoint} exists, it is unique, and it is again linear and bounded.
 \end{remark}
 
-The series of the special functions in this thesis contain products of every second positive integer.
 The following definition introduces the double factorial and thereby specifies such products.
 
 \begin{definition}[Double Factorial]
@@ -115,7 +124,6 @@ For $n \in \mathbb{N}$, the double factorial of $n$ is the product of the positi
 and $0!! \define (-1)!! \define 1$.
 \end{definition}
 
-The double factorial of an odd number is a product of odd numbers, and the double factorial of an even number is a product of even numbers.
 
 \begin{example}[Double Factorial]
 \label[example]{ex:double_factorial}
@@ -128,44 +136,27 @@ For $n = 5$ and $n = 6$, the product in \eqref{eq:double_factorial} has three fa
 \end{equation}
 \end{example}
 
-Several results of this thesis compare the growth or the decay of two functions near a point.
-The following definition introduces asymptotic equivalence and the order symbol $O$ and thereby specifies these comparisons.
+Several results of this thesis compare the growth or the decay of two functions.
+The following definition introduces the notation for these comparisons.
 It follows Olver et al.\ \cite[\S2.1(i)]{DLMF}.
 
 \begin{definition}[Asymptotic Notation]
 \label{def:asymptotic_notation}
-Let $x_0 \in \reals \cup \set{\infty}$, where a neighborhood of $\infty$ is an interval $(M, \infty)$ with $M \in \reals$.
-Let $g$ be a complex-valued function, and let $f$ and $h$ be functions with values in $\complexset$ or with values in $\complexset^3$, all three defined on a neighborhood of $x_0$, except possibly at $x_0$.
-If $f$ is complex-valued, then $f$ is asymptotically equivalent to $g$ as $x \to x_0$, written $f(x) \sim g(x)$ as $x \to x_0$, if
+Let $g$ be a complex-valued function, and let $f$ and $h$ be functions with values in $\complexset$ or in $\complexset^3$, all defined for all sufficiently large $x \in \reals_{>0}$.
+For complex-valued $f$, the notation $f(x) \sim g(x)$ as $x \to \infty$ means
 \begin{equation}
-  \lim_{x \to x_0} \frac{f(x)}{g(x)} = 1.
+  \lim_{x \to \infty} \frac{f(x)}{g(x)} = 1.
   \label{eq:asymptotic_equivalence}
 \end{equation}
-The function $f$ is in $O(g)$ as $x \to x_0$ if there exist a constant $C \in \reals_{>0}$ and a neighborhood $U$ of $x_0$ such that
+The notation $f \in O(g)$ as $x \to \infty$ means that there exist $C, M \in \reals_{>0}$ with
 \begin{equation}
   \abs{f(x)} \leq C\abs{g(x)}
-  \qquad \text{for all } x \in U \setminus \set{x_0},
+  \qquad \text{for all } x > M,
   \label{eq:big_O}
 \end{equation}
-where $\abs{\cdot}$ is the modulus or the Euclidean norm.
-The equation $f(x) = h(x) + O(g(x))$ as $x \to x_0$ means that $f - h$ is in $O(g)$ as $x \to x_0$.
+and $f(x) = h(x) + O(g(x))$ means $f - h \in O(g)$.
+As $x \to 0$ with $x \in \reals_{>0}$, these notations mean the same for the limit to $0$ instead of $\infty$.
 \end{definition}
-
-A function $f$ is in $O(g)$ as $x \to x_0$ if its absolute value is at most a constant multiple of the absolute value of $g$ close to $x_0$, and $f(x) \sim g(x)$ means that the relative difference of $f(x)$ and $g(x)$ tends to zero.
-
-\begin{example}[Asymptotic Notation]
-\label[example]{ex:asymptotic_notation}
-For $x \in \reals_{>0}$, let $f(x) \define x^2 + x$.
-Then
-\begin{equation}
-  f(x) \sim x^2
-  \quad\text{and}\quad
-  f(x) = x^2 + O(x)
-  \qquad \text{as } x \to \infty,
-  \label{eq:bg_asymptotic_example}
-\end{equation}
-because the quotient of $f(x)$ and $x^2$ is $1 + 1/x$, which tends to $1$, and the difference of $f(x)$ and $x^2$ is $x$, so that \eqref{eq:big_O} holds with $C = 1$.
-\end{example}
 
 The fields of this thesis oscillate in time with one fixed frequency.
 The following definition introduces time-harmonic fields and thereby specifies how a field is represented by a function of the position alone.
@@ -190,15 +181,17 @@ At every point $\vect{r} \in D$, each component of the real field oscillates in 
 \label{sec:setting}
 
 The fields of this thesis are time-harmonic (\cref{def:time_harmonic}) and are identified with their complex amplitudes, which are functions of the position.
-This section specifies the region of space that contains the sources of the fields, the sphere on which the fields are measured, the medium that fills space, and the Hilbert spaces of sources and fields.
+This section specifies the regions where we locate sourced, fields and others.
 
 \subsection{Geometry and Medium}
 
 This subsection specifies the sets in space that occur in the thesis and the medium that fills space.
-The following definition introduces balls, the system and the unit sphere and thereby specifies the region of space in which currents can flow and the set of directions in space.
+The antennas whose fields are studied in this thesis occupy a bounded region of space, which is called the system.
+The following definition introduces the space, balls, the system and the unit sphere and thereby specifies the region of space in which currents can flow and the set of directions in space.
 
-\begin{definition}[Balls, System and Unit Sphere]
+\begin{definition}[Space, Balls, System and Unit Sphere]
 \label{def:geometry}
+The space is the set $\reals^3$, and its elements are called points.
 Let $a \in \reals_{>0}$.
 For $\rho \in \reals_{>0}$, the closed ball of radius $\rho$ is the set of points of $\reals^3$ with norm at most $\rho$,
 \begin{equation}
@@ -216,7 +209,7 @@ The unit sphere is the set of points of $\reals^3$ with norm one,
   \label{eq:unit_sphere}
 \end{equation}
 and its elements are called directions.
-Integration with respect to the surface measure on $S^2$ is denoted by $\dif\Omega$.
+Integration with respect to the surface measure on $S^2$ is denoted by $\dif\Omega$.\footnote{The notation $\dif\Omega$ follows Jackson \cite{Jackson1999}, where it denotes the element of solid angle. The solid angle of a set of directions is the area of this set on the unit sphere $S^2$, so the element of solid angle is the element of surface area on $S^2$. The symbol $\Omega$ in $\dif\Omega$ does not refer to the system $\Omega$.}
 Throughout the thesis, the radius $a$, the ball $B_a$ and the system $\Omega$ are fixed.
 \end{definition}
 
@@ -463,13 +456,6 @@ Since $\vect{w}(\vect{r})$ is real, the real fields of $\vect{E}^{\pm}$ with the
 For $c \in \reals$, the phase $kr - \omega t$ of $\vect{E}^{+}$ is equal to $c$ on the sphere of radius $(c + \omega t)/k$, which grows with $t$, and the phase $-kr - \omega t$ of $\vect{E}^{-}$ is equal to $c$ on the sphere of radius $-(c + \omega t)/k$, which shrinks with $t$.
 In this sense, the outgoing field $\vect{E}^{+}$ propagates away from the origin and the incoming field $\vect{E}^{-}$ propagates towards the origin.
 \end{remark}
-
-\begin{figure}[H]
-  \centering
-  \input{figures/setting}
-  \caption{The setting of the thesis. Antennas inside the system $\Omega \subseteq B_a$ carry the current density $\vect{J}$ and generate the outgoing field $\vect{E}\outgoing$. Antennas outside the measurement sphere $S_R$ generate the incoming field $\vect{E}\incoming$.}
-  \label{fig:setting}
-\end{figure}
 
 \Cref{fig:setting} illustrates the system $\Omega$ in the ball $B_a$ (\cref{def:geometry}), the measurement sphere $S_R$ (\cref{def:measurement_sphere}), a current density $\vect{J}$ (\cref{def:currents}), and outgoing and incoming fields (\cref{def:outgoing_incoming}).
 

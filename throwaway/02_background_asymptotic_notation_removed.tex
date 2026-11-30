@@ -1,0 +1,40 @@
+% Removed on 2026-11-30: longer version of the Asymptotic Notation definition with its example.
+% Several results of this thesis compare the growth or the decay of two functions near a point.
+% The following definition introduces asymptotic equivalence and the order symbol $O$ and thereby specifies these comparisons.
+% It follows Olver et al.\ \cite[\S2.1(i)]{DLMF}.
+
+% \begin{definition}[Asymptotic Notation]
+% \label{def:asymptotic_notation}
+% Let $x_0 \in \reals \cup \set{\infty}$, where a neighborhood of $\infty$ is an interval $(M, \infty)$ with $M \in \reals$.
+% Let $g$ be a complex-valued function, and let $f$ and $h$ be functions with values in $\complexset$ or with values in $\complexset^3$, all three defined on a neighborhood of $x_0$, except possibly at $x_0$.
+% If $f$ is complex-valued, then $f$ is asymptotically equivalent to $g$ as $x \to x_0$, written $f(x) \sim g(x)$ as $x \to x_0$, if
+% \begin{equation}
+%   \lim_{x \to x_0} \frac{f(x)}{g(x)} = 1.
+%   \label{eq:asymptotic_equivalence}
+% \end{equation}
+% The function $f$ is in $O(g)$ as $x \to x_0$ if there exist a constant $C \in \reals_{>0}$ and a neighborhood $U$ of $x_0$ such that
+% \begin{equation}
+%   \abs{f(x)} \leq C\abs{g(x)}
+%   \qquad \text{for all } x \in U \setminus \set{x_0},
+%   \label{eq:big_O}
+% \end{equation}
+% where $\abs{\cdot}$ is the modulus or the Euclidean norm.
+% The equation $f(x) = h(x) + O(g(x))$ as $x \to x_0$ means that $f - h$ is in $O(g)$ as $x \to x_0$.
+% \end{definition}
+
+% A function $f$ is in $O(g)$ as $x \to x_0$ if its absolute value is at most a constant multiple of the absolute value of $g$ close to $x_0$, and $f(x) \sim g(x)$ means that the relative difference of $f(x)$ and $g(x)$ tends to zero.
+
+% \begin{example}[Asymptotic Notation]
+% \label[example]{ex:asymptotic_notation}
+% For $x \in \reals_{>0}$, let $f(x) \define x^2 + x$.
+% Then
+% \begin{equation}
+%   f(x) \sim x^2
+%   \quad\text{and}\quad
+%   f(x) = x^2 + O(x)
+%   \qquad \text{as } x \to \infty,
+%   \label{eq:bg_asymptotic_example}
+% \end{equation}
+% because the quotient of $f(x)$ and $x^2$ is $1 + 1/x$, which tends to $1$, and the difference of $f(x)$ and $x^2$ is $x$, so that \eqref{eq:big_O} holds with $C = 1$.
+% \end{example}
+
