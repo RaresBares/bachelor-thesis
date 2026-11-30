@@ -280,9 +280,9 @@ The following definition introduces the space of current densities.
 \begin{definition}[Space of Current Densities and Unit Ball]
 \label{def:currents}
 Currents flow only in the system $\Omega$ and vanish outside it.
-The space of current densities is the Hilbert space of square-integrable functions from the ball $B_a$ to $\complexset^3$,\footnote{A current density of the system is a function on $\Omega$. It is extended by zero from $\Omega$ to the ball $B_a \supseteq \Omega$, so that every current density is a function on a ball whose shape does not depend on $\Omega$. This extension simplifies the mathematics of the following chapters.}
+The space of current densities is the set of square-integrable functions from the ball\footnote{A current density of the system is a function on $\Omega$. It is extended by zero from $\Omega$ to the ball $B_a \supseteq \Omega$, so that every current density is a function on a ball whose shape does not depend on $\Omega$. This extension simplifies the mathematics of the following chapters.} $B_a$ to $\complexset^3$ that vanish outside the system $\Omega$,
 \begin{equation}
-  \currents \define L^2(B_a;\complexset^3),
+  \currents \define \set{\vect{J} \in L^2(B_a;\complexset^3) : \vect{J}(\vect{r}) = \vect{0} \text{ for almost every } \vect{r} \in B_a \setminus \Omega},
   \label{eq:bg_currents}
 \end{equation}
 with the inner product and the induced norm
@@ -302,6 +302,13 @@ The unit ball of current densities is the set of current densities with norm at 
 
 A current density $\vect{J} \in \currents$ assigns to almost every point of the ball $B_a$ the complex vector amplitude of the current at this point.
 The norm $\norm{\vect{J}}_{\currents}$ measures the strength of the current density, and the unit ball $\unitball$ contains exactly the current densities whose strength is at most one.
+
+\begin{remark}[Space of Current Densities as a Hilbert Space]
+\label[remark]{rem:currents_hilbert}
+The set $\currents$ of \cref{def:currents} is a linear subspace of $L^2(B_a;\complexset^3)$, because a linear combination of two functions that vanish almost everywhere on $B_a \setminus \Omega$ vanishes almost everywhere on $B_a \setminus \Omega$.
+It is closed, because every sequence that converges in $L^2(B_a;\complexset^3)$ has a subsequence that converges almost everywhere to the limit by Rudin \cite[Theorem~3.12]{Rudin1987}, so the limit of a sequence in $\currents$ vanishes almost everywhere on $B_a \setminus \Omega$.
+Hence $\currents$ with the inner product \eqref{eq:ip_currents} is a Hilbert space.
+\end{remark}
 
 \subsection{Field Spaces}
 
