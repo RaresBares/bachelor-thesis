@@ -1000,14 +1000,11 @@ For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the vector spher
   \end{array}
   \label{eq:multipoles}
 \end{equation}
-and $\vect{L}^s_{00}$ is defined by the same formula for $\ell = 0$.
 For $s = \mathrm{reg}$, $\mathrm{out}$ and $\mathrm{in}$, they are called regular, outgoing and incoming, for example $\vect{M}\regular_{\ell m}$, $\vect{N}\outgoing_{\ell m}$ or $\vect{L}\incoming_{\ell m}$.
 For each $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the functions $\vect{M}^s_{\ell m}$ are called the magnetic (TE) multipoles and the functions $\vect{N}^s_{\ell m}$ the electric (TM) multipoles.
 \end{definition}
 
 Statements written with $\vect{M}^s_{\ell m}$, $\vect{N}^s_{\ell m}$ and $\vect{L}^s_{\ell m}$ hold for all three kinds $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$.
-The multipoles of kind $s$ depend on the distance to the origin through the radial function of kind $s$, so the regular multipoles describe waves without singularity at the origin, the outgoing multipoles outgoing waves, and the incoming multipoles incoming waves.
-The following remark relates the three kinds.
 
 \begin{remark}[Regular Multipoles from Outgoing and Incoming Multipoles]
 \label[remark]{rem:regular_from_out_in}
@@ -1026,12 +1023,15 @@ The following lemma collects the differential equations that the multipoles sati
 \begin{lemma}[Properties of the Multipoles]
 \label[lemma]{lem:multipole_properties}
 Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, let $\ell \in \mathbb{N}$, and let $m \in \set{-\ell, \dots, \ell}$.
-Then, for $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic multipole satisfies
-\begin{equation}
-  \vect{M}^s_{\ell m}(\vect{r}) = -z^s_\ell(kr)\,\vPhi_{\ell m}(\hat{\vect{r}}),
-  \label{eq:bg_M_vsh}
-\end{equation}
-and the multipoles satisfy
+Then, for $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ and $x \define kr$, the multipoles are expressed by the vector spherical harmonics (\cref{def:vsh}) as
+\begin{align}
+  \vect{M}^s_{\ell m}(\vect{r}) &= -z^s_\ell(x)\,\vPhi_{\ell m}(\hat{\vect{r}}),
+  \label{eq:bg_M_vsh} \\
+  \vect{N}^s_{\ell m}(\vect{r}) &= \frac{\del{x z^s_\ell(x)}'}{x}\, \vPsi_{\ell m}(\hat{\vect{r}})
+    + \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(x)}{x}\, Y_{\ell}^m(\hat{\vect{r}})\,\hat{\vect{r}},
+  \label{eq:N_explicit}
+\end{align}
+and they satisfy
 \begin{equation}
   \nabla\times\vect{M}^s_{\ell m} = k\,\vect{N}^s_{\ell m},
   \qquad
@@ -1057,34 +1057,29 @@ The function $\psi^s_{\ell m}$ and every Cartesian component of $\vect{L}^s_{\el
   \nabla\cdot\vect{L}^s_{\ell m} = -k^2\psi^s_{\ell m}.
   \label{eq:L_properties}
 \end{equation}
-With $x \define kr$, the electric multipole is
-\begin{equation}
-  \begin{aligned}
-    \vect{N}^s_{\ell m}(\vect{r}) &= \frac{\del{x z^s_\ell(x)}'}{x}\, \vPsi_{\ell m}(\hat{\vect{r}})
-    + \sqrt{\ell(\ell+1)}\,\frac{z^s_\ell(x)}{x}\, Y_{\ell}^m(\hat{\vect{r}})\,\hat{\vect{r}}, \\
-    \frac{\del{x z^s_\ell(x)}'}{x} &= \frac{1}{kr}\,\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r z^s_\ell(kr)}.
-  \end{aligned}
-  \label{eq:N_explicit}
-\end{equation}
 \end{lemma}
 
 \noindent The lemma is not proved in this thesis; properties of this type are stated by Tai \cite{Tai1994} and Chew \cite{Chew1990} and, in terms of vector spherical harmonics, by Jackson \cite[Section~9.7]{Jackson1999}.
 
 By \eqref{eq:bg_M_vsh}, the magnetic multipoles are tangential, and by \eqref{eq:N_explicit}, the electric multipoles have a tangential part along $\vPsi_{\ell m}$ and a radial part.
 
-\begin{example}[Multipoles of Degree One and Order Zero]
-\label[example]{ex:multipoles_dipole}
-Let $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, let $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ have the polar angle $\theta \in (0,\pi)$, and let $x \define kr$.
-By \eqref{eq:bg_M_vsh}, \eqref{eq:N_explicit}, \eqref{eq:bg_vsh_example} and $Y_1^0(\hat{\vect{r}}) = (3/(4\pi))^{1/2}\cos\theta$, and since $\sqrt{2}\,(3/(4\pi))^{1/2} = 2\,(3/(8\pi))^{1/2}$, the multipoles of degree $1$ and order $0$ are
+The outgoing multipoles serve as building blocks for the radiated field.
+The following definition introduces the multipole expansion and thereby specifies the representation of the radiated field (\cref{def:radiated_field}) of a current density as a series of outgoing multipoles.
+
+\begin{definition}[Multipole Expansion]
+\label{def:multipole_expansion}
+Let $\vect{J} \in \currents$ and let $\vect{E}\outgoing$ be the radiated field of $\vect{J}$ (\cref{def:radiated_field}).
+The multipole expansion of $\vect{E}\outgoing$ is the series
 \begin{equation}
-  \begin{aligned}
-    \vect{M}^s_{10}(\vect{r}) &= \sqrt{\frac{3}{8\pi}}\; z^s_1(x)\,\sin\theta\;\hat{\boldsymbol{\phi}}, \\
-    \vect{N}^s_{10}(\vect{r}) &= \sqrt{\frac{3}{8\pi}} \del{ 2\,\frac{z^s_1(x)}{x}\,\cos\theta\;\hat{\vect{r}} - \frac{\del{x z^s_1(x)}'}{x}\,\sin\theta\;\hat{\boldsymbol{\theta}} }.
-  \end{aligned}
-  \label{eq:bg_multipole_example}
+  \vect{E}\outgoing(\vect{r}) = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}
+  \del{ a_{\ell m}\,\vect{M}\outgoing_{\ell m}(\vect{r}) + b_{\ell m}\,\vect{N}\outgoing_{\ell m}(\vect{r}) },
+  \qquad r > a,
+  \label{eq:multipole_expansion_out}
 \end{equation}
-The magnetic multipole $\vect{M}^s_{10}$ is directed along the circles of latitude, and the electric multipole $\vect{N}^s_{10}$ lies in the plane spanned by $\vect{r}$ and the third coordinate axis.
-\end{example}
+with the coefficients $a_{\ell m}, b_{\ell m} \in \complexset$ for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+\end{definition}
+
+The multipole expansion represents the radiated field as a superposition of outgoing multipoles, and the coefficients $a_{\ell m}$ and $b_{\ell m}$ are the weights of the magnetic and the electric multipoles of degree $\ell$ and order $m$.
 
 The following lemma determines the leading terms of the outgoing multipoles as the distance to the origin tends to infinity.
 
@@ -1110,24 +1105,6 @@ By Olver et al.\ \cite[\S10.49]{DLMF}, the function $x \mapsto x h_\ell^{(1)}(x)
 \end{equation}
 Inserting \eqref{eq:bg_hankel_large_remainder} with $x = kr$ into \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} with $s = \mathrm{out}$ gives \eqref{eq:multipole_far_field}, because $\vPhi_{\ell m}$, $\vPsi_{\ell m}$ and $Y_{\ell}^m$ are bounded on $S^2$.
 \end{proof}
-
-The outgoing multipoles serve as building blocks for the radiated field.
-The following definition introduces the multipole expansion and thereby specifies the representation of the radiated field (\cref{def:radiated_field}) of a current density as a series of outgoing multipoles.
-
-\begin{definition}[Multipole Expansion]
-\label{def:multipole_expansion}
-Let $\vect{J} \in \currents$ and let $\vect{E}\outgoing$ be the radiated field of $\vect{J}$ (\cref{def:radiated_field}).
-The multipole expansion of $\vect{E}\outgoing$ is the series
-\begin{equation}
-  \vect{E}\outgoing(\vect{r}) = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}
-  \del{ a_{\ell m}\,\vect{M}\outgoing_{\ell m}(\vect{r}) + b_{\ell m}\,\vect{N}\outgoing_{\ell m}(\vect{r}) },
-  \qquad r > a,
-  \label{eq:multipole_expansion_out}
-\end{equation}
-with the coefficients $a_{\ell m}, b_{\ell m} \in \complexset$ for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-\end{definition}
-
-The multipole expansion represents the radiated field as a superposition of outgoing multipoles, and the coefficients $a_{\ell m}$ and $b_{\ell m}$ are the weights of the magnetic and the electric multipoles of degree $\ell$ and order $m$.
 
 The terms of degree one of the multipole expansion are the dipole terms.
 The following definition introduces dipole currents and thereby specifies the current densities whose radiated field consists only of these terms.
