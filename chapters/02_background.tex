@@ -742,23 +742,12 @@ The second one follows from the first, because the cross product with $\hat{\vec
 
 \begin{example}[Vector Spherical Harmonics of Degree One and Order Zero]
 \label[example]{ex:vsh}
-Let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta \in (0,\pi)$.
-By \cref{def:legendre,def:spherical_harmonics}, $Y_1^0(\hat{\vect{r}}) = (3/(4\pi))^{1/2}\cos\theta$, so \eqref{eq:vsh_components}, \eqref{eq:vsh_normalized} and $\sqrt{\ell(\ell+1)} = \sqrt{2}$ give
+For $\hat{\vect{r}} \in S^2$ with the polar angle $\theta$,
 \begin{equation}
   \vPsi_{10}(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\hat{\boldsymbol{\theta}},
   \qquad
   \vPhi_{10}(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,\hat{\boldsymbol{\phi}}.
   \label{eq:bg_vsh_example}
-\end{equation}
-Since $\hat{\boldsymbol{\theta}}$ points in the direction of increasing polar angle, the field $\vPsi_{10}$ points along the meridians towards the north pole, and the field $\vPhi_{10}$ points along the circles of latitude against the direction of increasing azimuth.
-Both vanish at the poles and have their largest norm on the equator.
-By \eqref{eq:surface_elements}, their squared norm in $L^2(S^2;\complexset^3)$ is
-\begin{equation}
-  \int_{S^2} \frac{3}{8\pi}\,\sin^2\theta \dif\Omega
-  = \frac{3}{8\pi} \int_0^{2\pi}\!\!\int_0^{\pi} \sin^3\theta \dif\theta \dif\phi
-  = \frac{3}{8\pi} \cdot 2\pi \cdot \frac{4}{3}
-  = 1.
-  \label{eq:bg_vsh_example_norm}
 \end{equation}
 \end{example}
 
