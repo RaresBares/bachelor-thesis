@@ -938,7 +938,9 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof shows that a zero of either function would be a common zero of two real functions whose Wronskian has no zero.
+For two differentiable functions $f$ and $g$ on $\reals_{>0}$, the Wronskian is the function $f g' - f' g$.
+It vanishes at every common zero of $f$ and $g$, so two functions whose Wronskian has no zero have no common zero.
+The proof writes the real and the imaginary part of each of the two functions in \eqref{eq:hankel_nonzero} as such a pair of functions.
 By Olver et al.\ \cite[\S10.47]{DLMF}, both $j_\ell(x)$ and $y_\ell(x)$ are real, and by Olver et al.\ \cite[\S10.50]{DLMF}, their Wronskian is
 \begin{equation}
   j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x) = x^{-2} \neq 0.
