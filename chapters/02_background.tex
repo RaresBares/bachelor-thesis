@@ -1081,44 +1081,6 @@ with the coefficients $a_{\ell m}, b_{\ell m} \in \complexset$ for $\ell \in \ma
 
 The multipole expansion represents the radiated field as a superposition of outgoing multipoles, and the coefficients $a_{\ell m}$ and $b_{\ell m}$ are the weights of the magnetic and the electric multipoles of degree $\ell$ and order $m$.
 
-The following lemma determines the leading terms of the outgoing multipoles as the distance to the origin tends to infinity.
-
-\begin{lemma}[Far Field of the Outgoing Multipoles]
-\label[lemma]{lem:multipole_far_field}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-Then, for $r \to \infty$,
-\begin{equation}
-  \begin{aligned}
-    \vect{M}\outgoing_{\ell m}(\vect{r}) &= -\frac{e^{\mathrm{i}kr}}{kr}\,(-\mathrm{i})^{\ell+1}\,\vPhi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}), \\
-    \vect{N}\outgoing_{\ell m}(\vect{r}) &= \frac{e^{\mathrm{i}kr}}{kr}\,(-\mathrm{i})^{\ell}\,\vPsi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}).
-  \end{aligned}
-  \label{eq:multipole_far_field}
-\end{equation}
-\end{lemma}
-\begin{proof}
-By Olver et al.\ \cite[\S10.49]{DLMF}, as $x \to \infty$,
-\begin{equation}
-  h_\ell^{(1)}(x) = (-\mathrm{i})^{\ell+1}\,\frac{e^{\mathrm{i}x}}{x} + O(x^{-2}),
-  \qquad
-  \del{x h_\ell^{(1)}(x)}' = (-\mathrm{i})^{\ell}\, e^{\mathrm{i}x} + O(x^{-1}).
-  \label{eq:bg_hankel_large_remainder}
-\end{equation}
-Inserting this with $x = kr$ into \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} gives \eqref{eq:multipole_far_field}, because $\vPhi_{\ell m}$, $\vPsi_{\ell m}$ and $Y_{\ell}^m$ are bounded on $S^2$.
-\end{proof}
-
-\begin{remark}[Far Field of the Incoming Multipoles]
-\label[remark]{rem:multipole_far_field_in}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-By \cref{lem:hankel_conjugate}, $h_\ell^{(2)}$ is the complex conjugate of $h_\ell^{(1)}$ on $\reals_{>0}$, so the complex conjugate of \eqref{eq:bg_hankel_large_remainder} and the same insertion give, for $r \to \infty$,
-\begin{equation}
-  \begin{aligned}
-    \vect{M}\incoming_{\ell m}(\vect{r}) &= -\frac{e^{-\mathrm{i}kr}}{kr}\,\mathrm{i}^{\ell+1}\,\vPhi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}), \\
-    \vect{N}\incoming_{\ell m}(\vect{r}) &= \frac{e^{-\mathrm{i}kr}}{kr}\,\mathrm{i}^{\ell}\,\vPsi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}).
-  \end{aligned}
-  \label{eq:multipole_far_field_in}
-\end{equation}
-\end{remark}
-
 \section{Plane Wave Expansion}
 \label{sec:plane_wave_expansion}
 
@@ -1188,10 +1150,8 @@ This form is also given in Wikipedia \cite{WikipediaPlaneWave}.
 \section{Near-Field and Far-Field Operators}
 \label{sec:near_far_operators}
 
-The radiated field of a current density $\vect{J} \in \currents$ (\cref{def:currents,def:radiated_field}) is defined outside the ball $B_a$.
-This section introduces the maps that send a current density to its radiated field on the measurement sphere $S_R$ (\cref{def:measurement_sphere}) and to the leading term of its radiated field at large distances, and it relates these two maps.
+This section introduces the two operators of the thesis: the near-field operator, which sends a current density $\vect{J} \in \currents$ (\cref{def:currents}) to its radiated field (\cref{def:radiated_field}) on the measurement sphere $S_R$ (\cref{def:measurement_sphere}), and the far-field operator, which sends it to the leading term of its radiated field at large distances.
 
-The following definition introduces the near-field operator and thereby specifies the map from a current density to its radiated field on the measurement sphere.
 
 \begin{definition}[Near-Field Operator]
 \label{def:near_field_operator}
@@ -1204,8 +1164,6 @@ The near-field operator is the map $\nearop : \currents \to \fields$ that sends 
 \end{equation}
 \end{definition}
 
-The near-field operator assigns to a current density the field that a measurement on the sphere $S_R$ observes.
-The following remark shows that its values lie in the field space.
 
 \begin{remark}[Values of the Near-Field Operator]
 \label[remark]{rem:near_field_operator}
@@ -1214,9 +1172,8 @@ The function $\nearop\vect{J}$ is continuous and bounded on $S_R$ and hence an e
 The near-field operator is linear, and $\nearop\vect{J}$ is the radiated field $\vect{E}\outgoing$ of $\vect{J}$ restricted to $S_R$ by \eqref{eq:radiated_field}.
 \end{remark}
 
-The radiated field on the measurement sphere depends on the radius $R$.
-For this reason, the radiated field at large distances is described by a single function on the unit sphere.
-The following definition introduces the far-field operator and thereby specifies the map from a current density to this function.
+The radiated field on the measurement sphere depends on the radius $R$, whereas its leading term at large distances is described by a single function on the unit sphere.
+
 
 \begin{definition}[Far-Field Operator]
 \label{def:far_field_operator}
@@ -1232,8 +1189,7 @@ where $\matr{P}_{\hat{\vect{r}}}$ is the tangential projection (\cref{def:tangen
 For $\vect{J} \in \currents$, the far field of $\vect{J}$ is the function $\farop\vect{J}$.
 \end{definition}
 
-The far field of a current density depends only on the direction, and the square root of $Z$ in the denominator of $c$ normalizes the far field to the radiated power.
-The following remark shows that the far-field operator is well defined.
+The square root of $Z$ in the denominator of $c$ normalizes the far field to the radiated power.
 
 \begin{remark}[Values of the Far-Field Operator]
 \label[remark]{rem:far_field_operator}
@@ -1242,8 +1198,21 @@ The two expressions for $c$ in \eqref{eq:far_field_operator} agree by \eqref{eq:
 The far field $\farop\vect{J}$ is an element of the far-field space $\farfields$ (\cref{def:far_field_space}), because it is continuous and bounded on $S^2$, since the integrand in \eqref{eq:far_field_operator} is continuous in $\hat{\vect{r}}$ and bounded by $\abs{\vect{J}}$, and it is tangential by \cref{lem:tangential_projection}.
 \end{remark}
 
-The far fields of the current densities with norm at most one form a subset of $\farfields$.
-The following definition introduces the set of far fields and thereby specifies this subset.
+\begin{remark}[Far Field as Leading Term of the Radiated Field]
+\label[remark]{lem:far_from_near}
+Let $\vect{J} \in \currents$ and let $\vect{E}\outgoing$ be its radiated field (\cref{def:radiated_field}).
+As in Colton and Kress \cite{ColtonKress2019}, inserting the expansion of the distance between $\vect{r}$ and $\vect{r}' \in B_a$ for $r \to \infty$,
+\begin{equation}
+  \norm{\vect{r}-\vect{r}'} = r - \ip{\hat{\vect{r}}}{\vect{r}'} + O(r^{-1}),
+  \label{eq:distance_far}
+\end{equation}
+into the dyadic Green's function \eqref{eq:greens_function} gives
+\begin{equation}
+  \vect{E}\outgoing(\vect{r}) = \sqrt{Z}\,\frac{e^{\mathrm{i}kr}}{r}\,(\farop\vect{J})(\hat{\vect{r}}) + O(r^{-2}).
+  \label{eq:far_from_radiated}
+\end{equation}
+Hence, up to the factor $\sqrt{Z}\,e^{\mathrm{i}kr}/r$, the far field is the radiated field at large distances, and it does not depend on the radius of the measurement sphere.
+\end{remark}
 
 \begin{definition}[Set of Far Fields]
 \label{def:far_field_set}
@@ -1255,150 +1224,3 @@ The set of far fields is the image of the unit ball of current densities $\unitb
 \end{definition}
 
 An element of the far-field space $\farfields$ lies in the set of far fields $\farset$ if and only if it is the far field of a current density with norm at most one.
-
-\subsection{From the Near Field to the Far Field}
-
-This subsection expresses the far field (\cref{def:far_field_operator}) as a limit of the radiated field (\cref{def:radiated_field}).
-For an observation point far from the ball $B_a$, the distance to a source point in $B_a$ is expanded in powers of the inverse of the distance to the origin.
-The following lemma inserts this expansion into the radiated field and identifies the far field as its leading term.
-
-\begin{lemma}[Far Field as a Limit of the Radiated Field]
-\label[lemma]{lem:far_from_near}
-Let $\vect{J} \in \currents$, let $\vect{E}\outgoing$ be its radiated field (\cref{def:radiated_field}), and let $\farop$ and $\nearop$ be the far-field and the near-field operator (\cref{def:far_field_operator,def:near_field_operator}).
-Then, as $r \to \infty$,
-\begin{equation}
-  \vect{E}\outgoing(\vect{r}) = \sqrt{Z}\,\frac{e^{\mathrm{i}kr}}{r}\,(\farop\vect{J})(\hat{\vect{r}}) + O(r^{-2}),
-  \label{eq:far_from_radiated}
-\end{equation}
-and for every $\hat{\vect{r}} \in S^2$,
-\begin{equation}
-  (\farop\vect{J})(\hat{\vect{r}}) = \frac{1}{\sqrt{Z}}\lim_{R\to\infty} R\, e^{-\mathrm{i}kR}\, (\nearop\vect{J})(R\hat{\vect{r}}).
-  \label{eq:far_from_near_limit}
-\end{equation}
-\end{lemma}
-\begin{proof}
-The proof expands the Green's functions for large $r$ and inserts the expansion into the radiated field.
-
-\proofstep{Distance.}
-For $r \to \infty$ and $\vect{r}' \in B_a$, the Taylor expansion of the square root at $1$ gives
-\begin{equation}
-  \norm{\vect{r}-\vect{r}'}
-  = r\sqrt{1 - \frac{2\ip{\hat{\vect{r}}}{\vect{r}'}}{r} + \frac{\norm{\vect{r}'}^2}{r^2}}
-  = r - \ip{\hat{\vect{r}}}{\vect{r}'} + O(r^{-1}),
-  \label{eq:distance_far}
-\end{equation}
-where the term in $O(r^{-1})$ is bounded uniformly in $\vect{r}' \in B_a$, because the ball $B_a$ is bounded.
-
-\proofstep{Green's Functions.}
-By \eqref{eq:distance_far} and \eqref{eq:greens_function},
-\begin{equation}
-  \begin{aligned}
-    g(\vect{r},\vect{r}') &= \frac{e^{\mathrm{i}kr}}{4\pi r}\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} + O(r^{-2}), \\
-    \matr{G}(\vect{r},\vect{r}') &= \matr{P}_{\hat{\vect{r}}}\, g(\vect{r},\vect{r}') + O(r^{-2}),
-  \end{aligned}
-  \label{eq:greens_far}
-\end{equation}
-uniformly in $\vect{r}' \in B_a$, because each derivative in $\nabla\nabla\T$ contributes a factor $\mathrm{i}k\hat{\vect{r}}$ up to terms in $O(r^{-2})$, so that the matrix operator in front of $g$ in \eqref{eq:greens_function} acts on $g$ as the tangential projection \eqref{eq:tangential_projection} up to terms in $O(r^{-2})$.
-
-\proofstep{Radiated Field and Near Field.}
-Inserting \eqref{eq:greens_far} into \eqref{eq:radiated_field} and using the definition of $c$ in \eqref{eq:far_field_operator}, whose product with $\sqrt{Z}$ is $\mathrm{i}\omega\mu/(4\pi)$, gives \eqref{eq:far_from_radiated}.
-Since $\nearop\vect{J}$ is the restriction of $\vect{E}\outgoing$ to $S_R$ by \eqref{eq:near_field_operator}, evaluating \eqref{eq:far_from_radiated} at $\vect{r} = R\hat{\vect{r}}$ and multiplying by $R\,e^{-\mathrm{i}kR}/\sqrt{Z}$ gives \eqref{eq:far_from_near_limit}.
-\end{proof}
-
-Thus the far field is the limit, as $R \to \infty$, of the near field on the measurement sphere $S_R$, multiplied by the factor in \eqref{eq:far_from_near_limit} that removes the decay and the phase of the outgoing spherical wave.
-
-\begin{figure}[H]
-  \centering
-  \input{figures/bg_far_field}
-  \caption{The approximation of the distance in the proof of \cref{lem:far_from_near}.
-    A source point $\vect{r}'$ in the ball $B_a$ and the origin are connected to a distant observation point $\vect{r} = r\hat{\vect{r}}$.
-    By \eqref{eq:distance_far}, the distance $\norm{\vect{r}-\vect{r}'}$ is equal to $r - \ip{\hat{\vect{r}}}{\vect{r}'}$ up to a term in $O(r^{-1})$, where $\ip{\hat{\vect{r}}}{\vect{r}'}$ is the signed length of the projection of $\vect{r}'$ onto the direction $\hat{\vect{r}}$.}
-  \label{fig:bg_far_field}
-\end{figure}
-
-\Cref{fig:bg_far_field} illustrates the expansion \eqref{eq:distance_far} in the proof of \cref{lem:far_from_near}, which leads to the phase factor $e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}}$ in the far-field operator (\cref{def:far_field_operator}).
-
-\subsection{Near and Far Field in Terms of Multipoles}
-
-This subsection relates the near-field operator (\cref{def:near_field_operator}) and the far-field operator (\cref{def:far_field_operator}) exactly through the multipole expansion (\cref{def:multipole_expansion}).
-In this subsection, a sum over $\ell, m$ runs over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and a function on $S_R$ is identified with a function on $S^2$ by $\vect{r} = R\hat{\vect{r}}$.
-The following lemma expresses both fields by the coefficients of the multipole expansion.
-
-\begin{lemma}[Near and Far Field in Multipoles]
-\label[lemma]{lem:near_far_multipoles}
-Let $R \in \reals$ with $R > a$, let $\vect{J} \in \currents$, and let $a_{\ell m}, b_{\ell m} \in \complexset$ be the coefficients of the multipole expansion of its radiated field (\cref{def:multipole_expansion}).
-Then the far field and the tangential field on $S_R$ are
-\begin{align}
-  \farop\vect{J} &= \frac{1}{k\sqrt{Z}}\sum_{\ell,m} \del{ -(-\mathrm{i})^{\ell+1} a_{\ell m}\,\vPhi_{\ell m} + (-\mathrm{i})^{\ell}\, b_{\ell m}\,\vPsi_{\ell m} },
-  \label{eq:far_field_multipoles} \\
-  \matr{P}_{\hat{\vect{r}}}\,\nearop\vect{J} &= \sum_{\ell,m} \del{ -h_\ell^{(1)}(kR)\, a_{\ell m}\,\vPhi_{\ell m} + \frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{kR}\, b_{\ell m}\,\vPsi_{\ell m} }.
-  \label{eq:near_field_multipoles}
-\end{align}
-and the coefficients follow from the far field as
-\begin{equation}
-  a_{\ell m} = -k\sqrt{Z}\,\mathrm{i}^{\ell+1} \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields},
-  \qquad
-  b_{\ell m} = k\sqrt{Z}\,\mathrm{i}^{\ell} \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}.
-  \label{eq:multipole_coefficients}
-\end{equation}
-\end{lemma}
-\begin{proof}
-The proof inserts the representations of the outgoing multipoles into the multipole expansion \eqref{eq:multipole_expansion_out}.
-By \cref{lem:multipole_far_field} and \eqref{eq:far_from_radiated} of \cref{lem:far_from_near}, the leading terms of the outgoing multipoles as $r \to \infty$ give \eqref{eq:far_field_multipoles}.
-By \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} of \cref{lem:multipole_properties} at $r = R$, the magnetic multipoles are tangential and the tangential part of the electric multipoles is the term with $\vPsi_{\ell m}$, which gives \eqref{eq:near_field_multipoles}, since $\nearop\vect{J}$ is the radiated field on $S_R$ (\cref{rem:near_field_operator}).
-By \cref{lem:vsh_orthonormal}, the inner products of \eqref{eq:far_field_multipoles} with $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in $\farfields$ are the coefficients of these functions, and solving for $a_{\ell m}$ and $b_{\ell m}$ with $(-\mathrm{i})^{-1} = \mathrm{i}$ gives \eqref{eq:multipole_coefficients}.
-\end{proof}
-
-The coefficients of the tangential near field in \eqref{eq:near_field_multipoles} differ from those of the far field in \eqref{eq:far_field_multipoles} by factors that depend only on the degree $\ell$ and the radius $R$.
-The following theorem collects these factors in one operator.
-
-\begin{theorem}[Near-Field and Far-Field Operator]
-\label{thm:near_far}
-Let $R \in \reals$ with $R > a$, and let $\mathcal{T}_R$ be the linear operator on tangential fields that is defined by its action on the orthonormal basis of the far-field space of \cref{lem:vsh_orthonormal},
-\begin{equation}
-  \mathcal{T}_R\vPhi_{\ell m} \define k\sqrt{Z}\,\mathrm{i}^{\ell+1} h_\ell^{(1)}(kR)\,\vPhi_{\ell m},
-  \qquad
-  \mathcal{T}_R\vPsi_{\ell m} \define \sqrt{Z}\,\mathrm{i}^{\ell}\,\frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{R}\,\vPsi_{\ell m}
-  \label{eq:translation_operator}
-\end{equation}
-for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-Then
-\begin{equation}
-  \matr{P}_{\hat{\vect{r}}}\,\nearop = \mathcal{T}_R\,\farop
-  \qquad \text{on } \currents.
-  \label{eq:bg_near_far_relation}
-\end{equation}
-Moreover, $\mathcal{T}_R$ is injective, so
-\begin{equation}
-  \farop = \mathcal{T}_R^{-1}\,\matr{P}_{\hat{\vect{r}}}\,\nearop,
-  \label{eq:bg_far_from_near}
-\end{equation}
-and the tangential near field and the far field determine each other.
-\end{theorem}
-\begin{proof}
-The proof compares the coefficients of both sides of \eqref{eq:bg_near_far_relation} in the orthonormal basis of \cref{lem:vsh_orthonormal}.
-Let $\vect{J} \in \currents$ have the multipole coefficients $a_{\ell m}, b_{\ell m} \in \complexset$.
-Applying $\mathcal{T}_R$ to \eqref{eq:far_field_multipoles} and using that the product of $(-\mathrm{i})^{\ell}$ and $\mathrm{i}^{\ell}$ is $1$ gives
-\begin{equation}
-  \mathcal{T}_R\,\farop\vect{J}
-  \overset{\eqref{eq:translation_operator}}{=} \sum_{\ell,m} \del{ -h_\ell^{(1)}(kR)\, a_{\ell m}\,\vPhi_{\ell m} + \frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{kR}\, b_{\ell m}\,\vPsi_{\ell m} }
-  \overset{\eqref{eq:near_field_multipoles}}{=} \matr{P}_{\hat{\vect{r}}}\,\nearop\vect{J}.
-\end{equation}
-The diagonal entries of $\mathcal{T}_R$ in \eqref{eq:translation_operator} are nonzero by \cref{lem:hankel_nonzero}, so $\mathcal{T}_R$ is injective.
-\end{proof}
-
-The operator $\mathcal{T}_R$ of \cref{thm:near_far} depends on the radius $R$ of the measurement sphere.
-The following remark compares it with the limit in \cref{lem:far_from_near}.
-
-\begin{remark}[Large Measurement Spheres]
-\label[remark]{rem:translation_large}
-Let $\ell \in \mathbb{N}$, and let $\mathcal{T}_R$ be the operator of \cref{thm:near_far} for $R \in \reals$ with $R > a$.
-By \eqref{eq:bg_hankel_large_remainder}, both diagonal entries of $\mathcal{T}_R$ in \eqref{eq:translation_operator} satisfy, as $R \to \infty$,
-\begin{equation}
-  k\sqrt{Z}\,\mathrm{i}^{\ell+1} h_\ell^{(1)}(kR) \sim \sqrt{Z}\,\frac{e^{\mathrm{i}kR}}{R},
-  \qquad
-  \sqrt{Z}\,\mathrm{i}^{\ell}\,\frac{\del{x h_\ell^{(1)}(x)}'\big|_{x=kR}}{R} \sim \sqrt{Z}\,\frac{e^{\mathrm{i}kR}}{R},
-  \label{eq:bg_translation_operator_large}
-\end{equation}
-which recovers \eqref{eq:far_from_near_limit} of \cref{lem:far_from_near}.
-\end{remark}
