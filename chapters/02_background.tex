@@ -1096,15 +1096,28 @@ Then, for $r \to \infty$,
 \end{equation}
 \end{lemma}
 \begin{proof}
-By Olver et al.\ \cite[\S10.49]{DLMF}, the function $x \mapsto x h_\ell^{(1)}(x)$ is the product of $e^{\mathrm{i}x}$ and a polynomial in $1/x$ with the constant term $(-\mathrm{i})^{\ell+1}$, so, as $x \to \infty$,
+By Olver et al.\ \cite[\S10.49]{DLMF}, as $x \to \infty$,
 \begin{equation}
   h_\ell^{(1)}(x) = (-\mathrm{i})^{\ell+1}\,\frac{e^{\mathrm{i}x}}{x} + O(x^{-2}),
   \qquad
   \del{x h_\ell^{(1)}(x)}' = (-\mathrm{i})^{\ell}\, e^{\mathrm{i}x} + O(x^{-1}).
   \label{eq:bg_hankel_large_remainder}
 \end{equation}
-Inserting \eqref{eq:bg_hankel_large_remainder} with $x = kr$ into \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} with $s = \mathrm{out}$ gives \eqref{eq:multipole_far_field}, because $\vPhi_{\ell m}$, $\vPsi_{\ell m}$ and $Y_{\ell}^m$ are bounded on $S^2$.
+Inserting this with $x = kr$ into \eqref{eq:bg_M_vsh} and \eqref{eq:N_explicit} gives \eqref{eq:multipole_far_field}, because $\vPhi_{\ell m}$, $\vPsi_{\ell m}$ and $Y_{\ell}^m$ are bounded on $S^2$.
 \end{proof}
+
+\begin{remark}[Far Field of the Incoming Multipoles]
+\label[remark]{rem:multipole_far_field_in}
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+By \cref{lem:hankel_conjugate}, $h_\ell^{(2)}$ is the complex conjugate of $h_\ell^{(1)}$ on $\reals_{>0}$, so the complex conjugate of \eqref{eq:bg_hankel_large_remainder} and the same insertion give, for $r \to \infty$,
+\begin{equation}
+  \begin{aligned}
+    \vect{M}\incoming_{\ell m}(\vect{r}) &= -\frac{e^{-\mathrm{i}kr}}{kr}\,\mathrm{i}^{\ell+1}\,\vPhi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}), \\
+    \vect{N}\incoming_{\ell m}(\vect{r}) &= \frac{e^{-\mathrm{i}kr}}{kr}\,\mathrm{i}^{\ell}\,\vPsi_{\ell m}(\hat{\vect{r}}) + O(r^{-2}).
+  \end{aligned}
+  \label{eq:multipole_far_field_in}
+\end{equation}
+\end{remark}
 
 The terms of degree one of the multipole expansion are the dipole terms.
 The following definition introduces dipole currents and thereby specifies the current densities whose radiated field consists only of these terms.
