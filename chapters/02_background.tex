@@ -341,6 +341,19 @@ Let $R \in \reals$ with $R > a$.
 The field space $\fields$ of \cref{def:field_space} contains every bounded measurable vector field on the measurement sphere $S_R$, because $S_R$ has finite surface measure.
 \end{remark}
 
+Square-integrable functions on the unit sphere $S^2$ are compared by an inner product.
+The following definition introduces the inner product of $L^2(S^2)$.
+
+\begin{definition}[Inner Product on the Unit Sphere]
+\label{def:ip_sphere}
+The inner product of $L^2(S^2)$ is
+\begin{equation}
+  \ip{f}{g} \define \int_{S^2} f(\hat{\vect{r}})\, g^*(\hat{\vect{r}}) \dif\Omega,
+  \qquad f, g \in L^2(S^2).
+  \label{eq:bg_ip_sphere}
+\end{equation}
+\end{definition}
+
 In addition to the field space on $S_R$, the thesis uses a space of vector fields on the unit sphere $S^2$ (\cref{def:geometry}) for fields that depend only on the direction and not on the radius $R$ of the measurement sphere.
 The far fields, which the following definition introduces, are an example of such fields.
 
@@ -635,19 +648,6 @@ By Olver et al.\ \cite[\S14.30]{DLMF}, the spherical harmonics (\cref{def:spheri
   \label{eq:Ylm_conjugate}
 \end{equation}
 \end{remark}
-
-Orthogonality of functions on the unit sphere refers to an inner product on $L^2(S^2)$.
-The following definition introduces this inner product and thereby specifies the Hilbert space structure of $L^2(S^2)$.
-
-\begin{definition}[Inner Product on the Unit Sphere]
-\label{def:ip_sphere}
-The inner product of $L^2(S^2)$ is
-\begin{equation}
-  \ip{f}{g} \define \int_{S^2} f(\hat{\vect{r}})\, g^*(\hat{\vect{r}}) \dif\Omega,
-  \qquad f, g \in L^2(S^2).
-  \label{eq:bg_ip_sphere}
-\end{equation}
-\end{definition}
 
 The following lemma states that the spherical harmonics form an orthonormal basis of $L^2(S^2)$ with the inner product of \cref{def:ip_sphere}.
 
