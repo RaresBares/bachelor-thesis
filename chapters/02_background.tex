@@ -980,20 +980,27 @@ The multipoles are built in the same way as the spherical vector wave functions 
 \begin{definition}[Scalar and Vector Spherical Wave Functions]
 \label{def:multipoles}
 Let $s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, let $z^s_\ell$ be the radial function \eqref{eq:radial_functions}, and let $k$ be the wavenumber (\cref{def:wavenumber}).
-For $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$, the scalar spherical wave function $\psi^s_{\ell m}$ and its gradient $\vect{L}^s_{\ell m}$ are the functions on $\reals^3 \setminus \set{\vect{0}}$ given by
+The index $s$ of the radial function specifies the kind of wave: outgoing for $s = \mathrm{out}$, incoming for $s = \mathrm{in}$ and regular for $s = \mathrm{reg}$.
+For $\ell \in \set{0, 1, 2, \dots}$ and $m \in \set{-\ell, \dots, \ell}$, the scalar spherical wave function is the function $\psi^s_{\ell m}$ on $\reals^3 \setminus \set{\vect{0}}$ given by
 \begin{equation}
-  \psi^s_{\ell m}(\vect{r}) \define z^s_\ell(kr)\, Y_{\ell}^m(\hat{\vect{r}}),
-  \qquad
-  \vect{L}^s_{\ell m} \define \nabla\psi^s_{\ell m}.
+  \psi^s_{\ell m}(\vect{r}) \define z^s_\ell(kr)\, Y_{\ell}^m(\hat{\vect{r}}).
   \label{eq:scalar_wave_functions}
 \end{equation}
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the multipoles are
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the vector spherical wave functions are the three functions on $\reals^3 \setminus \set{\vect{0}}$ given by
 \begin{equation}
-  \vect{M}^s_{\ell m}(\vect{r}) \define \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})},
-  \qquad
-  \vect{N}^s_{\ell m}(\vect{r}) \define \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}(\vect{r}).
+  \begin{array}{@{}l@{}}
+    \vect{L}^s_{\ell m}(\vect{r}) \define \nabla\psi^s_{\ell m}(\vect{r}), \\[1.5ex]
+    \left.
+    \begin{array}{@{}l@{}}
+      \vect{M}^s_{\ell m}(\vect{r}) \define \dfrac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})}, \\[2ex]
+      \vect{N}^s_{\ell m}(\vect{r}) \define \dfrac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}(\vect{r}),
+    \end{array}
+    \right\}
+    \ \text{multipoles},
+  \end{array}
   \label{eq:multipoles}
 \end{equation}
+and $\vect{L}^s_{00}$ is defined by the same formula for $\ell = 0$.
 For $s = \mathrm{reg}$, $\mathrm{out}$ and $\mathrm{in}$, they are called regular, outgoing and incoming, for example $\vect{M}\regular_{\ell m}$, $\vect{N}\outgoing_{\ell m}$ or $\vect{L}\incoming_{\ell m}$.
 For each $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the functions $\vect{M}^s_{\ell m}$ are called the magnetic (TE) multipoles and the functions $\vect{N}^s_{\ell m}$ the electric (TM) multipoles.
 \end{definition}
