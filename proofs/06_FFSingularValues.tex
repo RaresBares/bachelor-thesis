@@ -158,15 +158,17 @@ By the definitions \eqref{eq:FF_sv_TE} and \eqref{eq:FF_sv_TM}, by \cref{cor:FFM
   \farop\vect{v}\TE_{\ell m}
   &\overset{\eqref{eq:FF_sv_TE}}{=} \frac{\mathrm{i}^{\ell+1}}{\norm{\vect{M}\regular_\ell}_{\currents}}\, \farop\vect{M}\regular_{\ell m}
   \overset{\eqref{eq:FFMultipoles}}{=} k\sqrt{Z}\,\norm{\vect{M}\regular_\ell}_{\currents}\, \vPhi_{\ell m}
-  \overset{\eqref{eq:FF_sv_TE}}{=} \sigma\TE_\ell\,\vPhi_{\ell m},
+  \overset{\eqref{eq:FF_sv_TE}}{=} \sigma\TE_\ell\,\vPhi_{\ell m}
+  \overset{\eqref{eq:left_singular_vectors}}{=} \sigma\TE_\ell\,\vect{u}\TE_{\ell m},
   \label{eq:FF_forward_TE} \\
   \farop\vect{v}\TM_{\ell m}
   &\overset{\eqref{eq:FF_sv_TM}}{=} \frac{\mathrm{i}^{\ell+2}}{\norm{\vect{N}\regular_\ell}_{\currents}}\, \farop\vect{N}\regular_{\ell m}
   \overset{\eqref{eq:FFMultipoles}}{=} k\sqrt{Z}\,\norm{\vect{N}\regular_\ell}_{\currents}\, \vPsi_{\ell m}
-  \overset{\eqref{eq:FF_sv_TM}}{=} \sigma\TM_\ell\,\vPsi_{\ell m}.
+  \overset{\eqref{eq:FF_sv_TM}}{=} \sigma\TM_\ell\,\vPsi_{\ell m}
+  \overset{\eqref{eq:left_singular_vectors}}{=} \sigma\TM_\ell\,\vect{u}\TM_{\ell m}.
   \label{eq:FF_forward_TM}
 \end{align}
-By \eqref{eq:left_singular_vectors}, these are the two identities for $\farop$ in \eqref{eq:FF_svd}.
+These are the two identities for $\farop$ in \eqref{eq:FF_svd}.
 \end{proof}
 
 \subsection{Discussion}
@@ -175,8 +177,8 @@ The following remark summarizes the singular value decomposition of the far-fiel
 
 \begin{remark}[Singular Values as Integrals]
 \label[remark]{rem:FFSingularValues}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let $\sigma\TE_\ell, \sigma\TM_\ell$ and $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ be the singular values and the right singular vectors of the far-field operator (\cref{thm:FFSingularValues}).
-As shown in \cref{thm:FFSingularValues,lem:MultipoleNorms}, the far-field operator maps $\vect{v}\TE_{\ell m}$ to $\sigma\TE_\ell\,\vPhi_{\ell m}$ and $\vect{v}\TM_{\ell m}$ to $\sigma\TM_\ell\,\vPsi_{\ell m}$, and the singular values are
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, and let $\sigma\TE_\ell, \sigma\TM_\ell$, $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ and $\vect{u}\TE_{\ell m}, \vect{u}\TM_{\ell m}$ be the singular values and the right and left singular vectors of the far-field operator (\cref{thm:FFSingularValues}).
+As shown in \cref{thm:FFSingularValues,lem:MultipoleNorms}, the far-field operator maps $\vect{v}\TE_{\ell m}$ to $\sigma\TE_\ell\,\vect{u}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$ to $\sigma\TM_\ell\,\vect{u}\TM_{\ell m}$, and the singular values are
 \begin{equation}
   \begin{aligned}
     (\sigma\TE_\ell)^2 &= k^2 Z \int_0^a j_\ell(kr)^2\, r^2 \dif r, \\
@@ -184,7 +186,7 @@ As shown in \cref{thm:FFSingularValues,lem:MultipoleNorms}, the far-field operat
   \end{aligned}
   \label{eq:FF_sv_summary}
 \end{equation}
-Thus the far-field operator maps the right singular vectors, which are normalized regular multipoles multiplied by powers of $\mathrm{i}$, to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of the same degree and order, multiplied by the singular values, and its adjoint maps these vector spherical harmonics back to the right singular vectors, multiplied by the same singular values.
+Thus the far-field operator maps the right singular vectors, which are normalized regular multipoles multiplied by powers of $\mathrm{i}$, to the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ of the same degree and order, multiplied by the singular values, and its adjoint maps the left singular vectors back to the right singular vectors, multiplied by the same singular values.
 The singular values depend on the type, TE or TM, and on the degree, but not on the order, so each of them belongs to $2\ell+1$ right singular vectors.
 They depend on the radius $a$ of the ball, the wavenumber and the wave impedance only through the integrals of the spherical Bessel function $j_\ell$ in \eqref{eq:FF_sv_summary}.
 \end{remark}

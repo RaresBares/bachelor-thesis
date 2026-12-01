@@ -41,8 +41,8 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{thm:FFSingularValues}, the far-field operator $\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities $\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), multiplied by its singular values.
-This section expands the far field of every current density in the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
+As shown in \cref{thm:FFSingularValues}, the far-field operator $\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities $\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to its left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$, multiplied by its singular values.
+This section expands the far field of every current density in the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
 
 \subsection*{Notation}
 
@@ -52,12 +52,12 @@ The set of far fields (\cref{def:far_field_set}) is denoted by $\farset$.
 The radius of the ball $B_a$ (\cref{def:geometry}) is denoted by $a \in \reals_{>0}$, and the wavenumber and the wave impedance (\cref{def:wavenumber}) by $k, Z \in \reals_{>0}$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
 The standard basis vectors of $\reals^3$ are denoted by $\vect{e}_1, \vect{e}_2, \vect{e}_3$, and the tangential projection at $\hat{\vect{r}} \in S^2$ (\cref{def:tangential_projection}) by $\matr{P}_{\hat{\vect{r}}}$.
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the singular values $\sigma\TE_\ell, \sigma\TM_\ell$ of the far-field operator and its right singular vectors $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ are those of \cref{thm:FFSingularValues}, and the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{lem:MultipoleNorms}.
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the singular values $\sigma\TE_\ell, \sigma\TM_\ell$ of the far-field operator, its right singular vectors $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ and its left singular vectors $\vect{u}\TE_{\ell m}, \vect{u}\TM_{\ell m}$ are those of \cref{thm:FFSingularValues}, and the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{lem:MultipoleNorms}.
 A sum over $\ell, m$ runs over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 
 \subsection{Expansion in Vector Spherical Harmonics}
 
-By \cref{lem:vsh_orthonormal}, the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ form an orthonormal basis of $\farfields$.
+By \eqref{eq:left_singular_vectors} and \cref{lem:vsh_orthonormal}, the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ form an orthonormal basis of $\farfields$.
 The following theorem determines the coefficients of the far field of a current density in this basis, and it bounds the coefficients of the current density along the right singular vectors.
 
 \begin{theorem}[Representation of Far Fields]
@@ -72,7 +72,7 @@ Let $\vect{J} \in \currents$, and for $\ell \in \mathbb{N}$ and $m \in \set{-\el
 Then the far field of $\vect{J}$ has the form
 \begin{equation}
   (\farop\vect{J})(\hat{\vect{r}})
-  = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vPhi_{\ell m}(\hat{\vect{r}}) + \sigma\TM_\ell\, y_{\ell m}\, \vPsi_{\ell m}(\hat{\vect{r}}) },
+  = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vect{u}\TE_{\ell m}(\hat{\vect{r}}) + \sigma\TM_\ell\, y_{\ell m}\, \vect{u}\TM_{\ell m}(\hat{\vect{r}}) },
   \label{eq:FarFieldRepresentation}
 \end{equation}
 where $\hat{\vect{r}} \in S^2$, the series converges in $\farfields$, and the equality is understood as an equality of elements of $\farfields$.
@@ -83,17 +83,17 @@ Moreover, the coefficients satisfy
 \end{equation}
 \end{theorem}
 \begin{proof}
-The proof expands $\farop\vect{J}$ in the orthonormal basis of $\farfields$ given by \cref{lem:vsh_orthonormal}.
+The proof expands $\farop\vect{J}$ in the orthonormal basis of $\farfields$ formed by the left singular vectors.
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 The coefficients of $\farop\vect{J}$ in this basis follow from the definition \eqref{eq:AdjointRelation} of the adjoint far-field operator, from \eqref{eq:FF_svd} and from the fact that the singular values are real,
 \begin{align}
-  \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields}
-  &\overset{\eqref{eq:left_singular_vectors}}{=} \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
+  \ip{\farop\vect{J}}{\vect{u}\TE_{\ell m}}_{\farfields}
+  &= \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
   \overset{\eqref{eq:FF_svd}}{=} \sigma\TE_\ell\,\ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TE_\ell\, x_{\ell m},
   \label{eq:FarField_coefficient_TE} \\
-  \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}
-  &\overset{\eqref{eq:left_singular_vectors}}{=} \ip{\vect{J}}{\faradj\vect{u}\TM_{\ell m}}_{\currents}
+  \ip{\farop\vect{J}}{\vect{u}\TM_{\ell m}}_{\farfields}
+  &= \ip{\vect{J}}{\faradj\vect{u}\TM_{\ell m}}_{\currents}
   \overset{\eqref{eq:FF_svd}}{=} \sigma\TM_\ell\,\ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TM_\ell\, y_{\ell m}.
   \label{eq:FarField_coefficient_TM}
@@ -102,7 +102,7 @@ Since every element of $\farfields$ is the sum of its expansion in an orthonorma
 By \eqref{eq:FarField_coefficients}, the numbers $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ in the orthonormal system \eqref{eq:FF_right_singular_vectors}, so \eqref{eq:Bessel_coefficients} is Bessel's inequality, as stated by Kreyszig \cite[Section~3.4]{Kreyszig1978}.
 \end{proof}
 
-By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vPhi_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TE_{\ell m}$, multiplied by $\sigma\TE_\ell$, and the coefficient along $\vPsi_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TM_{\ell m}$, multiplied by $\sigma\TM_\ell$.
+By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}\TE_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TE_{\ell m}$, multiplied by $\sigma\TE_\ell$, and the coefficient along $\vect{u}\TM_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TM_{\ell m}$, multiplied by $\sigma\TM_\ell$.
 For a current density in $\unitball$, the coefficients along the right singular vectors have squared absolute values with sum at most one by \eqref{eq:Bessel_coefficients}.
 
 \subsection{Left Singular Vectors and Numberings of the Modes}
