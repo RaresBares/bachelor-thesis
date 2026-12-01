@@ -225,41 +225,42 @@ The following definition introduces the sets of far fields whose coefficients sa
 
 \begin{definition}[Ellipsoid in the Far-Field Space]
 \label{def:FarFieldSpaceEllipsoid}
-Let $(\vect{u}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in $\farfields$ and let $(\sigma_n)_{n\in\mathbb{N}}$ be a bounded sequence in $\reals_{>0}$.
-The ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$ is the set
+Let $(\vect{b}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in $\farfields$ and let $(a_n)_{n\in\mathbb{N}}$ be a bounded sequence in $\reals_{>0}$.
+The ellipsoid with semi axes $a_n$ along the directions $\vect{b}_n$ is the set
 \begin{equation}
-  \set*{ \sum_n c_n\,\vect{u}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{\sigma_n^2} \leq 1 },
+  \set*{ \sum_n c_n\,\vect{b}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{a_n^2} \leq 1 },
   \label{eq:FarFieldSpaceEllipsoid}
 \end{equation}
 where both sums run over all $n \in \mathbb{N}$.
-As for the ellipse $c_1^2/\sigma_1^2 + c_2^2/\sigma_2^2 \leq 1$ in the plane, the semi axis $\sigma_n$ is the half length of the ellipsoid in the direction $\vect{u}_n$.
+The number $c_n$ is the coefficient of an element of this set along $\vect{b}_n$, and the condition on the right restricts how large these coefficients can be.
+As for the ellipse $c_1^2/a_1^2 + c_2^2/a_2^2 \leq 1$ in the plane, the semi axis $a_n$ is the half length of the ellipsoid in the direction $\vect{b}_n$.
 \end{definition}
 
 The following remark shows that the series in \eqref{eq:FarFieldSpaceEllipsoid} converge and that each semi axis is the largest absolute value of the coefficient along its direction.
 
 \begin{remark}[Convergence and Semi Axes]
 \label[remark]{rem:FarFieldSpaceEllipsoid}
-Let $(\vect{u}_n)_{n\in\mathbb{N}}$ and $(\sigma_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
-The series in \eqref{eq:FarFieldSpaceEllipsoid} converges in $\farfields$, because $(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal and
+Let $(\vect{b}_n)_{n\in\mathbb{N}}$ and $(a_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
+The series in \eqref{eq:FarFieldSpaceEllipsoid} converges in $\farfields$, because $(\vect{b}_n)_{n\in\mathbb{N}}$ is orthonormal and
 \begin{equation}
   \sum_n \abs{c_n}^2
-  \leq \del{\sup_{n'\in\mathbb{N}} \sigma_{n'}}^2 \sum_n \frac{\abs{c_n}^2}{\sigma_n^2}
-  \leq \del{\sup_{n'\in\mathbb{N}} \sigma_{n'}}^2.
+  \leq \del{\sup_{n'\in\mathbb{N}} a_{n'}}^2 \sum_n \frac{\abs{c_n}^2}{a_n^2}
+  \leq \del{\sup_{n'\in\mathbb{N}} a_{n'}}^2.
   \label{eq:FarFieldSpaceEllipsoid_bounded}
 \end{equation}
-By the orthonormality of $(\vect{u}_n)_{n\in\mathbb{N}}$, the coefficient of an element of the ellipsoid along $\vect{u}_n$ is $c_n$, and its absolute value is at most $\sigma_n$.
-The element $\sigma_n\vect{u}_n$ lies in the ellipsoid, so the semi axis $\sigma_n$ is the largest absolute value of the coefficient along $\vect{u}_n$ of an element of the ellipsoid.
+By the orthonormality of $(\vect{b}_n)_{n\in\mathbb{N}}$, the coefficient of an element of the ellipsoid along $\vect{b}_n$ is $c_n$, and its absolute value is at most $a_n$.
+The element $a_n\vect{b}_n$ lies in the ellipsoid, so the semi axis $a_n$ is the largest absolute value of the coefficient along $\vect{b}_n$ of an element of the ellipsoid.
 \end{remark}
 
 \begin{example}[Ellipse in a Plane]
 \label[example]{ex:FarFieldSpaceEllipsoidPlane}
-Let $(\vect{u}_n)_{n\in\mathbb{N}}$ and $(\sigma_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
-The elements of the ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$ whose coefficients $c_1, c_2$ are real and whose other coefficients vanish are the elements $c_1\vect{u}_1 + c_2\vect{u}_2$ with $c_1, c_2 \in \reals$ and
+Let $(\vect{b}_n)_{n\in\mathbb{N}}$ and $(a_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
+The elements of the ellipsoid with semi axes $a_n$ along the directions $\vect{b}_n$ whose coefficients $c_1, c_2$ are real and whose other coefficients vanish are the elements $c_1\vect{b}_1 + c_2\vect{b}_2$ with $c_1, c_2 \in \reals$ and
 \begin{equation}
-  \frac{c_1^2}{\sigma_1^2} + \frac{c_2^2}{\sigma_2^2} \leq 1.
+  \frac{c_1^2}{a_1^2} + \frac{c_2^2}{a_2^2} \leq 1.
   \label{eq:FarFieldSpaceEllipsoid_plane}
 \end{equation}
-They form an ellipse in the real plane spanned by $\vect{u}_1$ and $\vect{u}_2$, with the semi axis $\sigma_1$ along $\vect{u}_1$ and the semi axis $\sigma_2$ along $\vect{u}_2$.
+They form an ellipse in the real plane spanned by $\vect{b}_1$ and $\vect{b}_2$, with the semi axis $a_1$ along $\vect{b}_1$ and the semi axis $a_2$ along $\vect{b}_2$.
 \end{example}
 
 The following corollary shows that the set of far fields is an ellipsoid in the far-field space.
