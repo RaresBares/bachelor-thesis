@@ -83,23 +83,34 @@ Moreover, the coefficients satisfy
 \end{equation}
 \end{theorem}
 \begin{proof}
-The proof expands $\farop\vect{J}$ in the orthonormal basis of $\farfields$ formed by the left singular vectors.
+The proof computes the coefficients of $\farop\vect{J}$ in the orthonormal basis of the left singular vectors.
+
+\proofstep{Coefficients.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-The coefficients of $\farop\vect{J}$ in this basis follow from the definition \eqref{eq:AdjointRelation} of the adjoint far-field operator, from \eqref{eq:FF_svd} and from the fact that the singular values are real,
+The adjoint \eqref{eq:AdjointRelation} moves $\farop$ to the other side of the inner product, and \eqref{eq:FF_svd} replaces $\faradj\vect{u}\TE_{\ell m}$ by $\sigma\TE_\ell\,\vect{v}\TE_{\ell m}$,
 \begin{align}
   \ip{\farop\vect{J}}{\vect{u}\TE_{\ell m}}_{\farfields}
-  &= \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
-  \overset{\eqref{eq:FF_svd}}{=} \sigma\TE_\ell\,\ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}
+  &\overset{\eqref{eq:AdjointRelation}}{=} \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
+  \overset{\eqref{eq:FF_svd}}{=} \ip{\vect{J}}{\sigma\TE_\ell\,\vect{v}\TE_{\ell m}}_{\currents}
+  = \sigma\TE_\ell\,\ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TE_\ell\, x_{\ell m},
   \label{eq:FarField_coefficient_TE} \\
   \ip{\farop\vect{J}}{\vect{u}\TM_{\ell m}}_{\farfields}
-  &= \ip{\vect{J}}{\faradj\vect{u}\TM_{\ell m}}_{\currents}
-  \overset{\eqref{eq:FF_svd}}{=} \sigma\TM_\ell\,\ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}
+  &\overset{\eqref{eq:AdjointRelation}}{=} \ip{\vect{J}}{\faradj\vect{u}\TM_{\ell m}}_{\currents}
+  \overset{\eqref{eq:FF_svd}}{=} \ip{\vect{J}}{\sigma\TM_\ell\,\vect{v}\TM_{\ell m}}_{\currents}
+  = \sigma\TM_\ell\,\ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TM_\ell\, y_{\ell m}.
   \label{eq:FarField_coefficient_TM}
 \end{align}
-Since every element of $\farfields$ is the sum of its expansion in an orthonormal basis, \eqref{eq:FarField_coefficient_TE} and \eqref{eq:FarField_coefficient_TM} give \eqref{eq:FarFieldRepresentation}.
-By \eqref{eq:FarField_coefficients}, the numbers $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ in the orthonormal system \eqref{eq:FF_right_singular_vectors}, so \eqref{eq:Bessel_coefficients} is Bessel's inequality, as stated by Kreyszig \cite[Section~3.4]{Kreyszig1978}.
+In the third step, the singular value leaves the second argument of the inner product without complex conjugation \eqref{eq:ip_sesquilinear}, because it is real.
+
+\proofstep{Expansion.}
+Every element of $\farfields$ is the series of its coefficients times the basis elements.
+For $\farop\vect{J}$, the coefficients are \eqref{eq:FarField_coefficient_TE} and \eqref{eq:FarField_coefficient_TM}, which gives \eqref{eq:FarFieldRepresentation}.
+
+\proofstep{Bessel's Inequality.}
+By \eqref{eq:FarField_coefficients}, the numbers $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ along the orthonormal system \eqref{eq:FF_right_singular_vectors} of the right singular vectors.
+Hence \eqref{eq:Bessel_coefficients} is Bessel's inequality, as stated by Kreyszig \cite[Section~3.4]{Kreyszig1978}.
 \end{proof}
 
 By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}\TE_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TE_{\ell m}$, multiplied by $\sigma\TE_\ell$, and the coefficient along $\vect{u}\TM_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TM_{\ell m}$, multiplied by $\sigma\TM_\ell$.
