@@ -254,38 +254,40 @@ Thus $\farset$ is the ellipsoid (\cref{def:FarFieldSpaceEllipsoid}) with semi ax
 The proof shows both inclusions in \eqref{eq:FarFieldEllipsoid} and then identifies the semi axes.
 
 \proofstep{Far Fields Lie in the Set.}
-Let $\vect{J} \in \unitball$, and for $n \in \mathbb{N}$ let $x_n \define \ip{\vect{J}}{\vect{v}_n}_{\currents}$.
-By \cref{thm:FarFieldRepresentation} and the definition of $\unitball$,
+Let $\vect{J} \in \unitball$, and for $n \in \mathbb{N}$ let $x_n \define \ip{\vect{J}}{\vect{v}_n}_{\currents}$ be the coefficient of $\vect{J}$ along $\vect{v}_n$.
+By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}_n$ is $\sigma_n x_n$, and the squared absolute values of the $x_n$ have sum at most $1$, because $\vect{J} \in \unitball$.
+Since $(\vect{u}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of $\farfields$ by \cref{lem:FarFieldSingleIndex}, $\farop\vect{J}$ is the series of these coefficients,
 \begin{equation}
-  \farop\vect{J} \overset{\eqref{eq:FarFieldRepresentation}}{=} \sum_n x_n\,\sigma_n\,\vect{u}_n,
+  \farop\vect{J} = \sum_n x_n\,\sigma_n\,\vect{u}_n,
   \qquad
-  \sum_n \abs{x_n}^2 \overset{\eqref{eq:Bessel_coefficients}}{\leq} \norm{\vect{J}}_{\currents}^2 \leq 1.
+  \sum_n \abs{x_n}^2 \leq 1.
   \label{eq:FarFieldEllipsoid_forward}
 \end{equation}
-Both sums may be taken in the order of the numbering, because the first has orthogonal terms and the second nonnegative terms.
-Hence $\farop\vect{J}$ lies in the set on the right-hand side of \eqref{eq:FarFieldEllipsoid}, and since $\farset$ is the image of $\unitball$ under $\farop$ by \eqref{eq:far_field_set}, the set $\farset$ is contained in this set.
+Hence $\farop\vect{J}$ lies in the set on the right-hand side of \eqref{eq:FarFieldEllipsoid}.
+Since $\farset$ consists of the far fields of all $\vect{J} \in \unitball$ (\cref{def:far_field_set}), $\farset$ is contained in this set.
 
 \proofstep{Every Element Is a Far Field.}
-Let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $\complexset$ whose squared absolute values sum to at most one.
-Since $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal, the following series converges in $\currents$, and its norm is bounded by one,
+Let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $\complexset$ with $\sum_n \abs{x_n}^2 \leq 1$.
+Since $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal, the series
 \begin{equation}
   \vect{J} \define \sum_n x_n\,\vect{v}_n,
   \qquad
-  \norm{\vect{J}}_{\currents}^2 = \sum_n \abs{x_n}^2 \leq 1.
+  \norm{\vect{J}}_{\currents}^2 = \sum_n \abs{x_n}^2 \leq 1,
   \label{eq:FarFieldEllipsoid_current}
 \end{equation}
-Hence $\vect{J} \in \unitball$, and, since $\farop$ is linear and bounded by \eqref{eq:AdjFFOp_bounded},
+converges in $\currents$, and $\vect{J} \in \unitball$.
+The far-field operator is linear and bounded (\cref{lem:FFBounded}), so it can be applied term by term, and it maps $\vect{v}_n$ to $\sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}),
 \begin{equation}
   \farop\vect{J}
   = \sum_n x_n\,\farop\vect{v}_n
-  \overset{\eqref{eq:FarField_svd_single_index}}{=} \sum_n x_n\,\sigma_n\,\vect{u}_n.
+  = \sum_n x_n\,\sigma_n\,\vect{u}_n.
   \label{eq:FarFieldEllipsoid_converse}
 \end{equation}
 Hence every element of the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the far field of a current density in $\unitball$ and lies in $\farset$.
 
 \proofstep{Semi Axes.}
 The sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal in $\farfields$, and the singular values $\sigma_n$ are positive by \cref{thm:FFSingularValues}.
-They are bounded by the operator norm of $\farop$ (\cref{def:bounded_operator}), because $\sigma_n$ is the norm of $\farop\vect{v}_n$ by \eqref{eq:FarField_svd_single_index} and every $\vect{v}_n$ has norm $1$.
+They are bounded by the operator norm of $\farop$ (\cref{def:bounded_operator}), because $\sigma_n$ is the norm of $\farop\vect{v}_n$ (\cref{lem:FarFieldSingleIndex}) and every $\vect{v}_n$ has norm $1$.
 In \eqref{eq:FarFieldEllipsoid}, the coefficient along $\vect{u}_n$ is $\sigma_n x_n$, and $x_n$ is this coefficient divided by the positive number $\sigma_n$.
 Hence the condition on $(x_n)_{n\in\mathbb{N}}$ in \eqref{eq:FarFieldEllipsoid} is the condition on the coefficients in \eqref{eq:FarFieldSpaceEllipsoid}, and $\farset$ is the ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$.
 \end{proof}
