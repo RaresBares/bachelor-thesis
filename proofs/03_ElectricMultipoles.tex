@@ -49,10 +49,8 @@ The unit sphere is denoted by $S^2$ (\cref{def:geometry}), and for $\hat{\vect{r
 
 \subsection{Tangential and Radial Part of the Electric Multipoles}
 
-This subsection evaluates the curl in the definition of the electric multipoles.
-For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the electric multipole $\vect{N}^s_{\ell m}$ is defined in \cref{def:multipoles} as the curl of the magnetic multipole $\vect{M}^s_{\ell m}$ divided by $k$, and this curl does not show how $\vect{N}^s_{\ell m}$ depends on the radius and on the direction of its argument.
-For this reason, $\vect{N}^s_{\ell m}$ is written as a sum of products of functions of the radius and functions of the direction, starting from \cref{def:multipoles}, by which $\vect{M}^s_{\ell m}$ is a normalized curl of the product of the position vector and the scalar spherical wave function $\psi^s_{\ell m}$, and $\psi^s_{\ell m}$ is the product of a function of the radius and a function of the direction.
-The following lemma states the result, in which the functions of the direction are the normalized vector spherical harmonic $\vPsi_{\ell m}$ (\cref{def:vsh}) and the product of the scalar spherical harmonic $Y_{\ell}^m$ (\cref{def:spherical_harmonics}) and the direction.
+The electric multipoles are defined as the curl of the magnetic multipoles divided by $k$ (\cref{def:multipoles}).
+The following lemma evaluates this curl and separates the dependence on the radius from the dependence on the direction.
 
 \begin{lemma}[Electric Multipoles]
 \label[lemma]{lem:ElectricMultipoles}
