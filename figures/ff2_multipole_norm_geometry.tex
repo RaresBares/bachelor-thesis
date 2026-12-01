@@ -3,7 +3,7 @@
 % regular multipole integrates over these spheres, r in (0,a)), the ball B_a
 % and the measurement sphere S_R (the norm of an outgoing or incoming multipole
 % integrates over S_R). (b) Neighborhood of the point r rhat, magnified: the
-% decomposition eq:N_two_terms of the regular electric multipole N^reg_{10}
+% decomposition eq:N_two_terms of an electric multipole N^s_{lm} (labels generic; arrows drawn to scale for N^reg_{10})
 % into its tangential part A^reg_1(r) Psihat_{10}(rhat) and its radial part
 % B^reg_1(r) Y_1^0(rhat) rhat, for k r = 1, polar angle theta = pi/4, azimuth 0.
 % Included from proofs/05_MultipoleNorms.tex. Drawn with tikztool/tikzdrawings.sty.
@@ -64,9 +64,9 @@
     \fill (P) circle[radius=0.6mm];
     \node[anchor=north east, inner sep=1pt] at (-0.12,-0.12) {$r\hat{\vect{r}}$};
     % labels
-    \node[anchor=south, inner sep=2pt] at (N) {$\vect{N}\regular_{10}(r\hat{\vect{r}})$};
-    \node[anchor=west, inner sep=2pt] at (rad) {$B\regular_1(r)\,Y_1^0(\hat{\vect{r}})\,\hat{\vect{r}}$};
-    \node[anchor=east, inner sep=2pt] at (tan) {$A\regular_1(r)\,\vPsi_{10}(\hat{\vect{r}})$};
+    \node[anchor=south, inner sep=2pt] at (N) {$\vect{N}^s_{\ell m}(r\hat{\vect{r}})$};
+    \node[anchor=west, inner sep=2pt] at (rad) {$B^s_\ell(r)\,Y_{\ell}^m(\hat{\vect{r}})\,\hat{\vect{r}}$};
+    \node[anchor=east, inner sep=2pt] at (tan) {$A^s_\ell(r)\,\vPsi_{\ell m}(\hat{\vect{r}})$};
     \node[anchor=north west, inner sep=0pt] at (-2.9,3.2) {(b)};
   \end{scope}
 }}
