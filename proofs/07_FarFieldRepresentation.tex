@@ -216,12 +216,12 @@ Likewise, the sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ lists every element of th
 \subsection{The Set of Far Fields as an Ellipsoid}
 
 As shown in \cref{lem:FarFieldSingleIndex}, for every numbering of the modes (\cref{def:FarFieldModes}), the far-field operator maps the $n$-th right singular vector $\vect{v}_n$ to the $n$-th left singular vector $\vect{u}_n$, multiplied by the singular value $\sigma_n$.
-This subsection describes the set $\farset$ of far fields (\cref{def:far_field_set}) by the coefficients of its elements along the left singular vectors.
+This subsection describes the set $\farset$ of far fields (\cref{def:far_field_set}) by restrictions on the coefficients of its elements along the left singular vectors.
 
-\Cref{def:far_field_set} defines $\farset$ as the image of the unit ball $\unitball$ under the far-field operator, and this definition does not state which coefficients along the left singular vectors its elements have.
-For this reason, $\farset$ is described by a condition on these coefficients alone.
-By \cref{thm:FarFieldRepresentation}, the coefficient of a far field along a left singular vector is the coefficient of the current density along the corresponding right singular vector, multiplied by the singular value, and the squared absolute values of the coefficients of a current density in $\unitball$ have sum at most one.
-The following definition introduces ellipsoids in the far-field space and thereby specifies the sets of series along an orthonormal sequence whose coefficients, divided by prescribed positive numbers, have squared absolute values with sum at most one.
+\Cref{def:far_field_set} defines $\farset$ as the image of the unit ball $\unitball$ under the far-field operator, and this definition does not state which restrictions the coefficients of its elements along the left singular vectors satisfy.
+By \cref{thm:FarFieldRepresentation}, the coefficient of a far field along a left singular vector is the coefficient of the current density along the corresponding right singular vector, multiplied by the singular value.
+For a current density in $\unitball$, the coefficients along the right singular vectors are restricted by \eqref{eq:Bessel_coefficients}: their squared absolute values have sum at most one.
+The following definition introduces the sets of far fields whose coefficients satisfy the corresponding restriction, namely ellipsoids.
 
 \begin{definition}[Ellipsoid in the Far-Field Space]
 \label{def:FarFieldSpaceEllipsoid}
