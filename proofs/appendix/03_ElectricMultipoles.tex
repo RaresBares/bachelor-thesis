@@ -5,21 +5,21 @@
 
 \proofsection{lem:ElectricMultipoles}{Electric Multipoles}
 \begin{proof}
-The proof writes the electric multipole as a multiple of the curl of the curl of the product of the position vector and the scalar spherical wave function, expands this expression with vector identities and with the decomposition \eqref{eq:surface_gradient} of the gradient, and simplifies the radial factor with the spherical Bessel equation.
+The proof writes the electric multipole $\vect{N}^s_{\ell m}$ as a multiple of the curl of the curl of the product of the position vector and the scalar spherical wave function, expands this expression with vector identities and with the decomposition \eqref{eq:surface_gradient} of the gradient, and simplifies the radial factor with the spherical Bessel equation.
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
 Let $\psi^s_{\ell m}$ be the scalar spherical wave function and $z^s_\ell$ its radial function (\cref{def:multipoles}).
 Let $\vect{r} = (x_1, x_2, x_3)\T \in \reals^3 \setminus \set{\vect{0}}$, and let $r$ and $\hat{\vect{r}}$ denote its radius and its direction.
 All fields in the proof are evaluated at $\vect{r}$, the partial derivative with respect to $r$ at a fixed direction is denoted by $\partial_r$, and the partial derivative with respect to $x_i$, for $i \in \set{1,2,3}$, by $\partial_i$.
 
 \proofstep{Curl of the Curl.}
-By the definition of the magnetic multipole (\cref{def:multipoles}), which is also the first equation in \eqref{eq:MultipoleCurl}, and by the identity for the curl of a curl of a twice continuously differentiable vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$,
+By the definition of the magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}), which is also the first equation in \eqref{eq:MultipoleCurl}, and by the identity for the curl of a curl of a twice continuously differentiable vector field $\vect{A}$ on $\reals^3 \setminus \set{\vect{0}}$,
 \begin{equation}
   \vect{M}^s_{\ell m} = \frac{1}{\sqrt{\ell(\ell+1)}}\,\nabla\times\del{\vect{r}\,\psi^s_{\ell m}},
   \qquad
   \nabla\times\nabla\times\vect{A} = \nabla\del{\nabla\cdot\vect{A}} - \nabla^2\vect{A}.
   \label{eq:EM_identity}
 \end{equation}
-By the definition of the electric multipole (\cref{def:multipoles}) and by \eqref{eq:EM_identity} with the field $\vect{r}\,\psi^s_{\ell m}$ as $\vect{A}$,
+By the definition of the electric multipole $\vect{N}^s_{\ell m}$ (\cref{def:multipoles}) and by \eqref{eq:EM_identity} with the field $\vect{r}\,\psi^s_{\ell m}$ as $\vect{A}$,
 \begin{align}
   \vect{N}^s_{\ell m}
   &= \frac{1}{k}\nabla\times\vect{M}^s_{\ell m}
@@ -158,7 +158,7 @@ Division of \eqref{eq:EM_radial_times_r} by $r$ gives
 \end{equation}
 
 \proofstep{Normalization.}
-By the definition of $u$ and by the definition of the normalized vector spherical harmonics (\cref{def:vsh}),
+By the definition of $u$ and by the definition of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}),
 \begin{equation}
   u' = \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\,z^s_\ell(kr)},
   \qquad

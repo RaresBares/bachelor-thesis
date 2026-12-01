@@ -42,7 +42,7 @@
 
 As shown in \cref{lem:MultipoleCurl}, every magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) with $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ is a function of the radius times the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}).
 Furthermore, as shown in \cref{lem:ElectricMultipoles}, every electric multipole $\vect{N}^s_{\ell m}$ is the sum of a function of the radius times $\vPsi_{\ell m}$ and a function of the radius times the radial vector field $Y_{\ell}^m\,\hat{\vect{r}}$ built from the spherical harmonic $Y_{\ell}^m$ (\cref{def:spherical_harmonics}).
-This section determines the norms of these multipoles in the space of current densities and in the field space on the measurement sphere, and it shows that multipoles of the same kind are mutually orthogonal.
+This section determines the norms of these multipoles $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ in the space of current densities and in the field space on the measurement sphere, and it shows that multipoles of the same kind are mutually orthogonal.
 
 \subsection*{Notation}
 
@@ -58,10 +58,10 @@ A regular multipole is identified with its extension to $\reals^3$ (\cref{def:Re
 
 \subsection{Norms and Orthogonality}
 
-The norms of the multipoles are integrals over the ball $B_a$ and over the measurement sphere $S_R$, and by \cref{lem:MultipoleCurl,lem:ElectricMultipoles}, the multipoles are sums of products of functions of the radius and functions of the direction.
-For this reason, these integrals are evaluated in spherical coordinates (\cref{def:spherical_coords}), in which the integral over the directions follows from the orthonormality of the spherical harmonics.
-The following lemma states the resulting norms of the regular multipoles in $\currents$ and of the outgoing and incoming multipoles in $\fields$, and it states that the multipoles of each kind are mutually orthogonal.
-For the regular multipoles, the norms and the orthogonality are also stated by Griesmaier and Sylvester \cite{GriesmaierSylvester2018}, with lengths scaled by the wavenumber and with a different normalization of the multipoles.
+The norms of the multipoles $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ are integrals over the ball $B_a$ and over the measurement sphere $S_R$, and by \cref{lem:MultipoleCurl,lem:ElectricMultipoles}, the multipoles are sums of products of functions of the radius and functions of the direction.
+For this reason, these integrals are evaluated in spherical coordinates (\cref{def:spherical_coords}), in which the integral over the directions follows from the orthonormality of the spherical harmonics $Y_{\ell}^m$.
+The following lemma states the resulting norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ in $\currents$ and of the outgoing and incoming multipoles $\vect{M}\outgoing_{\ell m}$, $\vect{N}\outgoing_{\ell m}$, $\vect{M}\incoming_{\ell m}$ and $\vect{N}\incoming_{\ell m}$ in $\fields$, and it states that the multipoles of each kind are mutually orthogonal.
+For the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$, the norms and the orthogonality are also stated by Griesmaier and Sylvester \cite{GriesmaierSylvester2018}, with lengths scaled by the wavenumber and with a different normalization of the multipoles.
 
 \begin{lemma}[Norms of the Multipoles]
 \label[lemma]{lem:MultipoleNorms}
@@ -108,7 +108,7 @@ Then the following three statements hold.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-The proof writes each norm as an integral in spherical coordinates (\cref{def:spherical_coords}) and evaluates the integral over the directions with the orthonormality of the spherical harmonics.
+The proof writes each norm as an integral in spherical coordinates (\cref{def:spherical_coords}) and evaluates the integral over the directions with the orthonormality of the spherical harmonics $Y_{\ell}^m$.
 
 \proofstep{Preliminaries.}
 In spherical coordinates, the volume element of $B_a$ and the surface element of $S_R$ are
@@ -274,7 +274,7 @@ The following definition drops this index.
 
 \begin{definition}[Norms without the Order]
 \label{def:MultipoleNormsWithoutOrder}
-For $\ell \in \mathbb{N}$, the norms of the multipoles of degree $\ell$ are written without the index $m$,
+For $\ell \in \mathbb{N}$, the norms of the multipoles $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ of degree $\ell$ are written without the index $m$,
 \begin{equation}
   \norm{\vect{M}\regular_\ell}_{\currents} \define \norm{\vect{M}\regular_{\ell m}}_{\currents},
   \qquad
@@ -303,7 +303,7 @@ where $m \in \set{-\ell, \dots, \ell}$ is arbitrary.
   \label{fig:MultipoleNormsGeometry}
 \end{figure}
 
-\Cref{fig:MultipoleNormsGeometry} illustrates the integrals in spherical coordinates and the decomposition of the electric multipoles in the proof of \cref{lem:MultipoleNorms}.
+\Cref{fig:MultipoleNormsGeometry} illustrates the integrals in spherical coordinates and the decomposition of the electric multipoles $\vect{N}^s_{\ell m}$ in the proof of \cref{lem:MultipoleNorms}.
 
 \subsection{Discussion}
 
@@ -313,7 +313,7 @@ The following remarks summarize \cref{lem:MultipoleNorms} and compare the norms 
 \label[remark]{rem:MultipoleOrthogonality}
 Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, let $\ell, \ell' \in \mathbb{N}$, and let $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$.
 For $s = \mathrm{reg}$, let $\ip{\cdot}{\cdot}$ and $\norm{\cdot}$ denote the inner product and the norm of $\currents$, and for $s \in \set{\mathrm{out}, \mathrm{in}}$ those of $\fields$.
-As shown in \cref{lem:MultipoleNorms}, the multipoles (\cref{def:multipoles}) of the kind $s$ satisfy
+As shown in \cref{lem:MultipoleNorms}, the multipoles $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ (\cref{def:multipoles}) of the kind $s$ satisfy
 \begin{equation}
   \ip{\vect{M}^s_{\ell m}}{\vect{M}^s_{\ell' m'}} = \norm{\vect{M}^s_\ell}^2\, \delta_{\ell\ell'}\delta_{mm'},
   \qquad

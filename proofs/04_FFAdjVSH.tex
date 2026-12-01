@@ -51,9 +51,9 @@
 % =============================================================================
 
 As shown in \cref{lem:AdjFFOp,rem:AdjFFOpPlaneWaves}, the adjoint far-field operator $\faradj$ (\cref{def:AdjFFOp}) maps every element $\vect{F}$ of the far-field space $\farfields$ (\cref{def:far_field_space}) to an integral of plane waves (\cref{def:plane_wave}) whose polarizations are constant multiples of the values of $\vect{F}$.
-Furthermore, as shown in \cref{lem:MultipoleCurl}, every magnetic multipole (\cref{def:multipoles}) is the negative of the product of a radial function (\cref{def:radial_functions}) and a normalized vector spherical harmonic (\cref{def:vsh}).
-This section applies the adjoint far-field operator to the normalized vector spherical harmonics and the far-field operator (\cref{def:far_field_operator}) to the regular multipoles.
-An auxiliary lemma states which spherical harmonics (\cref{def:spherical_harmonics}) occur in the Cartesian components of the vector spherical harmonics.
+Furthermore, as shown in \cref{lem:MultipoleCurl}, every magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) is the negative of the product of a radial function (\cref{def:radial_functions}) and a normalized vector spherical harmonic (\cref{def:vsh}).
+This section applies the adjoint far-field operator to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and the far-field operator (\cref{def:far_field_operator}) to the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$.
+An auxiliary lemma states which spherical harmonics (\cref{def:spherical_harmonics}) occur in the Cartesian components of the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$.
 
 \subsection*{Notation}
 
@@ -65,9 +65,9 @@ For a finite set of functions, $\operatorname{span}$ denotes the set of all line
 
 \subsection{Images of the Vector Spherical Harmonics}
 
-This subsection determines the images of the normalized vector spherical harmonics (\cref{def:vsh}) under the adjoint far-field operator.
+This subsection determines the images of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}) under the adjoint far-field operator.
 These images are current densities on the ball $B_a$, which contains the origin, whereas the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}), for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, are defined on $\reals^3 \setminus \set{\vect{0}}$.
-For this reason, the regular multipoles are extended to the origin.
+For this reason, the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are extended to the origin.
 The following lemma shows that they extend to smooth functions on $\reals^3$ whose restrictions to $B_a$ are current densities.
 
 \begin{lemma}[Smooth Extension of the Regular Multipoles]
@@ -90,7 +90,7 @@ Hence the right-hand side is a convergent power series on all of $\reals^3$, so 
 These extensions are continuous and hence square integrable on the compact ball $B_a$, so their restrictions to $B_a$ are elements of $\currents$.
 \end{proof}
 
-The following definition introduces the regular multipoles on $\reals^3$ and on the ball and thereby specifies the regular multipoles as elements of the space of current densities.
+The following definition introduces the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ on $\reals^3$ and on the ball and thereby specifies the regular multipoles as elements of the space of current densities.
 
 \begin{definition}[Regular Multipoles on the Ball]
 \label{def:RegularMultipolesBall}
@@ -103,11 +103,11 @@ The regular multipoles on $\reals^3$ agree with those of \cref{def:multipoles} o
 
 The formula of \cref{lem:AdjFFOp} expresses $\faradj\vect{F}$, for $\vect{F} \in \farfields$, by an integral over the unit sphere, and this integral is not given in closed form for a general $\vect{F}$.
 For this reason, the adjoint far-field operator is evaluated on the elements of an orthonormal basis of $\farfields$.
-The following remark states that the normalized vector spherical harmonics form such a basis and that the values of the adjoint far-field operator on this basis determine the operator.
+The following remark states that the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ form such a basis and that the values of the adjoint far-field operator on this basis determine the operator.
 
 \begin{remark}[Orthonormal Basis of the Far-Field Space]
 \label[remark]{rem:FFAdjVSHBasis}
-By \cref{lem:vsh_orthonormal}, the set of the normalized vector spherical harmonics (\cref{def:vsh})
+By \cref{lem:vsh_orthonormal}, the set of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh})
 \begin{equation}
   \set{\vPhi_{\ell m}, \vPsi_{\ell m} : \ell \in \mathbb{N},\ m \in \set{-\ell, \dots, \ell}}
   \label{eq:FFAdjVSH_basis}
@@ -140,7 +140,7 @@ By \eqref{eq:FFAdjVSH}, the adjoint far-field operator maps every element of the
 
 \subsection{Images of the Regular Multipoles}
 
-This subsection computes the far fields of the regular multipoles on the ball (\cref{def:RegularMultipolesBall}).
+This subsection computes the far fields of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ on the ball (\cref{def:RegularMultipolesBall}).
 They follow from \cref{lem:FFAdjVSH} by the definition of the adjoint (\cref{def:AdjFFOp}).
 
 \begin{corrolary}[Far-Field Operator Applied to the Regular Multipoles]
@@ -163,8 +163,6 @@ By \eqref{eq:FFMultipoles}, the far-field operator $\farop$ maps the regular mag
 \subsection{Cartesian Components of \texorpdfstring{$\vect{\Phi}_{\ell m}$}{Phi}}
 
 This subsection determines which spherical harmonics (\cref{def:spherical_harmonics}) occur in the Cartesian components of $\vect{\Phi}_{\ell m}$ (\cref{def:vsh}) for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-For $m = \pm\ell$, orders with absolute value larger than $\ell$ occur, and the following definition sets these spherical harmonics to zero.
-
 \begin{definition}[Spherical Harmonics of Large Order]
 \label{def:YlmLargeOrder}
 Let $\ell \in \mathbb{N}$ and let $m'$ be an integer with $\abs{m'} > \ell$.
@@ -202,7 +200,7 @@ By \eqref{eq:PhiDegree}, this sum is equal to $\vPhi_{\ell m}$ if $\ell'$ is equ
 \begin{figure}[H]
   \centering
   \input{figures/ff1_phi_degree_grid}
-  \caption{The indices $(\ell, m)$ of the spherical harmonics with $\ell \leq 4$ (dots).
+  \caption{The indices $(\ell, m)$ of the spherical harmonics $Y_{\ell}^m$ with $\ell \leq 4$ (dots).
     The rings mark the indices $(\ell, m) = (3, 1)$ and $(\ell, m) = (2, 2)$, and each shaded box contains the orders $m - 1$, $m$ and $m + 1$ of the degree $\ell$, whose spherical harmonics span the space in \eqref{eq:PhiDegree_span}.
     For $(\ell, m) = (2, 2)$, the order $3$ exceeds the degree $2$ (open circle), and the corresponding spherical harmonic is the zero function.}
   \label{fig:PhiDegreeGrid}
@@ -240,7 +238,7 @@ so each Cartesian component of $\vect{\Phi}_{10}$ lies in $\operatorname{span}\s
 
 \subsection{Discussion}
 
-The following remarks summarize how the far-field operator and its adjoint act on the normalized vector spherical harmonics and on the regular multipoles, and which scalar spherical harmonics occur in the vector spherical harmonics.
+The following remarks summarize how the far-field operator and its adjoint act on the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and on the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$, and which scalar spherical harmonics $Y_{\ell}^m$ occur in the vector spherical harmonics.
 
 \begin{remark}[Coupling of Vector Spherical Harmonics and Regular Multipoles]
 \label[remark]{rem:FFAdjVSHCoupling}
@@ -258,13 +256,13 @@ As shown in \cref{lem:FFAdjVSH,cor:FFMultipoles}, the adjoint far-field operator
   \label{eq:FFAdjVSH_summary}
 \end{equation}
 Hence the far-field operator and its adjoint map the subspaces spanned by the regular magnetic multipole $\vect{M}\regular_{\ell m}$ and by the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}) into each other, and likewise those spanned by $\vect{N}\regular_{\ell m}$ and $\vPsi_{\ell m}$.
-In particular, every image in \eqref{eq:FFAdjVSH_summary} has the same indices $\ell$ and $m$ as the function that is mapped, and the two operators relate the regular magnetic multipoles only to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and the regular electric multipoles only to the normalized vector spherical harmonics $\vPsi_{\ell m}$.
+In particular, every image in \eqref{eq:FFAdjVSH_summary} has the same indices $\ell$ and $m$ as the function that is mapped, and the two operators relate the regular magnetic multipoles $\vect{M}\regular_{\ell m}$ only to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and the regular electric multipoles $\vect{N}\regular_{\ell m}$ only to the normalized vector spherical harmonics $\vPsi_{\ell m}$.
 \end{remark}
 
 \begin{figure}[H]
   \centering
   \input{figures/ff1_adjoint_mapping}
-  \caption{The far-field operator $\farop$ and the adjoint far-field operator $\faradj$ on the normalized vector spherical harmonics in the far-field space $\farfields$ and on the regular multipoles on the ball in the space of current densities $\currents$, for fixed indices $\ell$ and $m$.
+  \caption{The far-field operator $\farop$ and the adjoint far-field operator $\faradj$ on the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in the far-field space $\farfields$ and on the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ on the ball in the space of current densities $\currents$, for fixed indices $\ell$ and $m$.
     Each arrow maps the element at its tail to a scalar multiple of the element at its head, with the factors in \eqref{eq:FFAdjVSH} and \eqref{eq:FFMultipoles}.
     No arrow connects $\vPhi_{\ell m}$ with $\vect{N}\regular_{\ell m}$ or $\vPsi_{\ell m}$ with $\vect{M}\regular_{\ell m}$.}
   \label{fig:FFAdjVSHCoupling}

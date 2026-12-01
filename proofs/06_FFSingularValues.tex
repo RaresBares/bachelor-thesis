@@ -42,8 +42,8 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{cor:FFMultipoles}, the far-field operator (\cref{def:far_field_operator}) maps the regular multipoles (\cref{def:RegularMultipolesBall}) to multiples of the normalized vector spherical harmonics (\cref{def:vsh}), and by \cref{lem:MultipoleNorms} the regular multipoles are mutually orthogonal.
-This section normalizes the regular multipoles and thereby obtains the singular value decomposition of the far-field operator.
+As shown in \cref{cor:FFMultipoles}, the far-field operator (\cref{def:far_field_operator}) maps the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:RegularMultipolesBall}) to multiples of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), and by \cref{lem:MultipoleNorms} the regular multipoles are mutually orthogonal.
+This section normalizes the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ and thereby obtains the singular value decomposition of the far-field operator.
 
 \subsection*{Notation}
 
@@ -57,9 +57,9 @@ For integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
 
 \subsection{Singular Values and Right Singular Vectors}
 
-As shown in \cref{lem:MultipoleNorms}, the regular multipoles are mutually orthogonal in $\currents$, so they become orthonormal after a division by their norms.
+As shown in \cref{lem:MultipoleNorms}, the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are mutually orthogonal in $\currents$, so they become orthonormal after a division by their norms.
 This division requires positive norms.
-The following lemma shows that the norms of the regular multipoles are positive.
+The following lemma shows that the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive.
 
 \begin{lemma}[Positive Norms of the Regular Multipoles]
 \label[lemma]{lem:FFNormsPositive}
@@ -81,7 +81,7 @@ Hence both integrals are positive, and so are both norms.
 \end{proof}
 
 By \cref{lem:FFNormsPositive}, every regular multipole can be divided by its norm.
-The following theorem defines the singular values and the right singular vectors of the far-field operator, and it shows that the far-field operator maps the right singular vectors to the normalized vector spherical harmonics, multiplied by the singular values.
+The following theorem defines the singular values and the right singular vectors of the far-field operator, and it shows that the far-field operator maps the right singular vectors to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, multiplied by the singular values.
 Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018} state this decomposition for the operator without the constant factor in \cref{def:far_field_operator} and with lengths scaled by the wavenumber.
 
 \begin{theorem}[Singular Value Decomposition of the Far-Field Operator]
@@ -189,7 +189,7 @@ As shown in \cref{thm:FFSingularValues,lem:MultipoleNorms}, the far-field operat
   \end{aligned}
   \label{eq:FF_sv_summary}
 \end{equation}
-Thus the far-field operator maps the right singular vectors, which are normalized regular multipoles multiplied by powers of $\mathrm{i}$, to the normalized vector spherical harmonics of the same degree and order, multiplied by the singular values, and its adjoint maps these vector spherical harmonics back to the right singular vectors, multiplied by the same singular values.
+Thus the far-field operator maps the right singular vectors, which are normalized regular multipoles multiplied by powers of $\mathrm{i}$, to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of the same degree and order, multiplied by the singular values, and its adjoint maps these vector spherical harmonics back to the right singular vectors, multiplied by the same singular values.
 The singular values depend on the type, TE or TM, and on the degree, but not on the order, so each of them belongs to $2\ell+1$ right singular vectors.
 They depend on the radius $a$ of the ball, the wavenumber and the wave impedance only through the integrals of the spherical Bessel function $j_\ell$ in \eqref{eq:FF_sv_summary}.
 \end{remark}

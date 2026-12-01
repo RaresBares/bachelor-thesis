@@ -37,8 +37,8 @@
 % =============================================================================
 
 As shown in \cref{thm:OptimalExponentFF}, the set $\farset$ of far fields (\cref{def:far_field_set}) induced by current densities $\vect{J} \in \unitball$ (\cref{def:currents}) has an infinite optimal exponent (\cref{def:CodeLength}).
-Furthermore, as shown in \cref{thm:FarFieldRepresentation}, every far field is a series of normalized vector spherical harmonics (\cref{def:vsh}) weighted by the singular values of the far-field operator (\cref{def:far_field_operator}).
-This section determines how fast the elements of $\farset$ are approximated by linear combinations of finitely many normalized vector spherical harmonics, and it compares this rate with the optimal exponent of $\farset$.
+Furthermore, as shown in \cref{thm:FarFieldRepresentation}, every far field is a series of normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}) weighted by the singular values of the far-field operator (\cref{def:far_field_operator}).
+This section determines how fast the elements of $\farset$ are approximated by linear combinations of finitely many normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, and it compares this rate with the optimal exponent of $\farset$.
 
 \subsection*{Notation}
 
@@ -50,10 +50,10 @@ For a nonempty subset $\mathcal{C} \subseteq \farfields$, the optimal exponent o
 
 \subsection{Dictionary of Vector Spherical Harmonics}
 
-As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series of the normalized vector spherical harmonics (\cref{def:vsh}).
+As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series of the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}).
 This subsection arranges these functions in a sequence.
 
-The following definition introduces the VSH dictionary and thereby specifies in which order the normalized vector spherical harmonics enter a dictionary (\cref{def:effective_exponent}).
+The following definition introduces the VSH dictionary and thereby specifies in which order the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ enter a dictionary (\cref{def:effective_exponent}).
 
 \begin{definition}[VSH Dictionary]
 \label{def:VSHDictionary}
@@ -61,7 +61,7 @@ The VSH dictionary $\dict_{\mathrm{VSH}} = (\varphi_i)_{i\in\mathbb{N}}$ is the 
 For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector spherical harmonic.
 \end{definition}
 
-The VSH dictionary lists first the normalized vector spherical harmonics of degree $1$, then those of degree $2$, and so on.
+The VSH dictionary lists first the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of degree $1$, then those of degree $2$, and so on.
 For every $\ell \in \mathbb{N}$, it contains $2(2\ell+1)$ elements of degree $\ell$, namely $2\ell+1$ elements of each of the two types $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
 The following remark counts the elements up to a given degree.
 
@@ -81,7 +81,7 @@ The identity in \eqref{eq:VSHDictionaryCount} holds because the sum of the first
 As shown in \cref{cor:FFSingularValuesGeometric}, the singular values of the far-field operator are bounded by a constant multiple of every geometric sequence in the degree whose ratio lies strictly between zero and one.
 This subsection uses this bound to determine the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of the set $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}).
 
-By \cref{rem:VSHDictionaryCount}, the first elements of the VSH dictionary are the normalized vector spherical harmonics up to a degree that grows with the number of elements.
+By \cref{rem:VSHDictionaryCount}, the first elements of the VSH dictionary are the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ up to a degree that grows with the number of elements.
 For this reason, the series of a far field, truncated after this degree, is a linear combination of the first elements of the VSH dictionary, and its error is bounded by the largest singular value of a larger degree.
 The following theorem states that the VSH dictionary attains the optimal exponent of the set of far fields of the unit ball.
 
@@ -153,7 +153,7 @@ Let $q \in \reals$ with $0 < q < 1$, and let $C_q \in \reals_{>0}$ be the consta
 By \cref{def:effective_exponent}, the error $\varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)$ is the supremum over $f \in \farset$ of the infimum of the errors of all admissible linear combinations.
 For every $f \in \farset$, this infimum is at most the error of $f_M$, because $f_M$ is admissible.
 The difference of $f$ and $f_M$ consists of the terms of degree larger than $L_M$.
-By Colton and Kress \cite{ColtonKress2019}, the normalized vector spherical harmonics form an orthonormal basis of $\farfields$, so the squared norm of this difference is the sum of the squared absolute values of its coefficients.
+By Colton and Kress \cite{ColtonKress2019}, the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ form an orthonormal basis of $\farfields$, so the squared norm of this difference is the sum of the squared absolute values of its coefficients.
 Since moreover the powers of $q$ decrease with increasing exponent,
 \begin{align}
   \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M)^2

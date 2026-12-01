@@ -37,9 +37,9 @@
 %    - ...
 % =============================================================================
 
-The magnetic multipoles are defined in \cref{def:multipoles} as normalized curls of the products of the position vector with the scalar spherical wave functions.
+The magnetic multipoles $\vect{M}^s_{\ell m}$ are defined in \cref{def:multipoles} as normalized curls of the products of the position vector with the scalar spherical wave functions.
 Furthermore, each scalar spherical wave function is the product of a radial function (\cref{def:radial_functions}) and a scalar spherical harmonic (\cref{def:spherical_harmonics}) of the direction.
-This section expresses every magnetic multipole as the product of a radial function and a normalized vector spherical harmonic (\cref{def:vsh}).
+This section expresses every magnetic multipole $\vect{M}^s_{\ell m}$ as the product of a radial function and a normalized vector spherical harmonic (\cref{def:vsh}).
 
 \subsection*{Notation}
 
@@ -50,7 +50,7 @@ The unit sphere is denoted by $S^2$ (\cref{def:geometry}), and for $\hat{\vect{r
 
 \subsection{Factorization of the Magnetic Multipoles}
 
-The magnetic multipoles are defined as a curl (\cref{def:multipoles}).
+The magnetic multipoles $\vect{M}^s_{\ell m}$ are defined as a curl (\cref{def:multipoles}).
 The following lemma evaluates this curl and separates the dependence on the radius from the dependence on the direction.
 
 \begin{lemma}[Magnetic Multipoles]
@@ -71,11 +71,11 @@ Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic m
 \end{lemma}
 \noindent This is a generally known result. The proof is given in \cref{app:proof_of_lem:MultipoleCurl} for completeness.
 
-By \cref{lem:MultipoleCurl}, the magnetic multipole depends on the radius only through the factor $-z^s_\ell(kr)$ and on the direction only through the normalized vector spherical harmonic $\vPhi_{\ell m}$.
+By \cref{lem:MultipoleCurl}, the magnetic multipole $\vect{M}^s_{\ell m}$ depends on the radius only through the factor $-z^s_\ell(kr)$ and on the direction only through the normalized vector spherical harmonic $\vPhi_{\ell m}$.
 
 \subsection{Discussion}
 
-The following remarks interpret the factorization in \cref{lem:MultipoleCurl} and relate the magnetic multipoles to the electric multipoles.
+The following remarks interpret the factorization in \cref{lem:MultipoleCurl} and relate the magnetic multipoles $\vect{M}^s_{\ell m}$ to the electric multipoles $\vect{N}^s_{\ell m}$.
 
 \begin{remark}[Magnetic Multipoles on Spheres]
 \label[remark]{rem:MultipoleCurlSphere}
@@ -85,17 +85,17 @@ As shown in \cref{lem:MultipoleCurl}, for every $\rho \in \reals_{>0}$ and every
   \vect{M}^s_{\ell m}(\rho\hat{\vect{r}}) = -z^s_\ell(k\rho)\, \vPhi_{\ell m}(\hat{\vect{r}}).
   \label{eq:MultipoleCurl_sphere}
 \end{equation}
-Hence, on the sphere of radius $\rho$ centered at the origin, the magnetic multipole is a constant multiple of the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}), and this constant depends on $\rho$ only through the radial function $z^s_\ell$ (\cref{def:radial_functions}).
+Hence, on the sphere of radius $\rho$ centered at the origin, the magnetic multipole $\vect{M}^s_{\ell m}$ is a constant multiple of the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}), and this constant depends on $\rho$ only through the radial function $z^s_\ell$ (\cref{def:radial_functions}).
 In particular, $\vect{M}^s_{\ell m}$ is tangential to every sphere centered at the origin, because the value of $\vPhi_{\ell m}$ at $\hat{\vect{r}}$ is a multiple of a cross product with $\hat{\vect{r}}$ by \cref{def:vsh}.
 \end{remark}
 
 \begin{remark}[Relation to the Electric Multipoles]
 \label[remark]{rem:MultipoleCurlElectric}
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ be the magnetic and the electric multipole (\cref{def:multipoles}).
-By \cref{def:multipoles}, the electric multipole is the curl of the magnetic multipole divided by the wavenumber,
+By \cref{def:multipoles}, the electric multipole $\vect{N}^s_{\ell m}$ is the curl of the magnetic multipole $\vect{M}^s_{\ell m}$ divided by the wavenumber,
 \begin{equation}
   \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}.
   \label{eq:MultipoleCurl_electric}
 \end{equation}
-By \eqref{eq:MultipoleCurl_sphere}, the electric multipole is therefore the curl of the product of a function of the radius and a function of the direction.
+By \eqref{eq:MultipoleCurl_sphere}, the electric multipole $\vect{N}^s_{\ell m}$ is therefore the curl of the product of a function of the radius and a function of the direction.
 \end{remark}

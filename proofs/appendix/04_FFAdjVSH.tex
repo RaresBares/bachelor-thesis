@@ -6,7 +6,7 @@
 \proofsection{lem:FFAdjVSH}{Vector Spherical Harmonics Under the Adjoint Far-Field Operator}
 \begin{proof}
 The proof first expresses the image of $\vPsi_{\ell m}$ under the adjoint far-field operator $\faradj$ (\cref{def:AdjFFOp}) by the curl of the image of $\vPhi_{\ell m}$ (\cref{def:vsh}).
-It then computes the image of $\vPhi_{\ell m}$, identifies it as a multiple of a regular magnetic multipole (\cref{def:multipoles}), and determines the image of $\vPsi_{\ell m}$ from the curl of this multipole.
+It then computes the image of $\vPhi_{\ell m}$, identifies it as a multiple of a regular magnetic multipole $\vect{M}\regular_{\ell m}$ (\cref{def:multipoles}), and determines the image of $\vPsi_{\ell m}$ from the curl of this multipole.
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 
 For every element $\vect{F}$ of the far-field space $\farfields$ (\cref{def:far_field_space}), the integral in \eqref{eq:AdjFFOp} is defined for every $\vect{r} \in \reals^3$, and $\faradj\vect{F}$ also denotes the resulting function on $\reals^3$.
@@ -86,7 +86,7 @@ Inserting \eqref{eq:FFAdjVSH_projection} into \eqref{eq:curl_trick} and dividing
   \faradj\vPsi_{\ell m} = \frac{\mathrm{i}}{k}\, \nabla\times\faradj\vPhi_{\ell m}.
   \label{eq:FFAdjPsi_curl}
 \end{equation}
-By \cref{def:multipoles}, the regular magnetic and electric multipoles are likewise related by the curl,
+By \cref{def:multipoles}, the regular magnetic and electric multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are likewise related by the curl,
 \begin{equation}
   \nabla\times\vect{M}\regular_{\ell m} = k\,\vect{N}\regular_{\ell m}.
   \label{eq:FFAdjVSH_curlM}
@@ -223,7 +223,7 @@ Let
   \label{eq:kappa}
 \end{equation}
 and let $\delta$ with two indices denote the Kronecker delta.
-By the orthonormality of the spherical harmonics (\cref{lem:Ylm_orthonormal}), for both signs and all orders with $\abs{m\pm1} \leq \ell$,
+By the orthonormality of the spherical harmonics $Y_{\ell}^m$ (\cref{lem:Ylm_orthonormal}), for both signs and all orders with $\abs{m\pm1} \leq \ell$,
 \begin{equation}
   \int_{S^2} Y_{\ell}^{m\pm1}\, Y_{\ell'}^{m'*} \dif\Omega = \delta_{\ell\ell'}\,\delta_{m\pm1,m'}.
   \label{eq:I_orthonormality}
@@ -278,7 +278,7 @@ Inserting \eqref{eq:I_series} into \eqref{eq:FFAdjPhi_sum} gives
 Hence $\faradj\vPhi_{\ell m}$ is the product of a radial function and the vector spherical harmonic $\vPhi_{\ell m}$.
 
 \proofstep{Identification as a Magnetic Multipole.}
-By \cref{lem:MultipoleCurl} with $s = \mathrm{reg}$, the product of $j_\ell(kr)$ and $\vPhi_{\ell m}(\hat{\vect{r}})$ is the negative of the regular magnetic multipole.
+By \cref{lem:MultipoleCurl} with $s = \mathrm{reg}$, the product of $j_\ell(kr)$ and $\vPhi_{\ell m}(\hat{\vect{r}})$ is the negative of the regular magnetic multipole $\vect{M}\regular_{\ell m}$.
 The following computation verifies this identity directly with the scalar spherical wave function
 \begin{equation}
   \psi\regular_{\ell m}(\vect{r}) = j_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}).
@@ -332,8 +332,8 @@ The restriction of \eqref{eq:FFAdjVSH_Psi} to $B_a$ is the second line of \eqref
 \begin{proof}
 The proof computes the coefficients of the images of $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ under the far-field operator (\cref{def:far_field_operator}) in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ (\cref{lem:vsh_orthonormal}) with the defining relation of the adjoint far-field operator (\cref{def:AdjFFOp}).
 Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$, and let $\delta$ with two indices denote the Kronecker delta.
-The regular multipoles are those on the ball (\cref{def:RegularMultipolesBall}).
-By \cref{lem:MultipoleNorms}, the regular multipoles are orthogonal in $\currents$, the inner product of a regular multipole with itself is the square of its norm, and these norms, written without the index $m$ as in \eqref{eq:norm_without_m}, do not depend on $m$.
+The regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are those on the ball (\cref{def:RegularMultipolesBall}).
+By \cref{lem:MultipoleNorms}, the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are orthogonal in $\currents$, the inner product of a regular multipole with itself is the square of its norm, and these norms, written without the index $m$ as in \eqref{eq:norm_without_m}, do not depend on $m$.
 The inner products are conjugate-linear in the second argument, so a constant in the second argument is conjugated, and the complex conjugate of a power of $\mathrm{i}$ is the power of $\mathrm{i}$ with the negative exponent.
 
 \proofstep{Image of the Magnetic Multipole.}
@@ -386,7 +386,7 @@ By \eqref{eq:FFMultipoles_NPsi} and \eqref{eq:FFMultipoles_NPhi}, the only nonze
 
 \proofsection{lem:PhiDegree}{Degree of the Components of \texorpdfstring{$\vect{\Phi}_{\ell m}$}{Phi}}
 \begin{proof}
-The proof reads off the span \eqref{eq:PhiDegree_span} from the Cartesian components of $\vPhi_{\ell m}$ that are computed in the proof of \cref{lem:FFAdjVSH}, and it evaluates the left-hand side of \eqref{eq:PhiDegree} with the orthonormality of the spherical harmonics.
+The proof reads off the span \eqref{eq:PhiDegree_span} from the Cartesian components of $\vPhi_{\ell m}$ that are computed in the proof of \cref{lem:FFAdjVSH}, and it evaluates the left-hand side of \eqref{eq:PhiDegree} with the orthonormality of the spherical harmonics $Y_{\ell}^m$.
 Let $\ell \in \mathbb{N}$, $\ell' \in \mathbb{N}_0$, $m \in \set{-\ell, \dots, \ell}$ and $\hat{\vect{r}} \in S^2$.
 
 \proofstep{Span and Projection.}
@@ -402,14 +402,14 @@ If $\ell' = \ell$, then \eqref{eq:I_deltas}, \eqref{eq:LY_components} and \eqref
 This proves \eqref{eq:PhiDegree}.
 
 \proofstep{Complex Conjugate.}
-By Olver et al.\ \cite[(14.30.6)]{DLMF}, the spherical harmonics (\cref{def:spherical_harmonics}) satisfy
+By Olver et al.\ \cite[(14.30.6)]{DLMF}, the spherical harmonics $Y_{\ell}^m$ (\cref{def:spherical_harmonics}) satisfy
 \begin{equation}
   Y_{\ell}^{m*} = (-1)^m Y_{\ell}^{-m}.
   \label{eq:PhiDegree_conjugation}
 \end{equation}
 By \eqref{eq:PhiDegree_conjugation}, applied to the orders $m-1$, $m$ and $m+1$ of absolute value at most $\ell$, each Cartesian component of $\vPhi_{\ell m}^*$ is a linear combination of spherical harmonics of degree $\ell$.
 Let $f$ be such a linear combination, with the coefficients $c_\mu \in \complexset$ of the spherical harmonics $Y_{\ell}^{\mu}$ for $\mu \in \set{-\ell, \dots, \ell}$.
-By the orthonormality of the spherical harmonics (\cref{lem:Ylm_orthonormal}),
+By the orthonormality of the spherical harmonics $Y_{\ell}^m$ (\cref{lem:Ylm_orthonormal}),
 \begin{equation}
   \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'}(\hat{\vect{r}}) \int_{S^2} f(\hat{\vect{s}})\, Y_{\ell'}^{m'*}(\hat{\vect{s}}) \dif\Omega(\hat{\vect{s}})
   = \sum_{m'=-\ell'}^{\ell'} Y_{\ell'}^{m'}(\hat{\vect{r}}) \sum_{\mu=-\ell}^{\ell} c_\mu\, \delta_{\ell\ell'}\,\delta_{\mu m'}

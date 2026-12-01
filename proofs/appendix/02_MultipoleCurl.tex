@@ -5,7 +5,7 @@
 
 \proofsection{lem:MultipoleCurl}{Magnetic Multipoles}
 \begin{proof}
-The proof expands the curl in the definition of the magnetic multipole with the product rule and decomposes the gradient of the scalar spherical wave function into a radial and an angular part.
+The proof expands the curl in the definition of the magnetic multipole $\vect{M}^s_{\ell m}$ with the product rule and decomposes the gradient of the scalar spherical wave function into a radial and an angular part.
 Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
 Let $\psi^s_{\ell m}$ be the scalar spherical wave function and $z^s_\ell$ its radial function (\cref{def:multipoles}).
 Let $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, and let $r$ and $\hat{\vect{r}}$ denote its radius and its direction.
@@ -36,7 +36,7 @@ By the decomposition \eqref{eq:surface_gradient} of the gradient into a radial a
   \label{eq:MC_gradient}
 \end{equation}
 The cross product of $\vect{r} = r\hat{\vect{r}}$ with the radial part of \eqref{eq:MC_gradient} vanishes, because the cross product of $\hat{\vect{r}}$ with itself vanishes.
-Hence, by the definition of the vector spherical harmonics (\cref{def:vsh}),
+Hence, by the definition of the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$ (\cref{def:vsh}),
 \begin{equation}
   \vect{r}\times\nabla\psi^s_{\ell m}
   \overset{\eqref{eq:MC_gradient}}{=} z^s_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m

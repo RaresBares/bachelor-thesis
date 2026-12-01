@@ -36,7 +36,7 @@
 %    - none; the DLMF equation numbers (10.14.4, 10.47.3, 10.49.17, 10.49.18, 10.51.2, 10.53.1, 10.53.2, 5.4.6, 5.5.1) were checked against dlmf.nist.gov
 % =============================================================================
 
-As shown in \cref{thm:FFSingularValues}, the singular values $\sigma^s_\ell$, $s \in \set{\mathrm{TE}, \mathrm{TM}}$, $\ell \in \mathbb{N}$, of the far-field operator $\farop$ (\cref{def:far_field_operator}) are the norms of the regular multipoles (\cref{def:multipoles}) in the space of current densities $\currents$ (\cref{def:currents}), multiplied by the wavenumber $k$ and the square root of the wave impedance $Z$ (\cref{def:wavenumber}).
+As shown in \cref{thm:FFSingularValues}, the singular values $\sigma^s_\ell$, $s \in \set{\mathrm{TE}, \mathrm{TM}}$, $\ell \in \mathbb{N}$, of the far-field operator $\farop$ (\cref{def:far_field_operator}) are the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) in the space of current densities $\currents$ (\cref{def:currents}), multiplied by the wavenumber $k$ and the square root of the wave impedance $Z$ (\cref{def:wavenumber}).
 Furthermore, as shown in \cref{lem:MultipoleNorms}, these norms are integrals over the radius of expressions in the spherical Bessel functions (\cref{def:bessel_hankel}).
 This section bounds the spherical Bessel and Hankel functions and the singular values of the far-field operator explicitly for every degree.
 
@@ -170,14 +170,14 @@ Hence, for fixed $x \in \reals_{>0}$ and every $\ell \in \mathbb{N}_0$, the abso
 \subsection{Bounds for the Singular Values}
 
 As shown in \cref{lem:BesselBounds}, the spherical Bessel function $j_\ell$ of degree $\ell \in \mathbb{N}$ and the derivative $(x j_\ell)'$ are bounded by constant multiples of the quotients of $x^\ell$ and the double factorials $(2\ell+1)!!$ and $(2\ell-1)!!$, respectively.
-This subsection inserts these bounds into the norms of the regular multipoles (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms} and thereby bounds the singular values of the far-field operator (\cref{thm:FFSingularValues}).
+This subsection inserts these bounds into the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms} and thereby bounds the singular values of the far-field operator (\cref{thm:FFSingularValues}).
 
 \begin{proposition}[Bounds for the Far-Field Singular Values]
 \label[proposition]{prop:FFSingularValueBounds}
 Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let $\ell \in \mathbb{N}$.
 Then the following three statements hold.
 \begin{enumerate}[label=(\roman*)]
-  \item The norms of the regular multipoles satisfy
+  \item The norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ satisfy
   \begin{align}
     \norm{\vect{M}\regular_\ell}_{\currents}^2
     &\leq \frac{k^{2\ell}\, a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2},

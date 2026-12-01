@@ -41,8 +41,8 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{thm:FFSingularValues}, the far-field operator $\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities $\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to the normalized vector spherical harmonics (\cref{def:vsh}), multiplied by its singular values.
-This section expands the far field of every current density in the normalized vector spherical harmonics and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
+As shown in \cref{thm:FFSingularValues}, the far-field operator $\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities $\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), multiplied by its singular values.
+This section expands the far field of every current density in the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
 
 \subsection*{Notation}
 
@@ -57,7 +57,7 @@ A sum over $\ell, m$ runs over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, 
 
 \subsection{Expansion in Vector Spherical Harmonics}
 
-By \cref{lem:vsh_orthonormal}, the normalized vector spherical harmonics form an orthonormal basis of $\farfields$.
+By \cref{lem:vsh_orthonormal}, the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ form an orthonormal basis of $\farfields$.
 The following theorem determines the coefficients of the far field of a current density in this basis, and it bounds the coefficients of the current density along the right singular vectors.
 
 \begin{theorem}[Representation of Far Fields]
@@ -107,7 +107,7 @@ For a current density in $\unitball$, the coefficients along the right singular 
 
 \subsection{Left Singular Vectors and Numberings of the Modes}
 
-As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the normalized vector spherical harmonics whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
+As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
 This subsection introduces the left singular vectors of the far-field operator and replaces the three indices by a single index.
 
 The names right and left singular vector are taken from the singular value decomposition of a matrix.
@@ -134,23 +134,23 @@ By \eqref{eq:FF_svd}, the far-field operator maps each right singular vector to 
   \label{eq:FarField_modes}
 \end{equation}
 for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-Accordingly, the right singular vectors of the far-field operator are current densities in $\currents$, and the normalized vector spherical harmonics in \eqref{eq:FarField_modes}, which lie in $\farfields$, take the role of the left singular vectors.
+Accordingly, the right singular vectors of the far-field operator are current densities in $\currents$, and the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in \eqref{eq:FarField_modes}, which lie in $\farfields$, take the role of the left singular vectors.
 \end{remark}
 
-As shown in \cref{lem:FFNormsPositive}, the norms of the regular multipoles are positive, so the regular multipoles can be divided by their norms.
+As shown in \cref{lem:FFNormsPositive}, the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
 The following definition introduces the normalized regular multipoles and the left singular vectors of the far-field operator and thereby specifies the elements of $\currents$ and of $\farfields$ between which the far-field operator acts as a multiplication by a singular value.
 The left singular vectors agree with those of Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018}.
 
 \begin{definition}[Normalized Regular Multipoles and Left Singular Vectors]
 \label{def:LeftSingularVectors}
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized regular multipoles are the regular multipoles (\cref{def:multipoles}) divided by their norms,
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized regular multipoles are the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) divided by their norms,
 \begin{equation}
   \hat{\vect{M}}\regular_{\ell m} \define \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
   \qquad
   \hat{\vect{N}}\regular_{\ell m} \define \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}}.
   \label{eq:normalized_regular_multipoles}
 \end{equation}
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the left singular vectors of the far-field operator are the far fields in $\farfields$ given by the normalized vector spherical harmonics (\cref{def:vsh}),
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the left singular vectors of the far-field operator are the far fields in $\farfields$ given by the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}),
 \begin{equation}
   \vect{u}\TE_{\ell m} \define \vPhi_{\ell m},
   \qquad
