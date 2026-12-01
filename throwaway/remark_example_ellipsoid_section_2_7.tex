@@ -1,0 +1,28 @@
+% Removed from proofs/07_FarFieldRepresentation.tex: Remark "Convergence and Semi Axes" (rem:FarFieldSpaceEllipsoid) with lead-in, and Example "Ellipse in a Plane" (ex:FarFieldSpaceEllipsoidPlane).
+
+The following remark shows that the series in \eqref{eq:FarFieldSpaceEllipsoid} converge and that each semi axis is the largest absolute value of the coefficient along its direction.
+
+\begin{remark}[Convergence and Semi Axes]
+\label[remark]{rem:FarFieldSpaceEllipsoid}
+Let $(\vect{b}_n)_{n\in\mathbb{N}}$ and $(a_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
+The series in \eqref{eq:FarFieldSpaceEllipsoid} converges in $\farfields$, because $(\vect{b}_n)_{n\in\mathbb{N}}$ is orthonormal and
+\begin{equation}
+  \sum_n \abs{c_n}^2
+  \leq \del{\sup_{n'\in\mathbb{N}} a_{n'}}^2 \sum_n \frac{\abs{c_n}^2}{a_n^2}
+  \leq \del{\sup_{n'\in\mathbb{N}} a_{n'}}^2.
+  \label{eq:FarFieldSpaceEllipsoid_bounded}
+\end{equation}
+By the orthonormality of $(\vect{b}_n)_{n\in\mathbb{N}}$, the coefficient of an element of the ellipsoid along $\vect{b}_n$ is $c_n$, and its absolute value is at most $a_n$.
+The element $a_n\vect{b}_n$ lies in the ellipsoid, so the semi axis $a_n$ is the largest absolute value of the coefficient along $\vect{b}_n$ of an element of the ellipsoid.
+\end{remark}
+
+\begin{example}[Ellipse in a Plane]
+\label[example]{ex:FarFieldSpaceEllipsoidPlane}
+Let $(\vect{b}_n)_{n\in\mathbb{N}}$ and $(a_n)_{n\in\mathbb{N}}$ be as in \cref{def:FarFieldSpaceEllipsoid}.
+The elements of the ellipsoid with semi axes $a_n$ along the directions $\vect{b}_n$ whose coefficients $c_1, c_2$ are real and whose other coefficients vanish are the elements $c_1\vect{b}_1 + c_2\vect{b}_2$ with $c_1, c_2 \in \reals$ and
+\begin{equation}
+  \frac{c_1^2}{a_1^2} + \frac{c_2^2}{a_2^2} \leq 1.
+  \label{eq:FarFieldSpaceEllipsoid_plane}
+\end{equation}
+They form an ellipse in the real plane spanned by $\vect{b}_1$ and $\vect{b}_2$, with the semi axis $a_1$ along $\vect{b}_1$ and the semi axis $a_2$ along $\vect{b}_2$.
+\end{example}
