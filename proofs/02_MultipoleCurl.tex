@@ -38,7 +38,7 @@
 % =============================================================================
 
 The magnetic multipoles are defined in \cref{def:multipoles} as normalized curls of the products of the position vector with the scalar spherical wave functions.
-Furthermore, each scalar spherical wave function is the product of a radial function (\cref{def:radial_functions}), evaluated at the wavenumber times the radius, and a scalar spherical harmonic (\cref{def:spherical_harmonics}) of the direction.
+Furthermore, each scalar spherical wave function is the product of a radial function (\cref{def:radial_functions}) and a scalar spherical harmonic (\cref{def:spherical_harmonics}) of the direction.
 This section expresses every magnetic multipole as the product of a radial function and a normalized vector spherical harmonic (\cref{def:vsh}).
 
 \subsection*{Notation}
@@ -50,10 +50,8 @@ The unit sphere is denoted by $S^2$ (\cref{def:geometry}), and for $\hat{\vect{r
 
 \subsection{Factorization of the Magnetic Multipoles}
 
-This subsection evaluates the curl in the definition of the magnetic multipoles.
-For $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, the magnetic multipole $\vect{M}^s_{\ell m}$ is defined in \cref{def:multipoles} as a curl, and this curl does not show how $\vect{M}^s_{\ell m}$ depends on the radius and on the direction of its argument.
-For this reason, the curl is evaluated with the decomposition of the gradient into a radial part and an angular part in \cref{def:surface_gradient}, whose angular part contains the surface gradient of the scalar spherical harmonic $Y_{\ell}^m$ that defines the vector spherical harmonics in \cref{def:vsh}.
-The following lemma states the result.
+The magnetic multipoles are defined as a curl (\cref{def:multipoles}).
+The following lemma evaluates this curl and separates the dependence on the radius from the dependence on the direction.
 
 \begin{lemma}[Magnetic Multipoles]
 \label[lemma]{lem:MultipoleCurl}
