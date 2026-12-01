@@ -1,0 +1,28 @@
+% Removed from proofs/07_FarFieldRepresentation.tex: Remark "Comparison with the Singular Value Decomposition of a Matrix" (rem:MatrixSVD) with its lead-in, and the old lead-in of def:FarFieldModes.
+
+The names right and left singular vector are taken from the singular value decomposition of a matrix.
+The following remark states this decomposition and compares it with \cref{thm:FFSingularValues}.
+
+\begin{remark}[Comparison with the Singular Value Decomposition of a Matrix]
+\label[remark]{rem:MatrixSVD}
+Let $p, q \in \mathbb{N}$, let $\matr{A} \in \complexset^{p \times q}$, and let $\matr{U}$, $\matr{\Sigma}$ and $\matr{V}$ be the factors of a singular value decomposition of $\matr{A}$.
+In this remark only, let $\vect{u}_n$, $\sigma_n$ and $\vect{v}_n$ denote the $n$-th column of $\matr{U}$, the $n$-th diagonal entry of $\matr{\Sigma}$ and the $n$-th column of $\matr{V}$.
+Since $\matr{V}$ is unitary, the product $\matr{A}\matr{V}$ is equal to $\matr{U}\matr{\Sigma}$, and comparing the $n$-th columns gives
+\begin{equation}
+  \matr{A} = \matr{U}\matr{\Sigma}\matr{V}\Herm,
+  \qquad
+  \matr{A}\vect{v}_n = \sigma_n\vect{u}_n,
+  \qquad n \in \set{1, \dots, \min\set{p,q}}.
+  \label{eq:matrix_svd}
+\end{equation}
+The right singular vectors $\vect{v}_n$ of $\matr{A}$ lie in the domain $\complexset^q$ of $\matr{A}$, and its left singular vectors $\vect{u}_n$ lie in the space $\complexset^p$ into which $\matr{A}$ maps.
+By \eqref{eq:FF_svd}, the far-field operator likewise maps each right singular vector $\vect{v}\TE_{\ell m}$ or $\vect{v}\TM_{\ell m}$ to the left singular vector $\vect{u}\TE_{\ell m}$ or $\vect{u}\TM_{\ell m}$, multiplied by its singular value.
+Its right singular vectors lie in its domain $\currents$, and its left singular vectors lie in the space $\farfields$ into which it maps.
+\end{remark}
+
+% ---
+
+The identities \eqref{eq:FF_svd} are labeled by a type, a degree and an order, whereas the singular value decomposition \eqref{eq:matrix_svd} of a matrix is labeled by a single index.
+For this reason, the type, the degree and the order are combined into a single index.
+With a single index, the far-field operator maps the $n$-th element of one orthonormal sequence to the $n$-th element of another one, multiplied by a singular value, as in \eqref{eq:matrix_svd}.
+The following definition introduces modes and their numberings and thereby specifies how the singular values and the singular vectors of the far-field operator are listed by a single index $n \in \mathbb{N}$.
