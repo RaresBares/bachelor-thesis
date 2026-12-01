@@ -295,14 +295,15 @@ The singular values are positive by \cref{thm:FFSingularValues}, and they are bo
   \sigma_n = \norm{\farop\vect{v}_n}_{\farfields} \leq \norm{\farop}\,\norm{\vect{v}_n}_{\currents} = \norm{\farop}.
   \label{eq:FarFieldEllipsoid_bounded}
 \end{equation}
-With the coefficients $c_n \define \sigma_n x_n$, that is, $x_n = c_n/\sigma_n$, the series and the condition in \eqref{eq:FarFieldEllipsoid} become
-\begin{equation}
-  \sum_n x_n\,\sigma_n\,\vect{u}_n = \sum_n c_n\,\vect{u}_n,
-  \qquad
-  \sum_n \abs{x_n}^2 = \sum_n \frac{\abs{c_n}^2}{\sigma_n^2}.
+Since the singular values are positive, $c_n \define \sigma_n x_n$ runs through $\complexset$ when $x_n$ does, and $\abs{x_n}^2 = \abs{c_n}^2/\sigma_n^2$, so
+\begin{align}
+  \farset
+  &\overset{\eqref{eq:FarFieldEllipsoid}}{=} \set*{ \sum_n x_n\,\sigma_n\,\vect{u}_n : x_n \in \complexset,\ \sum_n \abs{x_n}^2 \leq 1 }
+  \notag \\
+  &\overset{c_n = \sigma_n x_n}{=} \set*{ \sum_n c_n\,\vect{u}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{\sigma_n^2} \leq 1 }.
   \label{eq:FarFieldEllipsoid_substitution}
-\end{equation}
-Hence the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the set \eqref{eq:FarFieldSpaceEllipsoid} with $\vect{b}_n = \vect{u}_n$ and $a_n = \sigma_n$, so $\farset$ is the ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$.
+\end{align}
+The right-hand side is the ellipsoid \eqref{eq:FarFieldSpaceEllipsoid} with $\vect{b}_n = \vect{u}_n$ and $a_n = \sigma_n$.
 \end{proof}
 
 \begin{figure}[H]
