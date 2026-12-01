@@ -82,13 +82,17 @@ The tangential projection $\matr{P}_{\hat{\vect{r}}}$ is an orthogonal projectio
   \abs{c} = \frac{k\sqrt{Z}}{4\pi}.
   \label{eq:AdjFFOp_three_properties}
 \end{equation}
-Hence \eqref{eq:AdjFFOp_three_properties} and the Cauchy--Schwarz inequality on $B_a$, whose volume is $4\pi a^3/3$, give
+Hence \eqref{eq:AdjFFOp_three_properties} and the Cauchy--Schwarz inequality in $L^2(B_a)$ for the functions $\abs{\vect{J}}$ and $1$ give
 \begin{equation}
-  \abs{(\farop\vect{J})(\hat{\vect{r}})}
-  \overset{\eqref{eq:AdjFFOp_three_properties}}{\leq} \frac{k\sqrt{Z}}{4\pi} \int_{B_a} \abs{\vect{J}(\vect{r}')} \dif V'
-  \leq \frac{k\sqrt{Z}}{4\pi} \sqrt{\frac{4\pi a^3}{3}}\; \norm{\vect{J}}_{\currents}.
+  \begin{aligned}
+    \abs{(\farop\vect{J})(\hat{\vect{r}})}
+    &\overset{\eqref{eq:AdjFFOp_three_properties}}{\leq} \frac{k\sqrt{Z}}{4\pi} \int_{B_a} \abs{\vect{J}(\vect{r}')} \cdot 1 \dif V' \\
+    &\leq \frac{k\sqrt{Z}}{4\pi} \del{\int_{B_a} \abs{\vect{J}(\vect{r}')}^2 \dif V'}^{1/2} \del{\int_{B_a} 1 \dif V'}^{1/2}
+    = \frac{k\sqrt{Z}}{4\pi} \sqrt{\frac{4\pi a^3}{3}}\; \norm{\vect{J}}_{\currents},
+  \end{aligned}
   \label{eq:AdjFFOp_pointwise}
 \end{equation}
+where the last step uses the norm of $\currents$ (\cref{def:currents}) and the volume $4\pi a^3/3$ of $B_a$.
 
 \proofstep{Integration over the Unit Sphere.}
 The surface measure of $S^2$ is $4\pi$.
