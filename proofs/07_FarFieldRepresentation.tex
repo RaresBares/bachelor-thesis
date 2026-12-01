@@ -81,6 +81,7 @@ Moreover, the coefficients satisfy
   \sum_{\ell,m} \del{ \abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2 } \leq \norm{\vect{J}}_{\currents}^2.
   \label{eq:Bessel_coefficients}
 \end{equation}
+In particular, if $\vect{J} \in \unitball$, the sum in \eqref{eq:Bessel_coefficients} is at most $1$.
 \end{theorem}
 \begin{proof}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$. Then
@@ -110,10 +111,10 @@ By \eqref{eq:FarField_coefficients} and the orthonormality of \eqref{eq:FF_right
   = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \del{ \abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2 }.
 \end{equation}
 The limit $L \to \infty$ gives \eqref{eq:Bessel_coefficients}.
+If $\vect{J} \in \unitball$, then $\norm{\vect{J}}_{\currents} \leq 1$ by \cref{def:currents}, so the sum in \eqref{eq:Bessel_coefficients} is at most $1$.
 \end{proof}
 
 By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}\TE_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TE_{\ell m}$, multiplied by $\sigma\TE_\ell$, and the coefficient along $\vect{u}\TM_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TM_{\ell m}$, multiplied by $\sigma\TM_\ell$.
-For a current density in $\unitball$, the coefficients along the right singular vectors have squared absolute values with sum at most one by \eqref{eq:Bessel_coefficients}.
 
 \subsection{Left Singular Vectors and Numberings of the Modes}
 
