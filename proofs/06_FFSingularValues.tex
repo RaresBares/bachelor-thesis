@@ -90,12 +90,14 @@ and let the far fields $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ be the 
   \label{eq:left_singular_vectors}
 \end{equation}
 The positive real numbers $\sigma\TE_\ell$ and $\sigma\TM_\ell$ are called the singular values of the far-field operator, the currents $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$ are called its right singular vectors, and the far fields $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ are called its left singular vectors.
-Then the set
-\begin{equation}
-  \set{\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m} : \ell \in \mathbb{N},\ m \in \set{-\ell, \dots, \ell}}
-  \label{eq:FF_right_singular_vectors}
-\end{equation}
-is an orthonormal system in $\currents$, the left singular vectors form the orthonormal basis of $\farfields$ of \cref{lem:vsh_orthonormal}, and, for every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$,
+Then the sets
+\begin{align}
+  &\set{\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m} : \ell \in \mathbb{N},\ m \in \set{-\ell, \dots, \ell}} \subset \currents,
+  \label{eq:FF_right_singular_vectors} \\
+  &\set{\vect{u}\TE_{\ell m}, \vect{u}\TM_{\ell m} : \ell \in \mathbb{N},\ m \in \set{-\ell, \dots, \ell}} \subset \farfields
+  \label{eq:FF_left_singular_vectors}
+\end{align}
+are orthonormal, and, for every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$,
 \begin{equation}
   \begin{aligned}
     \farop\vect{v}\TE_{\ell m} &= \sigma\TE_\ell\, \vect{u}\TE_{\ell m},
@@ -110,7 +112,7 @@ is an orthonormal system in $\currents$, the left singular vectors form the orth
 The singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ do not depend on $m$, so each of them belongs to the $2\ell+1$ pairs of singular vectors with the orders $m \in \set{-\ell, \dots, \ell}$.
 \end{theorem}
 \begin{proof}
-The proof derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, shows the orthonormality of the right singular vectors, and derives the two identities for $\farop$ from \cref{cor:FFMultipoles}.
+The proof derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, shows the orthonormality, and derives the two identities for $\farop$ from \cref{cor:FFMultipoles}.
 
 \proofstep{Adjoint Operator.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
@@ -147,6 +149,7 @@ In \eqref{eq:FF_sv_TM_explicit}, the factor $k^2$ cancels the factor $1/k^2$ of 
 \proofstep{Orthonormality.}
 Every element of the set \eqref{eq:FF_right_singular_vectors} has norm $1$, because it is a regular multipole divided by its norm and multiplied by a power of $\mathrm{i}$, which has modulus $1$.
 Two different elements of the set \eqref{eq:FF_right_singular_vectors} are scalar multiples of two different regular multipoles and are therefore orthogonal by \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} with $s = \mathrm{reg}$.
+The set \eqref{eq:FF_left_singular_vectors} is orthonormal by \eqref{eq:left_singular_vectors} and \cref{lem:vsh_orthonormal}.
 
 \proofstep{Far-Field Operator.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
