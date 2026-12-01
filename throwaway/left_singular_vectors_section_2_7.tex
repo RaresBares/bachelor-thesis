@@ -1,0 +1,45 @@
+% Removed from proofs/07_FarFieldRepresentation.tex when the left singular vectors u^TE, u^TM moved into Theorem 2.23 (thm:FFSingularValues).
+
+By \eqref{eq:FF_svd}, the far-field operator maps each right singular vector to a normalized vector spherical harmonic, multiplied by its singular value,
+\begin{equation}
+  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m},
+  \qquad
+  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vPsi_{\ell m},
+  \label{eq:FarField_modes}
+\end{equation}
+for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+Accordingly, the right singular vectors of the far-field operator are current densities in $\currents$, and the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in \eqref{eq:FarField_modes}, which lie in $\farfields$, take the role of the left singular vectors.
+
+% ---
+
+The following definition introduces the normalized regular multipoles and the left singular vectors of the far-field operator and thereby specifies the elements of $\currents$ and of $\farfields$ between which the far-field operator acts as a multiplication by a singular value.
+The left singular vectors agree with those of Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018}.
+
+\begin{definition}[Normalized Regular Multipoles and Left Singular Vectors]
+
+% ---
+
+For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the left singular vectors of the far-field operator are the far fields in $\farfields$ given by the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}),
+\begin{equation}
+  \vect{u}\TE_{\ell m} \define \vPhi_{\ell m},
+  \qquad
+  \vect{u}\TM_{\ell m} \define \vPsi_{\ell m}.
+  \label{eq:left_singular_vectors}
+\end{equation}
+\end{definition}
+
+The normalized regular multipoles have norm $1$, and the left singular vectors are the elements of the orthonormal basis of $\farfields$ of \cref{lem:vsh_orthonormal}.
+The following remark expresses the right singular vectors by the normalized regular multipoles and the identities \eqref{eq:FarField_modes} by the left singular vectors.
+
+% ---
+
+  \label{eq:right_singular_vectors_multipoles}
+\end{equation}
+By \eqref{eq:left_singular_vectors}, the identities \eqref{eq:FarField_modes} read
+\begin{equation}
+  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vect{u}\TE_{\ell m},
+  \qquad
+  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vect{u}\TM_{\ell m}.
+  \label{eq:FarField_modes_uv}
+\end{equation}
+\end{remark}

@@ -88,12 +88,12 @@ Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 The coefficients of $\farop\vect{J}$ in this basis follow from the definition \eqref{eq:AdjointRelation} of the adjoint far-field operator, from \eqref{eq:FF_svd} and from the fact that the singular values are real,
 \begin{align}
   \ip{\farop\vect{J}}{\vPhi_{\ell m}}_{\farfields}
-  &= \ip{\vect{J}}{\faradj\vPhi_{\ell m}}_{\currents}
+  &\overset{\eqref{eq:left_singular_vectors}}{=} \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
   \overset{\eqref{eq:FF_svd}}{=} \sigma\TE_\ell\,\ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TE_\ell\, x_{\ell m},
   \label{eq:FarField_coefficient_TE} \\
   \ip{\farop\vect{J}}{\vPsi_{\ell m}}_{\farfields}
-  &= \ip{\vect{J}}{\faradj\vPsi_{\ell m}}_{\currents}
+  &\overset{\eqref{eq:left_singular_vectors}}{=} \ip{\vect{J}}{\faradj\vect{u}\TM_{\ell m}}_{\currents}
   \overset{\eqref{eq:FF_svd}}{=} \sigma\TM_\ell\,\ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}
   \overset{\eqref{eq:FarField_coefficients}}{=} \sigma\TM_\ell\, y_{\ell m}.
   \label{eq:FarField_coefficient_TM}
@@ -107,8 +107,8 @@ For a current density in $\unitball$, the coefficients along the right singular 
 
 \subsection{Left Singular Vectors and Numberings of the Modes}
 
-As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
-This subsection introduces the left singular vectors of the far-field operator and replaces the three indices by a single index.
+As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
+This subsection replaces the three indices by a single index.
 
 The names right and left singular vector are taken from the singular value decomposition of a matrix.
 The following remark states this decomposition and compares it with \cref{thm:FFSingularValues}.
@@ -126,23 +126,14 @@ Since $\matr{V}$ is unitary, the product $\matr{A}\matr{V}$ is equal to $\matr{U
   \label{eq:matrix_svd}
 \end{equation}
 The right singular vectors $\vect{v}_n$ of $\matr{A}$ lie in the domain $\complexset^q$ of $\matr{A}$, and its left singular vectors $\vect{u}_n$ lie in the space $\complexset^p$ into which $\matr{A}$ maps.
-By \eqref{eq:FF_svd}, the far-field operator maps each right singular vector to a normalized vector spherical harmonic, multiplied by its singular value,
-\begin{equation}
-  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m},
-  \qquad
-  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vPsi_{\ell m},
-  \label{eq:FarField_modes}
-\end{equation}
-for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-Accordingly, the right singular vectors of the far-field operator are current densities in $\currents$, and the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in \eqref{eq:FarField_modes}, which lie in $\farfields$, take the role of the left singular vectors.
+By \eqref{eq:FF_svd}, the far-field operator likewise maps each right singular vector $\vect{v}\TE_{\ell m}$ or $\vect{v}\TM_{\ell m}$ to the left singular vector $\vect{u}\TE_{\ell m}$ or $\vect{u}\TM_{\ell m}$, multiplied by its singular value.
+Its right singular vectors lie in its domain $\currents$, and its left singular vectors lie in the space $\farfields$ into which it maps.
 \end{remark}
 
 As shown in \cref{rem:FFNormsPositive}, the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
-The following definition introduces the normalized regular multipoles and the left singular vectors of the far-field operator and thereby specifies the elements of $\currents$ and of $\farfields$ between which the far-field operator acts as a multiplication by a singular value.
-The left singular vectors agree with those of Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018}.
 
-\begin{definition}[Normalized Regular Multipoles and Left Singular Vectors]
-\label{def:LeftSingularVectors}
+\begin{definition}[Normalized Regular Multipoles]
+\label{def:NormalizedRegularMultipoles}
 For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized regular multipoles are the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) divided by their norms,
 \begin{equation}
   \hat{\vect{M}}\regular_{\ell m} \define \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
@@ -150,17 +141,10 @@ For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized r
   \hat{\vect{N}}\regular_{\ell m} \define \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}}.
   \label{eq:normalized_regular_multipoles}
 \end{equation}
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the left singular vectors of the far-field operator are the far fields in $\farfields$ given by the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}),
-\begin{equation}
-  \vect{u}\TE_{\ell m} \define \vPhi_{\ell m},
-  \qquad
-  \vect{u}\TM_{\ell m} \define \vPsi_{\ell m}.
-  \label{eq:left_singular_vectors}
-\end{equation}
 \end{definition}
 
-The normalized regular multipoles have norm $1$, and the left singular vectors are the elements of the orthonormal basis of $\farfields$ of \cref{lem:vsh_orthonormal}.
-The following remark expresses the right singular vectors by the normalized regular multipoles and the identities \eqref{eq:FarField_modes} by the left singular vectors.
+The normalized regular multipoles have norm $1$.
+The following remark expresses the right singular vectors by them.
 
 \begin{remark}[Singular Vectors and Normalized Multipoles]
 \label[remark]{rem:SingularVectorsMultipoles}
@@ -172,16 +156,9 @@ By \eqref{eq:FF_sv_TE}, \eqref{eq:FF_sv_TM} and \eqref{eq:normalized_regular_mul
   \vect{v}\TM_{\ell m} = \mathrm{i}^{\ell+2}\,\hat{\vect{N}}\regular_{\ell m}.
   \label{eq:right_singular_vectors_multipoles}
 \end{equation}
-By \eqref{eq:left_singular_vectors}, the identities \eqref{eq:FarField_modes} read
-\begin{equation}
-  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vect{u}\TE_{\ell m},
-  \qquad
-  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vect{u}\TM_{\ell m}.
-  \label{eq:FarField_modes_uv}
-\end{equation}
 \end{remark}
 
-The identities \eqref{eq:FarField_modes_uv} are labeled by a type, a degree and an order, whereas the singular value decomposition \eqref{eq:matrix_svd} of a matrix is labeled by a single index.
+The identities \eqref{eq:FF_svd} are labeled by a type, a degree and an order, whereas the singular value decomposition \eqref{eq:matrix_svd} of a matrix is labeled by a single index.
 For this reason, the type, the degree and the order are combined into a single index.
 With a single index, the far-field operator maps the $n$-th element of one orthonormal sequence to the $n$-th element of another one, multiplied by a singular value, as in \eqref{eq:matrix_svd}.
 The following definition introduces modes and their numberings and thereby specifies how the singular values and the singular vectors of the far-field operator are listed by a single index $n \in \mathbb{N}$.
@@ -203,7 +180,7 @@ The $n$-th triple of the numbering consists of the right singular vector, the si
 where the second equality in each case holds by \eqref{eq:right_singular_vectors_multipoles} and \eqref{eq:left_singular_vectors}.
 \end{definition}
 
-A numbering lists all modes by a single index, and the $n$-th triple consists of the objects that the identities \eqref{eq:FarField_modes_uv} assign to the $n$-th mode.
+A numbering lists all modes by a single index, and the $n$-th triple consists of the objects that the identities \eqref{eq:FF_svd} assign to the $n$-th mode.
 The following example lists the beginning of one numbering.
 
 \begin{example}[Numbering by Increasing Degree]
@@ -223,7 +200,7 @@ It begins with
 \end{equation}
 \end{example}
 
-The following lemma shows that numberings of the modes exist and that, for every numbering, the identities \eqref{eq:FarField_modes_uv} hold with a single index.
+The following lemma shows that numberings of the modes exist and that, for every numbering, the identities \eqref{eq:FF_svd} hold with a single index.
 
 \begin{lemma}[Singular Value Decomposition with a Single Index]
 \label[lemma]{lem:FarFieldSingleIndex}
@@ -241,7 +218,7 @@ the sequence $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal in $\currents$, and 
 The proof transfers \cref{thm:FFSingularValues,lem:vsh_orthonormal} from three indices to a single index.
 The set of all modes is the union of the finite sets of modes of the degrees $\ell \in \mathbb{N}$, so it is countably infinite, and a bijection from $\mathbb{N}$ to it exists.
 Let a numbering of the modes be fixed, and let $n \in \mathbb{N}$.
-By \eqref{eq:FarField_triples}, the triple $(\vect{v}_n, \sigma_n, \vect{u}_n)$ consists of the right singular vector, the singular value and the left singular vector of the $n$-th mode, so \eqref{eq:FarField_modes_uv} gives \eqref{eq:FarField_svd_single_index}.
+By \eqref{eq:FarField_triples}, the triple $(\vect{v}_n, \sigma_n, \vect{u}_n)$ consists of the right singular vector, the singular value and the left singular vector of the $n$-th mode, so \eqref{eq:FF_svd} gives \eqref{eq:FarField_svd_single_index}.
 Since the numbering is a bijection, the sequence $(\vect{v}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal system \eqref{eq:FF_right_singular_vectors} exactly once and is therefore orthonormal in $\currents$ by \cref{thm:FFSingularValues}.
 Likewise, the sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal basis \eqref{eq:FFAdjVSH_basis} exactly once and is therefore an orthonormal basis of $\farfields$ by \cref{lem:vsh_orthonormal}.
 \end{proof}

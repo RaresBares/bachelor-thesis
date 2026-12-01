@@ -18,7 +18,7 @@
 %    - constant of FF: i w mu / (4 pi sqrt(Z)) = i k sqrt(Z) / (4 pi)
 %
 %  Builds on:
-%    - lem:FFAdjVSH, lem:MultipoleNorms, eq:FFAdjVSH_basis (orthonormal basis of H_inf)
+%    - lem:FFAdjVSH, lem:MultipoleNorms, lem:vsh_orthonormal, eq:FFAdjVSH_basis (orthonormal basis of H_inf)
 %    - rem:FFNormsPositive: a nonzero continuous multipole has positive norm
 %    - same decomposition: Griesmaier and Sylvester 2018, Sect. 4.1 (without the constant c, lengths scaled by k)
 %    - def:AdjFFOp, eq:AdjointRelation (adjoint far-field operator)
@@ -66,7 +66,7 @@ For every $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\curre
 \end{remark}
 
 By \cref{rem:FFNormsPositive}, every regular multipole can be divided by its norm.
-The following theorem defines the singular values and the right singular vectors of the far-field operator, and it shows that the far-field operator maps the right singular vectors to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, multiplied by the singular values.
+The following theorem defines the singular values and the right and left singular vectors of the far-field operator.
 Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018} state this decomposition for the operator without the constant factor in \cref{def:far_field_operator} and with lengths scaled by the wavenumber.
 
 \begin{theorem}[Singular Value Decomposition of the Far-Field Operator]
@@ -82,28 +82,35 @@ For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, let
   \vect{v}\TM_{\ell m} &\define \mathrm{i}^{\ell+2}\, \frac{\vect{N}\regular_{\ell m}}{\norm{\vect{N}\regular_\ell}_{\currents}}.
   \label{eq:FF_sv_TM}
 \end{align}
-The positive real numbers $\sigma\TE_\ell$ and $\sigma\TM_\ell$ are called the singular values of the far-field operator, and the currents $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$ are called its right singular vectors.
+and let the far fields $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ be the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}),
+\begin{equation}
+  \vect{u}\TE_{\ell m} \define \vPhi_{\ell m},
+  \qquad
+  \vect{u}\TM_{\ell m} \define \vPsi_{\ell m}.
+  \label{eq:left_singular_vectors}
+\end{equation}
+The positive real numbers $\sigma\TE_\ell$ and $\sigma\TM_\ell$ are called the singular values of the far-field operator, the currents $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$ are called its right singular vectors, and the far fields $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ are called its left singular vectors.
 Then the set
 \begin{equation}
   \set{\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m} : \ell \in \mathbb{N},\ m \in \set{-\ell, \dots, \ell}}
   \label{eq:FF_right_singular_vectors}
 \end{equation}
-is an orthonormal system in $\currents$, and, for every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$,
+is an orthonormal system in $\currents$, the left singular vectors form the orthonormal basis of $\farfields$ of \cref{lem:vsh_orthonormal}, and, for every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$,
 \begin{equation}
   \begin{aligned}
-    \farop\vect{v}\TE_{\ell m} &= \sigma\TE_\ell\, \vPhi_{\ell m},
+    \farop\vect{v}\TE_{\ell m} &= \sigma\TE_\ell\, \vect{u}\TE_{\ell m},
     &
-    \faradj\vPhi_{\ell m} &= \sigma\TE_\ell\, \vect{v}\TE_{\ell m}, \\
-    \farop\vect{v}\TM_{\ell m} &= \sigma\TM_\ell\, \vPsi_{\ell m},
+    \faradj\vect{u}\TE_{\ell m} &= \sigma\TE_\ell\, \vect{v}\TE_{\ell m}, \\
+    \farop\vect{v}\TM_{\ell m} &= \sigma\TM_\ell\, \vect{u}\TM_{\ell m},
     &
-    \faradj\vPsi_{\ell m} &= \sigma\TM_\ell\, \vect{v}\TM_{\ell m}.
+    \faradj\vect{u}\TM_{\ell m} &= \sigma\TM_\ell\, \vect{v}\TM_{\ell m}.
   \end{aligned}
   \label{eq:FF_svd}
 \end{equation}
-The singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ do not depend on $m$, so each of them belongs to the $2\ell+1$ right singular vectors with the orders $m \in \set{-\ell, \dots, \ell}$.
+The singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ do not depend on $m$, so each of them belongs to the $2\ell+1$ pairs of singular vectors with the orders $m \in \set{-\ell, \dots, \ell}$.
 \end{theorem}
 \begin{proof}
-The proof derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, shows the orthonormality, and derives the two identities for $\farop$ from \cref{cor:FFMultipoles}.
+The proof derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, shows the orthonormality of the right singular vectors, and derives the two identities for $\farop$ from \cref{cor:FFMultipoles}.
 
 \proofstep{Adjoint Operator.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
@@ -122,7 +129,7 @@ By \cref{lem:FFAdjVSH} and the definitions \eqref{eq:FF_sv_TE} and \eqref{eq:FF_
   \overset{\eqref{eq:FF_sv_TM}}{=} \sigma\TM_\ell\,\vect{v}\TM_{\ell m}.
   \label{eq:FF_adjoint_TM}
 \end{align}
-The identities \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM} are the two identities for $\faradj$ in \eqref{eq:FF_svd}.
+Since $\vect{u}\TE_{\ell m} = \vPhi_{\ell m}$ and $\vect{u}\TM_{\ell m} = \vPsi_{\ell m}$ by \eqref{eq:left_singular_vectors}, the identities \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM} are the two identities for $\faradj$ in \eqref{eq:FF_svd}.
 The currents $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$ have norm $1$ by their definitions.
 Hence \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM}, together with \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg}, give the explicit expressions
 \begin{align}
@@ -156,7 +163,7 @@ By the definitions \eqref{eq:FF_sv_TE} and \eqref{eq:FF_sv_TM}, by \cref{cor:FFM
   \overset{\eqref{eq:FF_sv_TM}}{=} \sigma\TM_\ell\,\vPsi_{\ell m}.
   \label{eq:FF_forward_TM}
 \end{align}
-These are the two identities for $\farop$ in \eqref{eq:FF_svd}.
+By \eqref{eq:left_singular_vectors}, these are the two identities for $\farop$ in \eqref{eq:FF_svd}.
 \end{proof}
 
 \subsection{Discussion}
