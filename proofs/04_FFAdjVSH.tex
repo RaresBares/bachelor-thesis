@@ -85,11 +85,9 @@ By the power series of the spherical Bessel function $j_\ell$ in Olver et al.\ \
   \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
   \label{eq:FFAdjVSH_psi_series}
 \end{equation}
-The series in \eqref{eq:FFAdjVSH_psi_series} is a power series in the square of the radius, which is a polynomial in the Cartesian coordinates of $\vect{r}$, and it converges for every $\vect{r} \in \reals^3$.
-By Colton and Kress \cite{ColtonKress2019}, the product of the $\ell$-th power of the radius and $Y_{\ell}^m(\hat{\vect{r}})$ is a homogeneous polynomial of degree $\ell$ in the Cartesian coordinates of $\vect{r}$.
-Hence the right-hand side of \eqref{eq:FFAdjVSH_psi_series} defines a smooth function on $\reals^3$.
-The regular multipoles are obtained from $\psi\regular_{\ell m}$ by the derivatives in \eqref{eq:multipoles}, so they extend to smooth functions on $\reals^3$ as well.
-These extensions are continuous on the compact ball $B_a$ and therefore bounded and square integrable on $B_a$, so their restrictions to $B_a$ are elements of $\currents$.
+On the right-hand side, $r^2$ is a polynomial in the Cartesian coordinates of $\vect{r}$, and $r^\ell\, Y_{\ell}^m(\hat{\vect{r}})$ is one as well by Colton and Kress \cite{ColtonKress2019}.
+Hence the right-hand side is a convergent power series on all of $\reals^3$, so $\psi\regular_{\ell m}$, and with it its derivatives $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ in \eqref{eq:multipoles}, extend to smooth functions on $\reals^3$.
+These extensions are continuous and hence square integrable on the compact ball $B_a$, so their restrictions to $B_a$ are elements of $\currents$.
 \end{proof}
 
 The following definition introduces the regular multipoles on $\reals^3$ and on the ball and thereby specifies the regular multipoles as elements of the space of current densities.
