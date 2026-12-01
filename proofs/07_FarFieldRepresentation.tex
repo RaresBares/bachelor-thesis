@@ -19,7 +19,7 @@
 %  Builds on:
 %    - thm:FFSingularValues, lem:vsh_orthonormal, eq:FFAdjVSH_basis
 %    - Bessel's inequality (Kreyszig, Section 3.4)
-%    - lem:FFNormsPositive, def:AdjFFOp, eq:AdjFFOp_bounded (boundedness of the far-field operator)
+%    - rem:FFNormsPositive, def:AdjFFOp, eq:AdjFFOp_bounded (boundedness of the far-field operator)
 %    - figures: figures/ff2_svd_ellipse.tex (fig:FarFieldEllipsoid), figures/ff2_mode_numbering.tex (fig:FarFieldModeNumbering)
 %
 %  Idea of the proof:
@@ -137,7 +137,7 @@ for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
 Accordingly, the right singular vectors of the far-field operator are current densities in $\currents$, and the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ in \eqref{eq:FarField_modes}, which lie in $\farfields$, take the role of the left singular vectors.
 \end{remark}
 
-As shown in \cref{lem:FFNormsPositive}, the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
+As shown in \cref{rem:FFNormsPositive}, the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
 The following definition introduces the normalized regular multipoles and the left singular vectors of the far-field operator and thereby specifies the elements of $\currents$ and of $\farfields$ between which the far-field operator acts as a multiplication by a singular value.
 The left singular vectors agree with those of Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018}.
 

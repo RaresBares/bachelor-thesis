@@ -19,7 +19,7 @@
 %
 %  Builds on:
 %    - lem:FFAdjVSH, lem:MultipoleNorms, eq:FFAdjVSH_basis (orthonormal basis of H_inf)
-%    - DLMF (10.52.1): j_l(x) ~ x^l / (2l+1)!! as x -> 0, so the multipole norms are positive
+%    - rem:FFNormsPositive: a nonzero continuous multipole has positive norm
 %    - same decomposition: Griesmaier and Sylvester 2018, Sect. 4.1 (without the constant c, lengths scaled by k)
 %    - def:AdjFFOp, eq:AdjointRelation (adjoint far-field operator)
 %    - figure: figures/ff2_singular_values.tex (fig:FFSingularValues)
@@ -52,35 +52,20 @@ The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \
 The radius of the ball $B_a$ (\cref{def:geometry}) is denoted by $a \in \reals_{>0}$, and the wavenumber and the wave impedance (\cref{def:wavenumber}) by $k, Z \in \reals_{>0}$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
 For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{def:MultipoleNormsWithoutOrder}, and the spherical Bessel function of the first kind is denoted by $j_\ell$ (\cref{def:bessel_hankel}).
-For $n \in \mathbb{N}$, the double factorial of $n$ is denoted by $n!!$ (\cref{def:double_factorial}), and the asymptotic equivalence of two functions is denoted by $\sim$ (\cref{def:asymptotic_notation}).
 For integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
 
 \subsection{Singular Values and Right Singular Vectors}
 
 As shown in \cref{lem:MultipoleNorms}, the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are mutually orthogonal in $\currents$, so they become orthonormal after a division by their norms.
 This division requires positive norms.
-The following lemma shows that the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive.
+The following remark notes that these norms are positive.
 
-\begin{lemma}[Positive Norms of the Regular Multipoles]
-\label[lemma]{lem:FFNormsPositive}
-Let $\ell \in \mathbb{N}$.
-Then the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles (\cref{lem:MultipoleNorms}) are positive.
-\end{lemma}
-\begin{proof}
-The proof shows that the integrands of the squared norms are positive close to the origin.
-By \cref{lem:MultipoleNorms}, the squared norms are the integrals \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} over the interval $(0,a)$, and both integrands are nonnegative.
-By Olver et al.\ \cite[(10.52.1)]{DLMF}, the spherical Bessel function $j_\ell$ satisfies
-\begin{equation}
-  j_\ell(x) \sim \frac{x^\ell}{(2\ell+1)!!},
-  \qquad x \to 0.
-  \label{eq:FF_bessel_small}
-\end{equation}
-Hence there exists $r_0 \in \reals$ with $0 < r_0 \leq a$ such that $j_\ell(kr)$ is nonzero for every $r \in (0, r_0)$.
-On this interval, the integrand of \eqref{eq:norm_M_reg} is positive, and the integrand of \eqref{eq:norm_N_reg} is the sum of a nonnegative term and a positive multiple of $j_\ell(kr)^2$ and therefore positive as well.
-Hence both integrals are positive, and so are both norms.
-\end{proof}
+\begin{remark}[Positive Norms of the Regular Multipoles]
+\label[remark]{rem:FFNormsPositive}
+For every $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ (\cref{def:MultipoleNormsWithoutOrder}) are positive, because a norm vanishes only for the zero element and the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are continuous and not identically zero on $B_a$.
+\end{remark}
 
-By \cref{lem:FFNormsPositive}, every regular multipole can be divided by its norm.
+By \cref{rem:FFNormsPositive}, every regular multipole can be divided by its norm.
 The following theorem defines the singular values and the right singular vectors of the far-field operator, and it shows that the far-field operator maps the right singular vectors to the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$, multiplied by the singular values.
 Griesmaier and Sylvester \cite[Section~4.1]{GriesmaierSylvester2018} state this decomposition for the operator without the constant factor in \cref{def:far_field_operator} and with lengths scaled by the wavenumber.
 
