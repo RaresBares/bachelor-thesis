@@ -42,9 +42,8 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{lem:FFAdjVSH}, for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the adjoint far-field operator $\faradj$ (\cref{def:AdjFFOp}) maps the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}) to scalar multiples of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}).
-Furthermore, as shown in \cref{lem:MultipoleNorms}, these regular multipoles are mutually orthogonal in the space of current densities $\currents$ (\cref{def:currents}), and their norms do not depend on the order $m$.
-This section determines an orthonormal system of current densities that the far-field operator (\cref{def:far_field_operator}) maps to positive multiples of the normalized vector spherical harmonics.
+As shown in \cref{cor:FFMultipoles}, the far-field operator (\cref{def:far_field_operator}) maps the regular multipoles (\cref{def:RegularMultipolesBall}) to multiples of the normalized vector spherical harmonics (\cref{def:vsh}), and by \cref{lem:MultipoleNorms} the regular multipoles are mutually orthogonal.
+This section normalizes the regular multipoles and thereby obtains the singular value decomposition of the far-field operator.
 
 \subsection*{Notation}
 
@@ -52,7 +51,7 @@ Throughout this section, $\currents$ denotes the space of current densities (\cr
 The far-field operator (\cref{def:far_field_operator}) is denoted by $\farop : \currents \to \farfields$, and the adjoint far-field operator (\cref{def:AdjFFOp}) by $\faradj : \farfields \to \currents$.
 The radius of the ball $B_a$ (\cref{def:geometry}) is denoted by $a \in \reals_{>0}$, and the wavenumber and the wave impedance (\cref{def:wavenumber}) by $k, Z \in \reals_{>0}$.
 The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{lem:MultipoleNorms}, and the spherical Bessel function of the first kind is denoted by $j_\ell$ (\cref{def:bessel_hankel}).
+For $\ell \in \mathbb{N}$, the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{def:MultipoleNormsWithoutOrder}, and the spherical Bessel function of the first kind is denoted by $j_\ell$ (\cref{def:bessel_hankel}).
 For $n \in \mathbb{N}$, the double factorial of $n$ is denoted by $n!!$ (\cref{def:double_factorial}), and the asymptotic equivalence of two functions is denoted by $\sim$ (\cref{def:asymptotic_notation}).
 For integers $p$ and $q$, the Kronecker delta is denoted by $\delta_{pq}$.
 
@@ -119,7 +118,7 @@ is an orthonormal system in $\currents$, and, for every $\ell \in \mathbb{N}$ an
 The singular values $\sigma\TE_\ell$ and $\sigma\TM_\ell$ do not depend on $m$, so each of them belongs to the $2\ell+1$ right singular vectors with the orders $m \in \set{-\ell, \dots, \ell}$.
 \end{theorem}
 \begin{proof}
-The proof first derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, then shows the orthonormality, and finally derives the two identities for $\farop$ from those for $\faradj$.
+The proof derives the two identities for $\faradj$ in \eqref{eq:FF_svd} from \cref{lem:FFAdjVSH}, shows the orthonormality, and derives the two identities for $\farop$ from \cref{cor:FFMultipoles}.
 
 \proofstep{Adjoint Operator.}
 Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
@@ -158,44 +157,21 @@ Every element of the set \eqref{eq:FF_right_singular_vectors} has norm $1$, beca
 Two different elements of the set \eqref{eq:FF_right_singular_vectors} are scalar multiples of two different regular multipoles and are therefore orthogonal by \eqref{eq:orth_M_N} and \eqref{eq:orth_same_type} with $s = \mathrm{reg}$.
 
 \proofstep{Far-Field Operator.}
-Let $\ell, \ell' \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$.
-The coefficients of $\farop\vect{v}\TE_{\ell m}$ in the orthonormal basis \eqref{eq:FFAdjVSH_basis} of $\farfields$ follow from the definition \eqref{eq:AdjointRelation} of the adjoint far-field operator, from \eqref{eq:FF_adjoint_TE} and \eqref{eq:FF_adjoint_TM}, from the fact that the singular values are real, and from the orthonormality of the set \eqref{eq:FF_right_singular_vectors},
+Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+By the definitions \eqref{eq:FF_sv_TE} and \eqref{eq:FF_sv_TM}, by \cref{cor:FFMultipoles} and by $\mathrm{i}^{p}\,\mathrm{i}^{-p} = 1$ for every integer $p$,
 \begin{align}
-  \ip{\farop\vect{v}\TE_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{v}\TE_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
-  \overset{\eqref{eq:FF_adjoint_TE}}{=} \sigma\TE_{\ell'} \ip{\vect{v}\TE_{\ell m}}{\vect{v}\TE_{\ell'm'}}_{\currents}
-  = \sigma\TE_\ell\,\delta_{\ell\ell'}\delta_{mm'},
-  \label{eq:FF_forward_TE_Phi} \\
-  \ip{\farop\vect{v}\TE_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{v}\TE_{\ell m}}{\faradj\vPsi_{\ell'm'}}_{\currents}
-  \overset{\eqref{eq:FF_adjoint_TM}}{=} \sigma\TM_{\ell'}\ip{\vect{v}\TE_{\ell m}}{\vect{v}\TM_{\ell'm'}}_{\currents}
-  = 0.
-  \label{eq:FF_forward_TE_Psi}
-\end{align}
-By \eqref{eq:FF_forward_TE_Phi} and \eqref{eq:FF_forward_TE_Psi}, the only nonzero coefficient of $\farop\vect{v}\TE_{\ell m}$ is the coefficient of $\vPhi_{\ell m}$, and since every element of $\farfields$ is the sum of its expansion in an orthonormal basis,
-\begin{equation}
-  \farop\vect{v}\TE_{\ell m} = \sigma\TE_\ell\,\vPhi_{\ell m}.
-  \label{eq:FF_forward_TE}
-\end{equation}
-The coefficients of $\farop\vect{v}\TM_{\ell m}$ follow in the same way,
-\begin{align}
-  \ip{\farop\vect{v}\TM_{\ell m}}{\vPhi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{v}\TM_{\ell m}}{\faradj\vPhi_{\ell'm'}}_{\currents}
-  \overset{\eqref{eq:FF_adjoint_TE}}{=} \sigma\TE_{\ell'} \ip{\vect{v}\TM_{\ell m}}{\vect{v}\TE_{\ell'm'}}_{\currents}
-  = 0,
-  \label{eq:FF_forward_TM_Phi} \\
-  \ip{\farop\vect{v}\TM_{\ell m}}{\vPsi_{\ell'm'}}_{\farfields}
-  &= \ip{\vect{v}\TM_{\ell m}}{\faradj\vPsi_{\ell'm'}}_{\currents}
-  \overset{\eqref{eq:FF_adjoint_TM}}{=} \sigma\TM_{\ell'}\ip{\vect{v}\TM_{\ell m}}{\vect{v}\TM_{\ell'm'}}_{\currents}
-  = \sigma\TM_\ell\,\delta_{\ell\ell'}\delta_{mm'}.
-  \label{eq:FF_forward_TM_Psi}
-\end{align}
-By \eqref{eq:FF_forward_TM_Phi} and \eqref{eq:FF_forward_TM_Psi}, the only nonzero coefficient of $\farop\vect{v}\TM_{\ell m}$ is the coefficient of $\vPsi_{\ell m}$, and hence
-\begin{equation}
-  \farop\vect{v}\TM_{\ell m} = \sigma\TM_\ell\,\vPsi_{\ell m}.
+  \farop\vect{v}\TE_{\ell m}
+  &\overset{\eqref{eq:FF_sv_TE}}{=} \frac{\mathrm{i}^{\ell+1}}{\norm{\vect{M}\regular_\ell}_{\currents}}\, \farop\vect{M}\regular_{\ell m}
+  \overset{\eqref{eq:FFMultipoles}}{=} k\sqrt{Z}\,\norm{\vect{M}\regular_\ell}_{\currents}\, \vPhi_{\ell m}
+  \overset{\eqref{eq:FF_sv_TE}}{=} \sigma\TE_\ell\,\vPhi_{\ell m},
+  \label{eq:FF_forward_TE} \\
+  \farop\vect{v}\TM_{\ell m}
+  &\overset{\eqref{eq:FF_sv_TM}}{=} \frac{\mathrm{i}^{\ell+2}}{\norm{\vect{N}\regular_\ell}_{\currents}}\, \farop\vect{N}\regular_{\ell m}
+  \overset{\eqref{eq:FFMultipoles}}{=} k\sqrt{Z}\,\norm{\vect{N}\regular_\ell}_{\currents}\, \vPsi_{\ell m}
+  \overset{\eqref{eq:FF_sv_TM}}{=} \sigma\TM_\ell\,\vPsi_{\ell m}.
   \label{eq:FF_forward_TM}
-\end{equation}
-The identities \eqref{eq:FF_forward_TE} and \eqref{eq:FF_forward_TM} are the two identities for $\farop$ in \eqref{eq:FF_svd}.
+\end{align}
+These are the two identities for $\farop$ in \eqref{eq:FF_svd}.
 \end{proof}
 
 \subsection{Discussion}
