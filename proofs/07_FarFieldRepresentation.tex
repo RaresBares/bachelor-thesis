@@ -98,12 +98,13 @@ Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$. Then
   \label{eq:FarField_coefficient_TM}
 \end{align}
 These are the coefficients of $\farop\vect{J}$ in the orthonormal basis of the left singular vectors, which gives \eqref{eq:FarFieldRepresentation}.
+Dividing the last equalities in \eqref{eq:FarField_coefficient_TE} and \eqref{eq:FarField_coefficient_TM} on both sides by the real singular values shows that $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ along $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$.
 For the inequality \eqref{eq:Bessel_coefficients}, let $L \in \mathbb{N}$ and
 \begin{equation}
   \vect{J}_L \define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \del{x_{\ell m}\,\vect{v}\TE_{\ell m} + y_{\ell m}\,\vect{v}\TM_{\ell m}}.
   \label{eq:FarField_partial_sum}
 \end{equation}
-By \eqref{eq:FarField_coefficients} and the orthonormality of \eqref{eq:FF_right_singular_vectors}, the current density $\vect{J} - \vect{J}_L$ is orthogonal to $\vect{J}_L$, so
+By this and the orthonormality of \eqref{eq:FF_right_singular_vectors}, the current density $\vect{J} - \vect{J}_L$ is orthogonal to $\vect{J}_L$, so
 \begin{equation}
   \norm{\vect{J}}_{\currents}^2
   = \norm{\vect{J} - \vect{J}_L}_{\currents}^2 + \norm{\vect{J}_L}_{\currents}^2
