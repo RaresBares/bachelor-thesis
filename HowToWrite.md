@@ -248,7 +248,7 @@ Der Text wird von oben nach unten gelesen, und an jeder Stelle darf nur vorkomme
 - kein Begriff vor seiner Definition, auch nicht mit Verweis dahinter („the covering number (Definition 2.2)“ vor Definition 2.2 ist ein Vorgriff),
 - **wenn eine Brücke ohne Vorgriff nicht geht, wird die Information weggelassen.**
 
-Die einzige Ausnahme ist der feste Satz unter einer Aussage, deren Beweis im Anhang steht: `\noindent The proof is in \cref{app:proof_of_…}.` Er gehört wie ein Zitat zur Aussage, und sonst stünde sie ohne Beweis da. Dasselbe gilt für die Angaben „(proof in Appendix A.x)“ in den Übersichten am Kapitelende.
+Die einzige Ausnahme ist der feste Satz unter einer Aussage, deren Beweis im Anhang steht: `\noindent The proof is in \cref{app:proof_of_…}.` Bei allgemein bekannten Aussagen lautet er `\noindent This is a generally known result. The proof is given in \cref{app:proof_of_…} for completeness.` Er gehört wie ein Zitat zur Aussage, und sonst stünde sie ohne Beweis da. Dasselbe gilt für die Angaben „(proof in Appendix A.x)“ in den Übersichten am Kapitelende.
 
 Rückgriffe:
 
