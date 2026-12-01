@@ -287,10 +287,22 @@ The far-field operator is linear and bounded (\cref{lem:FFBounded}), so it can b
 Hence every element of the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the far field of a current density in $\unitball$ and lies in $\farset$.
 
 \proofstep{Semi Axes.}
-The sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal in $\farfields$, and the singular values $\sigma_n$ are positive by \cref{thm:FFSingularValues}.
-They are bounded by the operator norm of $\farop$ (\cref{def:bounded_operator}), because $\sigma_n$ is the norm of $\farop\vect{v}_n$ (\cref{lem:FarFieldSingleIndex}) and every $\vect{v}_n$ has norm $1$.
-In \eqref{eq:FarFieldEllipsoid}, the coefficient along $\vect{u}_n$ is $\sigma_n x_n$, and $x_n$ is this coefficient divided by the positive number $\sigma_n$.
-Hence the condition on $(x_n)_{n\in\mathbb{N}}$ in \eqref{eq:FarFieldEllipsoid} is the condition on the coefficients in \eqref{eq:FarFieldSpaceEllipsoid}, and $\farset$ is the ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$.
+It remains to show that the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the ellipsoid of \cref{def:FarFieldSpaceEllipsoid} with the directions $\vect{b}_n = \vect{u}_n$ and the semi axes $a_n = \sigma_n$.
+That definition requires an orthonormal sequence and a bounded sequence of positive numbers.
+The sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal by \cref{lem:FarFieldSingleIndex}.
+The singular values are positive by \cref{thm:FFSingularValues}, and they are bounded by the operator norm of $\farop$ (\cref{def:bounded_operator}), because $\farop\vect{v}_n = \sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}) and $\vect{v}_n$ and $\vect{u}_n$ have norm $1$,
+\begin{equation}
+  \sigma_n = \norm{\farop\vect{v}_n}_{\farfields} \leq \norm{\farop}\,\norm{\vect{v}_n}_{\currents} = \norm{\farop}.
+  \label{eq:FarFieldEllipsoid_bounded}
+\end{equation}
+With the coefficients $c_n \define \sigma_n x_n$, that is, $x_n = c_n/\sigma_n$, the series and the condition in \eqref{eq:FarFieldEllipsoid} become
+\begin{equation}
+  \sum_n x_n\,\sigma_n\,\vect{u}_n = \sum_n c_n\,\vect{u}_n,
+  \qquad
+  \sum_n \abs{x_n}^2 = \sum_n \frac{\abs{c_n}^2}{\sigma_n^2}.
+  \label{eq:FarFieldEllipsoid_substitution}
+\end{equation}
+Hence the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the set \eqref{eq:FarFieldSpaceEllipsoid} with $\vect{b}_n = \vect{u}_n$ and $a_n = \sigma_n$, so $\farset$ is the ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$.
 \end{proof}
 
 \begin{figure}[H]
