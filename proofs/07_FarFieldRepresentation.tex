@@ -35,7 +35,6 @@
 %    - Bessel's inequality: sum |x|^2 <= ||J||^2 (notes: ||J||)
 %    - the set equality needs both inclusions; the converse direction uses J = sum x_n v_n
 %    - the ellipsoid of def:FarFieldSpaceEllipsoid has complex coefficients and bounded semi axes (needed for the convergence of its series); def:Ellipsoid in Section 2.8 has real coefficients
-%    - sum sigma_n^2 < infinity is shown with Bessel's inequality applied to the rows of the kernel of FF
 %
 %  Open questions:
 %    - ...
@@ -317,131 +316,6 @@ The right-hand side is the ellipsoid \eqref{eq:FarFieldSpaceEllipsoid} with $\ve
 
 \Cref{fig:FarFieldEllipsoid} illustrates \cref{cor:FarFieldEllipsoid} on the real plane spanned by two right singular vectors.
 
-\subsection{Order of the Semi Axes}
-\label{sec:FarFieldOrder}
-
-As shown in \cref{cor:FarFieldEllipsoid}, for every numbering of the modes (\cref{def:FarFieldModes}), the set $\farset$ of far fields is the ellipsoid (\cref{def:FarFieldSpaceEllipsoid}) with the singular values $\sigma_n$ as semi axes along the left singular vectors $\vect{u}_n$.
-This subsection shows that a numbering exists for which the semi axes are nonincreasing.
-
-The ellipsoid in \cref{cor:FarFieldEllipsoid} is described with a numbering of the modes, whereas \cref{def:far_field_set} defines $\farset$ without one.
-The following remark shows that this description does not depend on the numbering.
-
-\begin{remark}[Independence of the Numbering]
-\label[remark]{rem:FarFieldNumberingIndependence}
-\Cref{def:far_field_set} defines $\farset$ without a numbering of the modes, and the right-hand side of \eqref{eq:FarFieldEllipsoid} does not depend on the numbering either, because it uses only the sum and the series
-\begin{equation}
-  \sum_n \abs{x_n}^2,
-  \qquad
-  \sum_n x_n\,\sigma_n\,\vect{u}_n,
-  \label{eq:FarField_order_independent}
-\end{equation}
-and neither depends on the order of its terms, since the sum has nonnegative terms and the series has orthogonal terms.
-Hence the numbering of the modes may be chosen freely.
-\end{remark}
-
-A list of the modes by nonincreasing singular values assigns a finite position to a mode only if finitely many modes have a larger singular value.
-For this reason, the following two lemmas show that the squares of the singular values have a finite sum.
-The first one expresses the Cartesian components of a far field at a fixed direction as inner products in $\currents$.
-
-\begin{lemma}[Components of a Far Field as Inner Products]
-\label[lemma]{lem:FarFieldComponents}
-Let $\hat{\vect{r}} \in S^2$, and for $i \in \set{1, 2, 3}$ let $\vect{w}_{i,\hat{\vect{r}}} \in \currents$ be
-\begin{equation}
-  \vect{w}_{i,\hat{\vect{r}}}(\vect{r}') \define c^*\, e^{\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}}\, \matr{P}_{\hat{\vect{r}}}\vect{e}_i,
-  \qquad \vect{r}' \in B_a.
-  \label{eq:FarField_kernel_rows}
-\end{equation}
-Then, for every $\vect{J} \in \currents$ and every $i \in \set{1, 2, 3}$,
-\begin{equation}
-  \vect{e}_i \cdot (\farop\vect{J})(\hat{\vect{r}}) = \ip{\vect{J}}{\vect{w}_{i,\hat{\vect{r}}}}_{\currents},
-  \qquad
-  \sum_{i=1}^{3} \norm{\vect{w}_{i,\hat{\vect{r}}}}_{\currents}^2 = \frac{8\pi}{3}\, \abs{c}^2 a^3.
-  \label{eq:FarField_kernel_rows_properties}
-\end{equation}
-\end{lemma}
-\begin{proof}
-The proof inserts the definition \eqref{eq:FarField_kernel_rows} into the far-field operator and into the norm of $\currents$.
-The matrix $\matr{P}_{\hat{\vect{r}}}$ is real and symmetric by \eqref{eq:tangential_projection}, so \eqref{eq:far_field_operator} gives, for every $\vect{J} \in \currents$,
-\begin{equation}
-  \vect{e}_i \cdot (\farop\vect{J})(\hat{\vect{r}})
-  = \int_{B_a} \vect{J}(\vect{r}') \cdot \del{ c\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}}\, \matr{P}_{\hat{\vect{r}}}\vect{e}_i } \dif V'
-  \overset{\eqref{eq:FarField_kernel_rows}}{=} \ip{\vect{J}}{\vect{w}_{i,\hat{\vect{r}}}}_{\currents}.
-  \label{eq:FarField_components}
-\end{equation}
-Since $\matr{P}_{\hat{\vect{r}}}$ is moreover idempotent, the sum of the squared Euclidean norms of its columns is its trace, and by \eqref{eq:tangential_projection} this trace is $2$.
-Together with the volume of $B_a$, it follows that
-\begin{equation}
-  \sum_{i=1}^{3} \norm{\vect{w}_{i,\hat{\vect{r}}}}_{\currents}^2
-  \overset{\eqref{eq:FarField_kernel_rows}}{=} \abs{c}^2 \int_{B_a} \dif V' \cdot \sum_{i=1}^{3} \abs{\matr{P}_{\hat{\vect{r}}}\vect{e}_i}^2
-  = \abs{c}^2 \cdot \frac{4\pi a^3}{3} \cdot 2
-  = \frac{8\pi}{3}\, \abs{c}^2 a^3.
-  \label{eq:FarField_kernel_norm}
-\end{equation}
-The identities \eqref{eq:FarField_components} and \eqref{eq:FarField_kernel_norm} are the two identities in \eqref{eq:FarField_kernel_rows_properties}.
-\end{proof}
-
-The following lemma applies Bessel's inequality to the functions $\vect{w}_{i,\hat{\vect{r}}}$ of \cref{lem:FarFieldComponents} and thereby bounds the sum of the squared singular values.
-
-\begin{lemma}[Square-Summable Singular Values]
-\label[lemma]{lem:FarFieldSquareSummable}
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes (\cref{def:FarFieldModes}).
-Then the squares of the singular values $\sigma_n$, $n \in \mathbb{N}$, have a finite sum.
-\end{lemma}
-\begin{proof}
-The proof applies Bessel's inequality at every direction $\hat{\vect{r}} \in S^2$ and integrates over $S^2$.
-Let $\hat{\vect{r}} \in S^2$, and let $\vect{w}_{1,\hat{\vect{r}}}, \vect{w}_{2,\hat{\vect{r}}}, \vect{w}_{3,\hat{\vect{r}}} \in \currents$ be as in \cref{lem:FarFieldComponents}.
-By \cref{lem:FarFieldSingleIndex}, the sequence $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal in $\currents$, so Bessel's inequality, as stated by Kreyszig \cite[Section~3.4]{Kreyszig1978}, gives
-\begin{equation}
-  \sum_n \abs{(\farop\vect{v}_n)(\hat{\vect{r}})}^2
-  \overset{\eqref{eq:FarField_components}}{=} \sum_{i=1}^{3} \sum_n \abs{\ip{\vect{w}_{i,\hat{\vect{r}}}}{\vect{v}_n}_{\currents}}^2
-  \leq \sum_{i=1}^{3} \norm{\vect{w}_{i,\hat{\vect{r}}}}_{\currents}^2
-  \overset{\eqref{eq:FarField_kernel_norm}}{=} \frac{8\pi}{3}\, \abs{c}^2 a^3.
-  \label{eq:FarField_pointwise_bound}
-\end{equation}
-Integration over $S^2$, whose area is $4\pi$, gives, with sum and integral interchanged because all terms are nonnegative,
-\begin{equation}
-  \sum_n \norm{\farop\vect{v}_n}_{\farfields}^2
-  \overset{\eqref{eq:FarField_pointwise_bound}}{\leq} \frac{32\pi^2}{3}\, \abs{c}^2 a^3.
-  \label{eq:FarField_HS_bound}
-\end{equation}
-Since every $\vect{u}_n$ has norm $1$, it follows that
-\begin{equation}
-  \sum_n \sigma_n^2
-  \overset{\eqref{eq:FarField_svd_single_index}}{=} \sum_n \norm{\farop\vect{v}_n}_{\farfields}^2
-  < \infty,
-  \label{eq:FarField_sv_square_summable}
-\end{equation}
-where the right-hand side is finite by \eqref{eq:FarField_HS_bound}.
-\end{proof}
-
-The following lemma uses \cref{lem:FarFieldSquareSummable} to list the modes by nonincreasing singular values.
-
-\begin{lemma}[Nonincreasing Numbering]
-\label[lemma]{lem:FarFieldOrder}
-There exists a numbering of the modes (\cref{def:FarFieldModes}) for which the sequence $(\sigma_n)_{n\in\mathbb{N}}$ of the singular values in the triples \eqref{eq:FarField_triples} is nonincreasing.
-\end{lemma}
-\begin{proof}
-The proof lists the modes by nonincreasing singular values and shows that this list is a numbering.
-Let $\delta \in \reals_{>0}$.
-If infinitely many modes had a singular value larger than $\delta$, the squares of the singular values of every numbering would have an infinite sum, which contradicts \cref{lem:FarFieldSquareSummable}.
-Hence only finitely many modes have a singular value larger than $\delta$.
-All singular values are positive by \cref{thm:FFSingularValues}, so, applied with $\delta$ equal to half the singular value of a given mode, this shows that only finitely many modes have a singular value that is at least as large as the singular value of the given mode.
-Listing the modes by nonincreasing singular value, and modes with equal singular values in an arbitrary order, therefore assigns a position $n \in \mathbb{N}$ to every mode.
-Since there are infinitely many modes, every $n \in \mathbb{N}$ is the position of exactly one mode, so the list is a numbering of the modes, and its singular values are nonincreasing.
-\end{proof}
-
-\begin{figure}[H]
-  \centering
-  \input{figures/ff2_mode_numbering}
-  \caption{The positions $n$ of the modes $(s, \ell, m)$ of degree $\ell \leq 4$ in a numbering of the modes by nonincreasing singular values as in \cref{lem:FarFieldOrder}, for the wavenumber $k = 1$, the wave impedance $Z = 1$ and the radius $a = 5$ of \Cref{fig:FFSingularValues}.
-    The left triangle contains the TE modes and the right triangle the TM modes, and the row of degree $\ell$ contains the orders $m \in \set{-\ell, \dots, \ell}$.
-    Modes with equal singular values are listed by increasing order.
-    For these parameters, the numerically computed singular values satisfy $\sigma\TM_1 > \sigma\TE_2 > \sigma\TE_1 > \sigma\TM_2 > \sigma\TE_3 > \sigma\TM_3 > \sigma\TM_4 > \sigma\TE_4$, and all singular values of degree at least $5$ are smaller than $\sigma\TE_4$, so the modes of degree at most $4$ occupy the positions $1$ to $48$.}
-  \label{fig:FarFieldModeNumbering}
-\end{figure}
-
-\Cref{fig:FarFieldModeNumbering} shows the beginning of a numbering by nonincreasing singular values, in which the TE modes of degree $2$ precede the TE modes of degree $1$.
-
 \subsection{Discussion}
 
 The following remark summarizes the description of the set of far fields by the singular values of the far-field operator.
@@ -457,5 +331,4 @@ As shown in \cref{thm:FarFieldRepresentation,cor:FarFieldEllipsoid}, the coeffic
 \end{equation}
 Hence the coefficient along the left singular vector $\vect{u}_n$ of an element of $\farset$ has absolute value at most $\sigma_n$, and the element $\sigma_n\vect{u}_n$ of $\farset$ attains this value.
 The singular values therefore determine how large the coefficients of the far fields of current densities in $\unitball$ along the left singular vectors can be.
-By \cref{rem:FarFieldNumberingIndependence,lem:FarFieldOrder}, the set $\farset$ does not depend on the numbering, and the numbering can be chosen such that the semi axes are nonincreasing.
 \end{remark}
