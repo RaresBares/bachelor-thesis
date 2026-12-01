@@ -226,12 +226,13 @@ The following definition introduces the sets of far fields whose coefficients sa
 \begin{definition}[Ellipsoid in the Far-Field Space]
 \label{def:FarFieldSpaceEllipsoid}
 Let $(\vect{u}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in $\farfields$ and let $(\sigma_n)_{n\in\mathbb{N}}$ be a bounded sequence in $\reals_{>0}$.
-The ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$ is the set of all series along the elements $\vect{u}_n$ whose coefficients, divided by the corresponding semi axes, have squared absolute values with sum at most one,
+The ellipsoid with semi axes $\sigma_n$ along the directions $\vect{u}_n$ is the set
 \begin{equation}
   \set*{ \sum_n c_n\,\vect{u}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{\sigma_n^2} \leq 1 },
   \label{eq:FarFieldSpaceEllipsoid}
 \end{equation}
 where both sums run over all $n \in \mathbb{N}$.
+As for the ellipse $c_1^2/\sigma_1^2 + c_2^2/\sigma_2^2 \leq 1$ in the plane, the semi axis $\sigma_n$ is the half length of the ellipsoid in the direction $\vect{u}_n$.
 \end{definition}
 
 The following remark shows that the series in \eqref{eq:FarFieldSpaceEllipsoid} converge and that each semi axis is the largest absolute value of the coefficient along its direction.
