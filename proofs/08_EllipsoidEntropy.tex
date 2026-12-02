@@ -524,17 +524,10 @@ where the equality holds because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
 
 \proofstep{Closedness.}
 Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to some $f \in \mathcal{H}$.
-It has to be shown that $f \in \mathcal{E}$, that is, that $f$ is a series along the $\vect{e}_n$ whose real coefficients satisfy the condition in \eqref{eq:ellipsoid}.
+It has to be shown that $f \in \mathcal{E}$.
+For $n \in \mathbb{N}$, let $\alpha_n \define \ip{f}{\vect{e}_n}$.
 
-First, $f$ is a series along the $\vect{e}_n$.
-All $f_k$ lie in the closed linear span of the $\vect{e}_n$, so their limit $f$ lies there as well, and hence
-\begin{equation}
-  f = \sum_{n=1}^{\infty} \alpha_n\vect{e}_n,
-  \qquad
-  \alpha_n \define \ip{f}{\vect{e}_n}.
-\end{equation}
-
-Second, the coefficients of $f_k$ converge to those of $f$.
+First, the coefficients of $f_k$ converge to those of $f$.
 For every $n \in \mathbb{N}$, the Cauchy--Schwarz inequality gives
 \begin{equation}
   \abs{\ip{f_k}{\vect{e}_n} - \alpha_n}
@@ -544,7 +537,7 @@ For every $n \in \mathbb{N}$, the Cauchy--Schwarz inequality gives
 \end{equation}
 In particular, every $\alpha_n$ is a limit of real numbers and hence real.
 
-Third, the condition in \eqref{eq:ellipsoid} carries over to $f$.
+Second, the coefficients of $f$ satisfy the condition in \eqref{eq:ellipsoid}.
 For every $N \in \mathbb{N}$ and $k \in \mathbb{N}$, the first $N$ terms of the sum in \eqref{eq:ellipsoid} for $f_k$ are at most the whole sum, which is at most $1$.
 Letting $k \to \infty$ in these finitely many terms gives
 \begin{equation}
@@ -552,7 +545,25 @@ Letting $k \to \infty$ in these finitely many terms gives
   = \lim_{k\to\infty} \sum_{n=1}^{N} \frac{\ip{f_k}{\vect{e}_n}^2}{\sigma_n^2}
   \leq 1.
 \end{equation}
-Since this holds for every $N$, the whole sum for $f$ is at most $1$, and hence $f \in \mathcal{E}$.
+Since this holds for every $N$, the whole sum is at most $1$.
+Hence the element
+\begin{equation}
+  g \define \sum_{n=1}^{\infty} \alpha_n\vect{e}_n
+\end{equation}
+lies in $\mathcal{E}$ by \eqref{eq:ellipsoid}.
+
+Third, $f = g$, so that $f \in \mathcal{E}$.
+Let $h \define f - g$.
+By \eqref{eq:EllipsoidCoefficient}, $g$ has the same coefficients $\alpha_n$ as $f$, so $\ip{h}{\vect{e}_n} = 0$ for every $n \in \mathbb{N}$.
+Every element of $\mathcal{E}$ is a series along the $\vect{e}_n$, and the inner product is continuous, so every element of $\mathcal{E}$ is orthogonal to $h$.
+This applies to $g$ and to every $f_k$, and since $f_k \to f$, also $\ip{f}{h} = \lim_{k\to\infty} \ip{f_k}{h} = 0$.
+Hence
+\begin{equation}
+  \norm{h}^2
+  = \ip{f}{h} - \ip{g}{h}
+  = 0,
+\end{equation}
+that is, $f = g$.
 \end{proof}
 
 \subsection{Discussion}
