@@ -385,14 +385,18 @@ Let $f \in \mathcal{E}$ have the coefficients $\alpha_n$, $n \in \mathbb{N}$.
 
 \proofstep{Truncation.}
 Let $f_N \define \sum_{n=1}^{N} \alpha_n\vect{e}_n$.
-The semi axes $\sigma_n$ with $n > N$ are at most $\varepsilon/4$, so
+Then
 \begin{equation}
   \norm{f - f_N}^2
   = \sum_{n > N} \alpha_n^2
+  = \sum_{n > N} \sigma_n^2\,\frac{\alpha_n^2}{\sigma_n^2}
   \leq \sigma_{N+1}^2 \sum_{n > N} \frac{\alpha_n^2}{\sigma_n^2}
   \leq \del{\frac{\varepsilon}{4}}^2.
   \label{eq:EllipsoidTruncation}
 \end{equation}
+The first equality holds because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
+The first inequality holds because the semi axes are nonincreasing, so $\sigma_n \leq \sigma_{N+1}$ for every $n > N$.
+The last inequality holds because $\sigma_{N+1} \leq \varepsilon/4$, since exactly $N = n(\varepsilon/4)$ semi axes are larger than $\varepsilon/4$, and because the sum is at most the full sum in \eqref{eq:ellipsoid}, which is at most $1$.
 
 \proofstep{Grid.}
 Let
