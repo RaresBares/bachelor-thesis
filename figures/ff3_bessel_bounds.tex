@@ -15,6 +15,9 @@
 % (y = 0.6), the bound -x^3/105 at x = 3.16 (y = -0.3); the legend in the
 % upper right corner covers about x > 6.8, y > 0.26 (measured in the rendered
 % page), where j_3 < 0.03 and no curve runs.
+% 2026-12-02: dotted vertical line at x = 3 and a dot at (3, 27/210 = 0.12857)
+% mark where the lower bound eq:BesselLower ends; the label x = 3 at (3.2, -0.2)
+% lies right of the curve -x^3/105, which leaves the plot at x = 3.16.
 \tikzset{ff3 bessel bounds/.pic={
   \begin{axis}[
     width=9.5cm, height=4.6cm, scale only axis,
@@ -52,8 +55,12 @@
     \addplot[black, line width=\tdvalue{narrow width}, domain=0:3.98, samples=80] {x^3/105};
     \addlegendentry{$\pm x^3/7!!$}
     \addplot[black, line width=\tdvalue{narrow width}, domain=0:3.16, samples=80, forget plot] {-x^3/105};
-    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt, domain=0:3, samples=60] {x^3/210};
+    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 3pt off 2pt, domain=0:3, samples=60] {x^3/210};
     \addlegendentry{$x^3/(2 \cdot 7!!)$}
+    % end of the range x^2 <= 2l + 3 = 9 of eq:BesselLower: vertical dotted line at x = 3
+    \draw[black, line width=\tdvalue{fine width}, dotted] (axis cs:3,-0.3) -- (axis cs:3,0.6);
+    \fill (axis cs:3,0.12857) circle[radius=0.5mm];
+    \node[anchor=west, font=\small, inner sep=2pt] at (axis cs:3.2,-0.2) {$x = 3$};
   \end{axis}
 }}
 \begin{tikzpicture}
