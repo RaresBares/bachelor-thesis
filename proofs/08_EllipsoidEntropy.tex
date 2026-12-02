@@ -276,7 +276,13 @@ Then
   \leq \sigma_1^2,
   \label{eq:EllipsoidBounded}
 \end{equation}
-so the series $\sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
+For $M, N \in \mathbb{N}$ with $M < N$, the orthonormality of $(\vect{e}_n)_{n\in\mathbb{N}}$ gives
+\begin{equation}
+  \norm*{\sum_{n=1}^{N} \alpha_n \vect{e}_n - \sum_{n=1}^{M} \alpha_n \vect{e}_n}^2
+  = \sum_{n=M+1}^{N} \alpha_n^2,
+\end{equation}
+which tends to zero as $M \to \infty$ by \eqref{eq:EllipsoidBounded}.
+Hence the partial sums of the series $\sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ form a Cauchy sequence, and the series converges in $\mathcal{H}$, because $\mathcal{H}$ is complete.
 The counting function is finite by \eqref{eq:SemiAxes}, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
 \end{remark}
 
