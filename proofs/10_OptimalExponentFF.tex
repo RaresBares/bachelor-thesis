@@ -70,15 +70,30 @@ The following definition introduces the real far-field space and thereby specifi
 
 \begin{definition}[Real Far-Field Space]
 \label{def:RealFarFieldSpace}
-The real far-field space $\farfields^{\reals}$ is the set $\farfields$ with the addition of $\farfields$, with the multiplication by real numbers, and with the inner product
+The real far-field space $\farfields^{\reals}$ is the vector space over $\reals$ whose elements are the tangential functions in $L^2(S^2;\complexset^3)$,
 \begin{equation}
-  \ip{\vect{F}_1}{\vect{F}_2}_{\farfields^{\reals}} \define \operatorname{Re} \ip{\vect{F}_1}{\vect{F}_2}_{\farfields},
-  \qquad \vect{F}_1, \vect{F}_2 \in \farfields.
+  \farfields^{\reals} \define \set{\vect{F} \in L^2(S^2;\complexset^3) : \hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}}) = 0 \text{ for every } \hat{\vect{r}} \in S^2},
+  \label{eq:RealFarFieldSpace}
+\end{equation}
+with the pointwise addition and the pointwise multiplication by real numbers,
+\begin{equation}
+  (\vect{F}_1 + \vect{F}_2)(\hat{\vect{r}}) \define \vect{F}_1(\hat{\vect{r}}) + \vect{F}_2(\hat{\vect{r}}),
+  \qquad
+  (t\,\vect{F})(\hat{\vect{r}}) \define t\,\vect{F}(\hat{\vect{r}}),
+  \qquad t \in \reals,
+  \label{eq:RealFarFieldOperations}
+\end{equation}
+and with the inner product
+\begin{equation}
+  \ip{\vect{F}_1}{\vect{F}_2}_{\farfields^{\reals}} \define \operatorname{Re} \int_{S^2} \vect{F}_1(\hat{\vect{r}}) \cdot \vect{F}_2^*(\hat{\vect{r}}) \dif\Omega
+  = \operatorname{Re} \ip{\vect{F}_1}{\vect{F}_2}_{\farfields},
+  \qquad \vect{F}_1, \vect{F}_2 \in \farfields^{\reals}.
   \label{eq:RealInnerProduct}
 \end{equation}
+The elements are still functions with values in $\complexset^3$; only the scalars by which they are multiplied are real.
 \end{definition}
 
-The real far-field space has the same elements as $\farfields$, but only real multiples of its elements are formed in it.
+Thus $\farfields^{\reals}$ has the same elements as $\farfields$ (\cref{def:far_field_space}), but only real multiples of its elements are formed in it.
 The following lemma states that it is a real Hilbert space with the norm of $\farfields$ and that the minimax code length, the covering number and compactness are the same in both spaces.
 
 \begin{lemma}[Real Far-Field Space as a Hilbert Space]
