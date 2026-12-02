@@ -408,7 +408,8 @@ The idea is to round each of these $N$ coefficients to one of finitely many valu
   \label{eq:EllipsoidStepSize}
 \end{equation}
 This choice makes the $N$ rounding errors together at most $\varepsilon/4$, as the next step shows.
-To obtain the finitely many values, divide the interval $[-\sigma_1, \sigma_1]$ into
+Since all $N$ coefficients lie in the same interval $[-\sigma_1, \sigma_1]$, the same finitely many values are used for every direction $\vect{e}_1, \dots, \vect{e}_N$.
+To obtain these values, divide the interval $[-\sigma_1, \sigma_1]$ into
 \begin{equation}
   T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil
 \end{equation}
@@ -420,11 +421,12 @@ The midpoints of these intervals are
   \qquad j \in \set{1, \dots, T},
 \end{equation}
 and every number in $[-\sigma_1, \sigma_1]$ has distance at most $h/2$ to the midpoint of an interval that contains it.
-The grid consists of the elements whose first $N$ coefficients are midpoints and whose other coefficients vanish,
+The grid consists of the elements whose first $N$ coefficients are midpoints, each chosen independently of the others, and whose other coefficients vanish,
 \begin{equation}
   G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : t_1, \dots, t_N \in \set{\tau_1, \dots, \tau_T} }.
 \end{equation}
 Each of the $N$ coefficients is one of $T$ midpoints, so $G$ has $T^N$ elements.
+Geometrically, the $T$ intervals in each of the $N$ directions divide the cube of side $2\sigma_1$ in these directions into $T^N$ cells of side at most $h$, and $G$ consists of the midpoints of these cells.
 \Cref{fig:EllipsoidGridCover} shows the grid for $N = 2$, $\sigma_1 = 3$ and $h = 1$, where $T = 6$ and $G$ consists of the $36$ midpoints of the square cells.
 
 \proofstep{Rounding.}
