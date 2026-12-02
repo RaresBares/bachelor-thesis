@@ -179,7 +179,14 @@ Thus every complex direction $\vect{u}_n$ gives the two real directions $\vect{u
 \proofstep{Construction.}
 The semi axes of an ellipsoid in the sense of \cref{def:Ellipsoid} have to be nonincreasing and tend to zero, so the modes are numbered by nonincreasing singular values.
 This is possible, because by \cref{thm:FFSingularValues} and by \eqref{eq:FFSVGeometric} for $q = 1/2$, all singular values are positive and only finitely many of them are larger than any given $\delta \in \reals_{>0}$.
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of such a numbering (\cref{def:FarFieldModes}), so that $(\sigma_n)_{n\in\mathbb{N}}$ is positive, nonincreasing and tends to zero, and let $\ell(n)$ be the degree of the $n$-th mode.
+Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of such a numbering (\cref{def:FarFieldModes}), so that $(\sigma_n)_{n\in\mathbb{N}}$ is positive, nonincreasing and tends to zero.
+For $n \in \mathbb{N}$, let $\ell(n)$ be the degree of the $n$-th mode, that is, the index $\ell$ of its singular value: if the $n$-th mode is $(s, \ell, m)$, then
+\begin{equation}
+  \ell(n) \define \ell,
+  \qquad\text{so that}\qquad
+  \sigma_n = \sigma^s_{\ell(n)}
+\end{equation}
+by \eqref{eq:FarField_triples}.
 Following the idea above, let
 \begin{equation}
   \begin{aligned}
@@ -211,7 +218,7 @@ Then \eqref{eq:FFRealCoordinates} gives
 Hence the series and the condition in \eqref{eq:FarFieldEllipsoid} (\cref{cor:FarFieldEllipsoid}) become those of \eqref{eq:ellipsoid}, so $\farset$ is the ellipsoid with semi axes $\tau_j$ along $\vect{e}_j$.
 
 \proofstep{Properties (ii) and (iii).}
-The $n$-th mode has the degree $\ell(n)$ and a type $s \in \set{\mathrm{TE}, \mathrm{TM}}$, so $\sigma_n = \sigma^s_{\ell(n)}$ by \eqref{eq:FarField_triples}.
+Let the $n$-th mode be $(s, \ell, m)$, so that $\sigma_n = \sigma^s_{\ell(n)}$.
 By \eqref{eq:FFRealCoordinates}, it gives the two indices $j = 2n-1$ and $j = 2n$, with $\tau_j = \sigma^s_{\ell(n)}$ and $\ell_j = \ell(n)$, which is property (ii).
 For every $\ell \in \mathbb{N}$, there are $2(2\ell+1)$ modes of degree $\ell$, and each of them gives two indices, which is property (iii).
 \end{proof}
