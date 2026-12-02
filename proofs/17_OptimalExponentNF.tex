@@ -32,7 +32,7 @@
 %
 %  Open questions:
 %    - R = a: justify the limit R -> a of the near-field operator (TE part)
-%    - def:Ellipsoid has real coefficients, def:NearFieldClasses complex ones: in real terms every semi axis appears twice, which changes the constants in the bounds on n(delta); this also concerns the application of rem:EllipsoidCompact in the compactness steps
+%    - def:Ellipsoid has real coefficients, def:NearFieldClasses complex ones: in real terms every semi axis appears twice, which changes the constants in the bounds on n(delta); this also concerns the application of cor:EllipsoidEntropy in the compactness steps
 % =============================================================================
 
 As shown in \cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}, for $R \in \reals$ with $R \geq a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$, $\ell \in \mathbb{N}$, of the near-field operator $\nearop$ (\cref{def:near_field_operator}) are bounded from above, and the TE singular values of large degree also from below, by explicit multiples of the $\ell$-th power of the ratio of the radius $a$ to the radius $R$.
@@ -233,7 +233,7 @@ In this case, the base $a/R$ of the geometric factor in \eqref{eq:NFSVBoundTE} i
 
 \proofstep{Compactness.}
 The semi axes $\sigma\TE_\ell(R)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
-As shown in \cref{rem:EllipsoidCompact}, every ellipsoid (\cref{def:Ellipsoid}) is compact, and hence $\mathcal{K}\TE_R$ is compact.
+As shown in \cref{cor:EllipsoidEntropy}, every ellipsoid (\cref{def:Ellipsoid}) is compact, and hence $\mathcal{K}\TE_R$ is compact.
 An alternative argument for relative compactness uses the operator.
 The TE part of $\nearop$, which is the first of the two terms in \eqref{eq:NearFieldOp}, has a smooth kernel on $S_R \times B_a$.
 By Kress \cite{Kress2014}, integral operators with continuous kernels on compact sets are compact, so the TE part of $\nearop$ maps $\unitball$ to a relatively compact set, that is, to a set with compact closure.
@@ -320,7 +320,7 @@ In this case, the geometric factor in \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVL
 
 \proofstep{Compactness.}
 The semi axes $\sigma\TE_\ell(a)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_a$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
-By \cref{rem:EllipsoidCompact}, the class $\mathcal{K}\TE_a$ is therefore compact.
+By \cref{cor:EllipsoidEntropy}, the class $\mathcal{K}\TE_a$ is therefore compact.
 
 \proofstep{Two-Sided Bounds for the Semi Axes.}
 This step shows that there exist constants $c_1, c_2 \in \reals$ with $0 < c_1 \leq c_2$ such that
@@ -630,7 +630,7 @@ Hence there exists a constant $C \in \reals_{>0}$ such that
   \qquad\text{for all } \ell \in \mathbb{N}.
   \label{eq:NFClassGeometricTM}
 \end{equation}
-In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{rem:EllipsoidCompact}.
+In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
 The steps Counting, Minimax Code Length and Optimal Exponent of Case 1 of the proof of \cref{thm:OptimalExponentNF} use only the bound \eqref{eq:NFClassGeometric}, the compactness of the class and the multiplicity $2\ell+1$ of the semi axes of degree $\ell$.
 Hence they apply with TM in place of TE and with \eqref{eq:NFClassGeometricTM} in place of \eqref{eq:NFClassGeometric}, and they prove statement (i).
 

@@ -491,12 +491,12 @@ Since $T < 2\sigma_1/h + 1$,
 which is \eqref{eq:EllipsoidEntropyUpper}.
 \end{proof}
 
-The following corollary combines the two lemmas.
+The following corollary combines the two lemmas and shows that every ellipsoid is compact.
 
 \begin{corrolary}[Metric Entropy of an Ellipsoid]
 \label[corrolary]{cor:EllipsoidEntropy}
 Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
-Then for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
+Then $\mathcal{E}$ is compact, and for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
 \begin{equation}
   \sum_{n:\,\sigma_n > \varepsilon} \log\frac{\sigma_n}{\varepsilon}
   \leq \log\covnum(\varepsilon;\mathcal{E})
@@ -505,17 +505,53 @@ Then for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
 \end{equation}
 \end{corrolary}
 \begin{proof}
-The first inequality is \cref{lem:EllipsoidLower}, and the second one is \cref{lem:EllipsoidUpper}.
+The first inequality in \eqref{eq:EllipsoidEntropy} is \cref{lem:EllipsoidLower}, and the second one is \cref{lem:EllipsoidUpper}.
+For the compactness, recall that a subset of a complete metric space is compact if and only if it is closed and has a finite $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$.
+The Hilbert space $\mathcal{H}$ is complete, so it suffices to show these two properties.
+
+\proofstep{Finite Coverings.}
+Let $\varepsilon \in \reals_{>0}$.
+If $\varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs a finite $\varepsilon$-covering of $\mathcal{E}$.
+If $\varepsilon \geq \sigma_1$, the set $\set{\vect{0}}$ is one.
+Indeed, $\vect{0} \in \mathcal{E}$, since all its coefficients vanish, and every $f \in \mathcal{E}$ with coefficients $\alpha_n$ satisfies
+\begin{equation}
+  \norm{f - \vect{0}}^2
+  = \sum_{n=1}^{\infty} \alpha_n^2
+  \overset{\eqref{eq:EllipsoidBounded}}{\leq} \sigma_1^2
+  \leq \varepsilon^2,
+\end{equation}
+where the equality holds because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
+
+\proofstep{Closedness.}
+Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to some $f \in \mathcal{H}$.
+Let $V$ be the closed linear span of the $\vect{e}_n$, $n \in \mathbb{N}$.
+Every $f_k$ is a limit of finite linear combinations of the $\vect{e}_n$, so $f_k \in V$, and since $V$ is closed, also $f \in V$.
+The sequence $(\vect{e}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of $V$, so
+\begin{equation}
+  f = \sum_{n=1}^{\infty} \alpha_n\vect{e}_n,
+  \qquad
+  \alpha_n \define \ip{f}{\vect{e}_n}.
+\end{equation}
+It remains to show that the $\alpha_n$ are real and satisfy the condition in \eqref{eq:ellipsoid}.
+Let $\alpha^{(k)}_n \define \ip{f_k}{\vect{e}_n}$ be the coefficients of $f_k$.
+For every $n \in \mathbb{N}$, the Cauchy--Schwarz inequality and $\norm{\vect{e}_n} = 1$ give
+\begin{equation}
+  \abs{\alpha^{(k)}_n - \alpha_n}
+  = \abs{\ip{f_k - f}{\vect{e}_n}}
+  \leq \norm{f_k - f}
+  \xrightarrow{k \to \infty} 0.
+\end{equation}
+Hence $\alpha_n$ is a limit of the real numbers $\alpha^{(k)}_n$ and therefore real.
+Let $N \in \mathbb{N}$.
+Since $f_k \in \mathcal{E}$, the coefficients of $f_k$ satisfy the condition in \eqref{eq:ellipsoid}, so the finite sum $\sum_{n=1}^{N} (\alpha^{(k)}_n)^2/\sigma_n^2$ is at most $1$ for every $k$.
+Taking the limit $k \to \infty$ in this finite sum gives
+\begin{equation}
+  \sum_{n=1}^{N} \frac{\alpha_n^2}{\sigma_n^2}
+  = \lim_{k\to\infty} \sum_{n=1}^{N} \frac{(\alpha^{(k)}_n)^2}{\sigma_n^2}
+  \leq 1.
+\end{equation}
+These partial sums are bounded by $1$ for every $N$, so the full sum is at most $1$ as well, and $f \in \mathcal{E}$ by \eqref{eq:ellipsoid}.
 \end{proof}
-
-The following remark shows that every ellipsoid is compact.
-
-\begin{remark}[Compactness of an Ellipsoid]
-\label[remark]{rem:EllipsoidCompact}
-Every ellipsoid $\mathcal{E}$ (\cref{def:Ellipsoid}) is compact.
-It is closed, because its coefficients $\ip{f}{\vect{e}_n}$ depend continuously on $f$, so the condition in \eqref{eq:ellipsoid} is preserved under limits.
-It has a finite $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$, namely the one constructed in the proof of \cref{lem:EllipsoidUpper} for $\varepsilon < \sigma_1$, and $\set{0}$ for $\varepsilon \geq \sigma_1$ by \eqref{eq:EllipsoidBounded}.
-\end{remark}
 
 \subsection{Discussion}
 
@@ -547,5 +583,7 @@ Both bounds depend only on the semi axes that are larger than a constant multipl
 
 \begin{remark}[Constants in the Thresholds]
 \label[remark]{rem:EllipsoidThresholds}
-The constants $2$ and $1/4$ in the thresholds of \eqref{eq:EllipsoidCodeLength} do not affect the optimal exponent (\cref{def:CodeLength}), because replacing $\varepsilon$ by a constant multiple of $\varepsilon$ changes only the constant in the $O$-notation in \eqref{eq:OptimalExponent}.
+The constants $2$ and $1/4$ in the thresholds of \eqref{eq:EllipsoidCodeLength} cause no difficulty in what follows.
+The rest of this thesis only studies the asymptotic behavior of the code length as $\varepsilon \to 0$, through the optimal exponent (\cref{def:CodeLength}).
+Replacing $\varepsilon$ by a constant multiple of $\varepsilon$ only changes a constant prefactor, namely the constant in the $O$-notation in \eqref{eq:OptimalExponent}, and such a prefactor does not affect this asymptotic behavior.
 \end{remark}
