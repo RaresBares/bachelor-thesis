@@ -72,15 +72,12 @@ and
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof cites the first identity and derives the second one from it by the product rule.
-The identity \eqref{eq:BesselRecurrence} is stated by Olver et al.\ \cite[(10.51.2)]{DLMF}.
-By the product rule,
+The first identity is stated by Olver et al.\ \cite[(10.51.2)]{DLMF}, and the second one follows from it by the product rule,
 \begin{equation}
   (x f_\ell)'(x)
   = f_\ell(x) + x f_\ell'(x)
-  \overset{\eqref{eq:BesselRecurrence}}{=} x f_{\ell-1}(x) - \ell f_\ell(x),
+  \overset{\eqref{eq:BesselRecurrence}}{=} x f_{\ell-1}(x) - \ell f_\ell(x).
 \end{equation}
-which is \eqref{eq:xf_derivative}.
 \end{proof}
 
 The following lemma bounds the absolute values of the spherical Bessel functions and of the derivatives of their products with the argument from above.
