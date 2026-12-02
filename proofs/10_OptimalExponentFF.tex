@@ -163,7 +163,7 @@ and a sequence $(\ell_j)_{j\in\mathbb{N}}$ of positive integers with the followi
     \tau_j = \sigma\TM_{\ell_j}.
     \label{eq:FFRealDegree}
   \end{equation}
-  Thus $\ell_j$ is the degree of the mode to which the semi axis $\tau_j$ belongs.
+  Thus $\ell_j$ is the degree of the mode to which the semi axis $\tau_j$ belongs, and the first case occurs if this mode is a TE mode and the second one if it is a TM mode.
   \item For every $\ell \in \mathbb{N}$, exactly $4(2\ell+1)$ semi axes belong to modes of degree $\ell$, that is, the set $\set{j \in \mathbb{N} : \ell_j = \ell}$ has $4(2\ell+1)$ elements.
   These are two real directions for each of the $2(2\ell+1)$ modes of degree $\ell$, namely the $2\ell+1$ orders $m \in \set{-\ell, \dots, \ell}$ of each of the two types TE and TM.
 \end{enumerate}
@@ -206,8 +206,15 @@ Every $x_n \in \complexset$ can be written uniquely as $x_n = (\alpha_{2n-1} + \
 Hence the series and the condition in \eqref{eq:FarFieldEllipsoid} (\cref{cor:FarFieldEllipsoid}) become those of \eqref{eq:ellipsoid}, so $\farset$ is the ellipsoid with semi axes $\tau_j$ along $\vect{e}_j$.
 
 \proofstep{Property (ii).}
-By \eqref{eq:FarField_triples}, the singular value $\sigma_n$ of the $n$-th mode is equal to $\sigma\TE_{\ell(n)}$ or to $\sigma\TM_{\ell(n)}$.
-By \eqref{eq:FFRealCoordinates}, the same holds for $\tau_{2n-1}$ and $\tau_{2n}$ with the degree $\ell_{2n-1} = \ell_{2n} = \ell(n)$.
+Let $n \in \mathbb{N}$.
+The $n$-th mode has the degree $\ell(n)$ and a type $s \in \set{\mathrm{TE}, \mathrm{TM}}$, so its singular value is $\sigma_n = \sigma^s_{\ell(n)}$ by \eqref{eq:FarField_triples}.
+Hence \eqref{eq:FFRealCoordinates} gives
+\begin{equation}
+  \tau_{2n-1} = \tau_{2n} = \sigma^s_{\ell(n)},
+  \qquad
+  \ell_{2n-1} = \ell_{2n} = \ell(n),
+\end{equation}
+which is \eqref{eq:FFRealDegree} for $j = 2n-1$ and $j = 2n$, with $\sigma\TE$ if the mode is a TE mode and $\sigma\TM$ if it is a TM mode.
 
 \proofstep{Property (iii).}
 Let $\ell \in \mathbb{N}$.
