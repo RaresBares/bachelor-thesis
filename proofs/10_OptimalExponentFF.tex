@@ -247,160 +247,103 @@ In particular, its optimal exponent (\cref{def:CodeLength}) is
 \end{equation}
 \end{theorem}
 \begin{proof}
-The proof bounds the number of semi axes of $\farset$ that are larger than one quarter of the error and inserts this number into the bounds of \cref{cor:EllipsoidEntropy,cor:CodeLengthCovering}.
+The proof counts the semi axes of $\farset$ that are larger than $\varepsilon/4$ and inserts this number into \cref{cor:EllipsoidEntropy,cor:CodeLengthCovering}.
 
-\proofstep{Semi Axes and Compactness.}
-Let $(\vect{e}_j)_{j\in\mathbb{N}}$, $(\tau_j)_{j\in\mathbb{N}}$ and $(\ell_j)_{j\in\mathbb{N}}$ be as in \cref{lem:FarFieldRealEllipsoid}, so that $\farset$ is the ellipsoid in $\farfields^{\reals}$ with semi axes $\tau_j$ along $\vect{e}_j$.
-For $\delta \in \reals_{>0}$, let $n(\delta)$ be the number of semi axes $\tau_j$, $j \in \mathbb{N}$, that are larger than $\delta$, which is the counting function of this ellipsoid (\cref{def:Ellipsoid}).
-For $j \in \mathbb{N}$, the number $\ell_j$ is called the degree of the semi axis $\tau_j$.
-By \cref{cor:EllipsoidEntropy}, the set $\farset$ is compact in $\farfields^{\reals}$, and hence compact in $\farfields$ by \cref{lem:RealFarFieldSpace}.
-The set $\farset$ is nonempty, because it contains the far field $\farop\vect{0} = \vect{0}$ of the current density $\vect{0} \in \unitball$.
-
-\proofstep{Bound on the Semi Axes.}
-Let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$, and let
-\begin{equation}
-  C \define C_{1/2}.
-\end{equation}
-For every $j \in \mathbb{N}$, property (ii) of \cref{lem:FarFieldRealEllipsoid} and \eqref{eq:FFSVGeometric} give
-\begin{equation}
-  \tau_j \overset{\eqref{eq:FFSVGeometric}}{\leq} C\,2^{-\ell_j}.
-  \label{eq:FFSemiAxisBound}
-\end{equation}
-Since every degree is at least $1$, the largest semi axis satisfies in particular
-\begin{equation}
-  \tau_1 \leq \frac{C}{2}.
-  \label{eq:FFLargestSemiAxis}
-\end{equation}
+\proofstep{Compactness.}
+Let $(\vect{e}_j)_{j\in\mathbb{N}}$, $(\tau_j)_{j\in\mathbb{N}}$ and $(\ell_j)_{j\in\mathbb{N}}$ be as in \cref{lem:FarFieldRealEllipsoid}, so that $\farset$ is the ellipsoid in $\farfields^{\reals}$ with semi axes $\tau_j$ along $\vect{e}_j$, and let $n(\cdot)$ be its counting function (\cref{def:Ellipsoid}).
+By \cref{cor:EllipsoidEntropy}, the set $\farset$ is compact in $\farfields^{\reals}$, and hence in $\farfields$ by \cref{lem:RealFarFieldSpace}.
+It is nonempty, because it contains the far field $\farop\vect{0} = \vect{0}$.
 
 \proofstep{Counting.}
-Let $\varepsilon \in \reals$ with $0 < \varepsilon < \tau_1$.
-By \cref{cor:EllipsoidEntropy}, the covering number of $\farset$ is bounded in terms of the number $n(\varepsilon/4)$ of semi axes larger than $\varepsilon/4$.
-If the semi axis $\tau_j$ with $j \in \mathbb{N}$ is larger than $\varepsilon/4$, then \eqref{eq:FFSemiAxisBound} gives
+Let $C \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
+By property (ii) of \cref{lem:FarFieldRealEllipsoid} and \eqref{eq:FFSVGeometric}, every $j \in \mathbb{N}$ satisfies
 \begin{equation}
-  \frac{\varepsilon}{4} < C\,2^{-\ell_j}
-  \quad\Longleftrightarrow\quad
-  2^{\ell_j} < \frac{4C}{\varepsilon}
-  \quad\Longleftrightarrow\quad
-  \ell_j < \log\frac{4C}{\varepsilon}.
-  \label{eq:FFDegreeBound}
+  \tau_j \leq C\,2^{-\ell_j},
+  \qquad\text{in particular}\qquad
+  \tau_1 \leq \frac{C}{2},
+  \label{eq:FFSemiAxisBound}
 \end{equation}
-The first equivalence follows by multiplying with $2^{\ell_j}$ and with $4/\varepsilon$, and the second one by taking the logarithm, which is strictly increasing.
-At least one semi axis, namely $\tau_1$, is larger than $\varepsilon/4$, and by \eqref{eq:FFDegreeBound} the degrees of all these semi axes are smaller than $\log(4C/\varepsilon)$.
-Hence the largest degree $\ell_{\max} \in \mathbb{N}$ of a semi axis larger than $\varepsilon/4$ exists, and it satisfies
+because every degree is at least $1$.
+Let $\varepsilon \in \reals$ with $0 < \varepsilon < \tau_1$, and let
 \begin{equation}
-  \ell_{\max} \overset{\eqref{eq:FFDegreeBound}}{<} \log\frac{4C}{\varepsilon}.
-  \label{eq:FFMaxDegree}
+  \lambda \define \log\frac{4C}{\varepsilon},
+  \qquad\text{so that}\qquad
+  2^{\lambda} = \frac{4C}{\varepsilon}
+  \qquad\text{and}\qquad
+  \lambda > 3,
+  \label{eq:FFLambda}
 \end{equation}
-By property (iii) of \cref{lem:FarFieldRealEllipsoid}, for every $\ell \in \mathbb{N}$ there are $4(2\ell+1)$ semi axes of degree $\ell$, and every semi axis larger than $\varepsilon/4$ has a degree of at most $\ell_{\max}$.
-The sum of consecutive odd numbers starting at $1$ is a square,
+where $\lambda > 3$ holds because $\varepsilon < \tau_1 \leq C/2$.
+If $\tau_j > \varepsilon/4$ for some $j \in \mathbb{N}$, then \eqref{eq:FFSemiAxisBound} gives $\varepsilon/4 < C\,2^{-\ell_j}$, that is, $\ell_j < \lambda$.
+By property (iii) of \cref{lem:FarFieldRealEllipsoid}, there are $4(2\ell+1)$ semi axes of degree $\ell$ for every $\ell \in \mathbb{N}$.
+With $N \define \lfloor \lambda \rfloor$ and the sum $1 + 3 + \dots + (2N+1) = (N+1)^2$ of the first odd numbers, this gives
 \begin{equation}
-  1 + 3 + \dots + (2\ell_{\max}+1) = (\ell_{\max}+1)^2,
-  \label{eq:FFOddSum}
-\end{equation}
-which follows by induction on $\ell_{\max}$, because the difference of the squares of $\ell+1$ and $\ell$ is $2\ell+1$ for every $\ell \in \mathbb{N}$.
-Hence
-\begin{align}
   n(\varepsilon/4)
-  &\leq \sum_{\ell=1}^{\ell_{\max}} 4(2\ell+1)
-  = 4\del{3 + 5 + \dots + (2\ell_{\max}+1)}
-  \overset{\eqref{eq:FFOddSum}}{=} 4\del{(\ell_{\max}+1)^2 - 1}
-  \notag \\
-  &\leq 4\,(\ell_{\max}+1)^2
-  \overset{\eqref{eq:FFMaxDegree}}{\leq} 4\del{\log\frac{4C}{\varepsilon} + 1}^2.
+  \leq \sum_{\ell=1}^{N} 4(2\ell+1)
+  = 4\del{(N+1)^2 - 1}
+  \leq 4\,(\lambda+1)^2.
   \label{eq:FFCountBound}
-\end{align}
+\end{equation}
 
 \proofstep{Code Length.}
-The upper bound in \eqref{eq:EllipsoidEntropy} is nondecreasing in $n(\varepsilon/4)$ and in the largest semi axis.
-By \cref{lem:RealFarFieldSpace}, the minimax code length and the covering number of $\farset$ are the same in $\farfields$ and in $\farfields^{\reals}$.
-Since $\farset$ is nonempty and compact, \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy} in $\farfields^{\reals}$ and the bounds \eqref{eq:FFLargestSemiAxis} and \eqref{eq:FFCountBound} give
+By \cref{lem:RealFarFieldSpace}, the code length and the covering number of $\farset$ are the same in $\farfields$ and in $\farfields^{\reals}$.
+The upper bound in \eqref{eq:EllipsoidEntropy} is nondecreasing in $n(\varepsilon/4)$ and in $\tau_1$, so
 \begin{align}
   \codelen(\varepsilon,\farset)
   &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\farset)
+  \overset{\eqref{eq:EllipsoidEntropy}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\tau_1}{\varepsilon} + 1 }
   \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropy}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\tau_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:FFSemiAxisBound},\,\eqref{eq:FFCountBound}}{\leq} 1 + 4(\lambda+1)^2 \log\del{ (\lambda+1)\,\frac{4C}{\varepsilon} + 1 }
   \notag \\
-  &\overset{\eqref{eq:FFLargestSemiAxis},\,\eqref{eq:FFCountBound}}{\leq} 1 + 4\del{\log\frac{4C}{\varepsilon} + 1}^2 \log\del{ \frac{4C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }.
-  \label{eq:FFCodeLengthBound}
+  &\overset{\eqref{eq:FFLambda}}{=} 1 + 4(\lambda+1)^2 \log\del{ (\lambda+1)\,2^{\lambda} + 1 }.
+  \label{eq:FFCodeLengthStart}
 \end{align}
+Since $(\lambda+1)\,2^{\lambda} \geq 1$ and $\log(\lambda+1) \leq \lambda+1$, the last logarithm satisfies
+\begin{equation}
+  \log\del{ (\lambda+1)\,2^{\lambda} + 1 }
+  \leq \log\del{ 2\,(\lambda+1)\,2^{\lambda} }
+  = \lambda + 1 + \log(\lambda+1)
+  \leq 2\,(\lambda+1),
+  \label{eq:FFBitsPerDirection}
+\end{equation}
+and therefore
+\begin{equation}
+  \codelen(\varepsilon,\farset) \leq 1 + 8\,(\lambda+1)^3.
+  \label{eq:FFCodeLengthBound}
+\end{equation}
 
 \proofstep{Growth of the Bound.}
-The behavior of the two logarithmic factors in \eqref{eq:FFCodeLengthBound} as $\varepsilon \to 0$ is determined separately.
-Since the logarithm of a product is the sum of the logarithms, the first factor satisfies
+Let $\varepsilon_0 \define \min\set{\tau_1,\, 1/2,\, 1/(8C)}$, and let $0 < \varepsilon < \varepsilon_0$.
+Then $\log(1/\varepsilon) \geq 1$ and $\log(8C) \leq \log(1/\varepsilon)$, so
 \begin{equation}
-  \lim_{\varepsilon\to0} \frac{\log\frac{4C}{\varepsilon} + 1}{\log\frac{1}{\varepsilon}}
-  = \lim_{\varepsilon\to0} \frac{\log\frac{1}{\varepsilon} + \log(4C) + 1}{\log\frac{1}{\varepsilon}}
-  = 1,
-  \label{eq:FFFirstLogLimit}
+  \lambda + 1
+  \overset{\eqref{eq:FFLambda}}{=} \log\frac{8C}{\varepsilon}
+  = \log(8C) + \log\frac{1}{\varepsilon}
+  \leq 2\log\frac{1}{\varepsilon},
+  \label{eq:FFLambdaLog}
 \end{equation}
-and the second factor is equal to
-\begin{equation}
-  \log\del{ \frac{4C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }
-  = \log\frac{1}{\varepsilon} + \log\del{ 4C\del{\log\frac{4C}{\varepsilon} + 1} + \varepsilon }.
-  \label{eq:FFSecondLogSplit}
-\end{equation}
-Let $t(\varepsilon)$ denote the argument of the last logarithm in \eqref{eq:FFSecondLogSplit}.
-By \eqref{eq:FFFirstLogLimit}, the number $t(\varepsilon)$ tends to infinity as $\varepsilon \to 0$, and its quotient with $\log(1/\varepsilon)$ tends to $4C$.
-For $t \in \reals_{>0}$, the logarithm satisfies
-\begin{equation}
-  \lim_{t\to\infty} \frac{\log t}{t} = 0
-  \label{eq:FFLogOverLinear}
-\end{equation}
-by the rule of de l'H\^opital, because the derivative of the logarithm to base $2$ at $t$ is the reciprocal of $t\ln 2$, which tends to zero.
-The quotient of the last logarithm in \eqref{eq:FFSecondLogSplit} and $\log(1/\varepsilon)$ is the product of the quotient of $\log t(\varepsilon)$ and $t(\varepsilon)$, which tends to zero by \eqref{eq:FFLogOverLinear}, and of the quotient of $t(\varepsilon)$ and $\log(1/\varepsilon)$, which tends to $4C$.
-Hence this quotient tends to zero, and
-\begin{equation}
-  \lim_{\varepsilon\to0} \frac{1}{\log\frac{1}{\varepsilon}} \log\del{ \frac{4C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }
-  = 1.
-  \label{eq:FFSecondLogLimit}
-\end{equation}
-By \eqref{eq:FFFirstLogLimit} and \eqref{eq:FFSecondLogLimit}, the right-hand side of \eqref{eq:FFCodeLengthBound} satisfies
-\begin{equation}
-  \lim_{\varepsilon\to0} \frac{1 + 4\del{\log\frac{4C}{\varepsilon} + 1}^2 \log\del{ \frac{4C}{\varepsilon}\del{\log\frac{4C}{\varepsilon} + 1} + 1 }}{\log^3\frac{1}{\varepsilon}}
-  = 4.
-  \label{eq:FFCodeLengthGrowth}
-\end{equation}
-By \eqref{eq:FFCodeLengthGrowth}, there exists $\varepsilon_0 \in \reals$ with $0 < \varepsilon_0 < \min\set{\tau_1, 1}$ such that the quotient in \eqref{eq:FFCodeLengthGrowth} is at most $5$ for every $\varepsilon \in \reals$ with $0 < \varepsilon < \varepsilon_0$.
-For every such $\varepsilon$, \eqref{eq:FFCodeLengthBound} gives
-\begin{equation}
-  \codelen(\varepsilon,\farset) \leq 5 \log^3\frac{1}{\varepsilon}.
-  \label{eq:FFCodeLengthFive}
-\end{equation}
-By the definition of the $O$-notation (\cref{def:asymptotic_notation}), \eqref{eq:FFCodeLengthFive} is \eqref{eq:OptimalExponentFF_length}.
-
-\proofstep{Optimal Exponent.}
-Let $\gamma \in \reals_{>0}$, and for $\varepsilon \in \reals$ with $0 < \varepsilon < 1$ let $t \define \log(1/\varepsilon)$, so that $\varepsilon = 2^{-t}$, and $t$ tends to infinity as $\varepsilon \to 0$.
-The terms of the exponential series of a positive number are positive, so the term of order $4$ of the exponential series of $t\ln 2/\gamma$ gives
-\begin{equation}
-  t^3\, 2^{-t/\gamma}
-  = t^3\, e^{-t\ln 2/\gamma}
-  \leq t^3 \cdot 24\del{\frac{\gamma}{t\ln 2}}^4
-  = \frac{24\,\gamma^4}{(\ln 2)^4\, t}.
-  \label{eq:FFExpSqueeze}
-\end{equation}
-The right-hand side of \eqref{eq:FFExpSqueeze} tends to zero as $t \to \infty$, so
-\begin{equation}
-  \lim_{\varepsilon\to0} \frac{\log^3(1/\varepsilon)}{\varepsilon^{-1/\gamma}}
-  = \lim_{t\to\infty} t^3\, 2^{-t/\gamma}
-  = 0.
-  \label{eq:FFLogAgainstPower}
-\end{equation}
-By \eqref{eq:FFLogAgainstPower}, there exists $\varepsilon_1 \in \reals$ with $0 < \varepsilon_1 < \varepsilon_0$ such that the quotient in \eqref{eq:FFLogAgainstPower} is at most $1$ for every $\varepsilon \in \reals$ with $0 < \varepsilon < \varepsilon_1$.
-For every such $\varepsilon$,
+and \eqref{eq:FFCodeLengthBound} gives
 \begin{equation}
   \codelen(\varepsilon,\farset)
-  \overset{\eqref{eq:FFCodeLengthFive}}{\leq} 5 \log^3\frac{1}{\varepsilon}
-  \overset{\eqref{eq:FFLogAgainstPower}}{\leq} 5\, \varepsilon^{-1/\gamma}.
-  \label{eq:FFCodeLengthPower}
+  \leq 1 + 64\log^3\frac{1}{\varepsilon}
+  \leq 65\log^3\frac{1}{\varepsilon}.
+  \label{eq:FFCodeLengthLog}
 \end{equation}
-By \eqref{eq:FFCodeLengthPower}, the minimax code length is in $O\del{\varepsilon^{-1/\gamma}}$ as $\varepsilon \to 0$.
-Since $\gamma \in \reals_{>0}$ was arbitrary, every element of $\reals_{>0}$ belongs to the set in \eqref{eq:OptimalExponent}, and its supremum is infinite, that is,
+This is \eqref{eq:OptimalExponentFF_length} by the definition of the $O$-notation (\cref{def:asymptotic_notation}).
+
+\proofstep{Optimal Exponent.}
+Let $\gamma \in \reals_{>0}$, and let $t \define \log(1/\varepsilon)$ for $0 < \varepsilon < 1$.
+Since $e^x$ is at least the term $x^4/24$ of its series for $x > 0$,
 \begin{equation}
-  \codelen(\varepsilon,\farset) \in O\del{\log^3(1/\varepsilon)}
-  \quad\Longrightarrow\quad
-  \optexp(\farset) = \infty.
+  \frac{\log^3(1/\varepsilon)}{\varepsilon^{-1/\gamma}}
+  = t^3\, e^{-t\ln 2/\gamma}
+  \leq t^3 \cdot 24\del{\frac{\gamma}{t\ln 2}}^4
+  = \frac{24\,\gamma^4}{(\ln 2)^4\, t},
+  \label{eq:FFExpSqueeze}
 \end{equation}
-This is \eqref{eq:OptimalExponentFF}.
+which tends to zero as $\varepsilon \to 0$, because then $t \to \infty$.
+Hence $\log^3(1/\varepsilon) \leq \varepsilon^{-1/\gamma}$ for all sufficiently small $\varepsilon$, and \eqref{eq:FFCodeLengthLog} gives $\codelen(\varepsilon,\farset) \in O\del{\varepsilon^{-1/\gamma}}$.
+Since $\gamma \in \reals_{>0}$ was arbitrary, the supremum in \eqref{eq:OptimalExponent} is infinite, which is \eqref{eq:OptimalExponentFF}.
 \end{proof}
 
 \subsection{Discussion}
@@ -421,14 +364,14 @@ As shown in \cref{thm:OptimalExponentFF} and in its proof, every $\varepsilon \i
 and the optimal exponent (\cref{def:CodeLength}) of $\farset$ is infinite.
 The first bound in \eqref{eq:FFDiscussionBounds} is the number $n(\varepsilon/4)$ of directions in which the proof of \cref{lem:EllipsoidUpper} places a grid, multiplied by the logarithm of a bound on the number of grid values per direction, plus one.
 The number of directions is bounded by the second bound in \eqref{eq:FFDiscussionBounds}, because the semi axes decrease geometrically in the degree by \eqref{eq:FFSemiAxisBound} and the number of semi axes of degree at most $\ell \in \mathbb{N}$ is a quadratic polynomial in $\ell$ by \eqref{eq:FFCountBound}.
-The number of bits per direction is at most the logarithm in \eqref{eq:FFSecondLogLimit}, whose quotient with $\log(1/\varepsilon)$ tends to one as $\varepsilon \to 0$.
+The number of bits per direction is at most the logarithm in \eqref{eq:FFBitsPerDirection}, which is at most a constant multiple of $\log(1/\varepsilon)$ for small $\varepsilon$ by \eqref{eq:FFLambdaLog}.
 Hence the third power of the logarithm in \eqref{eq:OptimalExponentFF_length} is the product of the second power, which bounds the number of directions, and the first power, which bounds the number of bits per direction.
 \end{remark}
 
 \begin{remark}[Meaning of an Infinite Optimal Exponent]
 \label[remark]{rem:OptimalExponentFF}
 Let $(\vect{e}_j)_{j\in\mathbb{N}}$ be the directions and $\tau_1$ the largest semi axis of the ellipsoid of \cref{lem:FarFieldRealEllipsoid}, and let $n(\cdot)$ be its counting function (\cref{def:Ellipsoid}).
-By \eqref{eq:FFCountBound} and \eqref{eq:FFFirstLogLimit}, the number of semi axes of $\farset$ larger than one quarter of the error satisfies
+By \eqref{eq:FFCountBound} and \eqref{eq:FFLambdaLog}, the number of semi axes of $\farset$ larger than one quarter of the error satisfies
 \begin{equation}
   n(\varepsilon/4) \in O\del{\log^2(1/\varepsilon)},
   \qquad \varepsilon \to 0.
