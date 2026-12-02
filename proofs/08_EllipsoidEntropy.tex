@@ -268,13 +268,15 @@ The following remark checks that this definition makes sense.
 \begin{remark}[Convergence and Finiteness of the Counting Function]
 \label[remark]{rem:EllipsoidWellDefined}
 Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
-The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and
+Let $\alpha_n \in \reals$, $n \in \mathbb{N}$, satisfy the condition in \eqref{eq:ellipsoid}.
+Then
 \begin{equation}
   \sum_{n=1}^{\infty} \alpha_n^2
   \leq \sigma_1^2 \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2}
-  \leq \sigma_1^2.
+  \leq \sigma_1^2,
   \label{eq:EllipsoidBounded}
 \end{equation}
+so the series $\sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
 The counting function is finite by \eqref{eq:SemiAxes}, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
 \end{remark}
 
