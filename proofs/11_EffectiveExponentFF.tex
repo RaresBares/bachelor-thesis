@@ -63,6 +63,16 @@ For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector s
 
 The VSH dictionary lists first the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of degree $1$, then those of degree $2$, and so on.
 For every $\ell \in \mathbb{N}$, it contains $2(2\ell+1)$ elements of degree $\ell$, namely $2\ell+1$ elements of each of the two types $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
+For example, if within one degree the functions $\vPhi_{\ell m}$ come before the functions $\vPsi_{\ell m}$ and the order $m$ increases, then the VSH dictionary begins with
+\begin{equation}
+  \begin{aligned}
+    (\varphi_1, \dots, \varphi_6) &= (\vPhi_{1,-1},\, \vPhi_{1,0},\, \vPhi_{1,1},\, \vPsi_{1,-1},\, \vPsi_{1,0},\, \vPsi_{1,1}), \\
+    (\varphi_7, \dots, \varphi_{16}) &= (\vPhi_{2,-2},\, \vPhi_{2,-1},\, \dots,\, \vPhi_{2,2},\, \vPsi_{2,-2},\, \vPsi_{2,-1},\, \dots,\, \vPsi_{2,2}), \\
+    (\varphi_{17}, \dots, \varphi_{30}) &= (\vPhi_{3,-3},\, \dots,\, \vPhi_{3,3},\, \vPsi_{3,-3},\, \dots,\, \vPsi_{3,3}),
+  \end{aligned}
+  \label{eq:VSHDictionaryExample}
+\end{equation}
+and so on, where the first line contains the $6$ elements of degree $1$, the second line the $10$ elements of degree $2$, and the third line the $14$ elements of degree $3$.
 The following remark counts the elements up to a given degree.
 
 \begin{remark}[Number of Elements up to a Degree]
