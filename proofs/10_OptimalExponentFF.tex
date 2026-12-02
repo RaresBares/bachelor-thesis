@@ -107,13 +107,9 @@ The real far-field space $\farfields^{\reals}$ (\cref{def:RealFarFieldSpace}) is
 For every nonempty set $\mathcal{C} \subseteq \farfields$ and every $\varepsilon \in \reals_{>0}$, the minimax code length $\codelen(\varepsilon,\mathcal{C})$ (\cref{def:CodeLength}) and the covering number $\covnum(\varepsilon;\mathcal{C})$ (\cref{def:CoveringNumber}) are the same in $\farfields$ and in $\farfields^{\reals}$, and $\mathcal{C}$ is compact in $\farfields$ if and only if it is compact in $\farfields^{\reals}$.
 \end{lemma}
 \begin{proof}
-The proof verifies the properties of an inner product and compares the norms and the distances of the two spaces.
-The inner product \eqref{eq:RealInnerProduct} is symmetric, because $\ip{\vect{F}_2}{\vect{F}_1}_{\farfields}$ is the complex conjugate of $\ip{\vect{F}_1}{\vect{F}_2}_{\farfields}$, and it is linear over $\reals$ in each argument, because the inner product of $\farfields$ is linear in the first and conjugate linear in the second argument.
-For every $\vect{F} \in \farfields$, the number $\ip{\vect{F}}{\vect{F}}_{\farfields}$ is real, which gives \eqref{eq:RealNorm}.
-Hence the inner product \eqref{eq:RealInnerProduct} is positive definite and induces the norm of $\farfields$, and $\farfields^{\reals}$ is complete, because $\farfields$ is complete with respect to the same norm.
-Thus $\farfields^{\reals}$ is a real Hilbert space with the same norm and the same distances as $\farfields$.
-The minimax code length (\cref{def:CodeLength}) and the covering number (\cref{def:CoveringNumber}) of a nonempty set depend only on its elements and on the distances between elements of the Hilbert space, and so does compactness.
-This proves the last statement of the lemma.
+Since $\ip{\vect{F}}{\vect{F}}_{\farfields}$ is real, \eqref{eq:RealInnerProduct} gives \eqref{eq:RealNorm}.
+The real part of an inner product of $\farfields$ is symmetric and linear over $\reals$ in each argument, so by \eqref{eq:RealNorm} the space $\farfields^{\reals}$ is a real inner product space with the norm of $\farfields$, and it is complete because $\farfields$ is.
+The code length, the covering number and compactness depend only on the elements and the distances, which are the same in both spaces.
 \end{proof}
 
 The ellipsoid of \cref{cor:FarFieldEllipsoid} has one complex coefficient along each of its directions, whereas an ellipsoid of \cref{def:Ellipsoid} has one real coefficient along each of its directions.
