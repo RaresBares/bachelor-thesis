@@ -282,7 +282,7 @@ For $M, N \in \mathbb{N}$ with $M < N$, the orthonormality of $(\vect{e}_n)_{n\i
   = \sum_{n=M+1}^{N} \alpha_n^2,
 \end{equation}
 which tends to zero as $M \to \infty$ by \eqref{eq:EllipsoidBounded}.
-Hence the partial sums of the series $\sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ form a Cauchy sequence, and the series converges in $\mathcal{H}$, because $\mathcal{H}$ is complete.
+Hence the partial sums of the series $\sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ form a Cauchy sequence, so the series converges in $\mathcal{H}$, because $\mathcal{H}$ is complete.
 The counting function is finite by \eqref{eq:SemiAxes}, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
 \end{remark}
 
@@ -430,19 +430,24 @@ Geometrically, the $T$ intervals in each of the $N$ directions divide the cube o
 \Cref{fig:EllipsoidGridCover} shows the grid for $N = 2$, $\sigma_1 = 3$ and $h = 1$, where $T = 6$ and $G$ consists of the $36$ midpoints of the square cells.
 
 \proofstep{Rounding.}
-For $n \in \set{1, \dots, N}$, let $t_n$ be the midpoint of an interval that contains $\alpha_n$, so that $\abs{\alpha_n - t_n} \leq h/2$, and let $g \define \sum_{n=1}^{N} t_n\vect{e}_n \in G$.
+For $n \in \set{1, \dots, N}$, let $t_n$ be the midpoint of an interval that contains $\alpha_n$, so that
+\begin{equation}
+  \abs{\alpha_n - t_n} \leq \frac{h}{2},
+  \label{eq:EllipsoidMidpointError}
+\end{equation}
+and let $g \define \sum_{n=1}^{N} t_n\vect{e}_n \in G$.
 Then
 \begin{align}
   \norm{f - g}
   &\leq \norm{f - f_N} + \norm{f_N - g}
   = \norm{f - f_N} + \del{\sum_{n=1}^{N} (\alpha_n - t_n)^2}^{1/2}
   \notag \\
-  &\overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \del{N\,\frac{h^2}{4}}^{1/2}
+  &\overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \del{\sum_{n=1}^{N} (\alpha_n - t_n)^2}^{1/2}
+  \overset{\eqref{eq:EllipsoidMidpointError}}{\leq} \frac{\varepsilon}{4} + \sqrt{N}\,\frac{h}{2}
   \overset{\eqref{eq:EllipsoidStepSize}}{=} \frac{\varepsilon}{2}.
   \label{eq:EllipsoidRounding}
 \end{align}
 The first inequality is the triangle inequality, and the equality holds because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
-In the second inequality, each of the $N$ terms of the sum is at most $(h/2)^2$.
 
 \begin{figure}[H]
   \centering
