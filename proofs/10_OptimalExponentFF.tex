@@ -172,18 +172,9 @@ and a sequence $(\ell_j)_{j\in\mathbb{N}}$ of positive integers with the followi
 The proof first constructs the three sequences and then shows the properties (i), (ii) and (iii).
 
 \proofstep{Construction.}
-Let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
-By \cref{thm:FFSingularValues} and \eqref{eq:FFSVGeometric}, every $s \in \set{\mathrm{TE}, \mathrm{TM}}$ and every $\ell \in \mathbb{N}$ satisfy
-\begin{equation}
-  0 < \sigma^s_\ell \leq C_{1/2}\, 2^{-\ell}.
-  \label{eq:FFRealSVBound}
-\end{equation}
-Let $i \in \mathbb{N}$.
-By \eqref{eq:FFRealSVBound}, a mode whose singular value is larger than $C_{1/2}\,2^{-i}$ has a degree $\ell < i$, and there are only finitely many such modes, namely $2(2\ell+1)$ for each degree $\ell$.
-Hence the modes can be listed as follows: first those whose singular value lies in the interval $(C_{1/2}/2,\, C_{1/2}]$, then those whose singular value lies in $(C_{1/2}/4,\, C_{1/2}/2]$, and so on, where each of these finitely many modes is listed in an order of nonincreasing singular values.
-By \eqref{eq:FFRealSVBound}, every mode lies in exactly one of these intervals, so this list is a numbering of the modes (\cref{def:FarFieldModes}).
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be its triples \eqref{eq:FarField_triples}.
-The sequence $(\sigma_n)_{n\in\mathbb{N}}$ is positive and nonincreasing, and it tends to zero, because for every $i \in \mathbb{N}$ only finitely many of its terms are larger than $C_{1/2}\,2^{-i}$.
+The semi axes of an ellipsoid in the sense of \cref{def:Ellipsoid} have to be nonincreasing and tend to zero, so the modes are numbered by nonincreasing singular values.
+This is possible, because by \cref{thm:FFSingularValues} and by \eqref{eq:FFSVGeometric} for $q = 1/2$, all singular values are positive and only finitely many of them are larger than any given $\delta \in \reals_{>0}$.
+Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of such a numbering (\cref{def:FarFieldModes}), so that $(\sigma_n)_{n\in\mathbb{N}}$ is positive, nonincreasing and tends to zero.
 For $n \in \mathbb{N}$, let $\ell(n) \in \mathbb{N}$ be the degree of the $n$-th mode, and let
 \begin{equation}
   \vect{e}_{2n-1} \define \vect{u}_n,
@@ -195,8 +186,7 @@ For $n \in \mathbb{N}$, let $\ell(n) \in \mathbb{N}$ be the degree of the $n$-th
   \ell_{2n-1} \define \ell_{2n} \define \ell(n).
   \label{eq:FFRealCoordinates}
 \end{equation}
-The sequence $(\tau_j)_{j\in\mathbb{N}}$ is positive and nonincreasing and tends to zero, because $(\sigma_n)_{n\in\mathbb{N}}$ has these properties.
-This proves \eqref{eq:FFRealSemiAxes}.
+Then $(\tau_j)_{j\in\mathbb{N}}$ inherits these three properties from $(\sigma_n)_{n\in\mathbb{N}}$, which proves \eqref{eq:FFRealSemiAxes}.
 
 \proofstep{Property (i).}
 First, the sequence $(\vect{e}_j)_{j\in\mathbb{N}}$ is orthonormal in $\farfields^{\reals}$.
