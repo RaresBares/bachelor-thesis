@@ -273,7 +273,15 @@ Let $\varepsilon \in \reals$ with $0 < \varepsilon < \tau_1$, and let
   \lambda > 3,
   \label{eq:FFLambda}
 \end{equation}
-where $\lambda > 3$ holds because $\varepsilon < \tau_1 \leq C/2$.
+where $\lambda > 3$ holds because $\varepsilon < \tau_1$ and the logarithm is increasing,
+\begin{equation}
+  \lambda
+  = \log\frac{4C}{\varepsilon}
+  > \log\frac{4C}{\tau_1}
+  \overset{\eqref{eq:FFSemiAxisBound}}{\geq} \log\frac{4C}{C/2}
+  = \log 8
+  = 3.
+\end{equation}
 If $\tau_j > \varepsilon/4$ for some $j \in \mathbb{N}$, then \eqref{eq:FFSemiAxisBound} gives $\varepsilon/4 < C\,2^{-\ell_j}$, that is, $\ell_j < \lambda$.
 By property (iii) of \cref{lem:FarFieldRealEllipsoid}, there are $4(2\ell+1)$ semi axes of degree $\ell$ for every $\ell \in \mathbb{N}$.
 With $N \define \lfloor \lambda \rfloor$ and the sum $1 + 3 + \dots + (2N+1) = (N+1)^2$ of the first odd numbers, this gives
