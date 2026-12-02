@@ -213,17 +213,15 @@ Taking the square root in \eqref{eq:FFTruncationError} with $q = 1/2$ gives
   \overset{\eqref{eq:FFTruncationDegree}}{\leq} 2\,C_{1/2}\, 2^{-\sqrt{M/2}}.
   \label{eq:FFErrorDecay}
 \end{equation}
-It remains to show that $2^{-\sqrt{M/2}}$ decays faster than every power of $M$, that is, that the exponential function beats every polynomial.
-Let $\gamma \in \reals$ with $\gamma \geq 0$, let $p \in \mathbb{N}$ with $p > 2\gamma$, and let $s \define \sqrt{M/2}$, so that $M = 2s^2$.
-Since $e^x \geq x^p/p!$ for every $x \in \reals_{>0}$ by the exponential series, $x = s\ln 2$ gives
+It remains to show that $2^{-\sqrt{M/2}}$ decays faster than every power of $M$.
+Let $\gamma \in \reals$ with $\gamma \geq 0$, and let $s \define \sqrt{M/2}$, so that $M = 2s^2$.
+The exponential function $2^s$ grows faster than every power of $s$, which is a standard fact of calculus, so $s^{2\gamma}\, 2^{-s} \to 0$ as $s \to \infty$, and therefore
 \begin{equation}
   M^{\gamma}\, 2^{-\sqrt{M/2}}
-  = \frac{(2s^2)^\gamma}{e^{s\ln 2}}
-  \leq \frac{2^\gamma\, p!}{(\ln 2)^p}\, s^{2\gamma - p}
-  \;\xrightarrow{\;M\to\infty\;}\; 0,
+  = 2^\gamma\, s^{2\gamma}\, 2^{-s}
+  \;\xrightarrow{\;M\to\infty\;}\; 0.
   \label{eq:FFDecayAgainstPower}
 \end{equation}
-because $2\gamma - p < 0$ and $s \to \infty$.
 By \eqref{eq:FFErrorDecay} and \eqref{eq:FFDecayAgainstPower}, the error is in $O(M^{-\gamma})$ as $M \to \infty$.
 Since $\gamma$ was arbitrary and $\pi$ does not depend on $\gamma$, the supremum in \eqref{eq:FFRateRecalled} is infinite,
 \begin{equation}
