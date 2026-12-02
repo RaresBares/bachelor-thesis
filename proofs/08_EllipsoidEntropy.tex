@@ -347,14 +347,25 @@ Since $\set{c_1, \dots, c_K}$ is an $\varepsilon$-covering of $\mathcal{E}$, the
 Thus the $K$ balls of radius $\varepsilon$ in $\reals^N$ around $\pi_N(c_1), \dots, \pi_N(c_K)$ cover $\mathcal{E}_N$.
 
 \proofstep{Volume Comparison.}
-Let $\beta_N$ be the volume of the unit ball of $\reals^N$.
-The set $\mathcal{E}_N$ is the image of this ball under the linear map that multiplies the $n$-th coordinate by $\sigma_n$, so
+Let $B_N$ be the closed unit ball of $\reals^N$ and $\beta_N$ its volume.
+Let $D_N$ be the linear map that stretches the $n$-th coordinate by the factor $\sigma_n$,
 \begin{equation}
-  \beta_N\,\sigma_1 \cdots \sigma_N
-  = \mathrm{vol}(\mathcal{E}_N)
-  \leq K\,\beta_N\,\varepsilon^N.
+  D_N : \reals^N \to \reals^N,
+  \qquad
+  D_N(x) \define (\sigma_1 x_1, \dots, \sigma_N x_N).
 \end{equation}
-Dividing by $\beta_N\,\varepsilon^N$ gives the first inequality in \eqref{eq:EllipsoidEntropyLower}, and taking the logarithm gives the second one.
+For $t = D_N(x)$, the sum in the definition of $\mathcal{E}_N$ is $\sum_{n=1}^{N} x_n^2$, so $t \in \mathcal{E}_N$ if and only if $x \in B_N$.
+Hence $\mathcal{E}_N = D_N(B_N)$.
+A linear map multiplies volumes by the absolute value of its determinant, which is $\sigma_1 \cdots \sigma_N$ for $D_N$.
+A ball of radius $\varepsilon$ in $\reals^N$ has volume $\varepsilon^N \beta_N$, and the $K$ balls of the previous step cover $\mathcal{E}_N$, so their total volume is at least that of $\mathcal{E}_N$.
+Together,
+\begin{equation}
+  \sigma_1 \cdots \sigma_N\,\beta_N
+  = \mathrm{vol}\del{D_N(B_N)}
+  = \mathrm{vol}(\mathcal{E}_N)
+  \leq K\,\varepsilon^N \beta_N.
+\end{equation}
+Dividing by $\varepsilon^N \beta_N$ gives the first inequality in \eqref{eq:EllipsoidEntropyLower}, and taking the logarithm gives the second one.
 \end{proof}
 
 \begin{lemma}[Upper Bound on the Covering Number of an Ellipsoid]
