@@ -553,17 +553,14 @@ Hence the element
 lies in $\mathcal{E}$ by \eqref{eq:ellipsoid}.
 
 Third, $f = g$, so that $f \in \mathcal{E}$.
-Let $h \define f - g$.
-By \eqref{eq:EllipsoidCoefficient}, $g$ has the same coefficients $\alpha_n$ as $f$, so $\ip{h}{\vect{e}_n} = 0$ for every $n \in \mathbb{N}$.
-Every element of $\mathcal{E}$ is a series along the $\vect{e}_n$, and the inner product is continuous, so every element of $\mathcal{E}$ is orthogonal to $h$.
-This applies to $g$ and to every $f_k$, and since $f_k \to f$, also $\ip{f}{h} = \lim_{k\to\infty} \ip{f_k}{h} = 0$.
-Hence
+This does not hold for every element of $\mathcal{H}$, because the $\vect{e}_n$ need not span all of $\mathcal{H}$; it holds here because $f$ is the limit of the $f_k$.
+The difference $h \define f - g$ satisfies $\ip{h}{\vect{e}_n} = \alpha_n - \alpha_n = 0$ for every $n$ by \eqref{eq:EllipsoidCoefficient}, so $h$ is orthogonal to every series along the $\vect{e}_n$, in particular to $g$ and to every $f_k$, and therefore
 \begin{equation}
   \norm{h}^2
   = \ip{f}{h} - \ip{g}{h}
-  = 0,
+  = \lim_{k\to\infty} \ip{f_k}{h} - 0
+  = 0.
 \end{equation}
-that is, $f = g$.
 \end{proof}
 
 \subsection{Discussion}
