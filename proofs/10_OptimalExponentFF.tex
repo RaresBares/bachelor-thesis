@@ -56,7 +56,15 @@ As shown in \cref{cor:EllipsoidEntropy}, the metric entropy (\cref{def:CoveringN
 This subsection expresses the set $\farset$ as an ellipsoid in the sense of \cref{def:Ellipsoid}, so that \cref{cor:EllipsoidEntropy} applies to it.
 
 The semi axes $\sigma_n$ in \eqref{eq:FarFieldEllipsoid} are real, but the coefficients $x_n$ are complex, whereas the ellipsoids of \cref{def:Ellipsoid} have real coefficients.
-For this reason, the far-field space is regarded as a vector space over the real numbers, in which every complex coefficient is replaced by its real part and its imaginary part.
+The proofs of \cref{lem:EllipsoidLower,lem:EllipsoidUpper} depend on this, because they compare volumes in $\reals^N$ and round every coefficient to one of finitely many real numbers.
+A complex coefficient consists of two real numbers, its real part and its imaginary part.
+Hence every direction $\vect{u}_n$ in \eqref{eq:FarFieldEllipsoid} corresponds to two real directions, $\vect{u}_n$ and $\mathrm{i}\vect{u}_n$, with the same semi axis $\sigma_n$, so \cref{cor:EllipsoidEntropy} applies to $\farset$ only if every semi axis $\sigma_n$ is counted twice.
+
+This subsection carries out this splitting in three steps.
+First, the far-field space is regarded as a Hilbert space over the real numbers with the same norm.
+Second, one complex direction is shown to give two orthonormal real directions with the same semi axis.
+Third, $\farset$ is written as an ellipsoid in the sense of \cref{def:Ellipsoid}.
+
 The minimax code length (\cref{def:CodeLength}) and the covering number (\cref{def:CoveringNumber}) are defined in terms of the elements of the Hilbert space and its norm.
 The following definition introduces the real far-field space and thereby specifies how the far-field space is regarded as a Hilbert space over the real numbers with the same norm.
 
