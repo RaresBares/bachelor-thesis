@@ -221,18 +221,16 @@ The following remarks combine the bounds of this section for the singular values
 
 \begin{remark}[Bounds for the Singular Values]
 \label[remark]{rem:FFSVBounds}
-Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and for $\ell \in \mathbb{N}$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$ let $\sigma^s_\ell$ be the singular values of the far-field operator (\cref{thm:FFSingularValues}).
-As shown in \cref{prop:FFSingularValueBounds,cor:FFSingularValuesGeometric}, for every $q \in \reals$ with $0 < q < 1$ there exists a constant $C_q \in \reals_{>0}$ such that every $\ell \in \mathbb{N}$ and every $s \in \set{\mathrm{TE}, \mathrm{TM}}$ satisfy
+By \cref{prop:FFSingularValueBounds,cor:FFSingularValuesGeometric}, for every $q \in (0,1)$ there is a constant $C_q \in \reals_{>0}$ such that the singular values $\sigma^s_\ell$ of the far-field operator (\cref{thm:FFSingularValues}) satisfy
 \begin{equation}
   \sigma^s_\ell \leq C_q\, q^\ell,
   \qquad\text{and}\qquad
   \sigma\TE_\ell \geq \frac{1}{2}\, k\sqrt{Z}\, a^{3/2}\, \frac{(ka)^\ell}{(2\ell+1)!!\,\sqrt{2\ell+3}}
-  \quad\text{if } (ka)^2 \leq 2\ell+3.
+  \quad\text{if } (ka)^2 \leq 2\ell+3,
   \label{eq:FFSVDiscussion}
 \end{equation}
-The lower bound in \eqref{eq:FFSVDiscussion} follows by taking the square root in \eqref{eq:MregNormLower}, because \cref{thm:FFSingularValues} defines $\sigma\TE_\ell$ as the product of $k\sqrt{Z}$ and $\norm{\vect{M}\regular_\ell}_{\currents}$.
-Hence the singular values decay faster than every geometric sequence in the degree.
-In particular, for every $\delta \in \reals_{>0}$ only finitely many of them are larger than $\delta$, because the geometric sequence with the terms $C_q\, q^\ell$ is larger than $\delta$ only for finitely many $\ell \in \mathbb{N}$.
+where the lower bound is $k\sqrt{Z}$ times the square root of \eqref{eq:MregNormLower}.
+Hence the singular values decay faster than every geometric sequence, and only finitely many of them are larger than any given $\delta \in \reals_{>0}$.
 \end{remark}
 
 \begin{figure}[H]
