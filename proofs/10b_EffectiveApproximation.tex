@@ -59,18 +59,20 @@ A closely related definition, in which the coefficients are bounded by a constan
 \label{def:effective_exponent}
 A dictionary is a sequence $\dict = (\varphi_i)_{i\in\mathbb{N}}$ of elements of $\mathcal{H}$.
 Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty, let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary, let $\pi$ be a polynomial, and let $M \in \mathbb{N}$.
-For $f \in \mathcal{C}$, an index set $I_{f,M} \subseteq \mathbb{N}$, and coefficients $c_i \in \mathbb{K}$ for $i \in I_{f,M}$, the linear combination
+For a finite index set $I \subseteq \mathbb{N}$ and coefficients $c_i \in \mathbb{K}$ for $i \in I$, the linear combination
 \begin{equation}
-  \sum_{i\in I_{f,M}} c_i\varphi_i
+  \sum_{i\in I} c_i\varphi_i
   \label{eq:AdmissibleApproximation}
 \end{equation}
-is admissible if the index set $I_{f,M}$ has $M$ elements, every index $i \in I_{f,M}$ is at most $\pi(M)$, and the absolute value of every coefficient $c_i$ is at most $\pi(M)$.
+of the dictionary elements with indices in $I$ is admissible if $I$ has $M$ elements, every index $i \in I$ is at most $\pi(M)$, and the absolute value of every coefficient $c_i$ is at most $\pi(M)$.
+For example, for $M = 3$ and $I = \set{2, 5, 7}$, the linear combination is $c_2\varphi_2 + c_5\varphi_5 + c_7\varphi_7$.
+To approximate an element $f \in \mathcal{C}$, the index set $I$ and the coefficients are chosen depending on $f$.
 The largest error of the best admissible linear combinations over $\mathcal{C}$ is
 \begin{equation}
   \varepsilon^\pi_{\mathcal{C},\dict}(M)
   \define \sup_{f\in\mathcal{C}}\
-  \inf_{\substack{I_{f,M} \subseteq \set{1,\dots,\pi(M)},\\ \abs{I_{f,M}} = M,\ \abs{c_i} \leq \pi(M)}}
-  \norm*{f - \sum_{i\in I_{f,M}} c_i\varphi_i}.
+  \inf_{\substack{I \subseteq \set{1,\dots,\pi(M)},\\ \abs{I} = M,\ \abs{c_i} \leq \pi(M)}}
+  \norm*{f - \sum_{i\in I} c_i\varphi_i}.
   \label{eq:EffectiveError}
 \end{equation}
 The effective best $M$-term approximation rate of $\mathcal{C}$ in the dictionary $\dict$ is
