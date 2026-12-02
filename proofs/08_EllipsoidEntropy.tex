@@ -399,28 +399,59 @@ The first inequality holds because the semi axes are nonincreasing, so $\sigma_n
 The last inequality holds because $\sigma_{N+1} \leq \varepsilon/4$, since exactly $N = n(\varepsilon/4)$ semi axes are larger than $\varepsilon/4$, and because the sum is at most the full sum in \eqref{eq:ellipsoid}, which is at most $1$.
 
 \proofstep{Grid.}
-Let
+The element $f_N$ is determined by its $N$ coefficients $\alpha_1, \dots, \alpha_N$, and each of them lies in the interval $[-\sigma_1, \sigma_1]$, because $\alpha_n^2 \leq \sigma_n^2 \leq \sigma_1^2$ by \eqref{eq:ellipsoid}.
+The idea is to round each of these $N$ coefficients to one of finitely many values with an error of at most $h/2$, where the step size
 \begin{equation}
-  h \define \frac{\varepsilon}{2\sqrt{N}},
-  \qquad
-  T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil.
+  h \define \frac{\varepsilon}{2\sqrt{N}}
+  \qquad\text{satisfies}\qquad
+  \sqrt{N}\,\frac{h}{2} = \frac{\varepsilon}{4}.
+  \label{eq:EllipsoidStepSize}
 \end{equation}
-Divide the interval $[-\sigma_1, \sigma_1]$ into $T$ intervals of equal length, which is at most $h$, and let
+This choice makes the $N$ rounding errors together at most $\varepsilon/4$, as the next step shows.
+To obtain the finitely many values, divide the interval $[-\sigma_1, \sigma_1]$ into
 \begin{equation}
-  G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : \text{every } t_n \text{ is the midpoint of one of these intervals} }.
+  T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil
 \end{equation}
-The set $G$ has $T^N$ elements.
+intervals of equal length $2\sigma_1/T$.
+Because $T$ is rounded up, this length is at most $h$.
+The midpoints of these intervals are
+\begin{equation}
+  \tau_j \define -\sigma_1 + (2j-1)\,\frac{\sigma_1}{T},
+  \qquad j \in \set{1, \dots, T},
+\end{equation}
+and every number in $[-\sigma_1, \sigma_1]$ has distance at most $h/2$ to the midpoint of an interval that contains it.
+The grid consists of the elements whose first $N$ coefficients are midpoints and whose other coefficients vanish,
+\begin{equation}
+  G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : t_1, \dots, t_N \in \set{\tau_1, \dots, \tau_T} }.
+\end{equation}
+Each of the $N$ coefficients is one of $T$ midpoints, so $G$ has $T^N$ elements.
+\Cref{fig:EllipsoidGridCover} shows the grid for $N = 2$, $\sigma_1 = 3$ and $h = 1$, where $T = 6$ and $G$ consists of the $36$ midpoints of the square cells.
 
 \proofstep{Rounding.}
-Every coefficient $\alpha_n$ lies in $[-\sigma_1, \sigma_1]$ by \eqref{eq:ellipsoid}, so it has distance at most $h/2$ to some midpoint $t_n$.
-The grid point $g \define \sum_{n=1}^{N} t_n\vect{e}_n$ then satisfies
-\begin{equation}
+For $n \in \set{1, \dots, N}$, let $t_n$ be the midpoint of an interval that contains $\alpha_n$, so that $\abs{\alpha_n - t_n} \leq h/2$, and let $g \define \sum_{n=1}^{N} t_n\vect{e}_n \in G$.
+Then
+\begin{align}
   \norm{f - g}
-  \leq \norm{f - f_N} + \del{\sum_{n=1}^{N} (\alpha_n - t_n)^2}^{1/2}
-  \overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \sqrt{N}\,\frac{h}{2}
-  = \frac{\varepsilon}{2}.
+  &\leq \norm{f - f_N} + \norm{f_N - g}
+  = \norm{f - f_N} + \del{\sum_{n=1}^{N} (\alpha_n - t_n)^2}^{1/2}
+  \notag \\
+  &\overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \del{N\,\frac{h^2}{4}}^{1/2}
+  \overset{\eqref{eq:EllipsoidStepSize}}{=} \frac{\varepsilon}{2}.
   \label{eq:EllipsoidRounding}
-\end{equation}
+\end{align}
+The first inequality is the triangle inequality, and the equality holds because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal.
+In the second inequality, each of the $N$ terms of the sum is at most $(h/2)^2$.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ellipsoid_grid_cover}
+  \caption{The construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$, $\sigma_1 = 3$ and $h = 1$.
+    All coefficients lie in $[-\sigma_1, \sigma_1]$, so the ellipse lies in the square with side $2\sigma_1$.
+    Each side is divided into $T = 6$ intervals of length $h$, which divides the square into $36$ cells, and the grid points are the midpoints of the cells (dots).
+    An element $f$ is rounded to the midpoint $g$ of its cell.
+    A grid point $g$ outside the ellipse whose ball of radius $\varepsilon/2$ (dashed) intersects the ellipse is replaced by an element $c_g$ of the ellipse in this ball.}
+  \label{fig:EllipsoidGridCover}
+\end{figure}
 
 \proofstep{Centers in the Ellipsoid.}
 The grid points need not lie in $\mathcal{E}$.
@@ -439,18 +470,6 @@ Since $T < 2\sigma_1/h + 1$,
 which is \eqref{eq:EllipsoidEntropyUpper}.
 \end{proof}
 
-\begin{figure}[H]
-  \centering
-  \input{figures/ellipsoid_grid_cover}
-  \caption{The construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$.
-    The ellipse lies in the square with side $2\sigma_1$.
-    The square is partitioned into cells of side at most $h$, and the grid points are the midpoints of the cells (dots).
-    An element $f$ is rounded to the midpoint $g$ of its cell.
-    A grid point $g$ outside the ellipse whose ball of radius $\varepsilon/2$ (dashed) intersects the ellipse is replaced by an element $c_g$ of the ellipse in this ball.}
-  \label{fig:EllipsoidGridCover}
-\end{figure}
-
-\Cref{fig:EllipsoidGridCover} illustrates the proof of \cref{lem:EllipsoidUpper}.
 The following corollary combines the two lemmas.
 
 \begin{corrolary}[Metric Entropy of an Ellipsoid]
