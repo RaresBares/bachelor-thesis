@@ -233,11 +233,8 @@ The upper bound follows from \cref{lem:CodeLengthUpper}, because the covering nu
 \subsection{Counting Balls for an Ellipsoid}
 \label{sec:CountingBalls}
 
-As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
-This subsection bounds the metric entropy of an ellipsoid in terms of its semi axes.
-Bounds of this type were first proved by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.
-
-The following definition introduces ellipsoids in $\mathcal{H}$, the coefficients of their elements and the counting function of their semi axes, and thereby specifies the sets whose metric entropy is bounded in this subsection.
+By \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is determined by its metric entropy (\cref{def:CoveringNumber}).
+This subsection bounds the metric entropy of an ellipsoid in terms of its semi axes, as first done by Kolmogorov and Tikhomirov \cite{Kolmogorov1959}.
 
 \begin{definition}[Ellipsoid and Counting Function]
 \label{def:Ellipsoid}
@@ -253,69 +250,36 @@ The ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$ is the set
   \mathcal{E} \define \set*{ \sum_{n=1}^{\infty} \alpha_n \vect{e}_n : \alpha_n \in \reals,\ \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2} \leq 1 }.
   \label{eq:ellipsoid}
 \end{equation}
-For $f \in \mathcal{E}$ and $n \in \mathbb{N}$, the $n$-th coefficient of $f$ is
+The numbers $\alpha_n$ are the coefficients of the element; by orthonormality,
 \begin{equation}
-  \alpha_n \define \ip{f}{\vect{e}_n}.
+  \alpha_n = \ip{f}{\vect{e}_n}
+  \qquad\text{for } f = \sum_{m=1}^{\infty} \alpha_m \vect{e}_m \in \mathcal{E}.
   \label{eq:EllipsoidCoefficient}
 \end{equation}
-For $\delta \in \reals_{>0}$, the counting function $n(\delta)$ is the number of semi axes larger than $\delta$,
+For $\delta \in \reals_{>0}$, the counting function is the number of semi axes larger than $\delta$,
 \begin{equation}
   n(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta}.
   \label{eq:counting_function}
 \end{equation}
 \end{definition}
 
-An element of $\mathcal{E}$ is a series along the orthonormal sequence $(\vect{e}_n)_{n\in\mathbb{N}}$ whose coefficients, divided by the corresponding semi axes, have squares with sum at most one.
-The counting function $n(\delta)$ is the number of directions $\vect{e}_n$ whose semi axis is larger than $\delta$.
-The following remark verifies that the series in \eqref{eq:ellipsoid} converges and that the counting function is finite.
+The following remark checks that this definition makes sense.
 
 \begin{remark}[Convergence and Finiteness of the Counting Function]
 \label[remark]{rem:EllipsoidWellDefined}
 Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
-The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and the coefficients $\alpha_n$ in \eqref{eq:ellipsoid} satisfy
+The series in \eqref{eq:ellipsoid} converges in $\mathcal{H}$, because $(\vect{e}_n)_{n\in\mathbb{N}}$ is orthonormal and
 \begin{equation}
   \sum_{n=1}^{\infty} \alpha_n^2
   \leq \sigma_1^2 \sum_{n=1}^{\infty} \frac{\alpha_n^2}{\sigma_n^2}
   \leq \sigma_1^2.
   \label{eq:EllipsoidBounded}
 \end{equation}
-By \eqref{eq:SemiAxes}, the counting function is finite, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
+The counting function is finite by \eqref{eq:SemiAxes}, and the semi axes larger than $\delta \in \reals_{>0}$ are $\sigma_1, \dots, \sigma_{n(\delta)}$.
 \end{remark}
 
-The bounds of this subsection depend on how the semi axes compare with the radius of the balls of a covering.
-The following example covers a two-dimensional section of an ellipsoid whose second semi axis is smaller than this radius.
-
-\begin{example}[Ellipse with a Small Semi Axis]
-\label[example]{ex:ThinEllipse}
-Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$ (\cref{def:Ellipsoid}), with $\sigma_1 = 3$ and $\sigma_2 = 1$, and let $\varepsilon \define 3/2$.
-The set $\mathcal{E}_2$ of the elements of $\mathcal{E}$ whose coefficients $\alpha_n$ vanish for every $n \in \mathbb{N}$ with $n \geq 3$ is the ellipse
-\begin{equation}
-  \mathcal{E}_2 = \set*{ \alpha_1\vect{e}_1 + \alpha_2\vect{e}_2 : \alpha_1, \alpha_2 \in \reals,\ \frac{\alpha_1^2}{9} + \alpha_2^2 \leq 1 }.
-  \label{eq:ThinEllipse}
-\end{equation}
-Every element $\alpha_1\vect{e}_1 + \alpha_2\vect{e}_2$ of $\mathcal{E}_2$ satisfies $\alpha_1 \in [-3, 3]$ and $\alpha_2 \in [-1, 1]$, so there is a $c \in \set{-2, 0, 2}$ with $\alpha_1 \in [c-1, c+1]$, and the orthonormality of $\vect{e}_1$ and $\vect{e}_2$ gives
-\begin{equation}
-  \norm{\alpha_1\vect{e}_1 + \alpha_2\vect{e}_2 - c\,\vect{e}_1}^2
-  = (\alpha_1 - c)^2 + \alpha_2^2
-  \leq 2
-  < \varepsilon^2.
-  \label{eq:ThinEllipseDistance}
-\end{equation}
-Hence the three elements $-2\vect{e}_1$, $\vect{0}$ and $2\vect{e}_1$ of $\mathcal{E}_2$ form an $\varepsilon$-covering of $\mathcal{E}_2$ (\cref{def:CoveringNumber}).
-The centers of these three balls lie on the first axis, and the semi axis $\sigma_2$, which is smaller than $\varepsilon$, requires no further centers.
-\end{example}
-
-\begin{figure}[H]
-  \centering
-  \input{figures/thin_ellipse_cover}
-  \caption{The ellipse $\mathcal{E}_2$ of \cref{ex:ThinEllipse} with the semi axes $\sigma_1 = 3$ and $\sigma_2 = 1$, covered by three discs of radius $\varepsilon = 3/2$ (dashed) whose centers lie on the first axis.
-    The semi axis $\sigma_2$ is smaller than $\varepsilon$, so no centers off the first axis are required.}
-  \label{fig:ThinEllipseCover}
-\end{figure}
-
-\Cref{fig:ThinEllipseCover} illustrates \cref{ex:ThinEllipse}.
-In this example, all centers lie in the direction $\vect{e}_1$ of the semi axis that is larger than $\varepsilon$.
-The following two lemmas bound the covering number (\cref{def:CoveringNumber}) of an ellipsoid by the semi axes that are larger than a constant multiple of $\varepsilon$.
+The following two lemmas bound the covering number of an ellipsoid from below and from above.
+Both bounds depend only on the semi axes that are larger than a constant multiple of the radius of the balls.
 
 \begin{lemma}[Lower Bound on the Covering Number of an Ellipsoid]
 \label[lemma]{lem:EllipsoidLower}
@@ -332,19 +296,19 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof compares volumes in the directions of the semi axes larger than $\varepsilon$.
 Let $N \define n(\varepsilon)$, which is at least $1$ because $\sigma_1 > \varepsilon$.
-If $\mathcal{E}$ has no $\varepsilon$-covering, then \eqref{eq:EllipsoidEntropyLower} holds because the covering number is infinite.
+If $\mathcal{E}$ has no $\varepsilon$-covering, the covering number is infinite and \eqref{eq:EllipsoidEntropyLower} holds.
 Otherwise, let $\set{c_1, \dots, c_K}$ be an $\varepsilon$-covering of $\mathcal{E}$ with $K = \covnum(\varepsilon;\mathcal{E})$ elements.
+The proof compares volumes in the first $N$ directions.
 
 \proofstep{Projection.}
-Let the map $\pi_N$ be defined by
+Let
 \begin{equation}
   \pi_N : \mathcal{E} \to \reals^N,
   \qquad
   \pi_N(f) \define \del{\ip{f}{\vect{e}_1}, \dots, \ip{f}{\vect{e}_N}}.
 \end{equation}
-For $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, $n \in \mathbb{N}$, the orthonormality of $(\vect{e}_n)_{n\in\mathbb{N}}$ gives
+For $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, orthonormality gives
 \begin{equation}
   \norm{\pi_N(f) - \pi_N(c)}_2^2
   = \sum_{n=1}^{N} (\alpha_n - \gamma_n)^2
@@ -352,26 +316,26 @@ For $f, c \in \mathcal{E}$ with coefficients $\alpha_n$ and $\gamma_n$, $n \in \
   = \norm{f - c}^2,
   \label{eq:ProjectionContraction}
 \end{equation}
-where $\norm{\cdot}_2$ is the Euclidean norm on $\reals^N$.
+where $\norm{\cdot}_2$ is the Euclidean norm.
 Hence $\pi_N$ does not increase distances.
 
 \proofstep{Covering in $\reals^N$.}
-Every element $t$ of the set
+Let
 \begin{equation}
-  \mathcal{E}_N \define \set*{ (t_1, \dots, t_N) \in \reals^N : \sum_{n=1}^{N} \frac{t_n^2}{\sigma_n^2} \leq 1 }
+  \mathcal{E}_N \define \set*{ t \in \reals^N : \sum_{n=1}^{N} \frac{t_n^2}{\sigma_n^2} \leq 1 }.
 \end{equation}
-satisfies $t = \pi_N(f)$ for the element $f \define \sum_{n=1}^{N} t_n\vect{e}_n$ of $\mathcal{E}$.
-By \eqref{eq:ProjectionContraction}, the closed balls of radius $\varepsilon$ in $\reals^N$ centered at $\pi_N(c_1), \dots, \pi_N(c_K)$ therefore cover $\mathcal{E}_N$.
+Every $t \in \mathcal{E}_N$ is the image under $\pi_N$ of the element $\sum_{n=1}^{N} t_n\vect{e}_n$ of $\mathcal{E}$.
+By \eqref{eq:ProjectionContraction}, the $K$ balls of radius $\varepsilon$ in $\reals^N$ around $\pi_N(c_1), \dots, \pi_N(c_K)$ therefore cover $\mathcal{E}_N$.
 
 \proofstep{Volume Comparison.}
-Let $\beta_N$ be the volume of the closed unit ball of $\reals^N$.
-The set $\mathcal{E}_N$ is the image of this ball under the linear map that multiplies the $n$-th coordinate by $\sigma_n$, so comparing volumes gives
+Let $\beta_N$ be the volume of the unit ball of $\reals^N$.
+The set $\mathcal{E}_N$ is the image of this ball under the linear map that multiplies the $n$-th coordinate by $\sigma_n$, so
 \begin{equation}
-  \beta_N\,\sigma_1 \cdots \sigma_N \leq K\,\beta_N\,\varepsilon^N
-  \qquad\text{and hence}\qquad
-  K \geq \prod_{n=1}^{n(\varepsilon)} \frac{\sigma_n}{\varepsilon}.
+  \beta_N\,\sigma_1 \cdots \sigma_N
+  = \mathrm{vol}(\mathcal{E}_N)
+  \leq K\,\beta_N\,\varepsilon^N.
 \end{equation}
-This is the first inequality in \eqref{eq:EllipsoidEntropyLower}, and the second one follows by taking the logarithm.
+Dividing by $\beta_N\,\varepsilon^N$ gives the first inequality in \eqref{eq:EllipsoidEntropyLower}, and taking the logarithm gives the second one.
 \end{proof}
 
 \begin{lemma}[Upper Bound on the Covering Number of an Ellipsoid]
@@ -385,11 +349,12 @@ Then
 \end{equation}
 \end{lemma}
 \begin{proof}
-The proof constructs an $\varepsilon$-covering of $\mathcal{E}$ from a grid in the directions of the semi axes larger than $\varepsilon/4$.
 Let $N \define n(\varepsilon/4)$, which is at least $1$ because $\sigma_1 > \varepsilon/4$.
-Let $f \in \mathcal{E}$ have the coefficients $\alpha_n$, $n \in \mathbb{N}$, and let $f_N \define \sum_{n=1}^{N} \alpha_n\vect{e}_n$.
+The proof places a grid in the first $N$ directions and shows that the grid points close to $\mathcal{E}$ give an $\varepsilon$-covering.
+Let $f \in \mathcal{E}$ have the coefficients $\alpha_n$, $n \in \mathbb{N}$.
 
 \proofstep{Truncation.}
+Let $f_N \define \sum_{n=1}^{N} \alpha_n\vect{e}_n$.
 The semi axes $\sigma_n$ with $n > N$ are at most $\varepsilon/4$, so
 \begin{equation}
   \norm{f - f_N}^2
@@ -404,53 +369,40 @@ Let
 \begin{equation}
   h \define \frac{\varepsilon}{2\sqrt{N}},
   \qquad
-  T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil,
-  \qquad
-  \tau_j \define -\sigma_1 + (2j - 1)\,\frac{\sigma_1}{T}
-  \quad \text{for } j \in \set{1, \dots, T}.
+  T \define \left\lceil \frac{2\sigma_1}{h} \right\rceil.
 \end{equation}
-The numbers $\tau_1, \dots, \tau_T$ are the midpoints of $T$ intervals of length at most $h$ that partition $[-\sigma_1, \sigma_1]$.
-The set of grid points
+Divide the interval $[-\sigma_1, \sigma_1]$ into $T$ intervals of equal length, which is at most $h$, and let
 \begin{equation}
-  G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : t_1, \dots, t_N \in \set{\tau_1, \dots, \tau_T} }
+  G \define \set*{ \sum_{n=1}^{N} t_n\vect{e}_n : \text{every } t_n \text{ is the midpoint of one of these intervals} }.
 \end{equation}
-has $T^N$ elements.
+The set $G$ has $T^N$ elements.
 
 \proofstep{Rounding.}
-By \eqref{eq:ellipsoid}, every coefficient $\alpha_n$ lies in the interval $[-\sigma_1, \sigma_1]$, so for every $n \in \set{1, \dots, N}$ there is a grid value $t_n$ with distance at most $h/2$ to $\alpha_n$.
-The grid point $g \define \sum_{n=1}^{N} t_n\vect{e}_n$ satisfies
-\begin{equation}
-  \norm{f_N - g}^2
-  = \sum_{n=1}^{N} (\alpha_n - t_n)^2
-  \leq N\,\del{\frac{h}{2}}^2
-  = \del{\frac{\varepsilon}{4}}^2,
-\end{equation}
-and hence
+Every coefficient $\alpha_n$ lies in $[-\sigma_1, \sigma_1]$ by \eqref{eq:ellipsoid}, so it has distance at most $h/2$ to some midpoint $t_n$.
+The grid point $g \define \sum_{n=1}^{N} t_n\vect{e}_n$ then satisfies
 \begin{equation}
   \norm{f - g}
-  \leq \norm{f - f_N} + \norm{f_N - g}
-  \overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{2}.
+  \leq \norm{f - f_N} + \del{\sum_{n=1}^{N} (\alpha_n - t_n)^2}^{1/2}
+  \overset{\eqref{eq:EllipsoidTruncation}}{\leq} \frac{\varepsilon}{4} + \sqrt{N}\,\frac{h}{2}
+  = \frac{\varepsilon}{2}.
   \label{eq:EllipsoidRounding}
 \end{equation}
 
 \proofstep{Centers in the Ellipsoid.}
 The grid points need not lie in $\mathcal{E}$.
-For every grid point $g$ for which an element of $\mathcal{E}$ with distance at most $\varepsilon/2$ to $g$ exists, choose such an element $c_g \in \mathcal{E}$, so that
-\begin{equation}
-  \norm{g - c_g} \leq \frac{\varepsilon}{2}.
-\end{equation}
-By \eqref{eq:EllipsoidRounding}, every $f \in \mathcal{E}$ has distance at most $\varepsilon/2$ to a grid point $g$, for which $c_g$ therefore exists, and by the triangle inequality $f$ has distance at most $\varepsilon$ to $c_g$.
+For every $g \in G$ that has distance at most $\varepsilon/2$ to some element of $\mathcal{E}$, choose such an element $c_g \in \mathcal{E}$.
+By \eqref{eq:EllipsoidRounding}, every $f \in \mathcal{E}$ has distance at most $\varepsilon/2$ to some $g \in G$, so $c_g$ exists, and by the triangle inequality $f$ has distance at most $\varepsilon$ to $c_g$.
 Hence the elements $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$ with at most $T^N$ elements.
 
 \proofstep{Counting.}
-Since rounding up increases a number by less than $1$,
+Since $T < 2\sigma_1/h + 1$,
 \begin{equation}
   \log\covnum(\varepsilon;\mathcal{E})
   \leq N \log T
   \leq N \log\del{\frac{2\sigma_1}{h} + 1}
   = N \log\del{\frac{4\sqrt{N}\,\sigma_1}{\varepsilon} + 1},
 \end{equation}
-which is \eqref{eq:EllipsoidEntropyUpper} with $N = n(\varepsilon/4)$.
+which is \eqref{eq:EllipsoidEntropyUpper}.
 \end{proof}
 
 \begin{figure}[H]
@@ -464,7 +416,8 @@ which is \eqref{eq:EllipsoidEntropyUpper} with $N = n(\varepsilon/4)$.
   \label{fig:EllipsoidGridCover}
 \end{figure}
 
-\Cref{fig:EllipsoidGridCover} illustrates the construction in the proof of \cref{lem:EllipsoidUpper} for $N = 2$.
+\Cref{fig:EllipsoidGridCover} illustrates the proof of \cref{lem:EllipsoidUpper}.
+The following corollary combines the two lemmas.
 
 \begin{corrolary}[Metric Entropy of an Ellipsoid]
 \label[corrolary]{cor:EllipsoidEntropy}
@@ -482,26 +435,19 @@ The two inequalities are \cref{lem:EllipsoidLower,lem:EllipsoidUpper}.
 By Munkres \cite[Theorem~45.1]{Munkres2000}, a closed subset of a Hilbert space is compact if it has an $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$.
 
 \proofstep{Existence of Coverings.}
-For $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs an $\varepsilon$-covering of $\mathcal{E}$.
-For $\varepsilon \in \reals$ with $\varepsilon \geq \sigma_1$, the set $\set{0}$ is one, because every $f \in \mathcal{E}$ has norm at most $\sigma_1$ by \eqref{eq:EllipsoidBounded}.
+For $\varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs an $\varepsilon$-covering of $\mathcal{E}$.
+For $\varepsilon \geq \sigma_1$, the set $\set{0}$ is one, because every element of $\mathcal{E}$ has norm at most $\sigma_1$ by \eqref{eq:EllipsoidBounded}.
 
 \proofstep{Closedness.}
-Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to $f \in \mathcal{H}$, and let $\alpha^{(k)}_n$, $n \in \mathbb{N}$, be the coefficients of $f_k$.
-The closed linear span of $\set{\vect{e}_n : n \in \mathbb{N}}$ contains every $f_k$ and hence $f$, so $f = \sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ with $\alpha_n \define \ip{f}{\vect{e}_n}$.
-By the Cauchy--Schwarz inequality,
-\begin{equation}
-  \abs{\alpha^{(k)}_n - \alpha_n}
-  = \abs{\ip{f_k - f}{\vect{e}_n}}
-  \leq \norm{f_k - f}
-  \xrightarrow{k \to \infty} 0,
-\end{equation}
-so for every $N \in \mathbb{N}$
+Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to $f \in \mathcal{H}$.
+Every $f_k$ lies in the closed linear span of the $\vect{e}_n$, hence so does $f$, and $f = \sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ with $\alpha_n \define \ip{f}{\vect{e}_n}$.
+By the Cauchy--Schwarz inequality, the coefficients $\alpha^{(k)}_n$ of $f_k$ converge to $\alpha_n$, so for every $N \in \mathbb{N}$
 \begin{equation}
   \sum_{n=1}^{N} \frac{\alpha_n^2}{\sigma_n^2}
   = \lim_{k\to\infty} \sum_{n=1}^{N} \frac{(\alpha^{(k)}_n)^2}{\sigma_n^2}
   \leq 1.
 \end{equation}
-Hence the infinite sum is at most $1$ as well, and $f \in \mathcal{E}$ by \eqref{eq:ellipsoid}.
+Letting $N \to \infty$ shows $f \in \mathcal{E}$.
 \end{proof}
 
 \subsection{Discussion}
