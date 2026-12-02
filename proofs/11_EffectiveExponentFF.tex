@@ -148,15 +148,30 @@ By \eqref{eq:VSHDictionaryCount}, the dictionary elements in \eqref{eq:FFTruncat
   2L_M(L_M+2) \overset{\eqref{eq:FFTruncationDegreeDef}}{\leq} M.
   \label{eq:FFTruncationSize}
 \end{equation}
-By \eqref{eq:FFTruncationSize}, adding the remaining indices in $\set{1,\dots,M}$ with coefficient $0$ expresses $f_M$ as a linear combination with the index set $\set{1,\dots,M}$, which has $M$ elements.
-Since the absolute values of $x_{\ell m}$ and $y_{\ell m}$ are at most $1$ by \eqref{eq:FFElementExpansion}, the indices and the coefficients satisfy
-\begin{equation}
-  \set{1,\dots,M} \subseteq \set{1,\dots,\pi(M)},
-  \qquad
-  \abs{\sigma\TE_\ell x_{\ell m}},\ \abs{\sigma\TM_\ell y_{\ell m}} \leq \sigma_{\max} \overset{\eqref{eq:FFPolynomial}}{\leq} \pi(M).
-  \label{eq:FFAdmissibility}
-\end{equation}
-By \eqref{eq:FFAdmissibility}, this linear combination is admissible.
+\proofstep{Admissibility.}
+By \cref{def:effective_exponent}, the linear combination $f_M$ is admissible if it satisfies the following three conditions.
+\begin{enumerate}[label=(\alph*)]
+  \item \emph{Number of terms.}
+  By \eqref{eq:FFTruncationSize}, $f_M$ uses only the first $2L_M(L_M+2) \leq M$ elements of the VSH dictionary.
+  Adding the remaining indices in $\set{1,\dots,M}$ with coefficient $0$ expresses $f_M$ as a linear combination with the index set $I = \set{1,\dots,M}$, which has $M$ elements.
+  \item \emph{Search depth.}
+  Every index in $I$ is at most $M$, and
+  \begin{equation}
+    M \leq M + \lceil\sigma_{\max}\rceil \overset{\eqref{eq:FFPolynomial}}{=} \pi(M).
+    \label{eq:FFSearchDepth}
+  \end{equation}
+  Hence $f_M$ uses only dictionary elements among the first $\pi(M)$ ones, that is, the search depth of $f_M$ is at most $\pi(M)$.
+  \item \emph{Size of the coefficients.}
+  The coefficients of the dictionary elements in \eqref{eq:FFTruncation} are $\sigma\TE_\ell x_{\ell m}$ and $\sigma\TM_\ell y_{\ell m}$, together with the added coefficients $0$.
+  Every single term of the sum in \eqref{eq:FFElementExpansion} is at most the whole sum, which is at most $1$, so $\abs{x_{\ell m}} \leq 1$ and $\abs{y_{\ell m}} \leq 1$.
+  Hence
+  \begin{equation}
+    \abs{\sigma\TE_\ell\, x_{\ell m}} \leq \sigma\TE_\ell \overset{\eqref{eq:FFPolynomial}}{\leq} \sigma_{\max} \leq \lceil\sigma_{\max}\rceil \overset{\eqref{eq:FFPolynomial}}{\leq} \pi(M),
+    \label{eq:FFAdmissibility}
+  \end{equation}
+  and in the same way $\abs{\sigma\TM_\ell\, y_{\ell m}} \leq \pi(M)$.
+\end{enumerate}
+Thus $f_M$ is admissible.
 
 \proofstep{Error.}
 Let $q \in \reals$ with $0 < q < 1$, and let $C_q \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric}.
