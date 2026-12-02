@@ -461,10 +461,24 @@ The first inequality is the triangle inequality, and the equality holds because 
 \end{figure}
 
 \proofstep{Centers in the Ellipsoid.}
-The grid points need not lie in $\mathcal{E}$.
-For every $g \in G$ that has distance at most $\varepsilon/2$ to some element of $\mathcal{E}$, choose such an element $c_g \in \mathcal{E}$.
-By \eqref{eq:EllipsoidRounding}, every $f \in \mathcal{E}$ has distance at most $\varepsilon/2$ to some $g \in G$, so $c_g$ exists, and by the triangle inequality $f$ has distance at most $\varepsilon$ to $c_g$.
-Hence the elements $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$ with at most $T^N$ elements.
+The grid points need not lie in $\mathcal{E}$, but the centers of an $\varepsilon$-covering of $\mathcal{E}$ must lie in $\mathcal{E}$ (\cref{def:CoveringNumber}).
+Therefore, for every $g \in G$ that has distance at most $\varepsilon/2$ to some element of $\mathcal{E}$, choose such an element $c_g \in \mathcal{E}$, so that
+\begin{equation}
+  \norm{g - c_g} \leq \frac{\varepsilon}{2}.
+  \label{eq:EllipsoidCenterDistance}
+\end{equation}
+Now let $f \in \mathcal{E}$.
+By \eqref{eq:EllipsoidRounding}, there is a $g \in G$ with $\norm{f - g} \leq \varepsilon/2$.
+In particular, $g$ has distance at most $\varepsilon/2$ to the element $f$ of $\mathcal{E}$, so $c_g$ exists.
+The triangle inequality gives
+\begin{equation}
+  \norm{f - c_g}
+  \leq \norm{f - g} + \norm{g - c_g}
+  \overset{\eqref{eq:EllipsoidRounding},\,\eqref{eq:EllipsoidCenterDistance}}{\leq} \frac{\varepsilon}{2} + \frac{\varepsilon}{2}
+  = \varepsilon.
+\end{equation}
+Moving the center from $g$ to $c_g$ thus costs a second distance $\varepsilon/2$, which is why the grid is built for $\varepsilon/2$ and the result is an $\varepsilon$-covering.
+Hence the elements $c_g$ form an $\varepsilon$-covering of $\mathcal{E}$, and there are at most as many of them as grid points, namely at most $T^N$.
 
 \proofstep{Counting.}
 Since $T < 2\sigma_1/h + 1$,
