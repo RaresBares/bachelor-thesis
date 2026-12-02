@@ -496,7 +496,7 @@ The following corollary combines the two lemmas.
 \begin{corrolary}[Metric Entropy of an Ellipsoid]
 \label[corrolary]{cor:EllipsoidEntropy}
 Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$, $n \in \mathbb{N}$, and counting function $n(\cdot)$ (\cref{def:Ellipsoid}).
-Then $\mathcal{E}$ is compact, and for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
+Then for every $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$,
 \begin{equation}
   \sum_{n:\,\sigma_n > \varepsilon} \log\frac{\sigma_n}{\varepsilon}
   \leq \log\covnum(\varepsilon;\mathcal{E})
@@ -505,15 +505,18 @@ Then $\mathcal{E}$ is compact, and for every $\varepsilon \in \reals$ with $0 < 
 \end{equation}
 \end{corrolary}
 \begin{proof}
-The two inequalities are \cref{lem:EllipsoidLower,lem:EllipsoidUpper}.
-By Munkres \cite[Theorem~45.1]{Munkres2000}, a closed subset of a Hilbert space is compact if it has an $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$.
+The first inequality is \cref{lem:EllipsoidLower}, and the second one is \cref{lem:EllipsoidUpper}.
+\end{proof}
 
-\proofstep{Existence of Coverings.}
-For $\varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs an $\varepsilon$-covering of $\mathcal{E}$.
+The following remark shows that every ellipsoid is compact.
+
+\begin{remark}[Compactness of an Ellipsoid]
+\label[remark]{rem:EllipsoidCompact}
+Let $\mathcal{E}$ be an ellipsoid with semi axes $\sigma_n$ along $\vect{e}_n$, $n \in \mathbb{N}$ (\cref{def:Ellipsoid}).
+Then $\mathcal{E}$ is compact, because a closed subset of a Hilbert space that has a finite $\varepsilon$-covering for every $\varepsilon \in \reals_{>0}$ is compact.
+For $\varepsilon < \sigma_1$, the proof of \cref{lem:EllipsoidUpper} constructs a finite $\varepsilon$-covering of $\mathcal{E}$.
 For $\varepsilon \geq \sigma_1$, the set $\set{0}$ is one, because every element of $\mathcal{E}$ has norm at most $\sigma_1$ by \eqref{eq:EllipsoidBounded}.
-
-\proofstep{Closedness.}
-Let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to $f \in \mathcal{H}$.
+To see that $\mathcal{E}$ is closed, let $(f_k)_{k\in\mathbb{N}}$ be a sequence in $\mathcal{E}$ that converges to $f \in \mathcal{H}$.
 Every $f_k$ lies in the closed linear span of the $\vect{e}_n$, hence so does $f$, and $f = \sum_{n=1}^{\infty} \alpha_n \vect{e}_n$ with $\alpha_n \define \ip{f}{\vect{e}_n}$.
 By the Cauchy--Schwarz inequality, the coefficients $\alpha^{(k)}_n$ of $f_k$ converge to $\alpha_n$, so for every $N \in \mathbb{N}$
 \begin{equation}
@@ -522,7 +525,7 @@ By the Cauchy--Schwarz inequality, the coefficients $\alpha^{(k)}_n$ of $f_k$ co
   \leq 1.
 \end{equation}
 Letting $N \to \infty$ shows $f \in \mathcal{E}$.
-\end{proof}
+\end{remark}
 
 \subsection{Discussion}
 
