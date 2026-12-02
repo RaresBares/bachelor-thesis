@@ -332,8 +332,19 @@ Let
 \begin{equation}
   \mathcal{E}_N \define \set*{ t \in \reals^N : \sum_{n=1}^{N} \frac{t_n^2}{\sigma_n^2} \leq 1 }.
 \end{equation}
-Every $t \in \mathcal{E}_N$ is the image under $\pi_N$ of the element $\sum_{n=1}^{N} t_n\vect{e}_n$ of $\mathcal{E}$.
-By \eqref{eq:ProjectionContraction}, the $K$ balls of radius $\varepsilon$ in $\reals^N$ around $\pi_N(c_1), \dots, \pi_N(c_K)$ therefore cover $\mathcal{E}_N$.
+This set is the image $\pi_N(\mathcal{E})$.
+Indeed, the coefficients of every $f \in \mathcal{E}$ satisfy the condition in \eqref{eq:ellipsoid}, so its first $N$ coefficients satisfy the condition defining $\mathcal{E}_N$.
+Conversely, every $t \in \mathcal{E}_N$ is $\pi_N(f)$ for the element $f \define \sum_{n=1}^{N} t_n\vect{e}_n$ of $\mathcal{E}$.
+
+Now let $t \in \mathcal{E}_N$ and choose $f \in \mathcal{E}$ with $\pi_N(f) = t$.
+Since $\set{c_1, \dots, c_K}$ is an $\varepsilon$-covering of $\mathcal{E}$, there is an $i \in \set{1, \dots, K}$ with $\norm{f - c_i} \leq \varepsilon$, and hence
+\begin{equation}
+  \norm{t - \pi_N(c_i)}_2
+  = \norm{\pi_N(f) - \pi_N(c_i)}_2
+  \overset{\eqref{eq:ProjectionContraction}}{\leq} \norm{f - c_i}
+  \leq \varepsilon.
+\end{equation}
+Thus the $K$ balls of radius $\varepsilon$ in $\reals^N$ around $\pi_N(c_1), \dots, \pi_N(c_K)$ cover $\mathcal{E}_N$.
 
 \proofstep{Volume Comparison.}
 Let $\beta_N$ be the volume of the unit ball of $\reals^N$.
