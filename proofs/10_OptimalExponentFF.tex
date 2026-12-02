@@ -170,6 +170,32 @@ and a sequence $(\ell_j)_{j\in\mathbb{N}}$ of positive integers with the followi
 \end{lemma}
 \begin{proof}
 The proof first constructs the three sequences and then shows the properties (i), (ii) and (iii).
+\Cref{tab:FFRealNumbering} summarizes the construction.
+A mode $(s, \ell, m)$ (\cref{def:FarFieldModes}) receives one index $n \in \mathbb{N}$ in the numbering by nonincreasing singular values, and its left singular vector $\vect{u}_n$ gives the two real directions with the indices $j = 2n-1$ and $j = 2n$.
+
+\begin{table}[H]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{cccccccccc}
+    \toprule
+    \multicolumn{5}{c}{mode and its triple \eqref{eq:FarField_triples}} & & \multicolumn{4}{c}{real ellipsoid \eqref{eq:FFRealCoordinates}} \\
+    \cmidrule{1-5} \cmidrule{7-10}
+    $(s,\ell,m)$ & $n$ & $\vect{v}_n$ & $\sigma_n$ & $\vect{u}_n$ & & $j$ & $\vect{e}_j$ & $\tau_j$ & $\ell_j$ \\
+    \midrule
+    \multirow{2}{*}{$(\mathrm{TE},\ell,m)$} & \multirow{2}{*}{$n$} & \multirow{2}{*}{$\mathrm{i}^{\ell+1}\hat{\vect{M}}\regular_{\ell m}$} & \multirow{2}{*}{$\sigma\TE_\ell$} & \multirow{2}{*}{$\vPhi_{\ell m}$}
+      & & $2n-1$ & $\vPhi_{\ell m}$ & $\sigma\TE_\ell$ & $\ell$ \\
+      & & & & & & $2n$ & $\mathrm{i}\,\vPhi_{\ell m}$ & $\sigma\TE_\ell$ & $\ell$ \\
+    \midrule
+    \multirow{2}{*}{$(\mathrm{TM},\ell,m)$} & \multirow{2}{*}{$n$} & \multirow{2}{*}{$\mathrm{i}^{\ell+2}\hat{\vect{N}}\regular_{\ell m}$} & \multirow{2}{*}{$\sigma\TM_\ell$} & \multirow{2}{*}{$\vPsi_{\ell m}$}
+      & & $2n-1$ & $\vPsi_{\ell m}$ & $\sigma\TM_\ell$ & $\ell$ \\
+      & & & & & & $2n$ & $\mathrm{i}\,\vPsi_{\ell m}$ & $\sigma\TM_\ell$ & $\ell$ \\
+    \bottomrule
+  \end{tabular}
+  \caption{The numbering in the proof of \cref{lem:FarFieldRealEllipsoid}.
+    Each row block shows a mode $(s, \ell, m)$ that is the $n$-th mode of the numbering by nonincreasing singular values, its right singular vector $\vect{v}_n$, singular value $\sigma_n$ and left singular vector $\vect{u}_n$ (\cref{def:FarFieldModes}), and the two real directions $\vect{e}_j$ with semi axes $\tau_j$ and degrees $\ell_j$ that replace the complex direction $\vect{u}_n$.}
+  \label{tab:FFRealNumbering}
+\end{table}
 
 \proofstep{Construction.}
 The semi axes of an ellipsoid in the sense of \cref{def:Ellipsoid} have to be nonincreasing and tend to zero, so the modes are numbered by nonincreasing singular values.
