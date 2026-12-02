@@ -214,11 +214,11 @@ Taking the square root in \eqref{eq:FFTruncationError} with $q = 1/2$ gives
   \label{eq:FFErrorDecay}
 \end{equation}
 It remains to show that $2^{-\sqrt{M/2}}$ decays faster than every power of $M$.
-Let $\gamma \in \reals$ with $\gamma \geq 0$, and let $s \define \sqrt{M/2}$, so that $M = 2s^2$.
-The exponential function $2^s$ grows faster than every power of $s$, which is a standard fact of calculus, so $s^{2\gamma}\, 2^{-s} \to 0$ as $s \to \infty$, and therefore
+Let $\gamma \in \reals$ with $\gamma \geq 0$, and let $x \define \sqrt{M/2}\,\ln 2$, so that $2^{-\sqrt{M/2}} = e^{-x}$ and $M = 2x^2/(\ln 2)^2$.
+By Olver et al.\ \cite[(4.4.15)]{DLMF}, $x^{2\gamma} e^{-x} \to 0$ as $x \to \infty$, and therefore
 \begin{equation}
   M^{\gamma}\, 2^{-\sqrt{M/2}}
-  = 2^\gamma\, s^{2\gamma}\, 2^{-s}
+  = \frac{2^\gamma}{(\ln 2)^{2\gamma}}\, x^{2\gamma}\, e^{-x}
   \;\xrightarrow{\;M\to\infty\;}\; 0.
   \label{eq:FFDecayAgainstPower}
 \end{equation}
