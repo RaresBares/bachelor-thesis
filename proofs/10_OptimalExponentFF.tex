@@ -189,41 +189,21 @@ For $n \in \mathbb{N}$, let $\ell(n) \in \mathbb{N}$ be the degree of the $n$-th
 Then $(\tau_j)_{j\in\mathbb{N}}$ inherits these three properties from $(\sigma_n)_{n\in\mathbb{N}}$, which proves \eqref{eq:FFRealSemiAxes}.
 
 \proofstep{Property (i).}
-First, the sequence $(\vect{e}_j)_{j\in\mathbb{N}}$ is orthonormal in $\farfields^{\reals}$.
-Indeed, every $\vect{e}_j$ is equal to $c\,\vect{u}_n$ for some $n \in \mathbb{N}$ and some $c \in \set{1, \mathrm{i}}$.
 For $n, m \in \mathbb{N}$ and $c, d \in \set{1, \mathrm{i}}$, the orthonormality of $(\vect{u}_n)_{n\in\mathbb{N}}$ in $\farfields$ gives
 \begin{equation}
   \ip{c\,\vect{u}_n}{d\,\vect{u}_m}_{\farfields^{\reals}}
-  \overset{\eqref{eq:RealInnerProduct}}{=} \operatorname{Re}\del{ c\,\overline{d}\, \ip{\vect{u}_n}{\vect{u}_m}_{\farfields} }
-  = \begin{cases}
-      \operatorname{Re}\del{ c\,\overline{d} } & \text{if } n = m, \\
-      0 & \text{if } n \neq m,
-    \end{cases}
+  \overset{\eqref{eq:RealInnerProduct}}{=} \operatorname{Re}\del{ c\,\overline{d}\, \ip{\vect{u}_n}{\vect{u}_m}_{\farfields} },
   \label{eq:FFRealOrthonormal}
 \end{equation}
-and $\operatorname{Re}(c\,\overline{d})$ is $1$ if $c = d$ and $0$ if $c \neq d$.
-
-Second, $\farset$ is equal to the ellipsoid $\mathcal{E}$ in $\farfields^{\reals}$ with semi axes $\tau_j$ along $\vect{e}_j$ (\cref{def:Ellipsoid}).
-By \cref{cor:FarFieldEllipsoid}, the set $\farset$ is given by \eqref{eq:FarFieldEllipsoid} for the numbering above.
-To a sequence $(x_n)_{n\in\mathbb{N}}$ in $\complexset$, assign the sequence $(\alpha_j)_{j\in\mathbb{N}}$ in $\reals$ with
-\begin{equation}
-  \alpha_{2n-1} \define \sigma_n \operatorname{Re} x_n,
-  \qquad
-  \alpha_{2n} \define \sigma_n \operatorname{Im} x_n,
-  \qquad n \in \mathbb{N}.
-  \label{eq:FFRealCoefficients}
-\end{equation}
-Since every $\sigma_n$ is positive, every sequence in $\reals$ arises in this way from exactly one sequence in $\complexset$.
-For every $n \in \mathbb{N}$, \eqref{eq:FFRealCoordinates} and \eqref{eq:FFRealCoefficients} give
+which is $1$ if $n = m$ and $c = d$, and $0$ otherwise, so $(\vect{e}_j)_{j\in\mathbb{N}}$ is orthonormal in $\farfields^{\reals}$.
+Every $x_n \in \complexset$ can be written uniquely as $x_n = (\alpha_{2n-1} + \mathrm{i}\,\alpha_{2n})/\sigma_n$ with $\alpha_{2n-1}, \alpha_{2n} \in \reals$, and then \eqref{eq:FFRealCoordinates} gives
 \begin{equation}
   x_n\,\sigma_n\,\vect{u}_n = \alpha_{2n-1}\,\vect{e}_{2n-1} + \alpha_{2n}\,\vect{e}_{2n},
   \qquad
-  \frac{\alpha_{2n-1}^2}{\tau_{2n-1}^2} + \frac{\alpha_{2n}^2}{\tau_{2n}^2} = \abs{x_n}^2.
+  \abs{x_n}^2 = \frac{\alpha_{2n-1}^2}{\tau_{2n-1}^2} + \frac{\alpha_{2n}^2}{\tau_{2n}^2}.
   \label{eq:FFRealSplit}
 \end{equation}
-By the second identity, the condition on $(x_n)_{n\in\mathbb{N}}$ in \eqref{eq:FarFieldEllipsoid} holds if and only if the condition on $(\alpha_j)_{j\in\mathbb{N}}$ in \eqref{eq:ellipsoid} holds.
-By the first identity, the partial sum up to $N$ of the series in \eqref{eq:FarFieldEllipsoid} is equal to the partial sum up to $2N$ of the series in \eqref{eq:ellipsoid}, so both series have the same limit, because the two spaces have the same norm by \eqref{eq:RealNorm}.
-Hence $\farset = \mathcal{E}$.
+Hence the series and the condition in \eqref{eq:FarFieldEllipsoid} (\cref{cor:FarFieldEllipsoid}) become those of \eqref{eq:ellipsoid}, so $\farset$ is the ellipsoid with semi axes $\tau_j$ along $\vect{e}_j$.
 
 \proofstep{Property (ii).}
 By \eqref{eq:FarField_triples}, the singular value $\sigma_n$ of the $n$-th mode is equal to $\sigma\TE_{\ell(n)}$ or to $\sigma\TM_{\ell(n)}$.
