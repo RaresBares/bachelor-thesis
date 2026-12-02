@@ -61,6 +61,17 @@ The VSH dictionary $\dict_{\mathrm{VSH}} = (\varphi_i)_{i\in\mathbb{N}}$ is the 
 For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree of this vector spherical harmonic.
 \end{definition}
 
+\begin{figure}[H]
+  \centering
+  \scalebox{0.75}{\input{figures/ff3_vsh_truncation}}
+  \caption{The first $30$ elements of the VSH dictionary (\cref{def:VSHDictionary}), grouped by their degrees $\ell \in \set{1, 2, 3}$.
+    The first $16$ elements are those of degree at most $2$ (gray).
+    The bracket marks the first $M = 20$ elements; the approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} uses the gray elements with the coefficients of $f$ and the indices $17$ to $20$ with the coefficient $0$.}
+  \label{fig:VSHTruncation}
+\end{figure}
+
+\Cref{fig:VSHTruncation} shows the first elements of the VSH dictionary, grouped by degree.
+
 The VSH dictionary lists first the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ of degree $1$, then those of degree $2$, and so on.
 For every $\ell \in \mathbb{N}$, it contains $2(2\ell+1)$ elements of degree $\ell$, namely $2\ell+1$ elements of each of the two types $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$.
 For example, if within one degree the functions $\vPhi_{\ell m}$ come before the functions $\vPsi_{\ell m}$ and the order $m$ increases, then the VSH dictionary begins with
@@ -234,15 +245,6 @@ By \cref{thm:OptimalExponentFF}, the set $\farset$ is compact and its optimal ex
 Together with \eqref{eq:FFEffectiveRate}, this proves \eqref{eq:EffectiveExponentFF}.
 By \cref{def:optimal_dictionary}, the set $\farset$ is optimally representable by $\dict_{\mathrm{VSH}}$.
 \end{proof}
-
-\begin{figure}[H]
-  \centering
-  \input{figures/ff3_vsh_truncation}
-  \caption{The first $30$ elements of the VSH dictionary, grouped by their degrees $\ell \in \set{1, 2, 3}$, and the approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} for $M = 20$.
-    Since $2L(L+2)$ is $16$ for $L = 2$ and $30$ for $L = 3$, the truncation degree is $L_M = 2$.
-    The approximation uses the $16$ elements of degree at most $2$ with the coefficients of $f$ (gray) and the indices $17$ to $20$ with the coefficient $0$, so that its index set is $\set{1, \dots, M}$.}
-  \label{fig:VSHTruncation}
-\end{figure}
 
 \Cref{fig:VSHTruncation} illustrates the approximation $f_M$ in the proof of \cref{thm:EffectiveExponentFF} for $M = 20$.
 This approximation uses the first $M$ elements of the VSH dictionary for every $f \in \farset$, and its coefficients are those of $f$.
