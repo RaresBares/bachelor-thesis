@@ -213,30 +213,17 @@ Taking the square root in \eqref{eq:FFTruncationError} with $q = 1/2$ gives
   \overset{\eqref{eq:FFTruncationDegree}}{\leq} 2\,C_{1/2}\, 2^{-\sqrt{M/2}}.
   \label{eq:FFErrorDecay}
 \end{equation}
-Let $\gamma \in \reals$ with $\gamma \geq 0$, and let
+It remains to show that $2^{-\sqrt{M/2}}$ decays faster than every power of $M$, that is, that the exponential function beats every polynomial.
+Let $\gamma \in \reals$ with $\gamma \geq 0$, let $p \in \mathbb{N}$ with $p > 2\gamma$, and let $s \define \sqrt{M/2}$, so that $M = 2s^2$.
+Since $e^x \geq x^p/p!$ for every $x \in \reals_{>0}$ by the exponential series, $x = s\ln 2$ gives
 \begin{equation}
-  s \define \sqrt{M/2},
-  \qquad\text{so that}\qquad
-  M = 2s^2.
-  \label{eq:FFSubstitution}
-\end{equation}
-As $M$ tends to infinity, $s$ tends to infinity.
-Let $p \in \mathbb{N}$ with $p > 2\gamma$.
-The terms of the exponential series of the positive number $s\ln 2$ are positive, so its term of order $p$ gives
-\begin{equation}
-  \frac{(2s^2)^\gamma}{2^s}
-  = \frac{2^\gamma s^{2\gamma}}{e^{s\ln 2}}
-  \leq \frac{2^\gamma\, p!\, s^{2\gamma}}{(s\ln 2)^p}
-  = \frac{2^\gamma\, p!}{(\ln 2)^p}\, s^{2\gamma - p}.
-  \label{eq:FFExpSeriesBound}
-\end{equation}
-The exponent $2\gamma - p$ is negative, so the right-hand side of \eqref{eq:FFExpSeriesBound} tends to zero as $s \to \infty$, and hence
-\begin{equation}
-  \lim_{M\to\infty} \frac{2^{-\sqrt{M/2}}}{M^{-\gamma}}
-  \overset{\eqref{eq:FFSubstitution}}{=} \lim_{s\to\infty} \frac{(2s^2)^\gamma}{2^s}
-  = 0.
+  M^{\gamma}\, 2^{-\sqrt{M/2}}
+  = \frac{(2s^2)^\gamma}{e^{s\ln 2}}
+  \leq \frac{2^\gamma\, p!}{(\ln 2)^p}\, s^{2\gamma - p}
+  \;\xrightarrow{\;M\to\infty\;}\; 0,
   \label{eq:FFDecayAgainstPower}
 \end{equation}
+because $2\gamma - p < 0$ and $s \to \infty$.
 By \eqref{eq:FFErrorDecay} and \eqref{eq:FFDecayAgainstPower}, the error is in $O(M^{-\gamma})$ as $M \to \infty$.
 Since $\gamma$ was arbitrary and $\pi$ does not depend on $\gamma$, the supremum in \eqref{eq:FFRateRecalled} is infinite,
 \begin{equation}
