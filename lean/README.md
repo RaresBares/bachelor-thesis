@@ -9,6 +9,7 @@ In the thesis, these lemmas are marked as Lemma^(L∃∀N) (environment `leanlem
 | Bounds for Spherical Hankel Functions (`lem:HankelBounds`) | `ThesisLean/HankelBounds.lean` |
 | Spherical Bessel and Hankel Functions of Large Order (`lem:LargeOrder`) | `ThesisLean/LargeOrder.lean` |
 | Largest Admitted Degree (`lem:NFLargestDegree`) | `ThesisLean/LargestAdmittedDegree.lean` |
+| Discrete Orthogonality (`lem:DiscreteOrthogonality`) | `ThesisLean/DiscreteOrthogonality.lean` |
 | Exactness in the Azimuth (`lem:AzimuthExactness`) | `ThesisLean/AzimuthExactness.lean` |
 
 The spherical Bessel and Hankel functions are not part of Mathlib.
