@@ -1,0 +1,63 @@
+% Removed from proofs/11b_NearFieldCrashCourse.tex: Lemma Bounds for the Product of a Hankel Function and a Multipole Norm, its lead-in, and the Discussion with Remark Geometric Factor (not used by any result).
+
+As shown in \cref{lem:MultipoleNorms}, for $R > a$, $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the outgoing magnetic multipole $\vect{M}\outgoing_{\ell m}$ has the norm $R\,\abs{h_\ell^{(1)}(kR)}$ in $\fields$, and the regular magnetic multipole $\vect{M}\regular_{\ell m}$ has a norm $\norm{\vect{M}\regular_\ell}_{\currents}$ in $\currents$ that does not depend on $m$.
+Furthermore, as shown in \cref{lem:HankelBounds,prop:FFSingularValueBounds}, the modulus of the spherical Hankel function and the norm of the regular magnetic multipoles are bounded from above and from below explicitly.
+The following lemma multiplies these bounds.
+
+\begin{lemma}[Bounds for the Product of a Hankel Function and a Multipole Norm]
+\label[lemma]{lem:NFIntroProductBounds}
+Let $R \in \reals$ with $R \geq a$, and, for $\ell \in \mathbb{N}$, let
+\begin{equation}
+  c_\ell \define \frac{a^{3/2}}{k\,(2\ell+1)\sqrt{2\ell+3}}.
+  \label{eq:NFIntroProductConstant}
+\end{equation}
+Then, for every $\ell \in \mathbb{N}$ with $(ka)^2 \leq 2\ell+3$,
+\begin{equation}
+  \frac{c_\ell}{2} \del{\frac{a}{R}}^{\ell}
+  \leq R\,\abs{h_\ell^{(1)}(kR)}\,\norm{\vect{M}\regular_\ell}_{\currents}
+  \leq e^{2(kR)^2}\, c_\ell \del{\frac{a}{R}}^{\ell},
+  \label{eq:NFIntroProductBounds}
+\end{equation}
+and the upper bound in \eqref{eq:NFIntroProductBounds} holds for every $\ell \in \mathbb{N}$.
+\end{lemma}
+\begin{proof}
+The proof multiplies the bounds of \cref{lem:HankelBounds,prop:FFSingularValueBounds} and simplifies the double factorials (\cref{def:double_factorial}).
+Let $\ell \in \mathbb{N}$.
+By the upper bound in \cref{lem:HankelBounds}~(i) with $x = kR$ and by \cref{prop:FFSingularValueBounds}~(i),
+\begin{equation}
+  R\,\abs{h_\ell^{(1)}(kR)} \leq e^{2(kR)^2}\, \frac{R\,(2\ell-1)!!}{(kR)^{\ell+1}},
+  \qquad
+  \norm{\vect{M}\regular_\ell}_{\currents} \leq \frac{k^\ell\, a^{\ell+3/2}}{\sqrt{2\ell+3}\;(2\ell+1)!!}.
+  \label{eq:NFIntroProductFactors}
+\end{equation}
+By \cref{def:double_factorial}, the double factorial of $2\ell+1$ is the product of $2\ell+1$ and the double factorial of $2\ell-1$, so the product of the two right-hand sides in \eqref{eq:NFIntroProductFactors} is
+\begin{align}
+  e^{2(kR)^2}\, \frac{R\,k^\ell\, a^{\ell+3/2}\,(2\ell-1)!!}{(kR)^{\ell+1}\sqrt{2\ell+3}\;(2\ell+1)\,(2\ell-1)!!}
+  &= e^{2(kR)^2}\, \frac{a^{3/2}}{k\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^{\ell}
+  \notag \\
+  &\overset{\eqref{eq:NFIntroProductConstant}}{=} e^{2(kR)^2}\, c_\ell \del{\frac{a}{R}}^{\ell}.
+  \label{eq:NFIntroProductUpper}
+\end{align}
+This is the upper bound in \eqref{eq:NFIntroProductBounds}.
+Let now $(ka)^2 \leq 2\ell+3$.
+Then the lower bounds in \cref{lem:HankelBounds}~(i) and in \cref{prop:FFSingularValueBounds}~(ii) give the two inequalities \eqref{eq:NFIntroProductFactors} in the reverse direction, with the factors $1$ and $1/2$ in place of the factors $e^{2(kR)^2}$ and $1$ of their right-hand sides.
+The computation \eqref{eq:NFIntroProductUpper} with these factors gives the lower bound in \eqref{eq:NFIntroProductBounds}.
+\end{proof}
+
+\subsection{Discussion}
+
+The following remark summarizes the comparison of the spherical Hankel functions on the measurement sphere with their far-field limit.
+
+\begin{remark}[Geometric Factor]
+\label[remark]{rem:NFIntroGeometricFactor}
+Let $R \in \reals$ with $R \geq a$, and let $c_\ell$ with $\ell \in \mathbb{N}$ be the constants of \cref{lem:NFIntroProductBounds}.
+As shown in \cref{lem:NFIntroProductBounds}, the product of $R\,\abs{h_\ell^{(1)}(kR)}$ and the norm $\norm{\vect{M}\regular_\ell}_{\currents}$ lies between the products of $c_\ell/2$ and of $e^{2(kR)^2} c_\ell$ with the factor
+\begin{equation}
+  \del{\frac{a}{R}}^{\ell},
+  \label{eq:NFIntroDecayFactor}
+\end{equation}
+where the lower bound holds for every $\ell \in \mathbb{N}$ with $(ka)^2 \leq 2\ell+3$.
+The factor \eqref{eq:NFIntroDecayFactor} decays geometrically in $\ell$ for $R > a$ and is equal to $1$ for $R = a$.
+Furthermore, as shown in \cref{thm:FFSingularValues,cor:FFSingularValuesGeometric}, the singular values of the far-field operator, which are the products of $k\sqrt{Z}$ and the norms of the regular multipoles, are bounded by a constant multiple of every geometric sequence with a ratio between $0$ and $1$.
+On the measurement sphere, the growth of $h_\ell^{(1)}(kR)$ in the degree (\cref{lem:HankelGrowth}) thus compensates the decay of the norms of the regular magnetic multipoles up to the product of $c_\ell$ and the factor \eqref{eq:NFIntroDecayFactor}, whereas in the far-field limit this growth is absent (\cref{rem:NFIntroFarLimit}).
+\end{remark}
