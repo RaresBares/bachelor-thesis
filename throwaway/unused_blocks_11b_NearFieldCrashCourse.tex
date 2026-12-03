@@ -1,0 +1,49 @@
+% Removed from proofs/11b_NearFieldCrashCourse.tex (2026-12-03): Remark Regular and Outgoing Wave Functions (rem:NFIntroWaveFunctions) and Example Degrees One and Two (ex:HankelDegreesOneTwo), with their lead-ins; no result uses them.
+
+% --- from proofs/11b_NearFieldCrashCourse.tex, original lines 119-138 ---
+The following remark restates the regular and the outgoing scalar spherical wave functions and the behavior of their radial functions.
+
+\begin{remark}[Regular and Outgoing Wave Functions]
+\label[remark]{rem:NFIntroWaveFunctions}
+Let $\ell \in \mathbb{N}_0$ and $m \in \set{-\ell, \dots, \ell}$.
+For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$ with $r = \norm{\vect{r}}$ and $\hat{\vect{r}} = \vect{r}/r$, the regular and the outgoing scalar spherical wave functions are
+\begin{equation}
+  \psi\regular_{\ell m}(\vect{r}) = j_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}),
+  \qquad
+  \psi\outgoing_{\ell m}(\vect{r}) = h^{(1)}_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}).
+  \label{eq:NFIntroWaveFunctions}
+\end{equation}
+The radial function of the regular wave functions is the spherical Bessel function $j_\ell$ (\cref{def:bessel_hankel}), which is finite at the origin by Olver et al.\ \cite[(10.52.1)]{DLMF} and is used inside $B_a$.
+The radial function of the outgoing wave functions is the spherical Hankel function $h_\ell^{(1)}$ (\cref{def:bessel_hankel}), which is used on $S_R$.
+By Olver et al.\ \cite[(10.52.4)]{DLMF}, for $r \to \infty$, the function $h_\ell^{(1)}(kr)$ is asymptotically equivalent (\cref{def:asymptotic_notation}) to a constant multiple of the spherical wave
+\begin{equation}
+  \frac{e^{\mathrm{i}kr}}{r}.
+  \label{eq:NFIntroSphericalWave}
+\end{equation}
+\end{remark}
+
+% --- from proofs/11b_NearFieldCrashCourse.tex, original lines 194-218 ---
+The following example evaluates \eqref{eq:NFIntroHankelModulus} for the two smallest degrees.
+
+\begin{example}[Degrees One and Two]
+\label[example]{ex:HankelDegreesOneTwo}
+For $\ell = 1$ and $\ell = 2$, the coefficients in \eqref{eq:NFIntroHankelModulus} are
+\begin{equation}
+  s_0(\tfrac{3}{2}) = s_1(\tfrac{3}{2}) = 1,
+  \qquad
+  s_0(\tfrac{5}{2}) = 1,
+  \quad
+  s_1(\tfrac{5}{2}) = 3,
+  \quad
+  s_2(\tfrac{5}{2}) = 9.
+  \label{eq:HankelDegreesOneTwoCoefficients}
+\end{equation}
+Hence, for $x \in \reals_{>0}$,
+\begin{equation}
+  \abs{h_1^{(1)}(x)}^2 = \frac{1}{x^2} + \frac{1}{x^4},
+  \qquad
+  \abs{h_2^{(1)}(x)}^2 = \frac{1}{x^2} + \frac{3}{x^4} + \frac{9}{x^6}.
+  \label{eq:HankelDegreesOneTwo}
+\end{equation}
+From the degree $1$ to the degree $2$, the coefficient of $x^{-4}$ increases from $1$ to $3$, and a third positive term is added, as in the proof of \cref{lem:HankelGrowth}.
+\end{example}

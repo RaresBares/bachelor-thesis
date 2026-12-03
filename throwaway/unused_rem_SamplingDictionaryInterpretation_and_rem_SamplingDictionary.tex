@@ -1,0 +1,27 @@
+% Removed from proofs/24_SamplingDictionary.tex (original lines 409-435, branch formal-rewrite): not used by any result.
+\subsection{Discussion}
+
+The following remarks summarize the results of this section and compare the sampling dictionary with the VSH dictionary (\cref{def:VSHDictionary}).
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:SamplingDictionaryInterpretation}
+Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}), and let $C \in \reals_{>0}$ be a constant that bounds the singular values of the far-field operator as in \eqref{eq:SamplingSVHalf}, which exists by \cref{cor:FFSingularValuesGeometric}.
+As shown in \cref{thm:SamplingDictionary} and its proof, the polynomial $\pi$ of \eqref{eq:SamplingPolynomial} satisfies, for every $M \in \mathbb{N}$ with $M \geq 12$,
+\begin{equation}
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \leq \sqrt{6}\,C\, 2^{1-\sqrt{M}/4},
+  \qquad
+  \effexp(\farset,\dict_{\mathrm{samp}}) = \infty = \optexp(\farset).
+  \label{eq:SamplingDiscussion}
+\end{equation}
+The admissible linear combination with $M$ terms in the proof of \cref{thm:SamplingDictionary} is the interpolant with the band limit $L_M$ of \eqref{eq:SamplingLevel}, so it is determined by the values of the far field at the $Q_{L_M}$ sampling points (\cref{def:SpherePoints}), and $2Q_{L_M}$ is at most $M$.
+Hence the values of a far field at a number of sampling points that is at most half the number of terms determine an approximation whose error decays faster than every power of the number of terms, uniformly over $\farset$.
+\end{remark}
+
+\begin{remark}[Samples as Coefficients]
+\label[remark]{rem:SamplingDictionary}
+In the approximation of an element of $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}) in the proof of \cref{thm:EffectiveExponentFF}, the coefficients are inner products of this element with normalized vector spherical harmonics, that is, integrals over the whole sphere $S^2$.
+In the sampling dictionary (\cref{def:SamplingDictionary}), the coefficients are given by \eqref{eq:SamplingCoefficients}, so they are the values of the element at the sampling points, decomposed in the directions $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ and multiplied by the weights.
+Hence they are determined by the values that a measurement of the far field at the sampling points yields.
+Both dictionaries attain the optimal exponent (\cref{def:CodeLength}) of $\farset$ by \cref{thm:EffectiveExponentFF,thm:SamplingDictionary}.
+The proof of \cref{thm:SamplingDictionary} uses the singular values of the far-field operator only through \cref{lem:TailPointwise,thm:InterpolationError} and through their geometric decay \eqref{eq:SamplingSVHalf}, so the same argument applies to every ellipsoid in the far-field space (\cref{def:FarFieldSpaceEllipsoid}) whose directions are the normalized vector spherical harmonics and whose semi axes depend only on the degree and decay geometrically in the degree.
+\end{remark}

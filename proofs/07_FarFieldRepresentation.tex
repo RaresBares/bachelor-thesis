@@ -170,24 +170,6 @@ where the second equality in each case holds by \eqref{eq:right_singular_vectors
 \end{definition}
 
 A numbering lists all modes by a single index, and the $n$-th triple consists of the objects that the identities \eqref{eq:FF_svd} assign to the $n$-th mode.
-The following example lists the beginning of one numbering.
-
-\begin{example}[Numbering by Increasing Degree]
-\label[example]{ex:FarFieldNumbering}
-The numbering by increasing degree lists the modes of degree $1$ first, then the modes of degree $2$, and so on, and within each degree first the TE modes and then the TM modes, each by increasing order.
-It begins with
-\begin{equation}
-  % Less column space, so that the table fits into the text width.
-  \setlength{\arraycolsep}{2pt}
-  \begin{array}{c|ccc|ccc|ccccc|c}
-    n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \cdots & 11 & 12 & \cdots & \cdots \\
-    \hline
-    \vect{u}_n & \vPhi_{1,-1} & \vPhi_{1,0} & \vPhi_{1,1} & \vPsi_{1,-1} & \vPsi_{1,0} & \vPsi_{1,1} & \vPhi_{2,-2} & \cdots & \vPhi_{2,2} & \vPsi_{2,-2} & \cdots & \cdots \\
-    \sigma_n & \sigma\TE_1 & \sigma\TE_1 & \sigma\TE_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TE_2 & \cdots & \sigma\TE_2 & \sigma\TM_2 & \cdots & \cdots
-  \end{array}
-  \label{eq:FarField_numbering}
-\end{equation}
-\end{example}
 
 The following lemma shows that numberings of the modes exist and that, for every numbering, the identities \eqref{eq:FF_svd} hold with a single index.
 
@@ -315,20 +297,3 @@ The right-hand side is the ellipsoid \eqref{eq:FarFieldSpaceEllipsoid} with $\ve
 \end{figure}
 
 \Cref{fig:FarFieldEllipsoid} illustrates \cref{cor:FarFieldEllipsoid} on the real plane spanned by two right singular vectors.
-
-\subsection{Discussion}
-
-The following remark summarizes the description of the set of far fields by the singular values of the far-field operator.
-
-\begin{remark}[Interpretation]
-\label[remark]{rem:FarFieldRepresentation}
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes (\cref{def:FarFieldModes}), and let $\farset$ be the set of far fields (\cref{def:far_field_set}).
-As shown in \cref{thm:FarFieldRepresentation,cor:FarFieldEllipsoid}, the coefficient of the far field of every $\vect{J} \in \unitball$ along $\vect{u}_n$ is the coefficient of $\vect{J}$ along $\vect{v}_n$, multiplied by $\sigma_n$, and
-\begin{equation}
-  \farset
-  = \set*{ \sum_n c_n\,\vect{u}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{\sigma_n^2} \leq 1 }.
-  \label{eq:FarField_discussion}
-\end{equation}
-Hence the coefficient along the left singular vector $\vect{u}_n$ of an element of $\farset$ has absolute value at most $\sigma_n$, and the element $\sigma_n\vect{u}_n$ of $\farset$ attains this value.
-The singular values therefore determine how large the coefficients of the far fields of current densities in $\unitball$ along the left singular vectors can be.
-\end{remark}

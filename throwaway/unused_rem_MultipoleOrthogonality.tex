@@ -1,0 +1,22 @@
+% Removed from proofs/05_MultipoleNorms.tex (Subsection Discussion with Remark Orthogonality Relations, rem:MultipoleOrthogonality); not referenced and not used by any result (it restates part (iii) of lem:MultipoleNorms).
+
+\subsection{Discussion}
+
+The following remarks summarize \cref{lem:MultipoleNorms} and compare the norms of the three kinds of multipoles.
+
+\begin{remark}[Orthogonality Relations]
+\label[remark]{rem:MultipoleOrthogonality}
+Let $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, let $\ell, \ell' \in \mathbb{N}$, and let $m \in \set{-\ell, \dots, \ell}$ and $m' \in \set{-\ell', \dots, \ell'}$.
+For $s = \mathrm{reg}$, let $\ip{\cdot}{\cdot}$ and $\norm{\cdot}$ denote the inner product and the norm of $\currents$, and for $s \in \set{\mathrm{out}, \mathrm{in}}$ those of $\fields$.
+As shown in \cref{lem:MultipoleNorms}, the multipoles $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ (\cref{def:multipoles}) of the kind $s$ satisfy
+\begin{equation}
+  \ip{\vect{M}^s_{\ell m}}{\vect{M}^s_{\ell' m'}} = \norm{\vect{M}^s_\ell}^2\, \delta_{\ell\ell'}\delta_{mm'},
+  \qquad
+  \ip{\vect{N}^s_{\ell m}}{\vect{N}^s_{\ell' m'}} = \norm{\vect{N}^s_\ell}^2\, \delta_{\ell\ell'}\delta_{mm'},
+  \qquad
+  \ip{\vect{M}^s_{\ell m}}{\vect{N}^s_{\ell' m'}} = 0.
+  \label{eq:MultipoleNorms_summary}
+\end{equation}
+Hence two multipoles of the same kind are orthogonal unless they agree in their type, magnetic or electric, in their degree and in their order.
+The norm of a multipole depends on its kind, its type and its degree, but not on its order.
+\end{remark}

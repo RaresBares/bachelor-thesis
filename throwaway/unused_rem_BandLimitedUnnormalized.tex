@@ -1,0 +1,24 @@
+% Removed from proofs/20_SincKernel.tex (original lines 150-172, branch formal-rewrite): not used by any result.
+The following remark states the expansion \eqref{eq:BandLimitedCoefficients} in the vector spherical harmonics without normalization.
+
+\begin{remark}[Coefficients without Normalization]
+\label[remark]{rem:BandLimitedUnnormalized}
+Let $L \in \mathbb{N}$, and let $\vect{F} \in \bandlim_L$ have the coefficients $a_{\ell m}$ and $b_{\ell m}$ of \eqref{eq:VSHCoefficients}.
+Since the normalized vector spherical harmonics are the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$ divided by the square root of $\ell(\ell+1)$ by \eqref{eq:vsh_normalized}, the expansion \eqref{eq:BandLimitedCoefficients} reads
+\begin{equation}
+  \vect{F} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \tilde{a}_{\ell m}\vect{\Phi}_{\ell m} + \tilde{b}_{\ell m}\vect{\Psi}_{\ell m} },
+  \qquad
+  \tilde{a}_{\ell m} \define \frac{a_{\ell m}}{\sqrt{\ell(\ell+1)}},
+  \qquad
+  \tilde{b}_{\ell m} \define \frac{b_{\ell m}}{\sqrt{\ell(\ell+1)}},
+  \label{eq:BandLimitedUnnormalizedExpansion}
+\end{equation}
+and the coefficient $\tilde{a}_{\ell m}$ of the vector spherical harmonic $\vect{\Phi}_{\ell m}$ is
+\begin{equation}
+  \tilde{a}_{\ell m}
+  \overset{\eqref{eq:BandLimitedCoefficients}}{=} \frac{1}{\sqrt{\ell(\ell+1)}}\int_{S^2}\vPhi_{\ell m}\Herm\vect{F}\dif\Omega
+  \overset{\eqref{eq:vsh_normalized}}{=} \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega,
+  \label{eq:BandLimitedCoefficientsUnnormalized}
+\end{equation}
+and likewise for $\tilde{b}_{\ell m}$ with $\vect{\Psi}_{\ell m}$ in place of $\vect{\Phi}_{\ell m}$.
+\end{remark}

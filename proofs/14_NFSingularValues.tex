@@ -42,7 +42,7 @@
 %  Corrections in round 2 (grid, 2026-11-28):
 %    - the asymptotic equivalence of sequences is def:SequenceAsymptoticEquivalence (was a convention in the Notation), and the numbers sigma^s_l(a) are def:NFSingularValuesBoundary (was a sentence in running text)
 %    - the positivity of the multipole norms is lem:NFNormsPositive (was running text); the uniformity in the radius of the proof of cor:NFSingularValuesAsymptotic is lem:NFUniformBounds, with the same equations and labels
-%    - new blocks: rem:SingularSystemEigenvalues, ex:SingularSystemDiagonal, rem:NFSingularValuesInterpretation, rem:NFSingularValuesFarField; figures fig:NFMultiplicity and fig:NFSingularValueDecay
+%    - new block: ex:SingularSystemDiagonal; figures fig:NFMultiplicity and fig:NFSingularValueDecay
 %    - references to sections and to running-text equations of Section 2.9 replaced by def:adjoint, def:double_factorial and def:asymptotic_notation
 %    - structural note (not changed): the proof of lem:NFUniformBounds uses the bounds eq:LargeOrderBesselRelativeError, eq:LargeOrderBesselDerivative and eq:LargeOrderBesselDerivativeError, which are proved in the proof of lem:LargeOrder but are not part of its statement
 %
@@ -95,13 +95,6 @@ The numbers $\sigma_n$ are then called the singular values of $\mathcal{A}$, the
 \end{definition}
 
 By \eqref{eq:SingularSystemExpansion}, the operator $\mathcal{A}$ maps the component of $\vect{x} \in \mathcal{X}$ along each right singular vector $\vect{v}_n$ to the left singular vector $\vect{u}_n$, multiplied by the singular value $\sigma_n$.
-The following remark relates the singular values to the operator $\mathcal{A}^*\mathcal{A}$.
-
-\begin{remark}[Singular Values and Eigenvalues]
-\label[remark]{rem:SingularSystemEigenvalues}
-Let $\mathcal{X}$ and $\mathcal{Y}$ be Hilbert spaces, and let $(\sigma_n, \vect{v}_n, \vect{u}_n)_{n\in\mathbb{N}}$ be a singular system of a bounded linear operator $\mathcal{A} : \mathcal{X} \to \mathcal{Y}$ (\cref{def:SingularSystem}).
-By \eqref{eq:SingularSystemPairs}, the square of each singular value $\sigma_n$ is an eigenvalue of $\mathcal{A}^*\mathcal{A}$ with the eigenvector $\vect{v}_n$.
-\end{remark}
 
 The singular values of a singular system are positive.
 If an operator multiplies the elements of an orthonormal basis by negative numbers, the signs therefore appear in the left singular vectors, as the following example shows.
@@ -694,28 +687,3 @@ By \cref{cor:NFSingularValuesAsymptotic}, the numbers $\sigma\TE_\ell(a)$ of \cr
 \end{figure}
 
 \Cref{fig:NFSingularValueDecay} illustrates \cref{cor:NFSingularValuesAsymptotic} and \cref{rem:NF_a_eq_R}.
-
-\subsection{Discussion}
-
-The following remarks summarize the singular value decomposition of the near-field operator and compare it with that of the far-field operator.
-
-\begin{remark}[Interpretation]
-\label[remark]{rem:NFSingularValuesInterpretation}
-Let $R \in \reals$ with $R > a$, and let $\sigma^s_\ell(R)$ with $\ell \in \mathbb{N}$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be the singular values of the near-field operator $\nearop$ (\cref{thm:NFSingularValues}).
-As shown in \cref{thm:NFSingularValues,cor:NFSingularValuesAsymptotic}, $\nearop$ maps each normalized regular multipole to the singular value times the negative of the normalized outgoing multipole of the same type, degree and order, and, as $\ell \to \infty$,
-\begin{equation}
-  \sigma\TE_\ell(R) \sim \frac{Z k\, a^{3/2}}{2\sqrt{2}}\; \ell^{-3/2} \del{\frac{a}{R}}^{\ell},
-  \qquad
-  \sigma\TM_\ell(R) \sim \frac{Z \sqrt{a}}{\sqrt{2}\, kR}\; \ell^{1/2} \del{\frac{a}{R}}^{\ell}.
-  \label{eq:NF_sv_Discussion}
-\end{equation}
-Both families of singular values decay geometrically in the degree, with the ratio of the radius of the ball $B_a$ to the radius of the measurement sphere as the base, so a measurement sphere with a larger radius corresponds to a faster decay.
-As shown in \cref{cor:NFSingularValuesAsymptotic}, the numbers $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ of \cref{def:NFSingularValuesBoundary} satisfy the relations \eqref{eq:NF_sv_Discussion} with the factor $a/R$ equal to $1$, so that the TE and the TM numbers behave differently, as stated in \cref{rem:NF_a_eq_R}.
-\end{remark}
-
-\begin{remark}[Comparison with the Far Fields]
-\label[remark]{rem:NFSingularValuesFarField}
-Let $R \in \reals$ with $R > a$, and let $\ell \in \mathbb{N}$.
-As shown in \cref{thm:FFSingularValues,thm:NFSingularValues}, the singular values of the far-field operator are proportional to the norms of the regular multipoles alone, whereas the singular values of the near-field operator contain the norms of the outgoing multipoles on $S_R$ as a second factor.
-For the magnetic multipoles, this factor is the product of $R$ and the modulus of $h_\ell^{(1)}(kR)$ (\cref{lem:MultipoleNorms}), which increases with the degree by \cref{lem:HankelGrowth}.
-\end{remark}

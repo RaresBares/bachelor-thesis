@@ -142,19 +142,6 @@ As in \cref{cor:FarFieldEllipsoid}, the class $\mathcal{K}^s_R$ is an ellipsoid 
 If both types satisfy the condition of \cref{def:NFClassSemiAxes} and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, and its semi axes are those of both types.
 \end{remark}
 
-\begin{example}[Semi Axes of Small Degree]
-\label[example]{ex:NFClassSemiAxes}
-Let $R$ and $s$ be as in \cref{def:NFClassSemiAxes}, and assume that the singular values decrease with the degree, $\sigma^s_1(R) > \sigma^s_2(R) > \sigma^s_3(R) > \dots$.
-Then the sequence of semi axes begins with the three semi axes of degree $1$ and the five semi axes of degree $2$,
-\begin{equation}
-  \sigma_1 = \sigma_2 = \sigma_3 = \sigma^s_1(R),
-  \qquad
-  \sigma_4 = \dots = \sigma_8 = \sigma^s_2(R),
-  \label{eq:NFClassSemiAxesExample}
-\end{equation}
-and every $\delta \in \reals$ with $\sigma^s_2(R) \leq \delta < \sigma^s_1(R)$ satisfies $n(\delta) = 3$.
-\end{example}
-
 The counting function counts semi axes, and every degree contributes $2\ell+1$ of them, so the number of semi axes of bounded degree is a sum of odd numbers.
 The following lemma evaluates this sum.
 
@@ -665,34 +652,3 @@ The right-hand side does not depend on $f$, so $\mathcal{K}\TM_a$ is bounded, wh
 Hence no such pair exists, and the minimax code length is infinite by \cref{def:CodeLength}.
 This proves statement (ii).
 \end{proof}
-
-\subsection{Discussion}
-
-The following remarks summarize the optimal exponents of the near-field classes and compare the measurement spheres outside the ball $B_a$ with the sphere on its boundary.
-
-\begin{remark}[Optimal Exponents of the Near-Field Classes]
-\label[remark]{rem:OptimalExponentNFSummary}
-Let $R \in \reals$ with $R > a$, and let $\mathcal{K}\TE_R$, $\mathcal{K}\TM_R$, $\mathcal{K}\TE_a$ and $\mathcal{K}\TM_a$ be the near-field classes of \cref{def:NearFieldClasses}.
-As shown in \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, their optimal exponents and minimax code lengths (\cref{def:CodeLength}) satisfy
-\begin{equation}
-  \begin{gathered}
-    \optexp(\mathcal{K}\TE_R) = \optexp(\mathcal{K}\TM_R) = \infty,
-    \qquad
-    \optexp(\mathcal{K}\TE_a) = \frac{3}{4},
-    \\
-    \codelen(\varepsilon,\mathcal{K}\TM_a) = \infty
-    \quad\text{for every } \varepsilon \in \reals_{>0}.
-  \end{gathered}
-  \label{eq:OptimalExponentNFSummary}
-\end{equation}
-Hence the optimal exponent distinguishes the sphere on the boundary of the ball $B_a$ from every measurement sphere outside this ball.
-\end{remark}
-
-\begin{remark}[Jump of the Optimal Exponent]
-\label[remark]{rem:OptimalExponentNF}
-For $R \in \reals$ with $R > a$, the minimax code lengths of $\mathcal{K}\TE_R$ and $\mathcal{K}\TM_R$ are in $O\del{\log^3(1/\varepsilon)}$ by \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, as is the minimax code length of the far fields by \cref{thm:OptimalExponentFF}.
-Since the semi axes decay geometrically, this bound is smaller than every positive power of $1/\varepsilon$ for all sufficiently small $\varepsilon$ by \eqref{eq:NFClassLogAgainstPower}.
-For $R = a$, the minimax code length of $\mathcal{K}\TE_a$ is bounded from below by a multiple of $\varepsilon^{-4/3}$ by \eqref{eq:OptimalExponentNF_length}, and the optimal exponent of this class is finite.
-As shown in \cref{cor:NFBoundaryOrderedSemiAxes}, the $n$-th largest semi axis of $\mathcal{K}\TE_a$ is bounded from below and from above by constant multiples of the power $3/4$ of $1/n$, and the optimal exponent of this class has the same value $3/4$.
-This value results from the decay of $\sigma\TE_\ell(a)$ as the power $3/2$ of $1/\ell$ in \eqref{eq:NF_boundary_twosided} together with the multiplicity $2\ell+1$, by which the degrees up to $\ell$ contribute $\ell\,(\ell+2)$ semi axes (\cref{lem:NFClassDegreeSum}).
-\end{remark}

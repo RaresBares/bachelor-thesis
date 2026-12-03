@@ -1,0 +1,21 @@
+% Removed from proofs/15_CoveringNumber.tex (2026-12-03): Example Semi Axes of Small Degree (ex:NearFieldSetsSmallDegree) and Remark Heuristic Optimal Exponent (rem:CoveringNumberExponent); no result uses them.
+
+% --- from proofs/15_CoveringNumber.tex, original lines 98-108 ---
+\begin{example}[Semi Axes of Small Degree]
+\label[example]{ex:NearFieldSetsSmallDegree}
+Let $R \in \reals$ with $R \geq a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The degree $\ell = 1$ contributes the three semi axes $\sigma^s_1$ along $\vect{u}^s_{1,-1}$, $\vect{u}^s_{1,0}$ and $\vect{u}^s_{1,1}$ to the set of $s$ near fields, and the degree $\ell = 2$ contributes the five semi axes $\sigma^s_2$ along $\vect{u}^s_{2,m}$, $m \in \set{-2, \dots, 2}$.
+If $\varepsilon \in \reals_{>0}$ satisfies $\sigma^s_1 > \varepsilon$ and $\sigma^s_\ell \leq \varepsilon$ for every $\ell \in \mathbb{N}$ with $\ell \geq 2$, then only the three semi axes of degree $1$ are larger than $\varepsilon$, and the volume heuristic (\cref{def:VolumeHeuristic}) gives
+\begin{equation}
+  \log N(\varepsilon) \approx 3 \log\frac{2\sigma^s_1}{\varepsilon}.
+  \label{eq:NearFieldSetsSmallDegree}
+\end{equation}
+\end{example}
+
+% --- from proofs/15_CoveringNumber.tex, original lines 405-411 ---
+\begin{remark}[Heuristic Optimal Exponent]
+\label[remark]{rem:CoveringNumberExponent}
+As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
+Hence, by the definition \eqref{eq:OptimalExponent} of the optimal exponent, a nonempty compact set whose metric entropy is bounded from below and from above by constant multiples of the power $4/3$ of $1/\varepsilon$ for all sufficiently small $\varepsilon$ has the optimal exponent $3/4$, which corresponds to the second line of \eqref{eq:CoveringNumberSummary}.
+None of the estimates \eqref{eq:CoveringNumberSummary} is proved, because the volume heuristic (\cref{def:VolumeHeuristic}) is not proved and because the singular values are equal to their asymptotic forms only in the limit $\ell \to \infty$.
+\end{remark}

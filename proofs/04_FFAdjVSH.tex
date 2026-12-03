@@ -207,38 +207,10 @@ By \eqref{eq:PhiDegree}, this sum is equal to $\vPhi_{\ell m}$ if $\ell'$ is equ
 \end{figure}
 
 \Cref{fig:PhiDegreeGrid} illustrates the index pattern of \cref{lem:PhiDegree} and \cref{def:YlmLargeOrder} for two indices.
-The following example states the Cartesian components for the degree one and the order zero.
-
-\begin{example}[Cartesian Components of $\vect{\Phi}_{10}$]
-\label[example]{ex:PhiDegree}
-Let $\ell = 1$ and $m = 0$, and let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta$ and the azimuth $\phi$.
-By \cref{ex:vsh} and by \cref{def:vsh,def:spherical_coords},
-\begin{equation}
-  \vect{\Phi}_{10}(\hat{\vect{r}})
-  = \sqrt{2}\,\vPhi_{10}(\hat{\vect{r}})
-  \overset{\eqref{eq:bg_vsh_example}}{=} -\sqrt{\frac{3}{4\pi}}\,\sin\theta\,\hat{\boldsymbol{\phi}}
-  \overset{\eqref{eq:spherical_basis}}{=} \sqrt{\frac{3}{4\pi}}\,\sin\theta \begin{pmatrix} \sin\phi \\ -\cos\phi \\ 0 \end{pmatrix}.
-  \label{eq:ex_Phi10_cartesian}
-\end{equation}
-By \cref{def:legendre,def:spherical_harmonics}, the spherical harmonics of degree one and orders $1$ and $-1$ are
-\begin{equation}
-  Y_1^1(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{\mathrm{i}\phi},
-  \qquad
-  Y_1^{-1}(\hat{\vect{r}}) = \sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{-\mathrm{i}\phi}.
-  \label{eq:ex_Y1pm1}
-\end{equation}
-Expressing $\sin\phi$ and $\cos\phi$ by $e^{\mathrm{i}\phi}$ and $e^{-\mathrm{i}\phi}$ in \eqref{eq:ex_Phi10_cartesian} and inserting \eqref{eq:ex_Y1pm1} gives
-\begin{equation}
-  \vect{\Phi}_{10}
-  = \frac{1}{\sqrt{2}} \begin{pmatrix} \mathrm{i}\,\del{Y_1^1 + Y_1^{-1}} \\ Y_1^1 - Y_1^{-1} \\ 0 \end{pmatrix},
-  \label{eq:ex_Phi10_components}
-\end{equation}
-so each Cartesian component of $\vect{\Phi}_{10}$ lies in $\operatorname{span}\set{Y_1^{-1}, Y_1^0, Y_1^1}$, in accordance with \cref{lem:PhiDegree}.
-\end{example}
 
 \subsection{Discussion}
 
-The following remarks summarize how the far-field operator and its adjoint act on the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and on the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$, and which scalar spherical harmonics $Y_{\ell}^m$ occur in the vector spherical harmonics.
+The following remark summarizes how the far-field operator and its adjoint act on the normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and on the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$.
 
 \begin{remark}[Coupling of Vector Spherical Harmonics and Regular Multipoles]
 \label[remark]{rem:FFAdjVSHCoupling}
@@ -269,10 +241,3 @@ In particular, every image in \eqref{eq:FFAdjVSH_summary} has the same indices $
 \end{figure}
 
 \Cref{fig:FFAdjVSHCoupling} illustrates the inclusions \eqref{eq:FFAdjVSH_summary} of \cref{rem:FFAdjVSHCoupling}.
-
-\begin{remark}[Spherical Harmonics in the Components of $\vect{\Phi}_{\ell m}$]
-\label[remark]{rem:PhiDegreeSummary}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-As shown in \cref{lem:PhiDegree}, each Cartesian component of the vector spherical harmonic $\vect{\Phi}_{\ell m}$ (\cref{def:vsh}) is a linear combination of the scalar spherical harmonics $Y_{\ell}^{m-1}$, $Y_{\ell}^m$ and $Y_{\ell}^{m+1}$ (\cref{def:spherical_harmonics,def:YlmLargeOrder}).
-Hence each Cartesian component of $\vect{\Phi}_{\ell m}$ contains at most three scalar spherical harmonics, all of the same degree $\ell$ as $\vect{\Phi}_{\ell m}$, and their orders differ from $m$ by at most one.
-\end{remark}

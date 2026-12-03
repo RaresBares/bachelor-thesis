@@ -1,0 +1,27 @@
+% Removed from proofs/25_ExponentCombinedClasses.tex (original lines 78-104, branch formal-rewrite): not used by any result.
+The following example compares the union and the sum of two segments in the plane.
+
+\begin{example}[Two Segments in the Plane]
+\label[example]{ex:SumOfSegments}
+Let $\mathcal{H} = \reals^2$ with the Euclidean inner product, and let
+\begin{equation}
+  \mathcal{C}_1 \define \set{(t, 0) : t \in [-1,1]},
+  \qquad
+  \mathcal{C}_2 \define \set{(0, t) : t \in [-1,1]}.
+  \label{eq:SumExampleSegments}
+\end{equation}
+The union $\mathcal{C}_1 \cup \mathcal{C}_2$ consists of the two segments, whereas the sum is the square
+\begin{equation}
+  \mathcal{C}_1 + \mathcal{C}_2
+  = \set{(t_1, t_2) : t_1, t_2 \in [-1,1]},
+  \label{eq:SumExampleSquare}
+\end{equation}
+because $(t_1, t_2)$ is the sum of $(t_1, 0) \in \mathcal{C}_1$ and $(0, t_2) \in \mathcal{C}_2$ for all $t_1, t_2 \in [-1,1]$.
+This decomposition is the only one, because the first entry of an element of $\mathcal{C}_2$ and the second entry of an element of $\mathcal{C}_1$ are $0$.
+In contrast, the sum of $\mathcal{C}_1$ with itself is the segment
+\begin{equation}
+  \mathcal{C}_1 + \mathcal{C}_1 = \set{(t, 0) : t \in [-2,2]},
+  \label{eq:SumExampleSelf}
+\end{equation}
+and its element $(0,0)$ is the sum of $(t,0)$ and $(-t,0)$ for every $t \in [-1,1]$.
+\end{example}

@@ -1,0 +1,34 @@
+% Removed from proofs/11_EffectiveExponentFF.tex (2026-12-03): Remark Linear Truncation Suffices (rem:EffectiveExponentFF) and the Discussion with Remarks Decay of the Error (rem:FFEffectiveDecay) and No Distinction among Dictionaries (rem:FFEffectiveNoDistinction), with lead-ins; no result uses them.
+
+% --- from proofs/11_EffectiveExponentFF.tex, original lines 251-281 ---
+The following remark states that it therefore requires no selection of dictionary elements that depends on $f$.
+
+\begin{remark}[Linear Truncation Suffices]
+\label[remark]{rem:EffectiveExponentFF}
+For $M \in \mathbb{N}$ with $M \geq 6$, the approximation $f_M$ of $f \in \farset$ in \eqref{eq:FFTruncation} is the truncation of the series of $f$ after the degree $L_M$, and its coefficients depend linearly on $f$, because the VSH dictionary is an orthonormal basis of $\farfields$, so that each of its coefficients is either zero or the inner product of $f$ with the corresponding dictionary element.
+Its index set $\set{1, \dots, M}$ is the same for all $f \in \farset$, so the approximation does not require a selection of dictionary elements that depends on $f$.
+\end{remark}
+
+\subsection{Discussion}
+
+The following remarks summarize the results of this section and state what they mean.
+
+\begin{remark}[Decay of the Error]
+\label[remark]{rem:FFEffectiveDecay}
+Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{VSH}}$ be the VSH dictionary (\cref{def:VSHDictionary}), let $\pi$ be the polynomial of \eqref{eq:FFPolynomial}, and let $C_{1/2} \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric} for $q = 1/2$.
+As shown in \cref{thm:EffectiveExponentFF} and in its proof, every $M \in \mathbb{N}$ with $M \geq 6$ satisfies
+\begin{equation}
+  \varepsilon^\pi_{\farset,\dict_{\mathrm{VSH}}}(M) \leq 2\,C_{1/2}\, 2^{-\sqrt{M/2}},
+  \qquad\text{and}\qquad
+  \effexp(\farset, \dict_{\mathrm{VSH}}) = \infty = \optexp(\farset).
+  \label{eq:FFEffectiveDiscussion}
+\end{equation}
+The error decays faster than every power of $M$ for two reasons.
+First, the singular values decay faster than every geometric sequence in the degree (\cref{cor:FFSingularValuesGeometric}).
+Second, the number of elements of the VSH dictionary up to the degree $L \in \mathbb{N}$ is the quadratic polynomial \eqref{eq:VSHDictionaryCount} in $L$, so the truncation degree $L_M$ in the proof of \cref{thm:EffectiveExponentFF} is bounded from below by $\sqrt{M/2} - 2$ by \eqref{eq:FFTruncationDegree}.
+\end{remark}
+
+\begin{remark}[No Distinction among Dictionaries]
+\label[remark]{rem:FFEffectiveNoDistinction}
+Since the optimal exponent of $\farset$ is infinite, the identity \eqref{eq:EffectiveExponentFF} holds for every dictionary in which the effective best $M$-term approximation rate of $\farset$ is infinite, and it does not single out the VSH dictionary among these dictionaries.
+\end{remark}

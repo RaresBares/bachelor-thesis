@@ -1,0 +1,26 @@
+% Removed from proofs/13_NearFieldOp.tex (2026-12-03): Discussion with Remarks Nonradiating Current Densities (rem:NearFieldOpNonradiating) and Coupling of the Multipoles (rem:NearFieldOpCoupling); no result uses them.
+
+% --- from proofs/13_NearFieldOp.tex, original lines 156-179 ---
+\subsection{Discussion}
+
+The following remarks interpret the expansions of \cref{cor:NearFieldOp}.
+
+\begin{remark}[Nonradiating Current Densities]
+\label[remark]{rem:NearFieldOpNonradiating}
+Let $R \in \reals$ with $R > a$, and let $\vect{J} \in \currents$.
+As shown in \cref{cor:NearFieldOp}, the near field $\nearop\vect{J}$ (\cref{def:NearField}) depends on $\vect{J}$ only through the inner products of $\vect{J}$ with the regular multipoles.
+In particular, if
+\begin{equation}
+  \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} = \ip{\vect{J}}{\vect{N}\regular_{\ell m}}_{\currents} = 0
+  \qquad\text{for all } \ell \in \mathbb{N} \text{ and } m \in \set{-\ell, \dots, \ell},
+  \label{eq:NearFieldOpNonradiating}
+\end{equation}
+then \eqref{eq:NearFieldOp} shows that the near field $\nearop\vect{J}$ vanishes, so the current density $\vect{J}$ generates no field on $S_R$.
+\end{remark}
+
+\begin{remark}[Coupling of the Multipoles]
+\label[remark]{rem:NearFieldOpCoupling}
+Let $R \in \reals$ with $R > a$, and let $\vect{J} \in \currents$.
+As shown in \cref{cor:NearFieldOp}, the product of $-k^2 Z$ and the inner product of $\vect{J}$ with a regular multipole is the coefficient of the outgoing multipole of the same type, degree and order in \eqref{eq:NearFieldOp}, and this inner product enters no other coefficient.
+By \eqref{eq:NearFieldOpAdj}, the adjoint couples the outgoing multipoles on $S_R$ with the regular multipoles in $B_a$ in the same way.
+\end{remark}

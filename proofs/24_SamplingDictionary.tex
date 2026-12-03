@@ -106,65 +106,6 @@ Hence $\vect{d}^\theta_{L,q}$ and $\vect{d}^\phi_{L,q}$ lie in $\bandlim_L \subs
 The number $Q_L$ in \eqref{eq:SamplingLevelSize} is the number $Q$ of sampling points with band limit $L$ in \eqref{eq:SpherePointsNumber}, so level $L$ contains two elements for each of these sampling points.
 \end{remark}
 
-The following example determines the sampling points with band limit $1$ and the numbers of elements of the first four levels.
-
-\begin{example}[The First Levels]
-\label[example]{ex:SamplingDictionaryLevels}
-Let $L = 1$.
-By \eqref{eq:legendre}, the Legendre polynomial of degree $2$, its derivative and its two zeros $t_1$ and $t_2$ are
-\begin{equation}
-  \begin{gathered}
-    P_2(t) = \frac{3t^2 - 1}{2} = \frac{3}{2}\,(t - t_1)(t - t_2),
-    \qquad
-    P_2'(t) = 3t,
-    \\
-    t_1 = -\frac{1}{\sqrt{3}},
-    \qquad
-    t_2 = \frac{1}{\sqrt{3}},
-  \end{gathered}
-  \label{eq:SamplingExampleNodes}
-\end{equation}
-so the Gauss--Legendre nodes of order $2$ (\cref{def:GaussLegendre}) are $t_1$ and $t_2$.
-For $i, j \in \set{1, 2}$ with $i \neq j$, the Gauss--Legendre weight of $t_i$ is
-\begin{equation}
-  \lambda_i
-  \overset{\eqref{eq:GaussLegendreWeights}}{=} \int_{-1}^{1} \frac{\tfrac{3}{2}\,(t - t_i)(t - t_j)}{(t - t_i)\, 3t_i} \dif t
-  = \int_{-1}^{1} \frac{t - t_j}{2t_i} \dif t
-  = -\frac{t_j}{t_i}
-  = 1.
-  \label{eq:SamplingExampleWeights}
-\end{equation}
-Hence, by \eqref{eq:SpherePoints}, there are $Q_1 = 6$ sampling points with band limit $1$, and for $i \in \set{1, 2}$ and $k \in \set{0, 1, 2}$ the sampling point $\hat{\vect{p}}_{ik}$ has the polar angle $\theta_i$, the azimuth $\phi_k$ and the weight $w_{ik}$ given by
-\begin{equation}
-  \theta_1 = \arccos\del{-\frac{1}{\sqrt{3}}},
-  \qquad
-  \theta_2 = \arccos\del{\frac{1}{\sqrt{3}}},
-  \qquad
-  \phi_k = \frac{2\pi k}{3},
-  \qquad
-  w_{ik} = \frac{2\pi}{3}.
-  \label{eq:SamplingExamplePoints}
-\end{equation}
-Level $1$ of the sampling dictionary consists of the $12$ functions $\vect{d}^\theta_{1,q}$ and $\vect{d}^\phi_{1,q}$ with $q \in \set{1, \dots, 6}$.
-By \cref{rem:SamplingDictionaryLevel}, these functions lie in $\bandlim_1$, whose dimension is
-\begin{equation}
-  \dim\bandlim_1 \overset{\eqref{eq:BandLimited}}{=} 2\del{(1+1)^2 - 1} = 6,
-  \label{eq:SamplingExampleDimension}
-\end{equation}
-so the $12$ elements of level $1$ are linearly dependent.
-For $L \in \set{1, 2, 3, 4}$, \eqref{eq:SamplingLevelSize} gives the numbers of elements of level $L$,
-\begin{equation}
-  2Q_1 = 12,
-  \qquad
-  2Q_2 = 30,
-  \qquad
-  2Q_3 = 56,
-  \qquad
-  2Q_4 = 90.
-  \label{eq:SamplingExampleLevelSizes}
-\end{equation}
-\end{example}
-
 The interpolation operator with band limit $L \in \mathbb{N}$ evaluates a field only at the $Q_L$ sampling points with band limit $L$.
 The following lemma expresses this operator by the elements of level $L$ of the sampling dictionary.
 
@@ -406,30 +347,3 @@ Together with \eqref{eq:SamplingEffectiveInfinite}, this gives \eqref{eq:Samplin
 \end{figure}
 
 \Cref{fig:SamplingDictionaryLevels} illustrates the levels of the sampling dictionary and the choice of the level $L_M$ in the proof of \cref{thm:SamplingDictionary} for $M = 60$.
-
-\subsection{Discussion}
-
-The following remarks summarize the results of this section and compare the sampling dictionary with the VSH dictionary (\cref{def:VSHDictionary}).
-
-\begin{remark}[Interpretation]
-\label[remark]{rem:SamplingDictionaryInterpretation}
-Let $\farset$ be the set of far fields (\cref{def:far_field_set}), let $\dict_{\mathrm{samp}}$ be the sampling dictionary (\cref{def:SamplingDictionary}), and let $C \in \reals_{>0}$ be a constant that bounds the singular values of the far-field operator as in \eqref{eq:SamplingSVHalf}, which exists by \cref{cor:FFSingularValuesGeometric}.
-As shown in \cref{thm:SamplingDictionary} and its proof, the polynomial $\pi$ of \eqref{eq:SamplingPolynomial} satisfies, for every $M \in \mathbb{N}$ with $M \geq 12$,
-\begin{equation}
-  \varepsilon^\pi_{\farset,\dict_{\mathrm{samp}}}(M) \leq \sqrt{6}\,C\, 2^{1-\sqrt{M}/4},
-  \qquad
-  \effexp(\farset,\dict_{\mathrm{samp}}) = \infty = \optexp(\farset).
-  \label{eq:SamplingDiscussion}
-\end{equation}
-The admissible linear combination with $M$ terms in the proof of \cref{thm:SamplingDictionary} is the interpolant with the band limit $L_M$ of \eqref{eq:SamplingLevel}, so it is determined by the values of the far field at the $Q_{L_M}$ sampling points (\cref{def:SpherePoints}), and $2Q_{L_M}$ is at most $M$.
-Hence the values of a far field at a number of sampling points that is at most half the number of terms determine an approximation whose error decays faster than every power of the number of terms, uniformly over $\farset$.
-\end{remark}
-
-\begin{remark}[Samples as Coefficients]
-\label[remark]{rem:SamplingDictionary}
-In the approximation of an element of $\farset$ in the VSH dictionary (\cref{def:VSHDictionary}) in the proof of \cref{thm:EffectiveExponentFF}, the coefficients are inner products of this element with normalized vector spherical harmonics, that is, integrals over the whole sphere $S^2$.
-In the sampling dictionary (\cref{def:SamplingDictionary}), the coefficients are given by \eqref{eq:SamplingCoefficients}, so they are the values of the element at the sampling points, decomposed in the directions $\hat{\boldsymbol{\theta}}_q$ and $\hat{\boldsymbol{\phi}}_q$ and multiplied by the weights.
-Hence they are determined by the values that a measurement of the far field at the sampling points yields.
-Both dictionaries attain the optimal exponent (\cref{def:CodeLength}) of $\farset$ by \cref{thm:EffectiveExponentFF,thm:SamplingDictionary}.
-The proof of \cref{thm:SamplingDictionary} uses the singular values of the far-field operator only through \cref{lem:TailPointwise,thm:InterpolationError} and through their geometric decay \eqref{eq:SamplingSVHalf}, so the same argument applies to every ellipsoid in the far-field space (\cref{def:FarFieldSpaceEllipsoid}) whose directions are the normalized vector spherical harmonics and whose semi axes depend only on the degree and decay geometrically in the degree.
-\end{remark}

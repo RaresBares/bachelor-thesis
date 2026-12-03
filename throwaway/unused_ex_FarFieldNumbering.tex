@@ -1,0 +1,20 @@
+% Removed from proofs/07_FarFieldRepresentation.tex (Example Numbering by Increasing Degree, ex:FarFieldNumbering, with its lead-in sentence); not referenced and not used by any result.
+
+The following example lists the beginning of one numbering.
+
+\begin{example}[Numbering by Increasing Degree]
+\label[example]{ex:FarFieldNumbering}
+The numbering by increasing degree lists the modes of degree $1$ first, then the modes of degree $2$, and so on, and within each degree first the TE modes and then the TM modes, each by increasing order.
+It begins with
+\begin{equation}
+  % Less column space, so that the table fits into the text width.
+  \setlength{\arraycolsep}{2pt}
+  \begin{array}{c|ccc|ccc|ccccc|c}
+    n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & \cdots & 11 & 12 & \cdots & \cdots \\
+    \hline
+    \vect{u}_n & \vPhi_{1,-1} & \vPhi_{1,0} & \vPhi_{1,1} & \vPsi_{1,-1} & \vPsi_{1,0} & \vPsi_{1,1} & \vPhi_{2,-2} & \cdots & \vPhi_{2,2} & \vPsi_{2,-2} & \cdots & \cdots \\
+    \sigma_n & \sigma\TE_1 & \sigma\TE_1 & \sigma\TE_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TM_1 & \sigma\TE_2 & \cdots & \sigma\TE_2 & \sigma\TM_2 & \cdots & \cdots
+  \end{array}
+  \label{eq:FarField_numbering}
+\end{equation}
+\end{example}

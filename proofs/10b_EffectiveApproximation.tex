@@ -86,13 +86,6 @@ The effective best $M$-term approximation rate of $\mathcal{C}$ in the dictionar
 A dictionary is an arbitrary sequence in $\mathcal{H}$, and its elements need not be orthonormal.
 For $M \in \mathbb{N}$, the number $\varepsilon^\pi_{\mathcal{C},\dict}(M)$ is the smallest bound on the error with which every element of $\mathcal{C}$ is approximated by admissible linear combinations of $M$ elements of the dictionary.
 A larger effective best $M$-term approximation rate corresponds to a faster decay of this error as $M \to \infty$.
-The following remark shows that the supremum in \eqref{eq:effective_exponent} is taken over a nonempty set whenever $\mathcal{C}$ is bounded.
-
-\begin{remark}[Nonnegative Rate for Bounded Sets]
-\label[remark]{rem:EffectiveRateNonnegative}
-Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and bounded, and let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary (\cref{def:effective_exponent}).
-The set in \eqref{eq:effective_exponent} contains $0$, because for the polynomial with the values $\pi(M) = M$ the linear combination with the index set $\set{1, \dots, M}$ and all coefficients equal to $0$ is admissible, and its error is at most the supremum of the norms of the elements of $\mathcal{C}$.
-\end{remark}
 
 For a dictionary whose elements are orthonormal, the best admissible linear combinations are determined by the coefficients of the approximated element.
 The following example determines them.
@@ -122,23 +115,7 @@ Hence a best admissible linear combination of $f$ with $M$ terms consists of $M$
 
 \Cref{fig:BestMTerm} illustrates \cref{ex:OrthonormalDictionary} and the two restrictions of an admissible linear combination, namely the number $M$ of terms and the largest admissible index $\pi(M)$.
 
-An admissible linear combination uses only dictionary elements whose index is at most $\pi(M)$.
-For this reason, its index set is encoded by a number of bits that grows only slightly faster than the number of terms.
-The following remark quantifies this number of bits.
-
-\begin{remark}[Number of Bits for an Index Set]
-\label[remark]{rem:IndexSetBits}
-Let $\pi$ be a polynomial, and let $M \in \mathbb{N}$ with $\pi(M) \geq 2$.
-Every index of an admissible linear combination (\cref{def:effective_exponent}) lies in the set $\set{1, \dots, \lfloor\pi(M)\rfloor}$, which has at most $2^{\lceil\log\pi(M)\rceil}$ elements, so every index is encoded by $\lceil\log\pi(M)\rceil$ bits and the index set by
-\begin{equation}
-  M\lceil\log\pi(M)\rceil
-  \label{eq:IndexSetBits}
-\end{equation}
-bits.
-Since $\pi$ is a polynomial, this number of bits is in $O(M\log M)$ as $M \to \infty$.
-\end{remark}
-
-This relation between the number of terms and the number of bits underlies the following theorem, which bounds the effective best $M$-term approximation rate by the optimal exponent (\cref{def:CodeLength}).
+The following theorem bounds the effective best $M$-term approximation rate by the optimal exponent (\cref{def:CodeLength}).
 The theorem goes back to Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015}.
 Elbr\"achter et al.\ \cite[Theorem~V.3]{Elbrachter2021} state it for compact subsets of the space of square-integrable functions on a subset of $\reals^d$ with $d \in \mathbb{N}$, and B\"olcskei et al.\ \cite{Boelcskei2019} state the corresponding result for their variant of \cref{def:effective_exponent}.
 
@@ -174,7 +151,7 @@ If $\mathcal{C}$ is optimally representable by $\dict$, then the effective best 
 
 \subsection{Discussion}
 
-The following remarks state what the relation between the two exponents of this section means.
+The following remark states what the relation between the two exponents of this section means.
 
 \begin{remark}[Bound for All Dictionaries]
 \label[remark]{rem:EffexpBound}
@@ -185,9 +162,4 @@ As shown in \cref{thm:effexp_le_optexp}, the effective best $M$-term approximati
   \label{eq:effexp_le_optexp_discussion}
 \end{equation}
 The optimal exponent depends only on $\mathcal{C}$, whereas the effective best $M$-term approximation rate depends on the dictionary, so \eqref{eq:effexp_le_optexp_discussion} is a bound that holds for all dictionaries at once.
-\end{remark}
-
-\begin{remark}[Sets with an Infinite Optimal Exponent]
-\label[remark]{rem:EffexpInfinite}
-For a set whose optimal exponent is infinite, such as the set of far fields (\cref{thm:OptimalExponentFF}), the bound \eqref{eq:effexp_le_optexp_discussion} does not restrict the effective best $M$-term approximation rate, and by \eqref{eq:OptimalDictionary} the set is optimally representable (\cref{def:optimal_dictionary}) by exactly those dictionaries whose effective best $M$-term approximation rate is infinite.
 \end{remark}

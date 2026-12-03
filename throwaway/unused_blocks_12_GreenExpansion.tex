@@ -1,0 +1,26 @@
+% Removed from proofs/12_GreenExpansion.tex (2026-12-03): Discussion with Remarks Expansion of the Second Derivatives (rem:GreenExpansionDifference) and Interpretation (rem:GreenExpansionInterpretation); no result uses them.
+
+% --- from proofs/12_GreenExpansion.tex, original lines 111-134 ---
+\subsection{Discussion}
+
+The following remarks compare the expansions of \cref{thm:GreenExpansion,cor:GreenExpansionG} and relate them to the divergence of the kernel.
+
+\begin{remark}[Expansion of the Second Derivatives]
+\label[remark]{rem:GreenExpansionDifference}
+Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
+As shown in \cref{thm:GreenExpansion,cor:GreenExpansionG}, the expansions of the product of $\matr{I}$ and the scalar Green's function $g$ and of the dyadic Green's function $\matr{G}$ (\cref{def:greens_function}) differ only by the series of the gradients.
+Subtracting \eqref{eq:Ig_expansion} from \eqref{eq:G_expansion} and inserting \eqref{eq:greens_function} gives
+\begin{equation}
+  \frac{1}{k^2}\nabla\nabla\T g(\vect{r},\vect{r}')
+  = \matr{G}(\vect{r},\vect{r}') - \matr{I}\, g(\vect{r},\vect{r}')
+  = -\frac{\mathrm{i}}{k} \sum_{\ell\geq0,\,m} \vect{L}\outgoing_{\ell m}(\vect{r})\, \vect{L}\regular_{\ell m}(\vect{r}')\Herm.
+  \label{eq:GreenExpansionDifference}
+\end{equation}
+\end{remark}
+
+\begin{remark}[Interpretation]
+\label[remark]{rem:GreenExpansionInterpretation}
+Let $\vect{r}, \vect{r}' \in \reals^3$ with $\norm{\vect{r}} > \norm{\vect{r}'}$.
+As shown in \cref{cor:GreenExpansionG}, every term of the series in \eqref{eq:G_expansion} is the product of an outgoing multipole at the observation point and the Hermitian transpose of the regular multipole of the same type, degree and order at the source point.
+The gradients of the scalar spherical wave functions do not occur in this series.
+\end{remark}

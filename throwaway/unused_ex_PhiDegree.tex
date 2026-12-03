@@ -1,0 +1,30 @@
+% Removed from proofs/04_FFAdjVSH.tex (Example Cartesian Components of Phi_10, ex:PhiDegree, with its lead-in sentence); not referenced and not used by any result.
+
+The following example states the Cartesian components for the degree one and the order zero.
+
+\begin{example}[Cartesian Components of $\vect{\Phi}_{10}$]
+\label[example]{ex:PhiDegree}
+Let $\ell = 1$ and $m = 0$, and let $\hat{\vect{r}} \in S^2$ have the polar angle $\theta$ and the azimuth $\phi$.
+By \cref{ex:vsh} and by \cref{def:vsh,def:spherical_coords},
+\begin{equation}
+  \vect{\Phi}_{10}(\hat{\vect{r}})
+  = \sqrt{2}\,\vPhi_{10}(\hat{\vect{r}})
+  \overset{\eqref{eq:bg_vsh_example}}{=} -\sqrt{\frac{3}{4\pi}}\,\sin\theta\,\hat{\boldsymbol{\phi}}
+  \overset{\eqref{eq:spherical_basis}}{=} \sqrt{\frac{3}{4\pi}}\,\sin\theta \begin{pmatrix} \sin\phi \\ -\cos\phi \\ 0 \end{pmatrix}.
+  \label{eq:ex_Phi10_cartesian}
+\end{equation}
+By \cref{def:legendre,def:spherical_harmonics}, the spherical harmonics of degree one and orders $1$ and $-1$ are
+\begin{equation}
+  Y_1^1(\hat{\vect{r}}) = -\sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{\mathrm{i}\phi},
+  \qquad
+  Y_1^{-1}(\hat{\vect{r}}) = \sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{-\mathrm{i}\phi}.
+  \label{eq:ex_Y1pm1}
+\end{equation}
+Expressing $\sin\phi$ and $\cos\phi$ by $e^{\mathrm{i}\phi}$ and $e^{-\mathrm{i}\phi}$ in \eqref{eq:ex_Phi10_cartesian} and inserting \eqref{eq:ex_Y1pm1} gives
+\begin{equation}
+  \vect{\Phi}_{10}
+  = \frac{1}{\sqrt{2}} \begin{pmatrix} \mathrm{i}\,\del{Y_1^1 + Y_1^{-1}} \\ Y_1^1 - Y_1^{-1} \\ 0 \end{pmatrix},
+  \label{eq:ex_Phi10_components}
+\end{equation}
+so each Cartesian component of $\vect{\Phi}_{10}$ lies in $\operatorname{span}\set{Y_1^{-1}, Y_1^0, Y_1^1}$, in accordance with \cref{lem:PhiDegree}.
+\end{example}

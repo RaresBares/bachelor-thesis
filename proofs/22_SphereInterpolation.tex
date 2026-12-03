@@ -223,7 +223,7 @@ Alternatively, \eqref{eq:DiscreteInnerProduct} follows directly from \cref{lem:S
 
 \subsection{Discussion}
 
-The following remarks summarize the reconstruction of band-limited far fields from their values at the sampling points and the interpolation of continuous tangential fields.
+The following remark summarizes the reconstruction of band-limited far fields from their values at the sampling points.
 
 \begin{remark}[Reconstruction from the Samples]
 \label[remark]{rem:SphereInterpolationSummary}
@@ -236,12 +236,4 @@ As shown in \cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}, all band-li
   \label{eq:SphereInterpolationDiscussion}
 \end{equation}
 Hence a band-limited far field with band limit $L$ is determined at every point of $S^2$ by its values at the $Q$ sampling points, and it is reconstructed from these values by a weighted sum of the vector sinc kernel at the sampling points.
-\end{remark}
-
-\begin{remark}[Interpolation of Continuous Tangential Fields]
-\label[remark]{rem:InterpolationContinuousFields}
-Let $L \in \mathbb{N}$, and let $\interp_L$ be the interpolation operator (\cref{def:InterpolationOperator}).
-The interpolation operator applies the weighted sum of \eqref{eq:SphereInterpolationDiscussion} to every continuous tangential field.
-As shown in \cref{lem:InterpolationProjection}, the interpolant of every continuous tangential field lies in $\bandlim_L$, and the interpolant of every element of $\bandlim_L$ is this element itself.
-For a field that is not band-limited, the interpolant can differ from the field, and by \cref{ex:VanishingSamples} it can be zero although the field is not zero.
 \end{remark}

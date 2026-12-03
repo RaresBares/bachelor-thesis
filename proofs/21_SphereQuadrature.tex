@@ -238,32 +238,6 @@ By \eqref{eq:GaussLegendreExactness} with $n = L+1$ for the constant polynomial 
 \end{proof}
 
 The sum $4\pi$ of the weights is the integral of the constant function with value $1$ over $S^2$.
-The following example lists the sampling points and weights for the smallest band limit.
-
-\begin{example}[Sampling Points for the Band Limit One]
-\label[example]{ex:SpherePointsOne}
-Let $L = 1$.
-By \cref{ex:GaussLegendreTwo}, the Gauss--Legendre nodes of order $2$ are $t_1$ and $t_2$ of \eqref{eq:ExampleLegendreTwo}, and both weights are equal to $1$.
-Hence, by \eqref{eq:SpherePoints} and \eqref{eq:SpherePointsNumber}, there are $Q = 6$ sampling points, with the polar angles, azimuths and weights
-\begin{equation}
-  \begin{gathered}
-    \theta_1 = \arccos\del{-\frac{1}{\sqrt{3}}},
-    \qquad
-    \theta_2 = \arccos\frac{1}{\sqrt{3}},
-    \\
-    \phi_0 = 0,
-    \qquad
-    \phi_1 = \frac{2\pi}{3},
-    \qquad
-    \phi_2 = \frac{4\pi}{3},
-    \qquad
-    w_{ik} = \frac{2\pi}{3},
-  \end{gathered}
-  \label{eq:SpherePointsOne}
-\end{equation}
-where $i \in \set{1, 2}$ and $k \in \set{0, 1, 2}$.
-The six weights sum to $4\pi$, in accordance with \cref{lem:SpherePointsProperties}.
-\end{example}
 
 \begin{figure}[H]
   \centering
@@ -487,31 +461,6 @@ which by \eqref{eq:DegreeRule} is a polynomial of degree at most
 \end{equation}
 Differentiation lowers the degree of a polynomial by at least one, and multiplication by the constant $m$ does not raise it, so the cross term is a polynomial of degree at most $\ell+\ell'-1$.
 \end{proof}
-
-Each single factor in \eqref{eq:ThetaTerms} can be unbounded on $(-1,1)$, whereas the three products are polynomials.
-The following example shows this for the smallest positive degree and order.
-
-\begin{example}[Degree One and Order One]
-\label[example]{ex:ThetaDegreesOne}
-Let $\ell = \ell' = 1$ and $m = 1$.
-By \eqref{eq:legendre}, the Legendre polynomial of degree $1$ is $P_1(t) = t$, so, by \eqref{eq:associated_legendre}, the associated Legendre function and its derivative are, for $t \in (-1,1)$,
-\begin{equation}
-  P_1^1(t) = -(1-t^2)^{1/2},
-  \qquad
-  \frac{\mathrm{d}P_1^1}{\mathrm{d}t}(t) = \frac{t}{(1-t^2)^{1/2}}.
-  \label{eq:ExampleLegendreOne}
-\end{equation}
-The derivative is unbounded on $(-1,1)$, but the three functions of \eqref{eq:ThetaTerms} are
-\begin{equation}
-  (1-t^2)\del{\frac{\mathrm{d}P_1^1}{\mathrm{d}t}(t)}^2 = t^2,
-  \qquad
-  \frac{1}{1-t^2}\,P_1^1(t)^2 = 1,
-  \qquad
-  \frac{\mathrm{d}}{\mathrm{d}t}\del{P_1^1(t)^2} = -2t,
-  \label{eq:ExampleThetaTermsOne}
-\end{equation}
-which are polynomials of the degrees $2$, $0$ and $1$, as stated in \eqref{eq:ThetaDegreeBounds}.
-\end{example}
 
 \subsection{Exactness of the Quadrature}
 
@@ -773,27 +722,3 @@ Since the integral and the quadrature sum are linear, \eqref{eq:QuadFourProducts
 \end{align}
 This is the first equality in \eqref{eq:SphereQuadrature}.
 \end{proof}
-
-\subsection{Discussion}
-
-The following remarks summarize the exact quadrature of this section and the roles of the numbers of nodes and of azimuths.
-
-\begin{remark}[Exact Quadrature for Band-Limited Far Fields]
-\label[remark]{rem:SphereQuadratureSummary}
-Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
-As shown in \cref{lem:SphereQuadrature}, all band-limited far fields $\vect{F}, \vect{G} \in \bandlim_L$ (\cref{def:BandLimited}) satisfy
-\begin{equation}
-  \ip{\vect{F}}{\vect{G}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q),
-  \qquad
-  Q = (L+1)(2L+1).
-  \label{eq:SphereQuadratureDiscussion}
-\end{equation}
-Hence the inner product of two band-limited far fields with band limit $L$ is determined by their values at the $Q$ sampling points.
-\end{remark}
-
-\begin{remark}[Numbers of Nodes and Azimuths]
-\label[remark]{rem:SphereQuadratureCounts}
-Let $L \in \mathbb{N}$.
-In the cosine of the polar angle, the pointwise inner product of two band-limited far fields with band limit $L$ leads to polynomials of degree at most $2L$ by \eqref{eq:ThetaFactorDegree} in the proof of \cref{lem:SphereQuadrature}, and, as shown in \cref{lem:GaussLegendreExactness}, the Gauss--Legendre quadrature with $L+1$ nodes (\cref{def:GaussLegendre}) is exact for polynomials of degree at most $2L+1$.
-In the azimuth, as shown in \cref{lem:AzimuthExactness}, $2L+1$ is the smallest number of equispaced azimuths for which the weighted sum over the azimuths of every complex exponential with a frequency $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$ is equal to its integral.
-\end{remark}

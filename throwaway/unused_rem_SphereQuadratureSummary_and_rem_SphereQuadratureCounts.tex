@@ -1,0 +1,24 @@
+% Removed from proofs/21_SphereQuadrature.tex (original lines 776-799, branch formal-rewrite): not used by any result.
+\subsection{Discussion}
+
+The following remarks summarize the exact quadrature of this section and the roles of the numbers of nodes and of azimuths.
+
+\begin{remark}[Exact Quadrature for Band-Limited Far Fields]
+\label[remark]{rem:SphereQuadratureSummary}
+Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+As shown in \cref{lem:SphereQuadrature}, all band-limited far fields $\vect{F}, \vect{G} \in \bandlim_L$ (\cref{def:BandLimited}) satisfy
+\begin{equation}
+  \ip{\vect{F}}{\vect{G}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{G}(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q),
+  \qquad
+  Q = (L+1)(2L+1).
+  \label{eq:SphereQuadratureDiscussion}
+\end{equation}
+Hence the inner product of two band-limited far fields with band limit $L$ is determined by their values at the $Q$ sampling points.
+\end{remark}
+
+\begin{remark}[Numbers of Nodes and Azimuths]
+\label[remark]{rem:SphereQuadratureCounts}
+Let $L \in \mathbb{N}$.
+In the cosine of the polar angle, the pointwise inner product of two band-limited far fields with band limit $L$ leads to polynomials of degree at most $2L$ by \eqref{eq:ThetaFactorDegree} in the proof of \cref{lem:SphereQuadrature}, and, as shown in \cref{lem:GaussLegendreExactness}, the Gauss--Legendre quadrature with $L+1$ nodes (\cref{def:GaussLegendre}) is exact for polynomials of degree at most $2L+1$.
+In the azimuth, as shown in \cref{lem:AzimuthExactness}, $2L+1$ is the smallest number of equispaced azimuths for which the weighted sum over the azimuths of every complex exponential with a frequency $p \in \mathbb{Z}$ with $\abs{p} \leq 2L$ is equal to its integral.
+\end{remark}

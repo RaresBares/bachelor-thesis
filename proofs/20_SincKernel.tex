@@ -147,29 +147,6 @@ By the inner product \eqref{eq:ip_far_fields} of $\farfields$, its coefficients 
 \end{proof}
 
 Hence a band-limited far field is determined by finitely many coefficients.
-The following remark states the expansion \eqref{eq:BandLimitedCoefficients} in the vector spherical harmonics without normalization.
-
-\begin{remark}[Coefficients without Normalization]
-\label[remark]{rem:BandLimitedUnnormalized}
-Let $L \in \mathbb{N}$, and let $\vect{F} \in \bandlim_L$ have the coefficients $a_{\ell m}$ and $b_{\ell m}$ of \eqref{eq:VSHCoefficients}.
-Since the normalized vector spherical harmonics are the vector spherical harmonics $\vect{\Phi}_{\ell m}$ and $\vect{\Psi}_{\ell m}$ divided by the square root of $\ell(\ell+1)$ by \eqref{eq:vsh_normalized}, the expansion \eqref{eq:BandLimitedCoefficients} reads
-\begin{equation}
-  \vect{F} = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \tilde{a}_{\ell m}\vect{\Phi}_{\ell m} + \tilde{b}_{\ell m}\vect{\Psi}_{\ell m} },
-  \qquad
-  \tilde{a}_{\ell m} \define \frac{a_{\ell m}}{\sqrt{\ell(\ell+1)}},
-  \qquad
-  \tilde{b}_{\ell m} \define \frac{b_{\ell m}}{\sqrt{\ell(\ell+1)}},
-  \label{eq:BandLimitedUnnormalizedExpansion}
-\end{equation}
-and the coefficient $\tilde{a}_{\ell m}$ of the vector spherical harmonic $\vect{\Phi}_{\ell m}$ is
-\begin{equation}
-  \tilde{a}_{\ell m}
-  \overset{\eqref{eq:BandLimitedCoefficients}}{=} \frac{1}{\sqrt{\ell(\ell+1)}}\int_{S^2}\vPhi_{\ell m}\Herm\vect{F}\dif\Omega
-  \overset{\eqref{eq:vsh_normalized}}{=} \frac{1}{\ell(\ell+1)}\int_{S^2}\vect{\Phi}_{\ell m}\Herm\vect{F}\dif\Omega,
-  \label{eq:BandLimitedCoefficientsUnnormalized}
-\end{equation}
-and likewise for $\tilde{b}_{\ell m}$ with $\vect{\Psi}_{\ell m}$ in place of $\vect{\Phi}_{\ell m}$.
-\end{remark}
 
 \subsection{The Vector Sinc Kernel}
 
@@ -461,21 +438,3 @@ which is \eqref{eq:SincKernelTraceValue}.
 \end{figure}
 
 \Cref{fig:SincKernelTrace} illustrates the trace of the vector sinc kernel for one fixed direction $\hat{\vect{s}}$ and its value on the diagonal (\cref{cor:SincKernelTrace}).
-
-\subsection{Discussion}
-
-The following remark summarizes the reproducing property and the values of the vector sinc kernel at two equal directions.
-
-\begin{remark}[Interpretation]
-\label[remark]{rem:SincKernelInterpretation}
-Let $L \in \mathbb{N}$, let $\bandlim_L$ be the space of band-limited far fields with band limit $L$ (\cref{def:BandLimited}), and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
-As shown in \cref{lem:SincKernelReproducing,cor:SincKernelTrace}, every $\vect{F} \in \bandlim_L$ and every $\hat{\vect{r}} \in S^2$ satisfy
-\begin{equation}
-  \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}),
-  \qquad
-  \operatorname{tr}\kernel_L(\hat{\vect{r}},\hat{\vect{r}}) = \frac{\dim\bandlim_L}{4\pi}.
-  \label{eq:SincKernelSummary}
-\end{equation}
-Hence the vector sinc kernel recovers every band-limited far field from its values on the unit sphere, and its trace at two equal directions is the same for all directions.
-This trace is the dimension of $\bandlim_L$ divided by the area $4\pi$ of the unit sphere.
-\end{remark}

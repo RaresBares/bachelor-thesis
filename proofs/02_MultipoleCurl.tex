@@ -75,7 +75,7 @@ By \cref{lem:MultipoleCurl}, the magnetic multipole $\vect{M}^s_{\ell m}$ depend
 
 \subsection{Discussion}
 
-The following remarks interpret the factorization in \cref{lem:MultipoleCurl} and relate the magnetic multipoles $\vect{M}^s_{\ell m}$ to the electric multipoles $\vect{N}^s_{\ell m}$.
+The following remark interprets the factorization in \cref{lem:MultipoleCurl}.
 
 \begin{remark}[Magnetic Multipoles on Spheres]
 \label[remark]{rem:MultipoleCurlSphere}
@@ -87,15 +87,4 @@ As shown in \cref{lem:MultipoleCurl}, for every $\rho \in \reals_{>0}$ and every
 \end{equation}
 Hence, on the sphere of radius $\rho$ centered at the origin, the magnetic multipole $\vect{M}^s_{\ell m}$ is a constant multiple of the normalized vector spherical harmonic $\vPhi_{\ell m}$ (\cref{def:vsh}), and this constant depends on $\rho$ only through the radial function $z^s_\ell$ (\cref{def:radial_functions}).
 In particular, $\vect{M}^s_{\ell m}$ is tangential to every sphere centered at the origin, because the value of $\vPhi_{\ell m}$ at $\hat{\vect{r}}$ is a multiple of a cross product with $\hat{\vect{r}}$ by \cref{def:vsh}.
-\end{remark}
-
-\begin{remark}[Relation to the Electric Multipoles]
-\label[remark]{rem:MultipoleCurlElectric}
-Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$, and let $\vect{M}^s_{\ell m}$ and $\vect{N}^s_{\ell m}$ be the magnetic and the electric multipole (\cref{def:multipoles}).
-By \cref{def:multipoles}, the electric multipole $\vect{N}^s_{\ell m}$ is the curl of the magnetic multipole $\vect{M}^s_{\ell m}$ divided by the wavenumber,
-\begin{equation}
-  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}.
-  \label{eq:MultipoleCurl_electric}
-\end{equation}
-By \eqref{eq:MultipoleCurl_sphere}, the electric multipole $\vect{N}^s_{\ell m}$ is therefore the curl of the product of a function of the radius and a function of the direction.
 \end{remark}
