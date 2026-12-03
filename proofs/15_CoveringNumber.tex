@@ -97,7 +97,7 @@ Let $R \in \reals$ with $R \geq a$, let $\rho = a/R$, and assume that for every 
 Then the volume estimate (\cref{def:VolumeHeuristic}) of the covering number $\covnum(\varepsilon)$ of the set of TE near fields on $S_R$ (\cref{def:NearFieldSets}) is, to leading order as $\varepsilon \to 0$,
 \begin{equation}
   \begin{aligned}
-    \log N(\varepsilon) &\lesssim \frac{1}{3}\, \frac{\log^3(C\TE/\varepsilon)}{\log^2(R/a)}, && R > a, \\[1ex]
+    \log N(\varepsilon) &\approx \frac{1}{3}\, \frac{\log^3(C\TE/\varepsilon)}{\log^2(R/a)}, && R > a, \\[1ex]
     \log N(\varepsilon) &\approx c \del{\frac{C\TE}{\varepsilon}}^{4/3}, && R = a,
   \end{aligned}
   \label{eq:CoveringNumber}
@@ -109,8 +109,9 @@ The derivation inserts the semi axes larger than $\varepsilon$, each $2\ell+1$ t
 Let $\varepsilon \in \reals_{>0}$ be sufficiently small.
 
 \proofstep{Case 1: $R > a$.}
-The semi axes are enlarged to $C\TE\rho^\ell \geq \sigma\TE_\ell$, which gives an upper bound.
-Let $\ell_\varepsilon \in \reals_{>0}$ be the degree at which the enlarged semi axes are equal to $\varepsilon$.
+To leading order, the factor $\ell^{-3/2}$ can be omitted, so that the semi axes are replaced by $C\TE\rho^\ell$.
+This factor changes the threshold below by a multiple of $\log \ell_\varepsilon$ and each logarithm in \eqref{eq:VolumeHeuristic} by at most $\tfrac{3}{2}\log \ell_\varepsilon$, and hence $\log N(\varepsilon)$ by a multiple of $\ell_\varepsilon^2 \log \ell_\varepsilon$, which is of lower order than the result $\ell_\varepsilon^3$ below.
+Let $\ell_\varepsilon \in \reals_{>0}$ be the degree at which the semi axes $C\TE\rho^\ell$ are equal to $\varepsilon$.
 Taking the logarithm and solving for $\ell_\varepsilon$ gives
 \begin{equation}
   C\TE\rho^{\ell_\varepsilon} = \varepsilon
@@ -120,7 +121,7 @@ Taking the logarithm and solving for $\ell_\varepsilon$ gives
   \ell_\varepsilon = \frac{\log(C\TE/\varepsilon)}{\log(1/\rho)}.
   \label{eq:CoveringThresholdTE}
 \end{equation}
-Since $\rho < 1$, the enlarged semi axes decrease in $\ell$, so they are larger than $\varepsilon$ exactly for $\ell < \ell_\varepsilon$.
+Since $\rho < 1$, the semi axes $C\TE\rho^\ell$ decrease in $\ell$, so they are larger than $\varepsilon$ exactly for $\ell < \ell_\varepsilon$.
 For these degrees, replacing $\varepsilon$ by $C\TE\rho^{\ell_\varepsilon}$ gives each term of \eqref{eq:VolumeHeuristic},
 \begin{equation}
   \log\frac{2\,C\TE\rho^{\ell}}{\varepsilon}
@@ -131,8 +132,9 @@ For these degrees, replacing $\varepsilon$ by $C\TE\rho^{\ell_\varepsilon}$ give
 and
 \begin{align}
   \log N(\varepsilon)
-  &\lesssim \sum_{\ell < \ell_\varepsilon} (2\ell+1) \sbr{ \log 2 + (\ell_\varepsilon - \ell)\log\frac{1}{\rho} }
-  \approx \log 2 \int_0^{\ell_\varepsilon} 2\ell \dif\ell + \log\frac{1}{\rho} \int_0^{\ell_\varepsilon} 2\ell\,(\ell_\varepsilon - \ell) \dif\ell
+  &\approx \sum_{\ell < \ell_\varepsilon} (2\ell+1) \sbr{ \log 2 + (\ell_\varepsilon - \ell)\log\frac{1}{\rho} }
+  \notag \\
+  &\approx \log 2 \int_0^{\ell_\varepsilon} 2\ell \dif\ell + \log\frac{1}{\rho} \int_0^{\ell_\varepsilon} 2\ell\,(\ell_\varepsilon - \ell) \dif\ell
   \notag \\
   &= \log 2 \cdot \ell_\varepsilon^2 + \log\frac{1}{\rho} \cdot \frac{\ell_\varepsilon^3}{3}.
 \end{align}
@@ -178,7 +180,7 @@ The integral over $s$ is finite, because its integrand is bounded on $(0, 1]$, w
     On this axis, the vertical distance between two values is the logarithm of their ratio.
     Filled dots are semi axes $\sigma\TE_\ell$ larger than $\varepsilon$, and open dots are semi axes at most $\varepsilon$.
     (a) Case 1 with $\rho = 1/2$.
-    The line is the larger sequence $C\TE\rho^\ell$, which crosses the threshold at the degree $\ell_\varepsilon = 6$, whereas the semi axes themselves fall below the threshold after the degree $3$.
+    The line is the sequence $C\TE\rho^\ell$ without the factor $\ell^{-3/2}$, which crosses the threshold at the degree $\ell_\varepsilon = 6$, whereas the semi axes themselves fall below the threshold after the degree $3$.
     The arrow at the degree $4$ is the term $(\ell_\varepsilon - \ell)\log(1/\rho) = 2$.
     (b) Case 2.
     The semi axes cross the threshold at the degree $\ell_\varepsilon = 16$, and the arrow at the degree $4$ is the term $\tfrac{3}{2}\log(\ell_\varepsilon/\ell) = 3$.}
@@ -190,7 +192,7 @@ The integral over $s$ is finite, because its integrand is bounded on $(0, 1]$, w
   \input{figures/covering_number_growth}
   \caption{The leading-order estimates of $\log N(\varepsilon)$ for the set of TE near fields from \cref{prop:CoveringNumber}, as a function of $1/\varepsilon$ on logarithmic axes, with $C\TE = 1$.
     For $R = a$ (thick line), the estimate is a multiple of a power of $1/\varepsilon$ and appears as a straight line of slope $4/3$.
-    For $R > a$ (thin lines), the upper bound is only a multiple of the third power of $\log(1/\varepsilon)$ and appears as a concave curve, but its factor $1/\log^2(R/a)$ increases as $R$ approaches $a$.}
+    For $R > a$ (thin lines), the estimate is only a multiple of the third power of $\log(1/\varepsilon)$ and appears as a concave curve, but its factor $1/\log^2(R/a)$ increases as $R$ approaches $a$.}
   \label{fig:CoveringNumberGrowth}
 \end{figure}
 
