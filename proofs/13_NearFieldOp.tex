@@ -58,8 +58,11 @@ A sum with the index $\ell\geq1,\,m$ extends over all positive integers $\ell$ a
 \subsection{Expansion of the Near-Field Operator}
 
 This subsection expands the near-field operator and its adjoint in the multipoles.
-\Cref{cor:GreenExpansionG} applies to the kernel of the near-field operator if every point of $S_R$ has a larger norm than every point of $B_a$, and the adjoint (\cref{def:adjoint}) is defined for bounded linear operators.
-The following lemma shows both properties.
+The aim is the singular value decomposition of the near-field operator in the next section, which consists of pairs of elements that the near-field operator and its adjoint map to multiples of each other.
+For this, two things are needed.
+First, the adjoint $\nearop^*$ (\cref{def:adjoint}) has to exist, which holds for bounded linear operators between Hilbert spaces.
+Second, the expansion of the dyadic Green's function in \cref{cor:GreenExpansionG} has to apply to the kernel of the near-field operator, which requires that every point of $S_R$ has a larger norm than every point of $B_a$.
+The following lemma shows that the near-field operator is bounded and that the points are separated in this way.
 
 \begin{lemma}[Boundedness of the Near-Field Operator]
 \label[lemma]{lem:NearFieldOpBounded}
@@ -71,7 +74,7 @@ Then every $\vect{r} \in S_R$ and every $\vect{r}' \in B_a$ satisfy
   \norm{\vect{r} - \vect{r}'} \geq R - a > 0,
   \label{eq:NearFieldOpRadii}
 \end{equation}
-and the near-field operator $\nearop : \currents \to \fields$ is a bounded linear operator with the adjoint $\nearop^* : \fields \to \currents$ (\cref{def:adjoint}).
+and the near-field operator $\nearop : \currents \to \fields$ is a bounded linear operator.
 \end{lemma}
 \begin{proof}
 The proof derives \eqref{eq:NearFieldOpRadii} from the definitions of $B_a$ and $S_R$ and bounds the kernel of $\nearop$ on $S_R \times B_a$.
@@ -104,7 +107,16 @@ Integrating the square of \eqref{eq:NearFieldOpPointwise} over $S_R$, whose area
   \label{eq:NearFieldOpBound}
 \end{equation}
 The integral in \eqref{eq:near_field_operator} is linear in $\vect{J}$, so $\nearop$ is linear and, by \eqref{eq:NearFieldOpBound}, bounded.
-By Kreyszig \cite[Section~3.9]{Kreyszig1978}, every bounded linear operator between Hilbert spaces has an adjoint.
+\end{proof}
+
+\begin{corrolary}[Adjoint of the Near-Field Operator]
+\label[corrolary]{cor:NearFieldOpAdjoint}
+Let $R \in \reals$ with $R > a$.
+Then the near-field operator $\nearop : \currents \to \fields$ has a unique adjoint $\nearop^* : \fields \to \currents$ (\cref{def:adjoint}), and $\nearop^*$ is linear and bounded.
+\end{corrolary}
+\begin{proof}
+The spaces $\currents$ and $\fields$ are Hilbert spaces (\cref{def:currents,def:field_space}), and $\nearop$ is a bounded linear operator between them by \cref{lem:NearFieldOpBounded}.
+Hence the statement follows from \cref{rem:adjoint_existence}.
 \end{proof}
 
 The constant in front of the integral in the definition of the near-field operator and the factor in front of the series in \cref{cor:GreenExpansionG} combine to a single constant, as the following remark shows.
@@ -122,7 +134,7 @@ By \cref{def:wavenumber}, the constant $\mathrm{i}\omega\mu$ in front of the int
 \end{equation}
 \end{remark}
 
-The following corollary results from inserting the expansion \eqref{eq:G_expansion} of the dyadic Green's function (\cref{cor:GreenExpansionG}), which applies by \cref{lem:NearFieldOpBounded}, into the definition of the near-field operator (\cref{def:near_field_operator}), exchanging the series and the integral, and applying \cref{rem:NearFieldOpConstant}.
+The following corollary results from inserting the expansion \eqref{eq:G_expansion} of the dyadic Green's function (\cref{cor:GreenExpansionG}), which applies by \cref{lem:NearFieldOpBounded}, into the definition of the near-field operator (\cref{def:near_field_operator}) and of its adjoint (\cref{cor:NearFieldOpAdjoint}), exchanging the series and the integral, and applying \cref{rem:NearFieldOpConstant}.
 It is the classical multipole expansion of the radiated field (\cref{def:multipole_expansion}) and is stated without proof, together with the corresponding expansion of the adjoint.
 Multipole expansions of the radiated field whose coefficients are integrals of the current density against regular multipoles are given by Jackson \cite{Jackson1999} and by Marengo and Devaney \cite{MarengoDevaney1999}.
 
