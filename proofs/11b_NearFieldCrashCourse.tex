@@ -25,8 +25,8 @@
 %    - the factor (a/R)^l is now derived from Lemma HankelBounds and Proposition FFSingularValueBounds instead of being stated
 %
 %  Corrections in round 2 (grid, 2026-11-28):
-%    - every claim with a reason is a numbered block: rem:NFIntroKernel, rem:NFIntroMaxwellDivergence, lem:NFIntroGreenDivergence, rem:NFIntroWaveFunctions, rem:NFIntroHelmholtz, lem:NFIntroGradientDivergence, rem:NFIntroFarLimit, lem:HankelGrowth, lem:NFIntroProductBounds; the factor (a/R)^l is in the Discussion (rem:NFIntroGeometricFactor)
-%    - new: the divergence of the electric field outside the sources is derived from def:maxwell (rem:NFIntroMaxwellDivergence) instead of citing "Maxwell's equations require"; the product bounds are computed explicitly in the proof of lem:NFIntroProductBounds
+%    - every claim with a reason is a numbered block: rem:NFIntroKernel, lem:NFIntroGreenDivergence, rem:NFIntroWaveFunctions, rem:NFIntroHelmholtz, lem:NFIntroGradientDivergence, rem:NFIntroFarLimit, lem:HankelGrowth, lem:NFIntroProductBounds; the factor (a/R)^l is in the Discussion (rem:NFIntroGeometricFactor)
+%    - the product bounds are computed explicitly in the proof of lem:NFIntroProductBounds
 %    - references to sections replaced by def:time_harmonic and def:maxwell; example ex:HankelDegreesOneTwo and figures fig:NFGeometry, fig:HankelGrowth added
 % =============================================================================
 
@@ -109,21 +109,7 @@ The objects in \eqref{eq:NFIntroField} and \eqref{eq:NFIntroGreen} have the foll
 \Cref{fig:NFGeometry} illustrates the source point and the observation point of \cref{rem:NFIntroKernel} and the near field of \cref{def:NearField}.
 
 The dyadic Green's function differs from the product of $\matr{I}$ and $g$ by the term with the second derivatives of $g$ in \eqref{eq:NFIntroGreen}.
-This term concerns the divergence of the columns of the kernel.
-The time-harmonic Maxwell equations (\cref{def:maxwell}) restrict the divergence of an electric field in a region without sources, as the following remark shows.
-
-\begin{remark}[Divergence in a Region Without Sources]
-\label[remark]{rem:NFIntroMaxwellDivergence}
-Let $\vect{J} \in \currents$, and let $(\vect{E},\vect{H})$ satisfy the time-harmonic Maxwell equations (\cref{def:maxwell}) with the source $\vect{J}$.
-Since the divergence of a curl vanishes, the divergence of the second equation in \eqref{eq:maxwell} is
-\begin{equation}
-  \mathrm{i}\omega\varepsilon\,\nabla\cdot\vect{E} = \nabla\cdot\vect{J}.
-  \label{eq:NFIntroMaxwellDivergence}
-\end{equation}
-Hence the electric field $\vect{E}$ is divergence-free in every open set in which $\vect{J}$ vanishes.
-\end{remark}
-
-The following lemma shows that the term with the second derivatives of $g$ makes every column of the dyadic Green's function divergence-free with respect to the observation point.
+The following lemma shows that this term makes every column of the dyadic Green's function divergence-free with respect to the observation point.
 
 \begin{lemma}[Divergence of the Dyadic Green's Function]
 \label[lemma]{lem:NFIntroGreenDivergence}
@@ -152,7 +138,7 @@ Hence
 \end{equation}
 \end{proof}
 
-By \cref{lem:NFIntroGreenDivergence}, the term \eqref{eq:NFIntroGradientTerm} makes every column of $\matr{G}$ divergence-free with respect to $\vect{r}$, as \cref{rem:NFIntroMaxwellDivergence} requires for an electric field in a region without sources.
+By \cref{lem:NFIntroGreenDivergence}, the term \eqref{eq:NFIntroGradientTerm} makes every column of $\matr{G}$ divergence-free with respect to $\vect{r}$, as for an electric field outside the sources, which is divergence-free there by the time-harmonic Maxwell equations (\cref{def:maxwell}).
 
 The dyadic Green's function depends on the source point and on the observation point only through their difference, so it does not separate the two points.
 For this reason, the sources in $B_a$ and the fields on $S_R$ are described separately, by functions that separate the radius from the direction.
@@ -222,7 +208,7 @@ The first equation in \eqref{eq:NFIntroGradientDivergence} follows from \eqref{e
 The function $\psi_{\ell m}$ is not identically zero, because its radial function is not identically zero by Olver et al.\ \cite[(10.52.1), (10.52.2)]{DLMF}, and neither is the spherical harmonic $Y_\ell^m$ (\cref{def:spherical_harmonics}).
 \end{proof}
 
-By \cref{lem:NFIntroGradientDivergence} and \cref{rem:NFIntroMaxwellDivergence}, the gradients do not describe radiated electric fields outside the sources.
+By \cref{lem:NFIntroGradientDivergence}, the gradients are not divergence-free, so they do not describe radiated electric fields outside the sources.
 
 The far-field operator describes the radiated field in the limit of an infinite distance from the origin, whereas the near-field operator evaluates it at the finite radius $R$.
 For this reason, the radial functions of the outgoing multipoles in the multipole expansion of the radiated field (\cref{def:multipole_expansion}) are evaluated on $S_R$ at the fixed argument $kR$ instead of being replaced by their limit for large arguments.
