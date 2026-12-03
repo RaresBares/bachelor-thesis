@@ -50,7 +50,7 @@
 %    - 2026-12-03: lem:NFUniformBounds removed (throwaway/lemma_uniform_bounds_integrands.tex); the derivative error bound is now eq:LargeOrderBesselDerivError in the statement of lem:LargeOrder, and the uniformity in the radius is the step Insertion of the proof of cor:NFSingularValuesAsymptotic
 %
 %  Open questions:
-%    - "Wieso ist sigma endlich?" For a = R, sigma^TM grows like sqrt(l), so the near-field operator is unbounded on TM modes. Only TE stays bounded; see rem:NF_a_eq_R. The placeholder "Rethink: why is sigma finite? Measuring the E-field, TE behaves differently" stays there.
+%    - "Wieso ist sigma endlich?" For a = R, sigma^TM grows like sqrt(l), so the near-field operator is unbounded on TM modes. Only TE stays bounded; see rem:NF_a_eq_R. The placeholder "Rethink: why is sigma finite? ..." was removed on 2026-12-03 (throwaway/misspar_rethink_sigma_finite.tex).
 %    - for R = a, the near-field operator is not defined (def:near_field_operator requires R > a); rem:NF_a_eq_R speaks of it nevertheless
 %    - incoming fields: same norms, hence same singular values (lem:MultipoleNorms)
 % =============================================================================
@@ -568,7 +568,6 @@ For $a < R$, both families of singular values decay geometrically, because by \c
 \end{equation}
 For $a = R$, the factor \eqref{eq:NFGeometricFactor} is $1$.
 By \cref{cor:NFSingularValuesAsymptotic}, the numbers $\sigma\TE_\ell(a)$ of \cref{def:NFSingularValuesBoundary} are then asymptotically equivalent to a constant multiple of $\ell^{-3/2}$, whereas the numbers $\sigma\TM_\ell(a)$ are asymptotically equivalent to a constant multiple of $\ell^{1/2}$, so $\nearop$ is unbounded on the TM modes.
-\misspar{Rethink: why is sigma finite? Measuring the E-field, TE behaves differently}
 \end{remark}
 
 \begin{figure}[H]
