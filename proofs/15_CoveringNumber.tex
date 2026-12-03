@@ -110,15 +110,23 @@ Let $\varepsilon \in \reals_{>0}$ be sufficiently small.
 
 \proofstep{Case 1: $R > a$.}
 The semi axes are enlarged to $C\TE\rho^\ell \geq \sigma\TE_\ell$, which gives an upper bound.
-These are larger than $\varepsilon$ exactly for
+Let $\ell_\varepsilon \in \reals_{>0}$ be the degree at which the enlarged semi axes are equal to $\varepsilon$.
+Taking the logarithm and solving for $\ell_\varepsilon$ gives
 \begin{equation}
-  \ell < \ell_\varepsilon \define \frac{\log(C\TE/\varepsilon)}{\log(1/\rho)},
-  \qquad\text{and}\qquad
-  \varepsilon = C\TE\rho^{\ell_\varepsilon}.
+  C\TE\rho^{\ell_\varepsilon} = \varepsilon
+  \quad\Longleftrightarrow\quad
+  \log C\TE - \ell_\varepsilon \log\frac{1}{\rho} = \log\varepsilon
+  \quad\Longleftrightarrow\quad
+  \ell_\varepsilon = \frac{\log(C\TE/\varepsilon)}{\log(1/\rho)}.
+  \label{eq:CoveringThresholdTE}
 \end{equation}
-Hence each term of \eqref{eq:VolumeHeuristic} is
+Since $\rho < 1$, the enlarged semi axes decrease in $\ell$, so they are larger than $\varepsilon$ exactly for $\ell < \ell_\varepsilon$.
+For these degrees, replacing $\varepsilon$ by $C\TE\rho^{\ell_\varepsilon}$ gives each term of \eqref{eq:VolumeHeuristic},
 \begin{equation}
-  \log\frac{2\,C\TE\rho^{\ell}}{C\TE\rho^{\ell_\varepsilon}} = \log 2 + (\ell_\varepsilon - \ell)\log\frac{1}{\rho},
+  \log\frac{2\,C\TE\rho^{\ell}}{\varepsilon}
+  \overset{\eqref{eq:CoveringThresholdTE}}{=} \log\frac{2\,C\TE\rho^{\ell}}{C\TE\rho^{\ell_\varepsilon}}
+  = \log 2 + \log \rho^{\ell - \ell_\varepsilon}
+  = \log 2 + (\ell_\varepsilon - \ell)\log\frac{1}{\rho},
 \end{equation}
 and
 \begin{align}
@@ -132,15 +140,24 @@ As $\varepsilon \to 0$, the threshold $\ell_\varepsilon$ tends to infinity, so t
 Inserting $\ell_\varepsilon$ and $\log(1/\rho) = \log(R/a)$ gives the first line of \eqref{eq:CoveringNumber}.
 
 \proofstep{Case 2: $R = a$.}
-In this case $\rho = 1$, and the semi axes are larger than $\varepsilon$ exactly for
+In this case $\rho = 1$, and $\sigma\TE_\ell = C\TE\,\ell^{-3/2}$.
+Let $\ell_\varepsilon \in \reals_{>0}$ be the degree at which the semi axes are equal to $\varepsilon$.
+Solving for $\ell_\varepsilon$ gives
 \begin{equation}
-  \ell < \ell_\varepsilon \define \del{\frac{C\TE}{\varepsilon}}^{2/3},
-  \qquad\text{and}\qquad
-  \varepsilon = C\TE\,\ell_\varepsilon^{-3/2}.
+  C\TE\,\ell_\varepsilon^{-3/2} = \varepsilon
+  \quad\Longleftrightarrow\quad
+  \ell_\varepsilon^{3/2} = \frac{C\TE}{\varepsilon}
+  \quad\Longleftrightarrow\quad
+  \ell_\varepsilon = \del{\frac{C\TE}{\varepsilon}}^{2/3}.
+  \label{eq:CoveringThresholdTEBoundary}
 \end{equation}
-Hence each term of \eqref{eq:VolumeHeuristic} is
+The semi axes decrease in $\ell$, so they are larger than $\varepsilon$ exactly for $\ell < \ell_\varepsilon$.
+For these degrees, replacing $\varepsilon$ by $C\TE\,\ell_\varepsilon^{-3/2}$ gives each term of \eqref{eq:VolumeHeuristic},
 \begin{equation}
-  \log\frac{2\,C\TE\,\ell^{-3/2}}{C\TE\,\ell_\varepsilon^{-3/2}} = \log 2 + \frac{3}{2}\log\frac{\ell_\varepsilon}{\ell},
+  \log\frac{2\,C\TE\,\ell^{-3/2}}{\varepsilon}
+  \overset{\eqref{eq:CoveringThresholdTEBoundary}}{=} \log\frac{2\,C\TE\,\ell^{-3/2}}{C\TE\,\ell_\varepsilon^{-3/2}}
+  = \log 2 + \log\del{\frac{\ell_\varepsilon}{\ell}}^{3/2}
+  = \log 2 + \frac{3}{2}\log\frac{\ell_\varepsilon}{\ell},
 \end{equation}
 and, with the substitution $\ell = \ell_\varepsilon s$ in the second integral,
 \begin{align}
