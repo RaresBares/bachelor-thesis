@@ -497,10 +497,29 @@ Hence, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$ and every $r \in (0, a
   \quad\text{as } \ell \to \infty.
   \label{eq:NFUniformError}
 \end{equation}
-Let $\ell \geq 2$ with $\varepsilon_\ell < 1$.
-A number whose relative error is at most $\varepsilon_\ell$ has a square between $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the square of its approximation.
-Hence the integrands in \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, and therefore the integrals, lie between $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times those of the approximations.
-Since both factors tend to $1$, the approximations of \cref{lem:LargeOrder} can be inserted into the integrands.
+Let $\ell \geq 2$ with $\varepsilon_\ell < 1$, and let $r \in (0, a]$.
+The relative error of the first relation in \eqref{eq:LargeOrderBessel} at $x = kr$ is the number $\delta$ with
+\begin{equation}
+  j_\ell(kr) = (1 + \delta)\,\frac{(kr)^\ell}{(2\ell+1)!!},
+  \qquad
+  \abs{\delta} \overset{\eqref{eq:NFUniformError}}{\leq} \varepsilon_\ell,
+  \label{eq:NFRelativeErrorFactor}
+\end{equation}
+and hence
+\begin{equation}
+  0 < 1 - \varepsilon_\ell \leq 1 + \delta \leq 1 + \varepsilon_\ell.
+  \label{eq:NFRelativeErrorChain}
+\end{equation}
+All three numbers in \eqref{eq:NFRelativeErrorChain} are positive, so squaring preserves the inequalities, and multiplying by the square of the approximation gives
+\begin{equation}
+  (1 - \varepsilon_\ell)^2\, \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}
+  \leq j_\ell(kr)^2
+  \leq (1 + \varepsilon_\ell)^2\, \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}.
+  \label{eq:NFSquareBounds}
+\end{equation}
+In the same way, \eqref{eq:LargeOrderBesselDerivError} and \eqref{eq:NFChainRule} give \eqref{eq:NFSquareBounds} for $\del{\tfrac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2$ with the additional factor $(\ell+1)^2$ on both sides.
+Integrating these bounds over $r \in (0, a]$ shows that the integrals in \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} lie between $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the corresponding integrals of the approximations.
+Since both factors tend to $1$, the quotient of each integral and the integral of the approximations tends to $1$.
 At the fixed argument $x = kR$, the relations \eqref{eq:LargeOrderHankel} can be inserted into the sum in \eqref{eq:NF_sv_TM}, because the quotient of a sum of two positive numbers and the sum of their approximations lies between the two quotients of the summands and their approximations.
 Square roots and products preserve the relation $\simeq$.
 
