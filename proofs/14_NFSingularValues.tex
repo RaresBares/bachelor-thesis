@@ -96,20 +96,14 @@ The numbers $\sigma_n$ are then called the singular values of $\mathcal{A}$, the
 
 By \eqref{eq:SingularSystemExpansion}, the operator $\mathcal{A}$ maps the component of $\vect{x} \in \mathcal{X}$ along each right singular vector $\vect{v}_n$ to the left singular vector $\vect{u}_n$, multiplied by the singular value $\sigma_n$.
 
-The normalization of the multipoles requires positive norms.
-The following lemma shows that the norms of the multipoles in \cref{lem:MultipoleNorms} are positive.
+The normalization of the multipoles divides by their norms, so these norms have to be nonzero, as the following remark shows.
 
-\begin{lemma}[Positivity of the Multipole Norms]
-\label[lemma]{lem:NFNormsPositive}
+\begin{remark}[Positivity of the Multipole Norms]
+\label[remark]{lem:NFNormsPositive}
 Let $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$.
-Then the norms $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ of \cref{lem:MultipoleNorms} are positive.
-\end{lemma}
-\begin{proof}
-The proof shows that the integrands of the norms of the regular multipoles are not identically zero and that the modulus of $h_\ell^{(1)}(kR)$ is positive.
-By Olver et al.\ \cite[(10.53.1)]{DLMF}, the spherical Bessel function $j_\ell$ is given by a power series and is therefore continuous, and by Olver et al.\ \cite[(10.52.1)]{DLMF}, it is asymptotically equivalent to a positive multiple of the $\ell$-th power of its argument as the argument tends to $0$.
-Hence $j_\ell$ is not identically zero on the interval $(0, ka)$, and the integrals in \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} are positive.
-Furthermore, by \eqref{eq:NFIntroHankelModulus} in \cref{lem:HankelGrowth}, the squared modulus of $h_\ell^{(1)}(kR)$ is a sum of positive terms, so the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} are positive.
-\end{proof}
+The norms $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ of \cref{lem:MultipoleNorms} are nonnegative as norms, and they are not zero, because $j_\ell$ is not identically zero on $(0, ka)$ by Olver et al.\ \cite[(10.52.1)]{DLMF} and $\abs{h_\ell^{(1)}(kR)}^2$ is a sum of positive terms by \eqref{eq:NFIntroHankelModulus}.
+Hence they are positive.
+\end{remark}
 
 The following theorem divides the multipoles by their norms and shows that the near-field operator maps each normalized regular multipole to a positive multiple of the negative of the normalized outgoing multipole with the same indices.
 
