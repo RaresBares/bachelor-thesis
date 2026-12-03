@@ -93,7 +93,7 @@ This subsection bounds the minimax code length (\cref{def:CodeLength}) of the un
 The restriction of an encoder of a set to a subset is an encoder of the subset.
 The following lemma compares, by means of these restrictions, the minimax code lengths and the optimal exponents of a nonempty subset of $\mathcal{H}$ and of a set that contains it.
 
-\begin{lemma}[Monotonicity of the Code Length]
+\begin{leanlemma}[Monotonicity of the Code Length]
 \label[lemma]{lem:CodeLengthMonotone}
 Let $\mathcal{C}' \subseteq \mathcal{C} \subseteq \mathcal{H}$ be nonempty.
 Then, for every $\varepsilon \in \reals_{>0}$,
@@ -106,7 +106,7 @@ where both sides may be infinite, and the optimal exponents satisfy
   \optexp(\mathcal{C}) \leq \optexp(\mathcal{C}').
   \label{eq:ExponentMonotone}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof restricts encoders of $\mathcal{C}$ to $\mathcal{C}'$.
 Let $\varepsilon \in \reals_{>0}$ and $\ell \in \mathbb{N}$.
@@ -126,7 +126,7 @@ Hence the set in \eqref{eq:OptimalExponent} for $\mathcal{C}$ is contained in th
 \Cref{def:CodeLength} admits arbitrary maps as encoders and decoders, so the binary strings of encoders of two sets can be combined into one binary string.
 The following two lemmas bound in this way the minimax code length of the union and of the sum of two nonempty subsets of $\mathcal{H}$.
 
-\begin{lemma}[Code Length of a Union]
+\begin{leanlemma}[Code Length of a Union]
 \label[lemma]{lem:CodeLengthUnion}
 Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty, and let $\varepsilon \in \reals_{>0}$ be such that $\codelen(\varepsilon,\mathcal{C}_1)$ and $\codelen(\varepsilon,\mathcal{C}_2)$ are finite.
 Then
@@ -135,7 +135,7 @@ Then
   \leq 1 + \max\del{\codelen(\varepsilon,\mathcal{C}_1),\, \codelen(\varepsilon,\mathcal{C}_2)}.
   \label{eq:CodeLengthUnionBound}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof constructs an encoder of the union whose first entry indicates one of the two sets and whose next entries are the binary string of an encoder of this set.
 For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon,\mathcal{C}_i)$, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon$ over $\mathcal{C}_i$, which exist by \eqref{eq:CodeLength}.
@@ -153,7 +153,7 @@ Hence, for every $f \in \mathcal{C}_1 \cup \mathcal{C}_2$,
 so the pair $(E,D)$ achieves uniform error $\varepsilon$ over the union, and \eqref{eq:CodeLength} gives \eqref{eq:CodeLengthUnionBound}.
 \end{proof}
 
-\begin{lemma}[Code Length of a Sum]
+\begin{leanlemma}[Code Length of a Sum]
 \label[lemma]{lem:CodeLengthSum}
 Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty, and let $\varepsilon \in \reals_{>0}$ be such that $\codelen(\varepsilon/2,\mathcal{C}_1)$ and $\codelen(\varepsilon/2,\mathcal{C}_2)$ are finite.
 Then the sum $\mathcal{C}_1 + \mathcal{C}_2$ (\cref{def:SumOfSets}) satisfies
@@ -162,7 +162,7 @@ Then the sum $\mathcal{C}_1 + \mathcal{C}_2$ (\cref{def:SumOfSets}) satisfies
   \leq \codelen(\varepsilon/2,\mathcal{C}_1) + \codelen(\varepsilon/2,\mathcal{C}_2).
   \label{eq:CodeLengthSumBound}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof constructs an encoder of the sum that concatenates the binary strings of encoders of the two summands.
 For $i \in \set{1,2}$, let $\ell_i \define \codelen(\varepsilon/2,\mathcal{C}_i)$, and let $E_i : \mathcal{C}_i \to \set{0,1}^{\ell_i}$ and $D_i : \set{0,1}^{\ell_i} \to \mathcal{H}$ be a binary encoder and a binary decoder that achieve uniform error $\varepsilon/2$ over $\mathcal{C}_i$, which exist by \eqref{eq:CodeLength}.
@@ -197,7 +197,7 @@ As shown in \cref{lem:CodeLengthUnion,lem:CodeLengthSum}, the minimax code lengt
 This subsection determines from these bounds and from \cref{lem:CodeLengthMonotone} the optimal exponent of the union and of the sum (\cref{def:SumOfSets}).
 The following lemma states that the union and the sum have the smaller of the two optimal exponents.
 
-\begin{lemma}[Optimal Exponent of Combined Classes]
+\begin{leanlemma}[Optimal Exponent of Combined Classes]
 \label[lemma]{lem:ExponentCombinedClasses}
 Let $\mathcal{C}_1, \mathcal{C}_2 \subseteq \mathcal{H}$ be nonempty and compact, and let $a$ and $b$ be their optimal exponents,
 \begin{equation}
@@ -219,7 +219,7 @@ Then the following two statements hold.
     \label{eq:ExponentSum}
   \end{equation}
 \end{enumerate}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof bounds the optimal exponent of the union and of the sum from above by \cref{lem:CodeLengthMonotone} and from below by \cref{lem:CodeLengthUnion,lem:CodeLengthSum}.
 Let $\mathcal{C}$ denote the union $\mathcal{C}_1 \cup \mathcal{C}_2$ in case (i) and the sum $\mathcal{C}_1 + \mathcal{C}_2$ in case (ii).
