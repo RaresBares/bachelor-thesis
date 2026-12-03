@@ -1,0 +1,56 @@
+% Removed from proofs/14_NFSingularValues.tex (Section 3.4.2) on 2026-12-03:
+% Lemma Uniform Bounds for the Integrands (lem:NFUniformBounds) with its lead-in.
+% Its content (chain rule and uniformity in the radius) is now part of the proof of
+% cor:NFSingularValuesAsymptotic; the derivative error bound moved into the statement of lem:LargeOrder.
+
+The integrals in \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} contain the spherical Bessel functions at the arguments $x = kr$ for all $r \in (0, a]$, whereas the relations of \cref{lem:LargeOrder} hold for a fixed argument.
+The following lemma bounds the squares of $j_\ell(kr)$ and of the derivative of $r j_\ell(kr)$ with respect to $r$ by the squares of their approximations, uniformly in $r \in (0, a]$.
+
+\begin{lemma}[Uniform Bounds for the Integrands]
+\label[lemma]{lem:NFUniformBounds}
+For $\ell \in \mathbb{N}$ with $\ell \geq 2$, let
+\begin{equation}
+  \varepsilon_\ell \define 3\del{e^{(ka)^2/(2(2\ell+1))} - 1}.
+  \label{eq:LargeOrderUniformErrorDerivative}
+\end{equation}
+Then $\varepsilon_\ell \to 0$ as $\ell \to \infty$, and, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$ and $\varepsilon_\ell < 1$ and every $r \in (0, a]$,
+\begin{align}
+  \del{1 - \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}
+  &\leq j_\ell(kr)^2
+  \leq \del{1 + \varepsilon_\ell}^2 \frac{(kr)^{2\ell}}{((2\ell+1)!!)^2},
+  \label{eq:NFUniformSquaresBessel} \\
+  \del{1 - \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}
+  &\leq \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)}}^2
+  \leq \del{1 + \varepsilon_\ell}^2 \frac{(\ell+1)^2\,(kr)^{2\ell}}{((2\ell+1)!!)^2}.
+  \label{eq:NFUniformSquaresDerivative}
+\end{align}
+\end{lemma}
+\begin{proof}
+The proof evaluates the error bounds of \cref{lem:LargeOrder} and of its proof at the arguments $x = kr$ with $r \in (0, a]$ and bounds them independently of $r$.
+
+\proofstep{Derivatives.}
+The formula \eqref{eq:NF_sv_TM} contains derivatives with respect to $r$ and $R$, whereas \cref{lem:LargeOrder} refers to derivatives with respect to $x$.
+By the chain rule, they are equal,
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r\, j_\ell(kr)} = (x j_\ell)'(x)\big|_{x = kr},
+  \qquad
+  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
+  \label{eq:NFChainRule}
+\end{equation}
+so \cref{lem:LargeOrder} can also be inserted for both derivatives.
+
+\proofstep{Uniformity in the Radius.}
+For $r \in (0, a]$, the argument $x = kr$ takes the values in $(0, ka]$, and the bounds \eqref{eq:LargeOrderBesselError} and \eqref{eq:LargeOrderBesselDerivativeError} increase with $x$, so they are largest at $x = ka$.
+Hence, for every $\ell \in \mathbb{N}$, the relative error of the first relation in \eqref{eq:LargeOrderBessel} is on the whole interval at most
+\begin{equation}
+  e^{(ka)^2/(2(2\ell+3))} - 1,
+  \label{eq:LargeOrderUniformError}
+\end{equation}
+and, for every $\ell \in \mathbb{N}$ with $\ell \geq 2$, the relative error $\eta_\ell(x)$ of the second relation is on the whole interval at most $\varepsilon_\ell$.
+Neither \eqref{eq:LargeOrderUniformError} nor \eqref{eq:LargeOrderUniformErrorDerivative} depends on $r$, both tend to $0$ as $\ell \to \infty$, and \eqref{eq:LargeOrderUniformError} is at most $\varepsilon_\ell$.
+
+\proofstep{Squares.}
+Let $\ell \in \mathbb{N}$ with $\ell \geq 2$ and $\varepsilon_\ell < 1$.
+Since a number whose relative error is at most $\varepsilon_\ell$ has a square between the factors $(1-\varepsilon_\ell)^2$ and $(1+\varepsilon_\ell)^2$ times the square of its approximation, \eqref{eq:LargeOrderBesselRelativeError}, \eqref{eq:LargeOrderBesselDerivative} and \eqref{eq:NFChainRule} give \eqref{eq:NFUniformSquaresBessel} and \eqref{eq:NFUniformSquaresDerivative} for every $r \in (0, a]$.
+\end{proof}
+
