@@ -1,0 +1,14 @@
+\begin{proof}
+The proof compares the sums in \eqref{eq:NFIntroHankelModulus} for the degrees $\ell$ and $\ell+1$.
+The values $j_\ell(x)$ and $y_\ell(x)$ (\cref{def:bessel_hankel}) are real by the power series of Olver et al.\ \cite[(10.53.1), (10.53.2)]{DLMF}, so the first equation in \eqref{eq:NFIntroHankelModulus} follows from the definition of $h_\ell^{(1)}$, and Olver et al.\ \cite[(10.49.17), (10.49.18)]{DLMF} give the second one.
+For every $n \in \set{0, \dots, \ell}$, the coefficient $s_n(\ell+\tfrac{1}{2})$ is positive and does not decrease when $\ell$ is replaced by $\ell+1$, because the quotient of $(\ell+n)!$ and $(\ell-n)!$ is the product of the $2n$ consecutive integers from $\ell-n+1$ to $\ell+n$.
+Moreover, the sum in \eqref{eq:NFIntroHankelModulus} for $\ell+1$ contains the positive term with $n = \ell+1$ in addition, so that
+\begin{equation}
+  \abs{h_{\ell+1}^{(1)}(x)}^2
+  \overset{\eqref{eq:NFIntroHankelModulus}}{=} \sum_{n=0}^{\ell+1} \frac{s_n(\ell+\tfrac{3}{2})}{x^{2n+2}}
+  \geq \sum_{n=0}^{\ell} \frac{s_n(\ell+\tfrac{1}{2})}{x^{2n+2}} + \frac{s_{\ell+1}(\ell+\tfrac{3}{2})}{x^{2\ell+4}}
+  \overset{\eqref{eq:NFIntroHankelModulus}}{>} \abs{h_\ell^{(1)}(x)}^2.
+  \label{eq:HankelGrowthChain}
+\end{equation}
+Taking square roots gives \eqref{eq:HankelGrowth}.
+\end{proof}
