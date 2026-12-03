@@ -5,6 +5,8 @@ In the thesis, these lemmas are marked as Lemma^(L∃∀N) (environment `leanlem
 
 | Lemma (label) | File |
 |---|---|
+| Bounds for Spherical Bessel Functions (`lem:BesselBounds`) | `ThesisLean/BesselBounds.lean` |
+| Bounds for Spherical Hankel Functions (`lem:HankelBounds`) | `ThesisLean/HankelBounds.lean` |
 | Largest Admitted Degree (`lem:NFLargestDegree`) | `ThesisLean/LargestAdmittedDegree.lean` |
 | Exactness in the Azimuth (`lem:AzimuthExactness`) | `ThesisLean/AzimuthExactness.lean` |
 

@@ -1,3 +1,5 @@
 import ThesisLean.Common
 import ThesisLean.LargestAdmittedDegree
 import ThesisLean.AzimuthExactness
+import ThesisLean.BesselBounds
+import ThesisLean.HankelBounds
