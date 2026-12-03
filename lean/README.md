@@ -1,0 +1,20 @@
+# Lean Proofs of the Thesis
+
+Lean 4 + Mathlib formalizations of selected lemmas of the thesis.
+In the thesis, these lemmas are marked as Lemma^(L∃∀N) (environment `leanlemma`, see `macros.tex`).
+
+| Lemma (label) | File |
+|---|---|
+| Largest Admitted Degree (`lem:NFLargestDegree`) | `ThesisLean/LargestAdmittedDegree.lean` |
+| Exactness in the Azimuth (`lem:AzimuthExactness`) | `ThesisLean/AzimuthExactness.lean` |
+
+The spherical Bessel and Hankel functions are not part of Mathlib.
+The corresponding Lean files treat them as arbitrary functions and assume exactly the formulas of Olver et al. (DLMF) that the thesis cites in these proofs; all other steps are verified.
+
+## Build
+
+```sh
+cd lean
+lake exe cache get   # download the precompiled Mathlib (first time only)
+lake build
+```

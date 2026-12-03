@@ -67,6 +67,12 @@
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{plain}
 
+% Lemmas whose proofs are also verified in Lean 4 with Mathlib (folder lean/):
+% \begin{leanlemma} ... \end{leanlemma} prints "Lemma^{L∃∀N} 3.11"
+\newcommand{\leanmark}{\textsuperscript{\textsf{L$\exists\forall$N}}}
+\newtheorem{leanlemma}[theorem]{Lemma\leanmark}
+\crefname{leanlemma}{Lemma}{Lemmas}
+
 % Lemmas, corollaries, propositions and remarks share the theorem counter, so
 % cleveref would call them "Theorem". Label them as \label[lemma]{lem:...},
 % \label[corrolary]{cor:...}, \label[proposition]{prop:...}, \label[remark]{rem:...},

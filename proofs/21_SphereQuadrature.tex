@@ -228,7 +228,7 @@ This subsection determines the numbers of equispaced azimuths for which, for a b
 By \cref{def:spherical_harmonics,def:vsh}, a vector spherical harmonic of order $m \in \mathbb{Z}$ depends on the azimuth through the factor $e^{\mathrm{i}m\phi}$, so complex exponentials of this type occur in the pointwise inner products of vector spherical harmonics.
 The following lemma states that $2L+1$ is the smallest number of equispaced azimuths for which the weighted sum and the integral agree for all these frequencies.
 
-\begin{lemma}[Exactness in the Azimuth]
+\begin{leanlemma}[Exactness in the Azimuth]
 \label[lemma]{lem:AzimuthExactness}
 Let $L \in \mathbb{N}$ and $n \in \mathbb{N}$, and let
 \begin{equation}
@@ -247,7 +247,7 @@ In particular, the azimuths $\phi_k$ with $k \in \set{0, \dots, 2L}$ of \cref{de
   \frac{2\pi}{2L+1}\sum_{k=0}^{2L} e^{\mathrm{i}p\phi_k} = \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\,\delta_{p0}.
   \label{eq:AzimuthExactnessSampling}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof evaluates the integral and the weighted sum in \eqref{eq:AzimuthExactness} and compares them.
 
