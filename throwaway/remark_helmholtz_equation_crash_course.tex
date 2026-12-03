@@ -1,0 +1,16 @@
+% Removed from proofs/11b_NearFieldCrashCourse.tex: Remark Helmholtz Equation with its lead-in.
+
+The wave functions of \cref{rem:NFIntroWaveFunctions} are scalar and depend on the radius, whereas the vector spherical harmonics $\vPsi_{\ell m}$ and $\vPhi_{\ell m}$ (\cref{def:vsh}) are tangential vector fields that depend only on the direction.
+Both families of wave functions solve the same partial differential equation, as the following remark states.
+
+\begin{remark}[Helmholtz Equation]
+\label[remark]{rem:NFIntroHelmholtz}
+By Colton and Kress \cite{ColtonKress2019}, both families of wave functions in \eqref{eq:NFIntroWaveFunctions} solve the scalar Helmholtz equation
+\begin{equation}
+  \del{\nabla^2 + k^2}\psi = 0
+  \label{eq:NFIntroHelmholtz}
+\end{equation}
+on their domains, and they are obtained by separating \eqref{eq:NFIntroHelmholtz} in spherical coordinates (\cref{def:spherical_coords}) into a radial and an angular equation.
+By Jackson \cite{Jackson1999} and by Colton and Kress \cite{ColtonKress2019}, every solution of \eqref{eq:NFIntroHelmholtz} in a ball centered at the origin is a superposition of the functions $\psi\regular_{\ell m}$, and every solution outside such a ball that satisfies the Sommerfeld radiation condition, the scalar counterpart of the radiation condition of \cref{def:outgoing_incoming}, is a superposition of the functions $\psi\outgoing_{\ell m}$.
+\end{remark}
+
