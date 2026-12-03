@@ -1,0 +1,33 @@
+% Removed from proofs/21_SphereQuadrature.tex (second pass: block not referenced or needed by any result)
+The following example computes the nodes and weights of order $2$ and shows that the bound on the degree in \cref{lem:GaussLegendreExactness} cannot be omitted.
+
+\begin{example}[Gauss--Legendre Quadrature of Order Two]
+\label[example]{ex:GaussLegendreTwo}
+Let $n = 2$.
+By \eqref{eq:legendre}, the Legendre polynomial of degree $2$, its derivative and its zeros are
+\begin{equation}
+  P_2(t) = \frac{3t^2 - 1}{2} = \frac{3}{2}\,(t - t_1)(t - t_2),
+  \qquad
+  P_2'(t) = 3t,
+  \qquad
+  t_1 = -\frac{1}{\sqrt{3}},
+  \qquad
+  t_2 = \frac{1}{\sqrt{3}}.
+  \label{eq:ExampleLegendreTwo}
+\end{equation}
+Hence $t_1$ and $t_2$ are the Gauss--Legendre nodes of order $2$, and the weights \eqref{eq:GaussLegendreWeights} are
+\begin{equation}
+  \lambda_1 = \int_{-1}^{1} \frac{t - t_2}{2t_1} \dif t = -\frac{t_2}{t_1} = 1,
+  \qquad
+  \lambda_2 = \int_{-1}^{1} \frac{t - t_1}{2t_2} \dif t = -\frac{t_1}{t_2} = 1.
+  \label{eq:ExampleWeightsTwo}
+\end{equation}
+For the polynomial $t^2$, whose degree is at most $2n-1$, and for the polynomial $t^4$, whose degree is larger than $2n-1$, the weighted sums and the integrals are
+\begin{equation}
+  \sum_{j=1}^{2} \lambda_j t_j^2 = \frac{2}{3} = \int_{-1}^{1} t^2 \dif t,
+  \qquad
+  \sum_{j=1}^{2} \lambda_j t_j^4 = \frac{2}{9} \neq \frac{2}{5} = \int_{-1}^{1} t^4 \dif t.
+  \label{eq:ExampleExactnessTwo}
+\end{equation}
+Hence the quadrature rule of order $2$ integrates $t^2$ exactly, in accordance with \cref{lem:GaussLegendreExactness}, but not $t^4$.
+\end{example}

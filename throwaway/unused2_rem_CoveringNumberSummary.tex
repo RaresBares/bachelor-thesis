@@ -1,0 +1,24 @@
+% Removed from proofs/15_CoveringNumber.tex (second pass: block not referenced or needed by any result)
+\subsection{Discussion}
+
+The following remark summarizes the heuristic estimates of this section.
+
+\begin{remark}[Summary of the Heuristic Estimates]
+\label[remark]{rem:CoveringNumberSummary}
+Let $R \in \reals$ with $R \geq a$, let $\rho = a/R$, for $R > a$ let $q \in (a/R, 1)$, and let the singular values be equal to their asymptotic forms as in \cref{prop:CoveringNumber,prop:CoveringNumberTM}.
+As derived without proof in \cref{prop:CoveringNumber,prop:CoveringNumberTM}, the covering numbers (\cref{def:CoveringNumber}) of the sets of TE and TM near fields (\cref{def:NearFieldSets}) satisfy, to leading order as $\varepsilon \to 0$,
+\begin{equation}
+  \log\covnum(\varepsilon)
+  \begin{cases}
+    \lesssim \dfrac{1}{3}\,\dfrac{\log^3(C\TE/\varepsilon)}{\log^2(R/a)} & \text{for the TE near fields and } R > a, \\[2.5ex]
+    \approx c\del{\dfrac{C\TE}{\varepsilon}}^{4/3} & \text{for the TE near fields and } R = a, \\[2.5ex]
+    \lesssim \dfrac{1}{3}\,\dfrac{\log^3(C_q/\varepsilon)}{\log^2(1/q)} & \text{for the TM near fields and } R > a, \\[2ex]
+    = \infty & \text{for the TM near fields and } R = a,
+  \end{cases}
+  \label{eq:CoveringNumberSummary}
+\end{equation}
+with the constants $c$, $C\TE$ and $C_q$ of \cref{prop:CoveringNumber,prop:CoveringNumberTM}.
+For $R > a$, the semi axes decay geometrically, so for sufficiently small $\varepsilon$ only the degrees smaller than a constant multiple of $\log(1/\varepsilon)$ contribute, and both estimates are constant multiples of the third power of a logarithm.
+The factor $1/\log^2(R/a)$ of the TE estimate increases without bound as $R$ tends to $a$, and for $R = a$ the TE estimate is a constant multiple of the power $4/3$ of $1/\varepsilon$, as \cref{fig:CoveringNumberGrowth,fig:CoveringNumberGrowthLinear} illustrate.
+For $R = a$, the TM estimate is infinite, because the TM semi axes do not tend to zero.
+\end{remark}

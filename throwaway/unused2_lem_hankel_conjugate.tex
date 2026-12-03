@@ -1,0 +1,22 @@
+% Removed from chapters/02_background.tex (second pass: block not referenced or needed by any result)
+The following lemma relates the two Hankel functions to each other and to $j_\ell$.
+
+\begin{lemma}[Conjugate Hankel Functions]
+\label[lemma]{lem:hankel_conjugate}
+Let $\ell \in \set{0, 1, 2, \dots}$.
+Then the spherical Hankel functions of the first and the second kind (\cref{def:bessel_hankel}) are complex conjugates of each other, and their mean is the spherical Bessel function of the first kind,
+\begin{equation}
+  h_\ell^{(2)}(x) = h_\ell^{(1)}(x)^*,
+  \qquad x \in \reals_{>0},
+  \label{eq:bg_hankel_conjugate}
+\end{equation}
+\begin{equation}
+  j_\ell = \tfrac{1}{2}\del{h_\ell^{(1)} + h_\ell^{(2)}}.
+  \label{eq:bessel_from_hankel}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof uses that the spherical Bessel functions are real.
+By Olver et al.\ \cite[\S10.47]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ are real-valued on $\reals_{>0}$.
+Hence the two Hankel functions in \eqref{eq:hankel} have the same real part $j_\ell(x)$ and the imaginary parts $y_\ell(x)$ and $-y_\ell(x)$, which gives \eqref{eq:bg_hankel_conjugate}, and the sum of the two definitions in \eqref{eq:hankel} gives \eqref{eq:bessel_from_hankel}.
+\end{proof}

@@ -1,0 +1,40 @@
+% Removed from proofs/23_InterpolationError.tex (second pass: block not referenced or needed by any result)
+\subsection{Decay of the Error Bound}
+
+As shown in \cref{thm:InterpolationError}, the squared interpolation error of the far field of a current density in the unit ball is at most twice the squared tail sum $S_L$ (\cref{def:FarFieldTail}).
+This subsection bounds the tail sum $S_L$ in terms of the band limit $L \in \mathbb{N}_0$.
+The tail sums are bounded by means of \cref{cor:FFSingularValuesGeometric}, which bounds all singular values by a constant multiple of a geometric sequence with an arbitrary ratio between zero and one.
+The following lemma inserts this bound into the series \eqref{eq:SL}.
+
+\begin{lemma}[Geometric Bound on the Tail Sums]
+\label[lemma]{lem:TailSumGeometric}
+Let $S_L$ with $L \in \mathbb{N}_0$ be the tail sums (\cref{def:FarFieldTail}), let $q \in \reals$ with $0 < q < 1$, and let $C_q \in \reals_{>0}$ be the constant of \cref{cor:FFSingularValuesGeometric}.
+Then every $L \in \mathbb{N}_0$ satisfies
+\begin{equation}
+  S_L^2 \leq 2C_q^2\,(2L+3)\,\frac{q^{2L+2}}{(1-q^2)^2}.
+  \label{eq:TailSumGeometric}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The proof bounds every term of \eqref{eq:SL} by a term of a series that is summed in closed form.
+For $r \in \reals$ with $0 < r < 1$, the geometric series and its derivative give
+\begin{equation}
+  \sum_{j=0}^{\infty} r^j = \frac{1}{1-r},
+  \qquad
+  \sum_{j=0}^{\infty} j\,r^j = \frac{r}{(1-r)^2}.
+  \label{eq:GeometricSeries}
+\end{equation}
+Hence, with the index $j = \ell - L - 1$ and $r = q^2$, every $L \in \mathbb{N}_0$ satisfies
+\begin{align}
+  S_L^2
+  &\overset{\eqref{eq:SL},\,\eqref{eq:FFSVGeometric}}{\leq} 2C_q^2 \sum_{\ell>L}(2\ell+1)\,q^{2\ell}
+  \overset{\eqref{eq:GeometricSeries}}{=} 2C_q^2\, q^{2L+2}\,\frac{(2L+3) - (2L+1)\,q^2}{(1-q^2)^2}
+  \notag \\
+  &\leq 2C_q^2\,(2L+3)\,\frac{q^{2L+2}}{(1-q^2)^2}.
+  \label{eq:SLGeometric}
+\end{align}
+This is \eqref{eq:TailSumGeometric}.
+\end{proof}
+
+% Removed from proofs/overview/sampling_of_far_fields.tex (overview entry)
+  \item \Cref{lem:TailSumGeometric} (proved in this chapter) states that, for every ratio strictly between zero and one, the squared tail sum with a band limit $L \in \mathbb{N}_0$ is at most the product of an explicit constant that depends only on this ratio, the number $2L+3$, and the power of this ratio with the exponent $2L+2$.

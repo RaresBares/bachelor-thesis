@@ -1,0 +1,17 @@
+% Removed from proofs/22_SphereInterpolation.tex (second pass: block not referenced or needed by any result)
+\subsection{Discussion}
+
+The following remark summarizes the reconstruction of band-limited far fields from their values at the sampling points.
+
+\begin{remark}[Reconstruction from the Samples]
+\label[remark]{rem:SphereInterpolationSummary}
+Let $L \in \mathbb{N}$, let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}, and let $\kernel_L$ be the vector sinc kernel (\cref{def:SincKernel}).
+As shown in \cref{thm:SphereInterpolation,cor:DiscreteInnerProduct}, all band-limited far fields $\vect{F}, \vect{X}, \vect{Y} \in \bandlim_L$ (\cref{def:BandLimited}) and all $\hat{\vect{r}} \in S^2$ satisfy
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q)
+  \qquad\text{and}\qquad
+  \ip{\vect{X}}{\vect{Y}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
+  \label{eq:SphereInterpolationDiscussion}
+\end{equation}
+Hence a band-limited far field with band limit $L$ is determined at every point of $S^2$ by its values at the $Q$ sampling points, and it is reconstructed from these values by a weighted sum of the vector sinc kernel at the sampling points.
+\end{remark}

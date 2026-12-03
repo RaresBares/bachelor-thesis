@@ -1,0 +1,18 @@
+% Removed from proofs/16_SingularValueBoundsNF.tex (second pass: block not referenced or needed by any result)
+\subsection{Discussion}
+
+The following remark combines the bounds of this section.
+
+\begin{remark}[Two-Sided Bound for the TE Singular Values]
+\label[remark]{rem:NFSVTwoSided}
+Let $R \in \reals$ with $R \geq a$, and let $\ell \in \mathbb{N}$ satisfy the condition \eqref{eq:NFSVLowerHypothesis}.
+As shown in \cref{prop:NFSVBoundTE,prop:NFSVLowerTE}, the TE singular value of degree $\ell$ of the near-field operator (\cref{thm:NFSingularValues}) satisfies
+\begin{equation}
+  \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell
+  \leq \sigma\TE_\ell(R)
+  \leq e^{2(kR)^2}\, \frac{kZ\, a^{3/2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
+  \label{eq:NFSVTwoSided}
+\end{equation}
+Both bounds in \eqref{eq:NFSVTwoSided} are constant multiples of the expression in the first asymptotic relation of \eqref{eq:NF_sv_TE_asym}, and the constants do not depend on $\ell$.
+Hence this asymptotic relation holds up to a constant factor not only in the limit $\ell \to \infty$ but for every degree above the threshold in \eqref{eq:NFSVLowerHypothesis}.
+\end{remark}
