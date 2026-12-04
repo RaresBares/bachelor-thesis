@@ -20,7 +20,7 @@
 %    - thm:NFSingularValues, lem:MultipoleNorms, lem:BesselBounds, lem:HankelBounds, prop:FFSingularValueBounds
 %
 %  Idea of the proof:
-%    Insert the Hankel bounds into the norms of the outgoing multipoles and multiply with the bounds for the regular multipoles; the double factorials cancel.
+%    All used formulas are collected once at the start of the section (no remark for R = a anymore); insert them into the product; the double factorials cancel.
 %
 %  Status:
 %    complete, all bounds checked numerically (check_complexity.py)
@@ -47,20 +47,67 @@ For $\ell \in \mathbb{N}$, the double factorials $(2\ell-1)!!$ and $(2\ell+1)!!$
 For $\ell \in \mathbb{N}$ and $R \in \reals$ with $R > a$, the singular values of the near-field operator of degree $\ell$ are denoted by $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$ (\cref{thm:NFSingularValues}), and the norms of the regular and of the outgoing multipoles without the index $m$ by $\norm{\vect{M}\regular_\ell}_{\currents}$, $\norm{\vect{N}\regular_\ell}_{\currents}$, $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ (\cref{lem:MultipoleNorms}).
 For $R = a$, the symbols $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ denote the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, and the symbols $\norm{\vect{M}\outgoing_\ell}_{\fields}$ and $\norm{\vect{N}\outgoing_\ell}_{\fields}$ denote the square roots of the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out}, all evaluated at $R = a$.
 
+
+The following remark collects the formulas that the proofs of this section use.
+
+\begin{remark}[Formulas Used in This Section]
+\label[remark]{rem:NFSVFormulas}
+The following formulas hold for every $\ell \in \mathbb{N}$ and every $R \in \reals$ with $R \geq a$.
+By \eqref{eq:NF_sv_product}, the singular values are the products
+\begin{equation}
+  \sigma\TE_\ell(R) = k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields},
+  \qquad
+  \sigma\TM_\ell(R) = k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}.
+  \label{eq:NFSVProduct}
+\end{equation}
+For $R = a$, these products hold as well, because the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} result from inserting the norms of \cref{lem:MultipoleNorms} into \eqref{eq:NF_sv_product}, and the norms of the regular multipoles do not depend on $R$.
+By \cref{lem:MultipoleNorms}, the norms of the outgoing multipoles are
+\begin{align}
+  \norm{\vect{M}\outgoing_\ell}_{\fields} &= R\,\abs{h_\ell^{(1)}(kR)},
+  \label{eq:NFSVNormMout} \\
+  \norm{\vect{N}\outgoing_\ell}_{\fields} &= \frac{1}{k} \sqrt{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\,\abs{h_\ell^{(1)}(kR)}^2 }.
+  \label{eq:NFSVNormNout}
+\end{align}
+By \cref{prop:FFSingularValueBounds}, after taking square roots, the norms of the regular multipoles satisfy
+\begin{align}
+  \norm{\vect{M}\regular_\ell}_{\currents} &\leq \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!},
+  \label{eq:NFSVMregUpper} \\
+  \norm{\vect{N}\regular_\ell}_{\currents} &\leq \sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell-1} a^\ell}{(2\ell-1)!!},
+  \label{eq:NFSVNregUpper}
+\end{align}
+and, if $(ka)^2 \leq 2\ell+3$,
+\begin{equation}
+  \norm{\vect{M}\regular_\ell}_{\currents} \geq \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!}.
+  \label{eq:NFSVMregLower}
+\end{equation}
+By \cref{lem:HankelBounds} with $x = kR$, the spherical Hankel function satisfies
+\begin{equation}
+  \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  \leq \abs{h_\ell^{(1)}(kR)}
+  \leq e^{2(kR)^2}\,\frac{(2\ell-1)!!}{(kR)^{\ell+1}},
+  \label{eq:NFSVHankel}
+\end{equation}
+and, since by the chain rule
+\begin{equation}
+  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
+  \label{eq:NFSVChainRule}
+\end{equation}
+the derivative of the product of the radius and the spherical Hankel function satisfies
+\begin{equation}
+  \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}} \leq \del{(kR)^2 + \ell}\, e^{2(kR)^2}\,\frac{(2\ell-1)!!}{(kR)^{\ell+1}}.
+  \label{eq:NFSVHankelDeriv}
+\end{equation}
+Finally, by the definition of the double factorial (\cref{def:double_factorial}),
+\begin{equation}
+  (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
+  \label{eq:NFSVDoubleFactorial}
+\end{equation}
+\end{remark}
+
 \subsection{Upper Bounds for the Singular Values}
 
 This subsection bounds the TE and the TM singular values from above for every degree.
 The asymptotic relations of \cref{cor:NFSingularValuesAsymptotic} hold only in the limit $\ell \to \infty$ and therefore do not bound the singular value of a given degree.
-For this reason, the two norms in the product \eqref{eq:NF_sv_product} are bounded separately for every degree.
-The following remark states that this product also holds for $R = a$.
-
-\begin{remark}[Product Formula on the Boundary]
-\label[remark]{rem:NFSVProductBoundary}
-With the symbols of the notation of this section, the product \eqref{eq:NF_sv_product} holds for $R = a$ as well, because the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} result from inserting the norms \eqref{eq:norm_M_reg}--\eqref{eq:norm_N_out} into \eqref{eq:NF_sv_product}, and the norms \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} of the regular multipoles do not depend on $R$.
-\end{remark}
-
-By \cref{prop:FFSingularValueBounds}, the norms of the regular multipoles are bounded by explicit expressions, and by \cref{lem:HankelBounds}, the same holds for the spherical Hankel function in the norms \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} of the outgoing multipoles.
-The following proposition combines these bounds for the TE singular values.
 
 \begin{proposition}[Upper Bound for the TE Singular Values]
 \label[proposition]{prop:NFSVBoundTE}
@@ -72,33 +119,22 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The proof inserts the bound \eqref{eq:MregNormBound} on the norm of the regular multipole and the upper bound in \eqref{eq:HankelBound} on the spherical Hankel function into the product \eqref{eq:NF_sv_product}, which holds for $R = a$ by \cref{rem:NFSVProductBoundary}.
-The bound \eqref{eq:MregNormBound} on the squared norm is applied after taking square roots.
-By the definition of the double factorial (\cref{def:double_factorial}),
-\begin{equation}
-  (2\ell+1)!! = (2\ell+1)\,(2\ell-1)!!.
-  \label{eq:NFSVDoubleFactorial}
-\end{equation}
-Hence
+Inserting the formulas of \cref{rem:NFSVFormulas} gives
 \begin{align}
   \sigma\TE_\ell(R)
-  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVProduct}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:MregNormBound}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVMregUpper}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:norm_M_out}}{=} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
+  &\overset{\eqref{eq:NFSVNormMout}}{=} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
   \notag \\
-  &\overset{\eqref{eq:HankelBound}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  &\overset{\eqref{eq:NFSVHankel}}{\leq} k^2 Z \cdot \frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &\overset{\eqref{eq:NFSVDoubleFactorial}}{=} \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVBoundTEChain}
 \end{align}
-The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVBoundTE}.
+The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$.
 \end{proof}
-
-The norm \eqref{eq:norm_N_out} of the outgoing TM multipole contains, in addition to the spherical Hankel function, the derivative of the product of the radius and this function.
-By \cref{lem:HankelBounds}, this derivative is bounded by an explicit expression as well.
-The following proposition gives the corresponding upper bound for the TM singular values.
 
 \begin{proposition}[Upper Bound for the TM Singular Values]
 \label[proposition]{prop:NFSVBoundTM}
@@ -110,44 +146,34 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The proof inserts the bound \eqref{eq:NregNormBound} on the norm of the regular multipole and the bounds \eqref{eq:HankelBound} and \eqref{eq:HankelDerivBound} on the spherical Hankel function and on the derivative of its product with the argument into the product \eqref{eq:NF_sv_product}, which holds for $R = a$ by \cref{rem:NFSVProductBoundary}.
-The bound \eqref{eq:NregNormBound} on the squared norm is applied after taking square roots.
-By the chain rule, the derivative in \eqref{eq:norm_N_out} is
-\begin{equation}
-  \frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)} = (x h_\ell^{(1)})'(x)\big|_{x = kR},
-  \label{eq:NFSVChainRule}
-\end{equation}
-so \eqref{eq:HankelDerivBound} applies to it with $x = kR$.
-Moreover, since $\ell \geq 1$,
+Since $\ell \geq 1$,
 \begin{equation}
   \del{(kR)^2 + 2\ell}^2 - \del{(kR)^2 + \ell}^2 - \ell(\ell+1) = 2\ell\,(kR)^2 + 2\ell^2 - \ell \geq 0.
   \label{eq:NFSVRootBound}
 \end{equation}
-Hence
+Inserting the formulas of \cref{rem:NFSVFormulas} gives
 \begin{align}
   \sigma\TM_\ell(R)
-  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVProduct}}{=} k^2 Z\, \norm{\vect{N}\regular_\ell}_{\currents} \norm{\vect{N}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:NregNormBound}}{\leq} k^2 Z \cdot \sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell-1} a^\ell}{(2\ell-1)!!} \cdot \norm{\vect{N}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVNregUpper}}{\leq} k^2 Z \cdot \sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell-1} a^\ell}{(2\ell-1)!!} \cdot \norm{\vect{N}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:norm_N_out}}{=} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\,\abs{h_\ell^{(1)}(kR)}^2 }
+  &\overset{\eqref{eq:NFSVNormNout}}{=} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \abs*{\frac{\mathrm{d}}{\mathrm{d}R}\sbr{R\, h_\ell^{(1)}(kR)}}^2 + \ell(\ell+1)\,\abs{h_\ell^{(1)}(kR)}^2 }
   \notag \\
-  &\overset{\eqref{eq:HankelBound},\,\eqref{eq:HankelDerivBound}}{\leq} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \del{(kR)^2 + \ell}^2 + \ell(\ell+1) }\; e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  &\overset{\eqref{eq:NFSVHankel},\,\eqref{eq:NFSVHankelDeriv}}{\leq} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \sqrt{ \del{(kR)^2 + \ell}^2 + \ell(\ell+1) }\; e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &\overset{\eqref{eq:NFSVRootBound}}{\leq} Z\sqrt{\frac{5a}{2(2\ell+1)}}\, \frac{k^{\ell} a^\ell}{(2\ell-1)!!} \cdot \del{(kR)^2 + 2\ell}\, e^{2(kR)^2}\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &= Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVBoundTMChain}
 \end{align}
-The last step cancels the double factorials and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVBoundTM}.
+The last step cancels the double factorials and collects the powers of $k$, $a$ and $R$.
 \end{proof}
 
 \subsection{Lower Bound for the TE Singular Values}
 
-As shown in \cref{prop:NFSVBoundTE,prop:NFSVBoundTM}, the singular values of the near-field operator (\cref{thm:NFSingularValues}) are bounded from above by explicit expressions for every degree.
-Since an upper bound alone does not exclude that the singular values are much smaller than these expressions, this subsection bounds the TE singular values also from below.
-By \cref{prop:FFSingularValueBounds}, the norm of the regular TE multipole is bounded from below for every degree that satisfies a condition, and by \cref{lem:HankelBounds}, the spherical Hankel function is bounded from below for every degree.
-The following proposition combines these two lower bounds.
+An upper bound alone does not exclude that the singular values are much smaller than it.
+For this reason, this subsection bounds the TE singular values also from below.
 
 \begin{proposition}[Lower Bound for the TE Singular Values]
 \label[proposition]{prop:NFSVLowerTE}
@@ -163,23 +189,22 @@ Then
 \end{equation}
 \end{proposition}
 \begin{proof}
-The proof inserts the lower bound \eqref{eq:MregNormLower} on the norm of the regular multipole and the lower bound in \eqref{eq:HankelBound} on the spherical Hankel function into the product \eqref{eq:NF_sv_product}, which holds for $R = a$ by \cref{rem:NFSVProductBoundary}.
-The condition \eqref{eq:NFSVLowerHypothesis} is the hypothesis of \eqref{eq:MregNormLower}, and the bound \eqref{eq:MregNormLower} on the squared norm is applied after taking square roots.
-Hence
+The hypothesis \eqref{eq:NFSVLowerHypothesis} is the condition of \eqref{eq:NFSVMregLower}.
+Inserting the formulas of \cref{rem:NFSVFormulas} gives
 \begin{align}
   \sigma\TE_\ell(R)
-  &\overset{\eqref{eq:NF_sv_product}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVProduct}}{=} k^2 Z\, \norm{\vect{M}\regular_\ell}_{\currents} \norm{\vect{M}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:MregNormLower}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
+  &\overset{\eqref{eq:NFSVMregLower}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot \norm{\vect{M}\outgoing_\ell}_{\fields}
   \notag \\
-  &\overset{\eqref{eq:norm_M_out}}{=} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
+  &\overset{\eqref{eq:NFSVNormMout}}{=} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\,\abs{h_\ell^{(1)}(kR)}
   \notag \\
-  &\overset{\eqref{eq:HankelBound}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
+  &\overset{\eqref{eq:NFSVHankel}}{\geq} k^2 Z \cdot \frac{1}{2}\,\frac{k^\ell a^{\ell+3/2}}{\sqrt{2\ell+3}\,(2\ell+1)!!} \cdot R\, \frac{(2\ell-1)!!}{(kR)^{\ell+1}}
   \notag \\
   &\overset{\eqref{eq:NFSVDoubleFactorial}}{=} \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{R}}^\ell.
   \label{eq:NFSVLowerTEChain}
 \end{align}
-The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$, which gives \eqref{eq:NFSVLowerTE}.
+The last step cancels the double factorial $(2\ell-1)!!$ and collects the powers of $k$, $a$ and $R$.
 \end{proof}
 
 \begin{figure}[H]
