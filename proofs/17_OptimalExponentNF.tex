@@ -122,10 +122,11 @@ The semi axes of $\mathcal{K}^s_R$ are the singular values $\sigma^s_\ell(R)$, w
 The sequence $(\sigma_n)_{n\in\mathbb{N}}$ lists these semi axes in nonincreasing order, so that $\sigma_1$ is the largest of them.
 For $\delta \in \reals_{>0}$, the counting function of $\mathcal{K}^s_R$ is the number of semi axes larger than $\delta$,
 \begin{equation}
-  n(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta},
+  n^s(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta},
   \label{eq:NFClassCountingFunction}
 \end{equation}
 as in \eqref{eq:counting_function}.
+If both types satisfy this condition, the counting function of all semi axes of both types is denoted by $n(\delta)$ without a superscript.
 \end{definition}
 
 The semi axes are positive by \cref{lem:NFSingularValuesPositive}, and since they tend to zero, only finitely many of them exceed each positive number, so they can be arranged in nonincreasing order and the counting function is finite.
@@ -135,7 +136,7 @@ The following remark compares the near-field classes with the ellipsoids of \cre
 \label[remark]{rem:NFClassEllipsoid}
 Let $R$ and $s$ be as in \cref{def:NFClassSemiAxes}.
 As in \cref{cor:FarFieldEllipsoid}, the class $\mathcal{K}^s_R$ is an ellipsoid in the sense of \eqref{eq:ellipsoid}, with the semi axes $\sigma_n$ of \cref{def:NFClassSemiAxes} along the corresponding left singular vectors, and its counting function is that of \eqref{eq:counting_function}.
-If both types satisfy the condition of \cref{def:NFClassSemiAxes} and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, and its semi axes are those of both types.
+If both types satisfy the condition of \cref{def:NFClassSemiAxes} and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, its semi axes are those of both types, and its counting function is $n(\delta)$.
 \end{remark}
 
 The counting function counts semi axes, and every degree contributes $2\ell+1$ of them, so the number of semi axes of bounded degree is a sum of odd numbers.
@@ -254,7 +255,7 @@ By \eqref{eq:NFClassGeometric}, a degree $\ell \in \mathbb{N}$ with a semi axis 
 The degrees $\ell \in \mathbb{N}$ with $\ell < p_\delta$ are the degrees $1, \dots, p$ for some $p \in \mathbb{N}_0$ with $p < p_\delta$.
 By \cref{lem:NFClassDegreeSum}, these degrees have $p\,(p+2) \leq (p+1)^2$ semi axes, as \cref{fig:NFIndexSet} illustrates for $p = 3$, so
 \begin{equation}
-  n(\delta)
+  n\TE(\delta)
   \overset{\eqref{eq:NFClassThreshold}}{\leq} \sum_{\ell\in\mathbb{N}:\,\ell < p_\delta} (2\ell+1)
   \overset{\eqref{eq:NFClassDegreeSum}}{\leq} (p_\delta + 1)^2
   \in O\del{\log^2(1/\delta)}.
@@ -266,7 +267,7 @@ Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$.
 The largest semi axis has a degree of at least $1$, so $\sigma_1 \leq Cq < C$ by \eqref{eq:NFClassGeometric}, and $\delta = \varepsilon/4$ satisfies $0 < \delta < C$.
 With $\delta = \varepsilon/4$, the count \eqref{eq:NFClassCountOut} gives
 \begin{equation}
-  \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
+  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
   \label{eq:NFClassLogFactor}
 \end{equation}
 because the argument of the logarithm on the left-hand side is in $O(\varepsilon^{-2})$.
@@ -275,7 +276,7 @@ Since $\mathcal{K}\TE_R$ is compact, it follows that
   \codelen(\varepsilon,\mathcal{K}\TE_R)
   &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_R)
   \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
   &\overset{\eqref{eq:NFClassCountOut},\,\eqref{eq:NFClassLogFactor}}{\in} O\del{\log^3(1/\varepsilon)}.
   \label{eq:NFClassLengthOut}
@@ -383,7 +384,7 @@ Since $c_1 \leq c_2$, the threshold $\delta$ satisfies
 \end{equation}
 and therefore
 \begin{align}
-  n(\delta)
+  n\TE(\delta)
   &\leq \sum_{\ell=1}^{\lfloor y \rfloor} (2\ell+1)
   \overset{\eqref{eq:NFClassDegreeSum}}{=} \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
   \notag \\
@@ -415,7 +416,7 @@ By the choice of $\delta$,
 Let $p$ be the largest integer smaller than $z$, so that $p \geq z - 1 \geq 1$.
 All semi axes of the degrees $1, \dots, p$ are larger than $\delta$, and therefore
 \begin{align}
-  n(\delta)
+  n\TE(\delta)
   &\geq \sum_{\ell=1}^{p} (2\ell+1)
   \overset{\eqref{eq:NFClassDegreeSum}}{=} p\,(p+2)
   \geq p^2
@@ -427,7 +428,7 @@ All semi axes of the degrees $1, \dots, p$ are larger than $\delta$, and therefo
 \end{align}
 By \eqref{eq:NFBoundaryCountUpper} and \eqref{eq:NFBoundaryCountLower}, every $\delta \in \reals$ with $0 < \delta \leq c_1/2^{3/2}$ satisfies
 \begin{equation}
-  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3} \leq n(\delta) \leq 4\del{\frac{c_2}{\delta}}^{4/3}.
+  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3} \leq n\TE(\delta) \leq 4\del{\frac{c_2}{\delta}}^{4/3}.
   \label{eq:NFBoundaryCount}
 \end{equation}
 
@@ -435,7 +436,7 @@ By \eqref{eq:NFBoundaryCountUpper} and \eqref{eq:NFBoundaryCountLower}, every $\
 Let $\varepsilon \in \reals_{>0}$ be sufficiently small that $\varepsilon < \sigma_1$ and that \eqref{eq:NFBoundaryCount} holds for $\delta = \varepsilon/4$.
 By \eqref{eq:NFBoundaryCount},
 \begin{equation}
-  \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
+  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
   \label{eq:NFBoundaryLogFactor}
 \end{equation}
 because the argument of the logarithm on the left-hand side is in $O(\varepsilon^{-5/3})$.
@@ -444,9 +445,9 @@ Since $\mathcal{K}\TE_a$ is compact, there exists a constant $C \in \reals_{>0}$
   \codelen(\varepsilon,\mathcal{K}\TE_a)
   &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_a)
   \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n(\varepsilon/4) \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
-  &\overset{\eqref{eq:NFBoundaryCount}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:NFBoundaryCount}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
   &\overset{\eqref{eq:NFBoundaryLogFactor}}{\leq} C\,\varepsilon^{-4/3}\log(1/\varepsilon).
   \label{eq:NFBoundaryLengthLog}
@@ -543,16 +544,16 @@ The proof evaluates the bounds \eqref{eq:NFBoundaryCount} on the counting functi
 
 \proofstep{Upper Bound.}
 Let $\delta \in \reals$ with $0 < \delta < \sigma_n$.
-The semi axes $\sigma_1, \dots, \sigma_n$ are larger than $\delta$, so $n(\delta) \geq n$, and $\delta < \sigma_n \leq c_1/2^{3/2}$, so \eqref{eq:NFBoundaryCount} applies and gives
+The semi axes $\sigma_1, \dots, \sigma_n$ are larger than $\delta$, so $n\TE(\delta) \geq n$, and $\delta < \sigma_n \leq c_1/2^{3/2}$, so \eqref{eq:NFBoundaryCount} applies and gives
 \begin{equation}
-  n \leq n(\delta) \overset{\eqref{eq:NFBoundaryCount}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}.
+  n \leq n\TE(\delta) \overset{\eqref{eq:NFBoundaryCount}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}.
 \end{equation}
 Solving for $\delta$ gives $\delta \leq 2^{3/2}\, c_2\, n^{-3/4}$, and letting $\delta$ tend to $\sigma_n$ gives the upper bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
 
 \proofstep{Lower Bound.}
-At most $n-1$ semi axes are larger than $\sigma_n$, so $n(\sigma_n) \leq n$, and \eqref{eq:NFBoundaryCount} with $\delta = \sigma_n$ gives
+At most $n-1$ semi axes are larger than $\sigma_n$, so $n\TE(\sigma_n) \leq n$, and \eqref{eq:NFBoundaryCount} with $\delta = \sigma_n$ gives
 \begin{equation}
-  \frac{1}{4}\del{\frac{c_1}{\sigma_n}}^{4/3} \overset{\eqref{eq:NFBoundaryCount}}{\leq} n(\sigma_n) \leq n.
+  \frac{1}{4}\del{\frac{c_1}{\sigma_n}}^{4/3} \overset{\eqref{eq:NFBoundaryCount}}{\leq} n\TE(\sigma_n) \leq n.
 \end{equation}
 Solving for $\sigma_n$ gives the lower bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
 \end{proof}
