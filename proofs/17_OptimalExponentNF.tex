@@ -80,11 +80,7 @@ The current density lies in the unit ball $\unitball$, hence the sum of the squa
 For $R = a$, only coefficients with a convergent series are admitted.
 \end{definition}
 
-For $R = a$, the near-field operator is not defined (\cref{def:near_field_operator}), and the TE and TM near-field classes are defined directly by the series in \cref{def:NearFieldClasses}.
 
-The semi axes of the near-field classes are the singular values.
-For $R > a$, these are positive by \cref{def:SingularSystem}, whereas for $R = a$ they are defined by explicit formulas whose positivity requires that the spherical Hankel function has no zero.
-The following lemma shows both.
 
 \begin{lemma}[Positivity of the Singular Values]
 \label[lemma]{lem:NFSingularValuesPositive}
@@ -92,22 +88,28 @@ Let $\ell \in \mathbb{N}$.
 Then the spherical Hankel function $h_\ell^{(1)}$ (\cref{def:bessel_hankel}) has no zero on the positive real axis, and $\sigma^s_\ell(R) \in \reals_{>0}$ for every $s \in \set{\mathrm{TE}, \mathrm{TM}}$ and every $R \in \reals$ with $R \geq a$.
 \end{lemma}
 \begin{proof}
-The proof shows with the Wronskian of the spherical Bessel functions that $h_\ell^{(1)}$ has no zero and inserts this into the explicit forms of the singular values.
-
 \proofstep{Zeros of the Hankel Function.}
-By Olver et al.\ \cite[(10.47.3), (10.47.4)]{DLMF}, the spherical Bessel functions $j_\ell$ and $y_\ell$ (\cref{def:bessel_hankel}) are, on the positive real axis, real multiples of the Bessel functions of the first and the second kind of half-integer order, and by Olver et al.\ \cite[\S10.2(ii)]{DLMF}, these Bessel functions are real-valued there.
-By Olver et al.\ \cite[(10.50.1)]{DLMF}, their Wronskian satisfies
+By the lower bound in \eqref{eq:HankelBound} of \cref{lem:HankelBounds}, every $x \in \reals_{>0}$ satisfies
 \begin{equation}
-  j_\ell(x)\,y_\ell'(x) - j_\ell'(x)\,y_\ell(x) = x^{-2} \neq 0
-  \qquad\text{for every } x \in \reals_{>0},
-  \label{eq:NFClassWronskian}
+  \abs{h_\ell^{(1)}(x)} \geq \frac{(2\ell-1)!!}{x^{\ell+1}} > 0,
+  \label{eq:NFClassHankelPositive}
 \end{equation}
-so $j_\ell$ and $y_\ell$ have no common zero on the positive real axis, and hence $h_\ell^{(1)} = j_\ell + \mathrm{i}\,y_\ell$ (\cref{def:bessel_hankel}) has no zero there.
+so $h_\ell^{(1)}$ has no zero on the positive real axis.
 
 \proofstep{Positivity.}
-By \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM}, which hold for $R > a$ by \cref{thm:NFSingularValues} and define the singular values for $R = a$, each singular value is a positive constant times the square root of an integral times a factor that contains $h_\ell^{(1)}(kR)$.
-The integrals are the squared norm \eqref{eq:norm_M_reg} and $k^2$ times the squared norm \eqref{eq:norm_N_reg} of regular multipoles, which are positive, because the regular multipoles are nonzero (\cref{thm:NFSingularValues}).
-The factor $R\,\abs{h_\ell^{(1)}(kR)}$ in \eqref{eq:NF_sv_TE} is positive by the first step, and the factor with the square root in \eqref{eq:NF_sv_TM} is at least $\sqrt{\ell(\ell+1)}\,\abs{h_\ell^{(1)}(kR)}$, which is positive as well.
+By \eqref{eq:NFSVProduct}, which holds for every $R \geq a$ (\cref{rem:NFSVFormulas}), each singular value is $k^2 Z$ times the norm of a regular multipole times the norm of an outgoing multipole.
+The norms of the regular multipoles are positive, because the regular multipoles are nonzero (\cref{thm:NFSingularValues}).
+The norms of the outgoing multipoles are positive, because
+\begin{equation}
+  \norm{\vect{M}\outgoing_\ell}_{\fields}
+  \overset{\eqref{eq:NFSVNormMout}}{=} R\,\abs{h_\ell^{(1)}(kR)}
+  \overset{\eqref{eq:NFClassHankelPositive}}{>} 0,
+  \qquad
+  \norm{\vect{N}\outgoing_\ell}_{\fields}
+  \overset{\eqref{eq:NFSVNormNout}}{\geq} \frac{\sqrt{\ell(\ell+1)}}{k}\,\abs{h_\ell^{(1)}(kR)}
+  \overset{\eqref{eq:NFClassHankelPositive}}{>} 0.
+  \label{eq:NFClassOutNormsPositive}
+\end{equation}
 \end{proof}
 
 The bounds of \cref{cor:EllipsoidEntropy} on the covering number of an ellipsoid depend on its semi axes in nonincreasing order and on its counting function (\cref{def:Ellipsoid}).
