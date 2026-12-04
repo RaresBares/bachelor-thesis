@@ -210,321 +210,144 @@ Let $R \in \reals$ with $R \geq a$, and let $\mathcal{K}\TE_R$ be the TE near-fi
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-In both cases, the proof bounds the semi axes of $\mathcal{K}\TE_R$, counts the semi axes larger than a threshold, and inserts this count into the bounds of \cref{cor:CodeLengthCovering,lem:EllipsoidLower,lem:EllipsoidUpper}.
+In both cases, the proof bounds the semi axes, counts those larger than a threshold, and inserts the count into bounds on the code length of an ellipsoid.
+
+\proofstep{Code Length of an Ellipsoid.}
+For $R \geq a$, the right-hand side of \eqref{eq:NFSVBoundTE} tends to zero as $\ell \to \infty$, so the semi axes $\sigma\TE_\ell(R)$ tend to zero.
+Hence $\mathcal{K}\TE_R$ is an ellipsoid (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
+For every $\varepsilon \in \reals$ with $0 < 2\varepsilon < \sigma_1$, \cref{cor:CodeLengthCovering,lem:EllipsoidUpper} give
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_R)
+  \overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_R)
+  \overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 },
+  \label{eq:NFCodeLengthUpper}
+\end{equation}
+and \cref{cor:CodeLengthCovering,lem:EllipsoidLower} give
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_R)
+  \overset{\eqref{eq:CodeLengthCovering}}{\geq} \log\covnum(2\varepsilon;\mathcal{K}\TE_R)
+  \overset{\eqref{eq:EllipsoidEntropyLower}}{\geq} \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
+  \geq \sum_{n:\,\sigma_n > 4\varepsilon} \log 2
+  = n\TE(4\varepsilon).
+  \label{eq:NFCodeLengthLower}
+\end{equation}
+The last inequality holds because every term of the sum is positive, and every term with $\sigma_n > 4\varepsilon$ is at least $\log 2 = 1$.
 
 \proofstep{Case 1: $R > a$.}
-In this case, the base $a/R$ of the geometric factor in \eqref{eq:NFSVBoundTE} is smaller than $1$.
-
-\proofstep{Compactness.}
-The semi axes $\sigma\TE_\ell(R)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
-As shown in \cref{cor:EllipsoidEntropy}, every ellipsoid (\cref{def:Ellipsoid}) is compact, and hence $\mathcal{K}\TE_R$ is compact.
-An alternative argument for relative compactness uses the operator.
-The TE part of $\nearop$, which is the first of the two terms in \eqref{eq:NearFieldOp}, has a smooth kernel on $S_R \times B_a$.
-By Kress \cite{Kress2014}, integral operators with continuous kernels on compact sets are compact, so the TE part of $\nearop$ maps $\unitball$ to a relatively compact set, that is, to a set with compact closure.
-
-\proofstep{Geometric Decay.}
 Let $q \in \reals$ with $a/R < q < 1$.
-For every $\ell \in \mathbb{N}$, the geometric factor in \eqref{eq:NFSVBoundTE} is the product
-\begin{equation}
-  \del{\frac{a}{R}}^\ell = \del{\frac{a}{Rq}}^\ell q^\ell,
-  \label{eq:NFClassFactorSplit}
-\end{equation}
-and therefore
+For every $\ell \in \mathbb{N}$,
 \begin{equation}
   \sigma\TE_\ell(R)
-  \overset{\eqref{eq:NFSVBoundTE},\,\eqref{eq:NFClassFactorSplit}}{\leq}
+  \overset{\eqref{eq:NFSVBoundTE}}{\leq}
   \sbr{ \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{Rq}}^\ell } q^\ell.
 \end{equation}
-The expression in square brackets tends to zero as $\ell \to \infty$, because the base $a/(Rq)$ of its power is smaller than $1$, so it is bounded.
-Hence there exists a constant $C \in \reals_{>0}$ such that
+The expression in square brackets tends to zero as $\ell \to \infty$, because $a/(Rq) < 1$, so it is bounded by a constant $C \in \reals_{>0}$, and
 \begin{equation}
   \sigma\TE_\ell(R) \leq C\,q^\ell
   \qquad\text{for all } \ell \in \mathbb{N}.
   \label{eq:NFClassGeometric}
 \end{equation}
-
-\proofstep{Counting.}
 Let $\delta \in \reals$ with $0 < \delta < C$.
-By \eqref{eq:NFClassGeometric}, a degree $\ell \in \mathbb{N}$ with a semi axis larger than $\delta$ satisfies the first of the equivalent conditions
+By \eqref{eq:NFClassGeometric}, a semi axis of degree $\ell$ is larger than $\delta$ only if
 \begin{equation}
   C\,q^\ell > \delta
   \quad\Longleftrightarrow\quad
-  \ell < p_\delta \define \frac{\log(C/\delta)}{\log(1/q)}.
-  \label{eq:NFClassThreshold}
+  \ell < p_\delta \define \frac{\log(C/\delta)}{\log(1/q)},
 \end{equation}
-The degrees $\ell \in \mathbb{N}$ with $\ell < p_\delta$ are the degrees $1, \dots, p$ for some $p \in \mathbb{N}_0$ with $p < p_\delta$.
-By \cref{lem:NFClassDegreeSum}, these degrees have $p\,(p+2) \leq (p+1)^2$ semi axes, as \cref{fig:NFIndexSet} illustrates for $p = 3$, so
+so \cref{lem:NFClassDegreeSum} gives
 \begin{equation}
   n\TE(\delta)
-  \overset{\eqref{eq:NFClassThreshold}}{\leq} \sum_{\ell\in\mathbb{N}:\,\ell < p_\delta} (2\ell+1)
+  \leq \sum_{\ell\in\mathbb{N}:\,\ell < p_\delta} (2\ell+1)
   \overset{\eqref{eq:NFClassDegreeSum}}{\leq} (p_\delta + 1)^2
   \in O\del{\log^2(1/\delta)}.
   \label{eq:NFClassCountOut}
 \end{equation}
-
-\proofstep{Minimax Code Length.}
-Let $\varepsilon \in \reals$ with $0 < \varepsilon < \sigma_1$.
-The largest semi axis has a degree of at least $1$, so $\sigma_1 \leq Cq < C$ by \eqref{eq:NFClassGeometric}, and $\delta = \varepsilon/4$ satisfies $0 < \delta < C$.
-With $\delta = \varepsilon/4$, the count \eqref{eq:NFClassCountOut} gives
+With $\delta = \varepsilon/4$, the argument of the logarithm in \eqref{eq:NFCodeLengthUpper} is in $O(\varepsilon^{-2})$, so the logarithm is in $O(\log(1/\varepsilon))$, and
 \begin{equation}
-  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
-  \label{eq:NFClassLogFactor}
-\end{equation}
-because the argument of the logarithm on the left-hand side is in $O(\varepsilon^{-2})$.
-Since $\mathcal{K}\TE_R$ is compact, it follows that
-\begin{align}
   \codelen(\varepsilon,\mathcal{K}\TE_R)
-  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_R)
-  \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
-  \notag \\
-  &\overset{\eqref{eq:NFClassCountOut},\,\eqref{eq:NFClassLogFactor}}{\in} O\del{\log^3(1/\varepsilon)}.
+  \overset{\eqref{eq:NFCodeLengthUpper},\,\eqref{eq:NFClassCountOut}}{\in} O\del{\log^3(1/\varepsilon)}.
   \label{eq:NFClassLengthOut}
-\end{align}
-
-\proofstep{Optimal Exponent.}
-Let $\gamma \in \reals_{>0}$.
-With the substitution $t = \log(1/\varepsilon)$,
-\begin{equation}
-  \lim_{\varepsilon\to0} \varepsilon^{1/\gamma}\log^3(1/\varepsilon)
-  = \lim_{t\to\infty} t^3\, 2^{-t/\gamma}
-  = 0.
-  \label{eq:NFClassLogAgainstPower}
 \end{equation}
-By \eqref{eq:NFClassLengthOut} and \eqref{eq:NFClassLogAgainstPower}, every $\gamma \in \reals_{>0}$ therefore satisfies
+Every $\gamma \in \reals_{>0}$ satisfies
 \begin{equation}
-  \codelen(\varepsilon,\mathcal{K}\TE_R) \in O\del{\varepsilon^{-1/\gamma}},
+  \lim_{\varepsilon\to0} \varepsilon^{1/\gamma}\log^3(1/\varepsilon) = 0,
+  \qquad\text{hence}\qquad
+  \codelen(\varepsilon,\mathcal{K}\TE_R) \overset{\eqref{eq:NFClassLengthOut}}{\in} O\del{\varepsilon^{-1/\gamma}}.
 \end{equation}
-as for the far fields (\cref{thm:OptimalExponentFF}).
-By \eqref{eq:OptimalExponent}, the optimal exponent of $\mathcal{K}\TE_R$ is infinite, which is \eqref{eq:OptimalExponentNF_out}.
-Together with the step Compactness and \eqref{eq:NFClassLengthOut}, this proves statement (i) of the theorem.
+By \eqref{eq:OptimalExponent}, the optimal exponent is infinite, which proves statement (i).
 
 \proofstep{Case 2: $R = a$.}
-In this case, the geometric factor in \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVLowerTE} is equal to $1$.
-
-\proofstep{Compactness.}
-The semi axes $\sigma\TE_\ell(a)$ tend to zero as $\ell \to \infty$ by \eqref{eq:NFSVBoundTE}, so $\mathcal{K}\TE_a$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}).
-By \cref{cor:EllipsoidEntropy}, the class $\mathcal{K}\TE_a$ is therefore compact.
-
-\proofstep{Two-Sided Bounds for the Semi Axes.}
-This step shows that there exist constants $c_1, c_2 \in \reals$ with $0 < c_1 \leq c_2$ such that
+Every $\ell \in \mathbb{N}$ satisfies
+\begin{equation}
+  2\ell \leq 2\ell+1 \leq 3\ell
+  \qquad\text{and}\qquad
+  2\ell \leq 2\ell+3 \leq 5\ell,
+\end{equation}
+and multiplying the first chain by the square root of the second gives
+\begin{equation}
+  2\sqrt{2}\,\ell^{3/2} \leq (2\ell+1)\sqrt{2\ell+3} \leq 3\sqrt{5}\,\ell^{3/2}.
+  \label{eq:NFBoundaryPowers}
+\end{equation}
+Inserting \eqref{eq:NFBoundaryPowers} into \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVLowerTE} with $R = a$ gives
+\begin{equation}
+  \sigma\TE_\ell(a) \leq c_2\,\ell^{-3/2},
+  \quad
+  c_2 \define \frac{kZ\, a^{3/2}\, e^{2(ka)^2}}{2\sqrt{2}},
+  \qquad
+  \sigma\TE_\ell(a) \geq \frac{kZ\, a^{3/2}}{6\sqrt{5}}\,\ell^{-3/2},
+\end{equation}
+where the lower bound holds for the degrees $\ell$ with $(ka)^2 \leq 2\ell+3$.
+The remaining degrees are finitely many, and their semi axes are positive by \cref{lem:NFSingularValuesPositive}.
+Hence there exists a constant $c_1 \in \reals$ with $0 < c_1 \leq c_2$ such that
 \begin{equation}
   c_1\, \ell^{-3/2} \leq \sigma\TE_\ell(a) \leq c_2\, \ell^{-3/2}
   \qquad \text{for all } \ell \in \mathbb{N}.
   \label{eq:NF_boundary_twosided}
 \end{equation}
-Every $\ell \in \mathbb{N}$ satisfies
+Let $\delta \in \reals$ with $0 < \delta \leq c_1/2^{3/2}$, and let
 \begin{equation}
-  2\ell \leq 2\ell+1 \leq 3\ell
-  \qquad\text{and}\qquad
-  2\ell \leq 2\ell+3 \leq 5\ell.
-  \label{eq:NFBoundaryLinear}
+  y \define \del{\frac{c_2}{\delta}}^{2/3} \geq 1,
+  \qquad
+  z \define \del{\frac{c_1}{\delta}}^{2/3} \geq 2.
 \end{equation}
-Multiplying the first chain in \eqref{eq:NFBoundaryLinear} by the square root of the second gives
+By \eqref{eq:NF_boundary_twosided}, all semi axes of a degree $\ell < z$ are larger than $\delta$, and no semi axis of a degree $\ell \geq y$ is.
+Let $p$ be the largest integer smaller than $z$, so that $p \geq z - 1 \geq z/2$.
+Counting the semi axes of the degrees $1, \dots, p$ and of the degrees $1, \dots, \lfloor y \rfloor$ with \cref{lem:NFClassDegreeSum} gives
 \begin{equation}
-  2\sqrt{2}\,\ell^{3/2} \leq (2\ell+1)\sqrt{2\ell+3} \leq 3\sqrt{5}\,\ell^{3/2}.
-  \label{eq:NFBoundaryPowers}
-\end{equation}
-
-\proofstep{Upper Bound on the Semi Axes.}
-The upper bound of \cref{prop:NFSVBoundTE} holds for every $\ell \in \mathbb{N}$, so
-\begin{equation}
-  \sigma\TE_\ell(a)
-  \overset{\eqref{eq:NFSVBoundTE}}{\leq} \frac{kZ\, a^{3/2}\, e^{2(ka)^2}}{(2\ell+1)\sqrt{2\ell+3}}
-  \overset{\eqref{eq:NFBoundaryPowers}}{\leq} \frac{kZ\, a^{3/2}\, e^{2(ka)^2}}{2\sqrt{2}}\,\ell^{-3/2}
-  \eqdef c_2\,\ell^{-3/2}.
-\end{equation}
-
-\proofstep{Lower Bound on the Semi Axes of Large Degree.}
-The hypothesis of \cref{prop:NFSVLowerTE} holds for every sufficiently large degree, because every $\ell \in \mathbb{N}$ satisfies
-\begin{equation}
-  (ka)^2 \leq 2\ell+3
-  \quad\Longleftrightarrow\quad
-  \ell \geq \ell_0 \define \left\lceil \frac{(ka)^2 - 3}{2} \right\rceil.
-\end{equation}
-Hence every $\ell \in \mathbb{N}$ with $\ell \geq \ell_0$ satisfies
-\begin{equation}
-  \sigma\TE_\ell(a)
-  \overset{\eqref{eq:NFSVLowerTE}}{\geq} \frac{kZ\, a^{3/2}}{2\,(2\ell+1)\sqrt{2\ell+3}}
-  \overset{\eqref{eq:NFBoundaryPowers}}{\geq} \frac{kZ\, a^{3/2}}{6\sqrt{5}}\,\ell^{-3/2}.
-\end{equation}
-
-\proofstep{Lower Bound on the Semi Axes of Small Degree.}
-The degrees $\ell \in \mathbb{N}$ with $\ell < \ell_0$ do not satisfy the hypothesis of \cref{prop:NFSVLowerTE}.
-There are finitely many of them, and their singular values are positive by \cref{lem:NFSingularValuesPositive}, so
-\begin{equation}
-  c_0 \define \min_{\ell\in\mathbb{N}:\,\ell < \ell_0} \sigma\TE_\ell(a)\,\ell^{3/2} > 0,
-\end{equation}
-where $c_0 \define \infty$ if no such degree exists.
-Both lower bounds hold with the smaller of the two constants,
-\begin{equation}
-  c_1 \define \min\del{\frac{kZ\, a^{3/2}}{6\sqrt{5}},\ c_0} > 0,
-\end{equation}
-which together with the upper bound proves \eqref{eq:NF_boundary_twosided}.
-In particular, $c_1 \leq c_2$, because both inequalities in \eqref{eq:NF_boundary_twosided} hold for $\ell = 1$.
-
-\proofstep{Counting.}
-Let $\delta \in \reals$ with $0 < \delta \leq c_1/2^{3/2}$.
-
-\proofstep{Upper Bound on the Counting Function.}
-If a semi axis of degree $\ell \in \mathbb{N}$ is larger than $\delta$, then
-\begin{equation}
-  \delta < \sigma\TE_\ell(a) \overset{\eqref{eq:NF_boundary_twosided}}{\leq} c_2\,\ell^{-3/2}
-  \quad\Longrightarrow\quad
-  \ell < y \define \del{\frac{c_2}{\delta}}^{2/3}.
-\end{equation}
-Hence only semi axes with a degree smaller than $y$ are larger than $\delta$.
-Since $c_1 \leq c_2$, the threshold $\delta$ satisfies
-\begin{equation}
-  \delta \leq c_2
-  \quad\Longrightarrow\quad
-  y \geq 1
-  \quad\Longrightarrow\quad
-  y + 1 \leq 2y,
-\end{equation}
-and therefore
-\begin{align}
-  n\TE(\delta)
-  &\leq \sum_{\ell=1}^{\lfloor y \rfloor} (2\ell+1)
-  \overset{\eqref{eq:NFClassDegreeSum}}{=} \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
-  \notag \\
-  &\leq (y+1)^2
+  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3}
+  = \frac{z^2}{4}
+  \leq p\,(p+2)
+  \leq n\TE(\delta)
+  \leq \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
   \leq 4y^2
   = 4\del{\frac{c_2}{\delta}}^{4/3}.
-  \label{eq:NFBoundaryCountUpper}
-\end{align}
-
-\proofstep{Lower Bound on the Counting Function.}
-Let
-\begin{equation}
-  z \define \del{\frac{c_1}{\delta}}^{2/3}.
-\end{equation}
-For every $\ell \in \mathbb{N}$, all semi axes of degree $\ell$ are larger than $\delta$ if $\ell < z$, because
-\begin{equation}
-  \ell < z
-  \quad\Longrightarrow\quad
-  \sigma\TE_\ell(a) \overset{\eqref{eq:NF_boundary_twosided}}{\geq} c_1\,\ell^{-3/2} > \delta.
-\end{equation}
-By the choice of $\delta$,
-\begin{equation}
-  \delta \leq \frac{c_1}{2^{3/2}}
-  \quad\Longrightarrow\quad
-  z \geq 2
-  \quad\Longrightarrow\quad
-  z - 1 \geq \frac{z}{2}.
-\end{equation}
-Let $p$ be the largest integer smaller than $z$, so that $p \geq z - 1 \geq 1$.
-All semi axes of the degrees $1, \dots, p$ are larger than $\delta$, and therefore
-\begin{align}
-  n\TE(\delta)
-  &\geq \sum_{\ell=1}^{p} (2\ell+1)
-  \overset{\eqref{eq:NFClassDegreeSum}}{=} p\,(p+2)
-  \geq p^2
-  \notag \\
-  &\geq (z-1)^2
-  \geq \frac{z^2}{4}
-  = \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3}.
-  \label{eq:NFBoundaryCountLower}
-\end{align}
-By \eqref{eq:NFBoundaryCountUpper} and \eqref{eq:NFBoundaryCountLower}, every $\delta \in \reals$ with $0 < \delta \leq c_1/2^{3/2}$ satisfies
-\begin{equation}
-  \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3} \leq n\TE(\delta) \leq 4\del{\frac{c_2}{\delta}}^{4/3}.
   \label{eq:NFBoundaryCount}
 \end{equation}
-
-\proofstep{Upper Bound on the Minimax Code Length.}
-Let $\varepsilon \in \reals_{>0}$ be sufficiently small that $\varepsilon < \sigma_1$ and that \eqref{eq:NFBoundaryCount} holds for $\delta = \varepsilon/4$.
-By \eqref{eq:NFBoundaryCount},
-\begin{equation}
-  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 } \in O\del{\log(1/\varepsilon)},
-  \label{eq:NFBoundaryLogFactor}
-\end{equation}
-because the argument of the logarithm on the left-hand side is in $O(\varepsilon^{-5/3})$.
-Since $\mathcal{K}\TE_a$ is compact, there exists a constant $C \in \reals_{>0}$ such that, for all sufficiently small $\varepsilon \in \reals_{>0}$,
+Let $\eta \in \reals_{>0}$, and let $\varepsilon \in \reals_{>0}$ be sufficiently small that $2\varepsilon < \sigma_1$, that \eqref{eq:NFBoundaryCount} holds for $\delta = \varepsilon/4$ and $\delta = 4\varepsilon$, and that $\log(1/\varepsilon) \leq \varepsilon^{-\eta}$.
+With $\delta = \varepsilon/4$, the argument of the logarithm in \eqref{eq:NFCodeLengthUpper} is in $O(\varepsilon^{-5/3})$, so there exists a constant $C_\eta \in \reals_{>0}$ with
 \begin{align}
   \codelen(\varepsilon,\mathcal{K}\TE_a)
-  &\overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_a)
+  &\overset{\eqref{eq:NFCodeLengthUpper},\,\eqref{eq:NFBoundaryCount}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropyUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
-  \notag \\
-  &\overset{\eqref{eq:NFBoundaryCount}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
-  \notag \\
-  &\overset{\eqref{eq:NFBoundaryLogFactor}}{\leq} C\,\varepsilon^{-4/3}\log(1/\varepsilon).
-  \label{eq:NFBoundaryLengthLog}
+  &\leq C_\eta\,\varepsilon^{-4/3}\log(1/\varepsilon)
+  \leq C_\eta\,\varepsilon^{-4/3-\eta}.
 \end{align}
-Let $\eta \in \reals_{>0}$.
-Since the product of $\varepsilon^{\eta}$ and $\log(1/\varepsilon)$ tends to zero as $\varepsilon \to 0$, all sufficiently small $\varepsilon \in \reals_{>0}$ satisfy
-\begin{equation}
-  \log(1/\varepsilon) \leq \varepsilon^{-\eta}.
-  \label{eq:NFBoundaryLogPower}
-\end{equation}
-With $C_\eta \define C$, it follows that
+With $\delta = 4\varepsilon$,
 \begin{equation}
   \codelen(\varepsilon,\mathcal{K}\TE_a)
-  \overset{\eqref{eq:NFBoundaryLengthLog},\,\eqref{eq:NFBoundaryLogPower}}{\leq} C_\eta\,\varepsilon^{-4/3-\eta}.
-  \label{eq:NFBoundaryLengthAbove}
+  \overset{\eqref{eq:NFCodeLengthLower}}{\geq} n\TE(4\varepsilon)
+  \overset{\eqref{eq:NFBoundaryCount}}{\geq} \frac{1}{4}\del{\frac{c_1}{4\varepsilon}}^{4/3}
+  \eqdef c\,\varepsilon^{-4/3}.
 \end{equation}
-
-\proofstep{Lower Bound on the Minimax Code Length.}
-Let $\varepsilon \in \reals_{>0}$ be sufficiently small that $2\varepsilon < \sigma_1$ and that \eqref{eq:NFBoundaryCount} holds for $\delta = 4\varepsilon$.
-Every $n \in \mathbb{N}$ with $\sigma_n > 2\varepsilon$ satisfies
-\begin{equation}
-  \frac{\sigma_n}{2\varepsilon} > 1
-  \qquad\text{and hence}\qquad
-  \log\frac{\sigma_n}{2\varepsilon} > 0,
-  \label{eq:NFPositiveTerms}
-\end{equation}
-and every $n \in \mathbb{N}$ with $\sigma_n > 4\varepsilon$ satisfies
-\begin{equation}
-  \frac{\sigma_n}{2\varepsilon} > 2
-  \qquad\text{and hence}\qquad
-  \log\frac{\sigma_n}{2\varepsilon} \geq \log 2 = 1.
-  \label{eq:NFTermsAtLeastOne}
-\end{equation}
-By \eqref{eq:NFPositiveTerms}, omitting the semi axes that are at most $4\varepsilon$ does not increase the sum over the semi axes larger than $2\varepsilon$.
-By \eqref{eq:counting_function}, the remaining sum has $n(4\varepsilon)$ terms.
-Hence
-\begin{align}
-  \codelen(\varepsilon,\mathcal{K}\TE_a)
-  &\overset{\eqref{eq:CodeLengthCovering}}{\geq} \log\covnum(2\varepsilon;\mathcal{K}\TE_a)
-  \notag \\
-  &\overset{\eqref{eq:EllipsoidEntropyLower}}{\geq} \sum_{n:\,\sigma_n > 2\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
-  \notag \\
-  &\overset{\eqref{eq:NFPositiveTerms}}{\geq} \sum_{n:\,\sigma_n > 4\varepsilon} \log\frac{\sigma_n}{2\varepsilon}
-  \notag \\
-  &\overset{\eqref{eq:NFTermsAtLeastOne}}{\geq} \sum_{n:\,\sigma_n > 4\varepsilon} \log 2
-  \notag \\
-  &= n(4\varepsilon) \cdot \log 2
-  = n(4\varepsilon)
-  \notag \\
-  &\overset{\eqref{eq:NFBoundaryCount}}{\geq} \frac{1}{4}\del{\frac{c_1}{4\varepsilon}}^{4/3}
-  = c\,\varepsilon^{-4/3},
-  \label{eq:NFBoundaryLengthBelow}
-\end{align}
-with the constant
-\begin{equation}
-  c \define \frac{1}{4}\del{\frac{c_1}{4}}^{4/3} \in \reals_{>0}.
-\end{equation}
-The bounds \eqref{eq:NFBoundaryLengthAbove} and \eqref{eq:NFBoundaryLengthBelow} together are \eqref{eq:OptimalExponentNF_length}.
-
-\proofstep{Optimal Exponent.}
-Let $\gamma \in \reals$ with $0 < \gamma < 3/4$.
-The upper bound in \eqref{eq:OptimalExponentNF_length} with
-\begin{equation}
-  \eta \define \frac{1}{\gamma} - \frac{4}{3} \in \reals_{>0}
-\end{equation}
-shows that $\codelen(\varepsilon,\mathcal{K}\TE_a)$ is in $O\del{\varepsilon^{-1/\gamma}}$.
-Now let $\gamma \in \reals$ with $\gamma > 3/4$, so that $1/\gamma < 4/3$.
-If there existed a constant $C' \in \reals_{>0}$ with $\codelen(\varepsilon,\mathcal{K}\TE_a) \leq C'\varepsilon^{-1/\gamma}$ for all sufficiently small $\varepsilon \in \reals_{>0}$, then the lower bound in \eqref{eq:OptimalExponentNF_length} would give
+These two bounds are \eqref{eq:OptimalExponentNF_length}.
+If $\gamma < 3/4$, the upper bound with $\eta = 1/\gamma - 4/3 > 0$ gives $\codelen(\varepsilon,\mathcal{K}\TE_a) \in O(\varepsilon^{-1/\gamma})$.
+If $\gamma > 3/4$, a bound $\codelen(\varepsilon,\mathcal{K}\TE_a) \leq C'\varepsilon^{-1/\gamma}$ together with the lower bound would give
 \begin{equation}
   0 < \frac{c}{C'} \leq \varepsilon^{4/3 - 1/\gamma}
-  \qquad\text{for all sufficiently small } \varepsilon \in \reals_{>0},
-  \label{eq:NFBoundaryExponentContradiction}
+  \xrightarrow{\varepsilon \to 0} 0,
 \end{equation}
-whereas the right-hand side of \eqref{eq:NFBoundaryExponentContradiction} tends to zero as $\varepsilon \to 0$, because its exponent is positive.
-Hence $\codelen(\varepsilon,\mathcal{K}\TE_a)$ is not in $O\del{\varepsilon^{-1/\gamma}}$.
-By \eqref{eq:OptimalExponent}, every $\gamma \in \reals$ with $0 < \gamma < 3/4$ belongs to the set whose supremum is the optimal exponent and no $\gamma \in \reals$ with $\gamma > 3/4$ does, so the optimal exponent is $3/4$, which is \eqref{eq:OptimalExponentNF_boundary}.
-Together with the step Compactness and \eqref{eq:OptimalExponentNF_length}, this proves statement (ii) of the theorem.
+a contradiction.
+By \eqref{eq:OptimalExponent}, the optimal exponent is $3/4$, which proves statement (ii).
 \end{proof}
 
 The proof of \cref{thm:OptimalExponentNF} bounds the counting function of $\mathcal{K}\TE_a$ in \eqref{eq:NFBoundaryCount} by multiples of the power $4/3$ of $1/\delta$.
@@ -615,7 +438,7 @@ Hence there exists a constant $C \in \reals_{>0}$ such that
   \label{eq:NFClassGeometricTM}
 \end{equation}
 In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
-The steps Counting, Minimax Code Length and Optimal Exponent of Case 1 of the proof of \cref{thm:OptimalExponentNF} use only the bound \eqref{eq:NFClassGeometric}, the compactness of the class and the multiplicity $2\ell+1$ of the semi axes of degree $\ell$.
+The step Code Length of an Ellipsoid and the part of Case 1 after \eqref{eq:NFClassGeometric} in the proof of \cref{thm:OptimalExponentNF} use only the bound \eqref{eq:NFClassGeometric}, the compactness of the class and the multiplicity $2\ell+1$ of the semi axes of degree $\ell$.
 Hence they apply with TM in place of TE and with \eqref{eq:NFClassGeometricTM} in place of \eqref{eq:NFClassGeometric}, and they prove statement (i).
 
 \proofstep{Case 2: $R = a$.}
