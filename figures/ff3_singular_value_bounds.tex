@@ -1,0 +1,64 @@
+% TE singular values of the far-field operator and their bounds of
+% rem:FFSVBounds (eq:FFSVDiscussion) for ka = 5, all divided by k sqrt(Z) a^(3/2):
+%   sigma^TE_l / (k sqrt(Z) a^(3/2)) = sqrt((ka)^(-3) int_0^{ka} x^2 j_l(x)^2 dx)
+%     (eq:FF_sv_TE and eq:norm_M_reg),
+%   upper bound (ka)^l / ((2l+1)!! sqrt(2l+3))            (eq:FFSVBound),
+%   lower bound half of it if (ka)^2 <= 2l+3, i.e. l >= 11   (eq:FFSVDiscussion),
+%   geometric bound C_q q^l for q = 1/2 with the constant
+%   C_q = max{k sqrt(Z) a^(3/2)/sqrt(5), sqrt(5Za/6)} e^{ka/q} of the proof of
+%   cor:FFSingularValuesGeometric, i.e. max{1/sqrt(5), sqrt(5/6)/(ka)} e^{10}
+%   = 9850.5 after the division.
+% Drawn with tikztool/tikzdrawings.sty and pgfplots. Included from
+% proofs/09_SingularValueBoundsFF.tex after rem:FFSVBounds.
+% The integrals were computed with python3 (standard library only) by
+% termwise integration of the squared power series of DLMF (10.53.1) in
+% decimal arithmetic with 80 digits and agree with the closed form
+% (X^3/2)(j_l(X)^2 - j_{l-1}(X) j_{l+1}(X)) to 50 digits for l = 1, 2, 5, 10, 20.
+% Check (2026-11-28): for l = 1, ..., 20 the singular value lies below the
+% upper bound and below the geometric bound, and for l = 11, ..., 20 above the
+% lower bound; the quotient of the upper bound and the singular value is 5.64
+% for l = 1, 1.97 for l = 7, 1.60 for l = 11 and 1.32 for l = 20.
+% The legend in the lower left corner covers about l < 8, y < 1e-6, where the
+% smallest plotted value is the singular value 1.4e-3 at l = 8, so it covers
+% no curve and no dot.
+\tikzset{ff3 singular value bounds/.pic={
+  \begin{semilogyaxis}[
+    width=9.5cm, height=5.2cm, scale only axis,
+    xmin=0.5, xmax=20.5, ymin=1e-13, ymax=1e5,
+    xtick={1,5,10,15,20},
+    ytick={1e-12,1e-8,1e-4,1,1e4},
+    xlabel={$\ell$},
+    grid=major,
+    major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+    axis line style={draw=black, line width=\tdvalue{fine width}},
+    tick style={draw=black, line width=\tdvalue{fine width}},
+    legend pos=south west, legend cell align=left,
+    legend style={draw=black, line width=\tdvalue{fine width}, fill=white, font=\small},
+  ]
+    \addplot[only marks, mark=*, mark size=1.6pt, mark options={draw=black, fill=black}] coordinates {
+      (1,1.3206e-01) (2,1.4143e-01) (3,1.1752e-01) (4,7.2209e-02) (5,3.4914e-02) (6,1.3939e-02)
+      (7,4.7492e-03) (8,1.4134e-03) (9,3.7384e-04) (10,8.9042e-05) (11,1.9301e-05) (12,3.8400e-06)
+      (13,7.0621e-07) (14,1.2078e-07) (15,1.9305e-08) (16,2.8971e-09) (17,4.0972e-10) (18,5.4797e-11)
+      (19,6.9516e-12) (20,8.3875e-13)};
+    \addlegendentry{$\sigma\TE_\ell$}
+    \addplot[black, line width=\tdvalue{narrow width}] coordinates {
+      (1,7.4536e-01) (2,6.2994e-01) (3,3.9683e-01) (4,1.9941e-01) (5,8.3378e-02) (6,2.9854e-02)
+      (7,9.3477e-03) (8,2.6006e-03) (9,6.5097e-04) (10,1.4810e-04) (11,3.0881e-05) (12,5.9431e-06)
+      (13,1.0619e-06) (14,1.7709e-07) (15,2.7683e-08) (16,4.0729e-09) (17,5.6589e-10) (18,7.4486e-11)
+      (19,9.3136e-12) (20,1.1091e-12)};
+    \addlegendentry{upper bound}
+    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt] coordinates {
+      (11,1.5440e-05) (12,2.9715e-06) (13,5.3097e-07) (14,8.8544e-08) (15,1.3842e-08) (16,2.0364e-09)
+      (17,2.8295e-10) (18,3.7243e-11) (19,4.6568e-12) (20,5.5454e-13)};
+    \addlegendentry{lower bound}
+    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 1pt off 1.6pt] coordinates {
+      (1,4.9253e+03) (2,2.4626e+03) (3,1.2313e+03) (4,6.1566e+02) (5,3.0783e+02) (6,1.5391e+02)
+      (7,7.6957e+01) (8,3.8479e+01) (9,1.9239e+01) (10,9.6197e+00) (11,4.8098e+00) (12,2.4049e+00)
+      (13,1.2025e+00) (14,6.0123e-01) (15,3.0061e-01) (16,1.5031e-01) (17,7.5154e-02) (18,3.7577e-02)
+      (19,1.8788e-02) (20,9.3942e-03)};
+    \addlegendentry{$C_{1/2}\,2^{-\ell}$}
+  \end{semilogyaxis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 singular value bounds}
+\end{tikzpicture}

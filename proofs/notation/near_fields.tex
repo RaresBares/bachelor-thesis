@@ -1,0 +1,22 @@
+% Notation of the chapter Near Fields, input by .latexmkrc directly after the
+% chapter heading. It replaces the former Notation subsections of
+% proofs/11b_*.tex to proofs/18_*.tex (archived in throwaway/).
+\section*{Notation}
+\addcontentsline{toc}{section}{Notation}
+\label{sec:notation_near_fields}
+
+Throughout this chapter, the notation of \cref{sec:notation} and the notation at the beginning of \cref{ch:far_fields} are used together with the following notation.
+Every symbol that a section of this chapter introduces in a definition or a result keeps its meaning in the later sections of the chapter.
+
+The permittivity~$\varepsilon \in \reals_{>0}$ and the permeability~$\mu \in \reals_{>0}$ are those of \cref{def:wavenumber}, and the angular frequency~$\omega \in \reals_{>0}$ is that of \cref{def:time_harmonic}.
+In statements about covering numbers (\cref{def:CoveringNumber}) and code lengths (\cref{def:CodeLength}), the symbol~$\varepsilon \in \reals_{>0}$ denotes instead the accuracy, and all statements with the~$O$-notation (\cref{def:asymptotic_notation}) refer to the limits~$\varepsilon \to 0$ and~$\delta \to 0$ of the accuracies~$\varepsilon, \delta \in \reals_{>0}$.
+For~$j \in \set{1,2,3}$, the~$j$-th coordinate of~$\vect{r} \in \reals^3$ is denoted by~$r_j$.
+
+For~$R \in \reals$ with~$R \geq a$, the sphere of radius~$R$ centered at the origin is denoted by~$S_R$, and the Hilbert space~$L^2(S_R;\complexset^3)$ with the inner product~$\ip{\cdot}{\cdot}_{\fields}$ and the norm~$\norm{\cdot}_{\fields}$ of \cref{def:field_space} is denoted by~$\fields$; for~$R > a$, the sphere~$S_R$ is the measurement sphere (\cref{def:measurement_sphere}).
+The scalar and the dyadic Green's function are denoted by~$g$ and~$\matr{G}$ (\cref{def:greens_function}).
+For~$R \in \reals$ with~$R > a$, the near-field operator is denoted by~$\nearop : \currents \to \fields$ (\cref{def:near_field_operator}), and its adjoint (\cref{def:adjoint}) by~$\nearop^* : \fields \to \currents$.
+
+For~$\ell \in \mathbb{N}_0$ and~$m \in \set{-\ell, \dots, \ell}$, the regular and the outgoing gradients are denoted by~$\vect{L}\regular_{\ell m}$ and~$\vect{L}\outgoing_{\ell m}$ (\cref{def:multipoles}).
+For~$\ell \in \mathbb{N}$, the norms~$\norm{\vect{M}\regular_\ell}_{\currents}$,~$\norm{\vect{N}\regular_\ell}_{\currents}$,~$\norm{\vect{M}\outgoing_\ell}_{\fields}$ and~$\norm{\vect{N}\outgoing_\ell}_{\fields}$ of the multipoles without the index~$m$ are those of \cref{lem:MultipoleNorms}, and for~$R = a$, the symbols~$\norm{\vect{M}\outgoing_\ell}_{\fields}$ and~$\norm{\vect{N}\outgoing_\ell}_{\fields}$ denote the square roots of the right-hand sides of \eqref{eq:norm_M_out} and \eqref{eq:norm_N_out} evaluated at~$R = a$.
+The symbol~$s$ denotes one of the two types~$\mathrm{TE}$ and~$\mathrm{TM}$.
+A sum with the index~$\ell\geq1,\,m$ extends over all~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$, and a sum with the index~$\ell\geq0,\,m$ over all~$\ell \in \mathbb{N}_0$ and~$m \in \set{-\ell, \dots, \ell}$.

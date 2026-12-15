@@ -1,0 +1,38 @@
+% The set {c u : c in C, |c| <= sigma} in the real plane spanned by the
+% orthonormal elements u and iu of the real far-field space (rem:RealDirections):
+% a disc of radius sigma, with the element c u and its coordinates Re c and
+% Im c along u and iu (eq:RealDirections).
+% Drawn with tikztool/tikzdrawings.sty. Included from
+% proofs/10_OptimalExponentFF.tex after rem:RealDirections.
+% Check (2026-11-28): sigma = 2 (units of 10 mm), c = 1.0 + 0.7 i, so
+% |c| = 1.221 <= sigma and c u lies in the disc. The label c u spans
+% x in [1.04, 1.44], y in [0.74, 1.0]; its farthest corner has distance 1.75
+% from the centre, 2.5 mm inside the circle. The radius drawn at 225 degrees
+% has the length sigma = 2 and ends on the circle at (-1.414, -1.414); its
+% label sigma lies at least 1.7 mm to the right of it. The labels Re c and
+% Im c lie below and left of the feet of the projection lines.
+\tikzset{ff3 real directions/.pic={
+  \begin{scope}[x=10mm, y=10mm]
+    % the disc of radius sigma
+    \fill[black!8] (0,0) circle[radius=2];
+    \draw[td/wide] (0,0) circle[radius=2];
+    % the real directions u and iu
+    \tdAxis{(-2.6,0)}{(2.8,0)}
+    \node[anchor=west, inner sep=2pt] at (2.8,0) {$\vect{u}$};
+    \tdAxis{(0,-2.6)}{(0,2.8)}
+    \node[anchor=south, inner sep=2pt] at (0,2.8) {$\mathrm{i}\vect{u}$};
+    % radius sigma
+    \draw[td/narrow] (0,0) -- (225:2);
+    \node[anchor=north west, inner sep=2pt] at (225:1) {$\sigma$};
+    % the element c u and its coordinates
+    \draw[td/narrow, dash pattern=on \tdvalue{dash on} off \tdvalue{dash off}] (1.0,0.7) -- (1.0,0);
+    \draw[td/narrow, dash pattern=on \tdvalue{dash on} off \tdvalue{dash off}] (1.0,0.7) -- (0,0.7);
+    \fill (1.0,0.7) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=south west, inner sep=1pt] at (1.04,0.74) {$c\,\vect{u}$};
+    \node[anchor=north, inner sep=2pt] at (1.0,-0.05) {$\operatorname{Re} c$};
+    \node[anchor=east, inner sep=2pt] at (-0.05,0.7) {$\operatorname{Im} c$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 real directions}
+\end{tikzpicture}

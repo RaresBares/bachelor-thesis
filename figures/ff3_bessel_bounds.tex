@@ -1,0 +1,68 @@
+% The spherical Bessel function j_3 and the bounds of lem:BesselBounds for the
+% degree l = 3: |j_3(x)| <= x^3/7!! (eq:BesselBound) and
+% j_3(x) >= x^3/(2 * 7!!) for x^2 <= 2l + 3 = 9 (eq:BesselLower), 7!! = 105.
+% Drawn with tikztool/tikzdrawings.sty and pgfplots. Included from
+% proofs/09_SingularValueBoundsFF.tex after lem:BesselBounds.
+% The values of j_3 were computed with python3 (standard library only) from
+% the power series of DLMF (10.53.1) in decimal arithmetic with 80 digits,
+% at x = 0, 0.1, ..., 10, and agree with the closed form
+% j_3(x) = (15/x^3 - 6/x) sin(x)/x - (15/x^2 - 1) cos(x)/x at x = 2.5 and 7.5.
+% Check (2026-11-28) on the grid x = 0, 0.05, ..., 10: |j_3(x)| <= x^3/105
+% everywhere, and j_3(x) >= x^3/210 for 0 < x <= 3. At x = 3:
+% j_3 = 0.152, x^3/105 = 0.257, x^3/210 = 0.129. The maximum of j_3 on the
+% grid is 0.242 at x = 4.5, the minimum -0.120 at x = 8.6, the first zero
+% lies in (6.95, 7.0). The bound x^3/105 leaves the plot at x = 3.98
+% (y = 0.6), the bound -x^3/105 at x = 3.16 (y = -0.3); the legend in the
+% upper right corner covers about x > 6.8, y > 0.26 (measured in the rendered
+% page), where j_3 < 0.03 and no curve runs.
+% 2026-12-02: dotted vertical line at x = 3 and a dot at (3, 27/210 = 0.12857)
+% mark where the lower bound eq:BesselLower ends; the label x = 3 at (3.2, -0.2)
+% lies right of the curve -x^3/105, which leaves the plot at x = 3.16.
+\tikzset{ff3 bessel bounds/.pic={
+  \begin{axis}[
+    width=9.5cm, height=4.6cm, scale only axis,
+    xmin=0, xmax=10, ymin=-0.3, ymax=0.6,
+    xtick={0,2,...,10},
+    ytick={-0.2,0,0.2,0.4,0.6},
+    y tick label style={/pgf/number format/fixed, /pgf/number format/precision=1},
+    xlabel={$x$},
+    grid=major,
+    major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+    axis line style={draw=black, line width=\tdvalue{fine width}},
+    tick style={draw=black, line width=\tdvalue{fine width}},
+    legend pos=north east, legend cell align=left,
+    legend style={draw=black, line width=\tdvalue{fine width}, fill=white, font=\small},
+    legend image code/.code={\draw[#1] (0pt,0pt) -- (5.6mm,0pt);},
+  ]
+    \addplot[black, line width=\tdvalue{wide width}, smooth] coordinates {
+      (0.0,0.00000) (0.1,0.00001) (0.2,0.00008) (0.3,0.00026) (0.4,0.00060) (0.5,0.00117) (0.6,0.00202)
+      (0.7,0.00318) (0.8,0.00471) (0.9,0.00664) (1.0,0.00901) (1.1,0.01185) (1.2,0.01518) (1.3,0.01903)
+      (1.4,0.02341) (1.5,0.02832) (1.6,0.03377) (1.7,0.03975) (1.8,0.04625) (1.9,0.05325) (2.0,0.06072)
+      (2.1,0.06864) (2.2,0.07696) (2.3,0.08565) (2.4,0.09465) (2.5,0.10392) (2.6,0.11339) (2.7,0.12301)
+      (2.8,0.13270) (2.9,0.14241) (3.0,0.15205) (3.1,0.16156) (3.2,0.17087) (3.3,0.17989) (3.4,0.18857)
+      (3.5,0.19681) (3.6,0.20456) (3.7,0.21174) (3.8,0.21829) (3.9,0.22414) (4.0,0.22924) (4.1,0.23354)
+      (4.2,0.23697) (4.3,0.23951) (4.4,0.24110) (4.5,0.24174) (4.6,0.24138) (4.7,0.24001) (4.8,0.23763)
+      (4.9,0.23423) (5.0,0.22982) (5.1,0.22441) (5.2,0.21803) (5.3,0.21069) (5.4,0.20245) (5.5,0.19333)
+      (5.6,0.18340) (5.7,0.17270) (5.8,0.16131) (5.9,0.14928) (6.0,0.13669) (6.1,0.12361) (6.2,0.11014)
+      (6.3,0.09635) (6.4,0.08232) (6.5,0.06816) (6.6,0.05395) (6.7,0.03977) (6.8,0.02573) (6.9,0.01190)
+      (7.0,-0.00161) (7.1,-0.01474) (7.2,-0.02738) (7.3,-0.03948) (7.4,-0.05095) (7.5,-0.06171)
+      (7.6,-0.07172) (7.7,-0.08090) (7.8,-0.08922) (7.9,-0.09661) (8.0,-0.10305) (8.1,-0.10851)
+      (8.2,-0.11296) (8.3,-0.11638) (8.4,-0.11877) (8.5,-0.12014) (8.6,-0.12048) (8.7,-0.11982)
+      (8.8,-0.11817) (8.9,-0.11558) (9.0,-0.11207) (9.1,-0.10770) (9.2,-0.10252) (9.3,-0.09657)
+      (9.4,-0.08993) (9.5,-0.08266) (9.6,-0.07484) (9.7,-0.06653) (9.8,-0.05781) (9.9,-0.04878)
+      (10.0,-0.03950)};
+    \addlegendentry{$j_3(x)$}
+    \addplot[black, line width=\tdvalue{narrow width}, domain=0:3.98, samples=80] {x^3/105};
+    \addlegendentry{$\pm x^3/7!!$}
+    \addplot[black, line width=\tdvalue{narrow width}, domain=0:3.16, samples=80, forget plot] {-x^3/105};
+    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 3pt off 2pt, domain=0:3, samples=60] {x^3/210};
+    \addlegendentry{$x^3/(2 \cdot 7!!)$}
+    % end of the range x^2 <= 2l + 3 = 9 of eq:BesselLower: vertical dotted line at x = 3
+    \draw[black, line width=\tdvalue{fine width}, dotted] (axis cs:3,-0.3) -- (axis cs:3,0.6);
+    \fill (axis cs:3,0.12857) circle[radius=0.5mm];
+    \node[anchor=west, font=\small, inner sep=2pt] at (axis cs:3.2,-0.2) {$x = 3$};
+  \end{axis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 bessel bounds}
+\end{tikzpicture}

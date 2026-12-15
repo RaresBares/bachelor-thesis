@@ -1,0 +1,43 @@
+% Coupling of the multipoles in cor:NearFieldOp: the near-field operator maps
+% the component of a current density along each regular multipole in the space
+% of current densities to a multiple of the outgoing multipole with the same
+% type, degree and order in the field space (solid arrows), and the adjoint
+% maps back along the same rows (dashed arrows). Rows for the degrees 1 and 2;
+% the order m is the same on both sides of every row.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/13_NearFieldOp.tex
+% after cor:NearFieldOp.
+%
+% Numerical check (units of the scope, 1 unit = 10 mm): the columns are at
+% x = 0 and x = 6.4, the rows at y = -1, -1.9, -2.8, -3.7 (spacing 0.9). The
+% arrows run from x = 0.75 to x = 5.65, so they keep at least 0.25 to the
+% labels of the multipoles (half width at most 0.5). The forward arrow of a
+% row lies 0.12 above, the backward arrow 0.12 below the row, so the two
+% arrows of a row are 0.24 apart and 0.66 away from the arrows of the next
+% row; the operator labels of the first row lie above and below its arrows.
+% Labels checked in the PDF at 150 dpi for overlaps.
+\tikzset{nf1 multipole coupling/.pic={
+  \begin{scope}[x=10mm, y=10mm]
+    % column headers
+    \node at (0,0) {$\currents$};
+    \node at (6.4,0) {$\fields$};
+    \draw[td/narrow] (-0.7,-0.4) -- (0.7,-0.4);
+    \draw[td/narrow] (5.7,-0.4) -- (7.1,-0.4);
+
+    % rows: regular multipole (left) and outgoing multipole (right)
+    \foreach \y/\type/\deg in {-1/M/1, -1.9/N/1, -2.8/M/2, -3.7/N/2} {
+      \node at (0,\y) {$\vect{\type}\regular_{\deg m}$};
+      \node at (6.4,\y) {$\vect{\type}\outgoing_{\deg m}$};
+      \tdVector{(0.75,\y+0.12)}{(5.65,\y+0.12)}
+      \tdVector[td/hidden]{(5.65,\y-0.12)}{(0.75,\y-0.12)}
+    }
+    \node at (0,-4.5) {$\vdots$};
+    \node at (6.4,-4.5) {$\vdots$};
+
+    % operators at the first row
+    \node[anchor=south, inner sep=2pt] at (3.2,-0.88) {$\nearop$};
+    \node[anchor=north, inner sep=2pt] at (3.2,-1.12) {$\nearop^*$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf1 multipole coupling}
+\end{tikzpicture}

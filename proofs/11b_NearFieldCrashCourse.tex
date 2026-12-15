@@ -1,5 +1,5 @@
 % =============================================================================
-%  Crash course for the near-field part (not a proof, one page, can be removed)
+%  Introduction to the near-field part (opens the chapter Near Fields)
 % =============================================================================
 %
 %  Documentation (for me only, not printed)
@@ -8,98 +8,170 @@
 %    Near Fields
 %
 %  Title:
-%    Crash course: the near field
+%    Introduction to the Near Fields
 %
 %  What is shown:
-%    Crash course: what the near-field part is about, which objects appear (g, I, G, multipoles) and how the results fit together. Not a proof; this page can be removed later.
+%    Introduction: the near field of a current density, the objects that describe it (g, I, G, scalar spherical wave functions, multipoles, gradients), and the difference to the far field. Not a proof.
 %
 %  Status:
-%    draft
+%    final text
+%
+%  Final:
+%    yes
+%
+%  Corrections w.r.t. the previous version:
+%    - the list of the later results ("Structure of the Results") consisted of forward references and was moved to throwaway/11b_NearFieldCrashCourse_removed.tex
+%    - "the solutions outside a ball that contains all sources" now carry the radiation condition, and "exactly the solutions that separate" was weakened to "obtained by separating"
+%    - the factor (a/R)^l is now derived from Lemma HankelBounds and Proposition FFSingularValueBounds instead of being stated
+%
+%  Corrections in round 2 (grid, 2026-11-28):
+%    - every claim with a reason is a numbered block: rem:NFIntroKernel, rem:NFIntroFarLimit, lem:HankelGrowth
+%    - the product bounds are computed explicitly in the proof of lem:NFIntroProductBounds
+%    - references to sections replaced by def:time_harmonic and def:maxwell; figures fig:NFGeometry, fig:HankelGrowth added
 % =============================================================================
 
-\paragraph{The question.}
-Currents $\vect{J}$ in the ball $B_a$ radiate an electric field $\vect{E}$.
-The far-field part looked at this field infinitely far away, where only the direction matters.
-The near-field part measures it on the sphere $S_R$ of finite radius $R \geq a$ around the sources.
-The question is the same: how many bits are needed to describe all such fields up to an error $\varepsilon$?
+As shown in \cref{cor:FarFieldEllipsoid}, the set~$\farset$ of far fields (\cref{def:far_field_set}) induced by current densities~$\vect{J} \in \unitball$ (\cref{def:currents}) is an ellipsoid in the far-field space~$\farfields$ (\cref{def:far_field_space}).
+Furthermore, as shown in \cref{thm:FFSingularValues}, its semi axes are the singular values of the far-field operator (\cref{def:far_field_operator}), which describes the radiated field (\cref{def:radiated_field}) in the limit of an infinite distance from the origin.
+This section introduces the objects with which the near-field operator (\cref{def:near_field_operator}) describes the radiated field on a sphere of finite radius.
 
-\paragraph{From current to field: Green's functions.}
-The field is a superposition of the fields of point sources,
-\begin{gather}
+\subsection{Near Fields}
+
+The near-field operator~$\nearop$ (\cref{def:near_field_operator}) maps a current density to its radiated field (\cref{def:radiated_field}) on the measurement sphere~$S_R$ of radius~$R \in \reals$ with~$R > a$.
+The far-field operator (\cref{def:far_field_operator}), in contrast, maps a current density to a function of the direction only, which describes the radiated field in the limit of an infinite distance from the origin.
+The following definition introduces near fields and thereby specifies the functions on the measurement sphere that are the counterparts of the far fields.
+It names the values of the near-field operator in the same way as \cref{def:far_field_operator} names the values of the far-field operator.
+
+\begin{definition}[Near Field]
+\label{def:NearField}
+Let~$R \in \reals$ with~$R > a$.
+For~$\vect{J} \in \currents$, the near field of~$\vect{J}$ on~$S_R$ is the image of~$\vect{J}$ under the near-field operator,
+\begin{equation}
+  \nearop\vect{J} \in \fields.
+  \label{eq:NearField}
+\end{equation}
+\end{definition}
+
+The near field of~$\vect{J} \in \currents$ consists of the values of the radiated field of~$\vect{J}$ at the points of~$S_R$, so it depends on the radius~$R$, whereas the far field of~$\vect{J}$ does not depend on a radius.
+
+\subsection{Green's Functions and the Near-Field Operator}
+
+This subsection explains the meaning of the parts of the kernel of the near-field operator.
+The near-field operator is defined by an integral over the ball~$B_a$, and its kernel, the dyadic Green's function (\cref{def:greens_function}), couples every point of~$B_a$ to every point of~$S_R$.
+The radiated field is a superposition of the fields of point sources, and it is given by an integral over the sources with the dyadic Green's function as kernel, as in Chew \cite[Sec.~1.3.4]{Chew1995}\citeok.
+The following remark restates this integral and explains its parts.
+
+\begin{remark}[Parts of the Kernel]
+\label[remark]{rem:NFIntroKernel}
+Let~$\vect{J} \in \currents$ and let~$\vect{E}$ be its radiated field (\cref{def:radiated_field}).
+By \cref{def:radiated_field,def:greens_function}, for~$\vect{r} \in \reals^3$ with~$\norm{\vect{r}} > a$,
+\begin{equation}
   \vect{E}(\vect{r}) = \mathrm{i}\omega\mu \int_{B_a} \matr{G}(\vect{r},\vect{r}')\,\vect{J}(\vect{r}') \dif V',
-  \notag \\
+  \label{eq:NFIntroField}
+\end{equation}
+where, for~$\vect{r}, \vect{r}' \in \reals^3$ with~$\vect{r} \neq \vect{r}'$,
+\begin{equation}
   \matr{G}(\vect{r},\vect{r}') = \del{\matr{I} + \frac{1}{k^2}\nabla\nabla\T} g(\vect{r},\vect{r}'),
   \qquad
   g(\vect{r},\vect{r}') = \frac{e^{\mathrm{i}k\norm{\vect{r}-\vect{r}'}}}{4\pi\norm{\vect{r}-\vect{r}'}}.
-  \notag
-\end{gather}
-\begin{itemize}
-  \item $\vect{r}'$ is the source point in $B_a$, $\vect{r}$ the observation point, and $k$ the wavenumber.
-  \item $g$ is the \emph{scalar Green's function}: the spherical wave sent out by a point source at $\vect{r}'$.
-  \item $\matr{I}$ is the $3\times3$ identity matrix. The term $\matr{I}g$ alone would just copy the direction of the current.
-  \item $\matr{G}$ is the \emph{dyadic Green's function}, a $3\times3$ matrix. Its $j$-th column is the field at $\vect{r}$ of a point current at $\vect{r}'$ pointing in direction $\vect{e}_j$. The extra term
-  \begin{equation}
-    \frac{1}{k^2}\nabla\nabla\T g
-    \notag
-  \end{equation}
-  makes this field divergence-free, as an electric field without charges must be.
-  \item The \emph{near-field operator} $\nearop$ maps $\vect{J}$ to this field restricted to $S_R$ (\cref{def:near_field_operator}).
+  \label{eq:NFIntroGreen}
+\end{equation}
+The objects in \eqref{eq:NFIntroField} and \eqref{eq:NFIntroGreen} have the following meaning.
+\begin{itemize}[leftmargin=*]
+  \item The point~$\vect{r}' \in B_a$ is the source point, and~$\vect{r}$ is the observation point.
+  \item The function~$g$ is the scalar Green's function.
+  As a function of~$\vect{r}$, it is the outgoing spherical wave of a point source at~$\vect{r}'$, because, with the time dependence~$e^{-\mathrm{i}\omega t}$ (\cref{def:time_harmonic}), its surfaces of constant phase are spheres centered at~$\vect{r}'$ whose radii increase with the time~$t$.
+  \item The matrix~$\matr{I}$ is the~$3\times3$ identity matrix.
+  The~$j$-th column of~$\matr{I}g$ is the product of~$g$ and~$\vect{e}_j$, so it is parallel to~$\vect{e}_j$.
+  \item The matrix~$\matr{G}$ is the dyadic Green's function, which has the size~$3\times3$.
+  By \eqref{eq:NFIntroField}, the product of~$\mathrm{i}\omega\mu$ and its~$j$-th column is the electric field at~$\vect{r}$ of a point current of unit strength at~$\vect{r}'$ in the direction~$\vect{e}_j$.
+  \item For~$R > a$, the near field~$\nearop\vect{J}$ (\cref{def:NearField}) is the restriction of~$\vect{E}$ to~$S_R$.
 \end{itemize}
+\end{remark}
 
-\paragraph{Building blocks: multipoles.}
-Every wave splits into a radial part times an angular part.
-The radial part is $j_\ell(kr)$ for \emph{regular} waves (finite at the origin, used inside $B_a$) and $h^{(1)}_\ell(kr)$ for \emph{outgoing} waves (used on $S_R$).
-The outgoing waves behave like the spherical wave
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_near_far_geometry}
+  \caption{The ball~$B_a$ of radius~$a$, which contains the source point~$\vect{r}'$, and the measurement sphere~$S_R$ of radius~$R$, which contains the observation point~$\vect{r}$.
+    The arcs around~$\vect{r}'$ are surfaces of constant phase of the outgoing spherical wave~$g(\cdot,\vect{r}')$.
+    The near field is the radiated field on~$S_R$.
+    The far field describes the radiated field in the limit~$R \to \infty$, indicated by the dashed sphere, and depends only on the direction~$\hat{\vect{r}}$.}
+  \label{fig:NFGeometry}
+\end{figure}
+
+\Cref{fig:NFGeometry} illustrates the source point and the observation point of \cref{rem:NFIntroKernel} and the near field of \cref{def:NearField}.
+
+The dyadic Green's function depends on the source point and on the observation point only through their difference, so it does not separate the two points.
+For this reason, the sources in~$B_a$ and the fields on~$S_R$ are described separately, by functions that separate the radius from the direction.
+As shown in \cref{thm:FFSingularValues}, functions of this kind, the regular multipoles (\cref{def:multipoles}), are the right singular vectors of the far-field operator up to normalization and a phase.
+
+\subsection{Multipoles}
+
+This subsection restates the scalar spherical wave functions from which the multipoles are built.
+For~$\ell \in \mathbb{N}_0$ and~$m \in \set{-\ell, \dots, \ell}$, the scalar spherical wave functions (\cref{def:multipoles}) are products of a radial function and the spherical harmonic~$Y_\ell^m$ of degree~$\ell$ (\cref{def:spherical_harmonics}).
+
+For~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$, the magnetic (TE) multipoles~$\vect{M}_{\ell m}$ and the electric (TM) multipoles~$\vect{N}_{\ell m}$ are obtained from the scalar wave functions~$\psi_{\ell m}$ by \cref{def:multipoles}, where the omitted superscript is either~$\mathrm{reg}$ or~$\mathrm{out}$.
+
+The far-field operator describes the radiated field in the limit of an infinite distance from the origin, whereas the near-field operator evaluates it at the finite radius~$R$.
+For this reason, the radial functions of the outgoing multipoles in the multipole expansion of the radiated field (\cref{def:multipole_expansion}) are evaluated on~$S_R$ at the fixed argument~$kR$ instead of being replaced by their limit for large arguments.
+
+\subsection{Difference to the Far Fields}
+
+This subsection compares the spherical Hankel functions at the fixed argument~$kR$ with their limit for large arguments.
+The following remark states this limit.
+
+\begin{remark}[Far-Field Limit of the Spherical Hankel Functions]
+\label[remark]{rem:NFIntroFarLimit}
+Let~$\ell \in \mathbb{N}$.
+By Olver et al.\ \cite[Eq.~10.52.4]{DLMF}\citeok, for~$r \to \infty$, the spherical Hankel function satisfies
 \begin{equation}
-  \frac{e^{\mathrm{i}kr}}{r}.
-  \notag
+  h^{(1)}_\ell(kr) \sim (-\mathrm{i})^{\ell+1} \frac{e^{\mathrm{i}kr}}{kr}.
+  \label{eq:NFIntroFarLimit}
 \end{equation}
-The angular part is a spherical harmonic of degree $\ell$.
-Together they give the \emph{scalar} spherical waves
+Hence, in the far-field limit, the modulus of the product of~$kr$ and~$h^{(1)}_\ell(kr)$ tends to~$1$, so it does not depend on~$\ell$.
+\end{remark}
+
+Accordingly, as shown in \cref{thm:FFSingularValues}, the singular values of the far-field operator are the products of~$k\sqrt{Z}$ and the norms of the regular multipoles, so their decay in~$\ell$ is that of these norms.
+On~$S_R$, in contrast, the factor~$h^{(1)}_\ell(kR)$ remains.
+The following lemma shows that its modulus increases with~$\ell$.
+
+\begin{leanlemma}[Growth of the Spherical Hankel Functions in the Degree]
+\label[lemma]{lem:HankelGrowth}
+Let~$x \in \reals_{>0}$ and~$\ell \in \mathbb{N}$.
+Then
 \begin{equation}
-  \psi\regular_{\ell m}(\vect{r}) = j_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}),
+  \abs{h_\ell^{(1)}(x)}^2
+  = j_\ell(x)^2 + y_\ell(x)^2
+  = \sum_{n=0}^{\ell} \frac{s_n(\ell+\tfrac{1}{2})}{x^{2n+2}},
   \qquad
-  \psi\outgoing_{\ell m}(\vect{r}) = h^{(1)}_\ell(kr)\, Y_\ell^m(\hat{\vect{r}}).
-  \notag
+  s_n(\ell+\tfrac{1}{2}) = \frac{(2n)!\,(\ell+n)!}{2^{2n}\,(n!)^2\,(\ell-n)!},
+  \label{eq:NFIntroHankelModulus}
 \end{equation}
-They are exactly the solutions of the scalar Helmholtz equation
+and
 \begin{equation}
-  \del{\nabla^2 + k^2}\psi = 0
-  \notag
+  \abs{h_{\ell+1}^{(1)}(x)} > \abs{h_\ell^{(1)}(x)}.
+  \label{eq:HankelGrowth}
 \end{equation}
-that separate into a radial and an angular part, and every solution is a superposition of them: of the $\psi\regular_{\ell m}$ inside a ball without sources, and of the $\psi\outgoing_{\ell m}$ outside a ball containing all sources.
-They are not the vector spherical harmonics $\vPsi_{\ell m}$, which only depend on the direction and are tangential.
-From $\psi_{\ell m}$ one builds the vector waves $\vect{M}_{\ell m}$ (TE), $\vect{N}_{\ell m}$ (TM) and $\vect{L}_{\ell m}$ (gradients, they do not radiate), each regular or outgoing (\cref{def:multipoles}).
-The last ones are just
+\end{leanlemma}
+\begin{proof}
+Since~$j_\ell(x)$ and~$y_\ell(x)$ are real by Olver et al.\ \cite[Eqs.~10.53.1 and~10.53.2]{DLMF}\citeok, the first equation in \eqref{eq:NFIntroHankelModulus} follows from \cref{def:bessel_hankel}, and the second one is Olver et al.\ \cite[Eqs.~10.49.17 and~10.49.18]{DLMF}\citeok.
+For \eqref{eq:HankelGrowth}, the quotient~$(\ell+n)!/(\ell-n)!$ is the product of the~$2n$ integers from~$\ell-n+1$ to~$\ell+n$, each of which increases when~$\ell$ is replaced by~$\ell+1$.
+Hence no coefficient~$s_n$ decreases when~$\ell$ is replaced by~$\ell+1$, and the sum for~$\ell+1$ has one positive term more,
 \begin{equation}
-  \vect{L}_{\ell m} = \nabla\psi_{\ell m}.
-  \notag
+  \abs{h_{\ell+1}^{(1)}(x)}^2
+  = \sum_{n=0}^{\ell+1} \frac{s_n(\ell+\tfrac{3}{2})}{x^{2n+2}}
+  > \sum_{n=0}^{\ell} \frac{s_n(\ell+\tfrac{1}{2})}{x^{2n+2}}
+  = \abs{h_\ell^{(1)}(x)}^2.
 \end{equation}
+\end{proof}
 
-\paragraph{The chain of results.}
-\begin{enumerate}
-  \item \emph{Green's function} (\cref{thm:GreenExpansion,cor:GreenExpansionG}). For $\norm{\vect{r}} > \norm{\vect{r}'}$, $\matr{G}$ separates into outgoing multipoles at $\vect{r}$ times regular multipoles at $\vect{r}'$; the $\vect{L}$-terms cancel.
-  \item \emph{Near-field operator} (\cref{cor:NearFieldOp}). Inserting this into $\vect{E}$: each regular multipole component of $\vect{J}$ excites exactly one outgoing multipole on $S_R$.
-  \item \emph{SVD} (\cref{thm:NFSingularValues}). So the right singular vectors are the normalized $\vect{M}\regular_{\ell m}, \vect{N}\regular_{\ell m}$, the left ones the normalized $\vect{M}\outgoing_{\ell m}, \vect{N}\outgoing_{\ell m}$, and the singular values are products of their norms.
-  \item \emph{Decay} (\cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}). The singular values behave like a polynomial in $\ell$ times
-  \begin{equation}
-    \del{\frac{a}{R}}^{\ell}.
-    \notag
-  \end{equation}
-  \item \emph{Description complexity} (\cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM,thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary}). For $R > a$ the decay is geometric, and as for the far field $\optexp = \infty$. For $R = a$ the TE singular values only decay like $\ell^{-3/2}$, and $\optexp = 3/4$. In both cases the outgoing multipoles are an optimal dictionary.
-\end{enumerate}
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_hankel_growth}
+  \caption{The product of the argument~$x$ and the modulus of the spherical Hankel function~$h_\ell^{(1)}(x)$ against the degree~$\ell \in \mathbb{N}$ for~$x = 2$,~$5$ and~$10$, on a logarithmic scale.
+    The dotted line marks the value~$1$, which is the limit of this product as~$x \to \infty$ by \cref{rem:NFIntroFarLimit}.
+    For each fixed argument, the product increases with the degree, as stated in \cref{lem:HankelGrowth}.
+    The plotted values lie between~$1$ and~$2$ for~$\ell \leq x$ and increase steeply for~$\ell > x$.}
+  \label{fig:HankelGrowth}
+\end{figure}
 
-\paragraph{Difference to the far field.}
-In the far field,
-\begin{equation}
-  h^{(1)}_\ell(kr) \approx (-\mathrm{i})^{\ell+1} \frac{e^{\mathrm{i}kr}}{kr},
-  \notag
-\end{equation}
-so the Hankel function loses its dependence on $\ell$, and only the decay of the regular norms remains.
-On $S_R$, the factor $h^{(1)}_\ell(kR)$ stays and grows with $\ell$.
-It competes with the decay of the regular norms, and the result is the factor
-\begin{equation}
-  \del{\frac{a}{R}}^{\ell}:
-  \notag
-\end{equation}
-fast decay for $R > a$, no geometric decay for $R = a$.
+\Cref{fig:HankelGrowth} illustrates \cref{rem:NFIntroFarLimit} and \cref{lem:HankelGrowth}.

@@ -1,0 +1,44 @@
+% Best admissible linear combination in an orthonormal dictionary
+% (ex:OrthonormalDictionary): absolute values of the coefficients <f, phi_i>,
+% i = 1, ..., 12, for M = 3 and pi(M) = 10 (for example pi(M) = M^2 + 1).
+% Drawn with tikztool/tikzdrawings.sty. Included from
+% proofs/10b_EffectiveApproximation.tex after ex:OrthonormalDictionary.
+% Data: |<f, phi_i>| = 0.30, 0.55, 0.20, 0.45, 0.10, 0.35, 0.05, 0.15, 0.25,
+% 0.08, 0.60, 0.12 (bar height 50 mm per unit).
+% Check (2026-11-28): f = sum of these coefficients times phi_i has norm
+% sqrt(1.2253) = 1.107 <= pi(M) = 10, and M = 3 <= pi(M), so the hypotheses of
+% ex:OrthonormalDictionary hold. Among the indices 1, ..., 10 the three
+% largest values are 0.55 (i = 2), 0.45 (i = 4), 0.35 (i = 6), followed by
+% 0.30 (i = 1), so the best index set {2, 4, 6} is unique (black). The largest
+% value 0.60 belongs to i = 11 > pi(M) (gray, as i = 12).
+% Layout: bar i is centred at 9i mm with width 5 mm; the dashed line at
+% 94.5 mm separates the indices 10 and 11; its label pi(M) lies 4 mm above
+% the highest bar (30 mm). The bracket {1, ..., pi(M)} runs from 6.5 mm to
+% 92.5 mm below the index labels.
+\tikzset{ff3 best m term/.pic={
+  % axes
+  \draw[td/narrow] (3mm,0) -- (113mm,0);
+  \tdAxis{(3mm,0)}{(3mm,36mm)}
+  \node[anchor=south, inner sep=2pt] at (3mm,36mm) {$\abs{\ip{f}{\varphi_i}}$};
+  % bars: index / height in units / style
+  \foreach \i/\v/\s in {1/0.30/0, 2/0.55/1, 3/0.20/0, 4/0.45/1, 5/0.10/0, 6/0.35/1,
+                        7/0.05/0, 8/0.15/0, 9/0.25/0, 10/0.08/0, 11/0.60/2, 12/0.12/2} {
+    \ifcase\s
+      \draw[td/narrow, fill=white] ({(9*\i-2.5)*1mm},0) rectangle ({(9*\i+2.5)*1mm},{50*\v*1mm});
+    \or
+      \draw[td/narrow, fill=black] ({(9*\i-2.5)*1mm},0) rectangle ({(9*\i+2.5)*1mm},{50*\v*1mm});
+    \or
+      \draw[td/narrow, fill=black!25] ({(9*\i-2.5)*1mm},0) rectangle ({(9*\i+2.5)*1mm},{50*\v*1mm});
+    \fi
+    \node[anchor=north, inner sep=1.5pt, font=\small] at ({9*\i*1mm},-0.5mm) {$\i$};
+  }
+  % largest admissible index pi(M)
+  \draw[td/narrow, dash pattern=on \tdvalue{dash on} off \tdvalue{dash off}] (94.5mm,-1mm) -- (94.5mm,34mm);
+  \node[anchor=south, inner sep=2pt] at (94.5mm,34mm) {$\pi(M)$};
+  % admissible indices
+  \draw[td/narrow] (6.5mm,-5.5mm) -- (6.5mm,-6.5mm) -- (92.5mm,-6.5mm) -- (92.5mm,-5.5mm);
+  \node[anchor=north, inner sep=2pt] at (49.5mm,-6.5mm) {$\set{1, \dots, \pi(M)}$};
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 best m term}
+\end{tikzpicture}

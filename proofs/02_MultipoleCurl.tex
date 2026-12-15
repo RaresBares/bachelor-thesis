@@ -8,7 +8,7 @@
 %    Far Fields
 %
 %  Title:
-%    Magnetic multipoles
+%    Magnetic Multipoles
 %
 %  What is shown:
 %    The magnetic multipoles are the radial function times the normalized VSH Phi, with a minus sign.
@@ -17,13 +17,16 @@
 %    - z_l is any of j_l, h_l^(1), h_l^(2)
 %
 %  Builds on:
-%    - def:multipoles, def:vsh
+%    - def:multipoles, def:vsh, def:surface_gradient, def:spherical_coords
 %
 %  Idea of the proof:
 %    curl(r psi) = grad psi x r, and only the angular part of grad psi survives the cross product with r.
 %
 %  Status:
 %    complete, checked numerically; proof in the Appendix
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - sign: curl(r psi) = grad(psi) x r = -r x grad(psi), so M = -z_l Phi (notes: +z_l Phi)
@@ -34,30 +37,31 @@
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+The magnetic multipoles~$\vect{M}^s_{\ell m}$ are defined in \cref{def:multipoles} as normalized curls of the products of the position vector with the scalar spherical wave functions.
+Furthermore, each scalar spherical wave function is the product of a radial function (\cref{def:radial_functions}) and a scalar spherical harmonic (\cref{def:spherical_harmonics}) of the direction.
+This section expresses every magnetic multipole~$\vect{M}^s_{\ell m}$ as the product of a radial function and a normalized vector spherical harmonic (\cref{def:vsh}).
 
-\begin{lemma}[Magnetic multipoles]
+\subsection{Factorization of the Magnetic Multipoles}
+
+The magnetic multipoles~$\vect{M}^s_{\ell m}$ are defined as a curl (\cref{def:multipoles}).
+The following lemma evaluates this curl and separates the dependence on the radius from the dependence on the direction.
+
+\begin{lemma}[Magnetic Multipoles]
 \label[lemma]{lem:MultipoleCurl}
-Let $\ell \geq 1$, $|m| \leq \ell$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
-With the radial function $z^s_\ell$ from \cref{eq:radial_functions}, let
+Let~$\ell \in \mathbb{N}$,~$m \in \set{-\ell, \dots, \ell}$ and~$s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let~$z^s_\ell$ be the radial function (\cref{def:radial_functions}), let~$Y_{\ell}^m$ be the scalar spherical harmonic (\cref{def:spherical_harmonics}), and let~$\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
 \begin{equation}
-  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}).
-  \notag
+  \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}),
+  \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
 \end{equation}
-Then
+Then, for every~$\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the magnetic multipole~$\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) satisfies
 \begin{equation}
   \vect{M}^s_{\ell m}(\vect{r})
   = \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}(\vect{r})}
   = -z^s_\ell(kr)\, \vPhi_{\ell m}(\hat{\vect{r}}).
   \label{eq:MultipoleCurl}
 \end{equation}
-The electric multipoles
-\begin{equation}
-  \vect{N}^s_{\ell m} = \frac{1}{k}\,\nabla\times\vect{M}^s_{\ell m}
-  \notag
-\end{equation}
-have no comparably compact form.\footnote{Taking the curl of \eqref{eq:MultipoleCurl} gives a sum of a $\vPsi_{\ell m}$ term and a radial $Y_{\ell}^m\hat{\vect{r}}$ term, see \cref{lem:ElectricMultipoles}.}
 \end{lemma}
-\noindent The proof is in \cref{app:proof_of_lem:MultipoleCurl}.
+\noindent This is a generally known result. The proof is given in \cref{app:proof_of_lem:MultipoleCurl} for completeness.
 
-\misspar{Interpretation: what does the result mean?}
+By \cref{lem:MultipoleCurl}, the magnetic multipole~$\vect{M}^s_{\ell m}$ depends on the radius only through the factor~$-z^s_\ell(kr)$ and on the direction only through the normalized vector spherical harmonic~$\vPhi_{\ell m}$.

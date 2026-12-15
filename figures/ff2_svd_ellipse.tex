@@ -1,0 +1,55 @@
+% Illustration of cor:FarFieldEllipsoid in two dimensions: the far-field operator
+% maps the disc {x_1 v_1 + x_2 v_2 : x_1, x_2 real, x_1^2 + x_2^2 <= 1} of
+% current densities onto the ellipse {c_1 u_1 + c_2 u_2 : c_1, c_2 real,
+% c_1^2/sigma_1^2 + c_2^2/sigma_2^2 <= 1} of ex:FarFieldSpaceEllipsoidPlane, and
+% it maps v_n to sigma_n u_n.
+% Included from proofs/07_FarFieldRepresentation.tex. Drawn with tikztool/tikzdrawings.sty.
+%
+% Geometry check (units of 17mm): sigma_1 = 1.5 > sigma_2 = 0.6; the current
+% density J = x_1 v_1 + x_2 v_2 with x_1 = cos 40deg = 0.7660, x_2 = sin 40deg =
+% 0.6428 lies on the unit circle; its far field x_1 sigma_1 u_1 + x_2 sigma_2 u_2 =
+% (1.1491, 0.3857) satisfies (1.1491/1.5)^2 + (0.3857/0.6)^2 = 0.5868 + 0.4132 =
+% 1.0000, so it lies on the ellipse. The dashed lines mark the coefficients x_1,
+% x_2 and sigma_1 x_1, sigma_2 x_2. Labels checked for overlaps at 150 and 300 dpi.
+\tikzset{ff2 svd ellipse/.pic={
+  % disc of current densities in the plane of v_1 and v_2
+  \begin{scope}[x=17mm, y=17mm]
+    \draw[td/wide] (0,0) circle[radius=1];
+    \coordinate (J) at (0.7660,0.6428);
+    \draw[td/narrow, dash pattern=on 2pt off 1.5pt] (J) -- (0.7660,0);
+    \draw[td/narrow, dash pattern=on 2pt off 1.5pt] (J) -- (0,0.6428);
+    \tdAxis{(0,0)}{(1,0)}
+    \tdAxis{(0,0)}{(0,1)}
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    \fill (J) circle[radius=0.6mm];
+    \node[anchor=south west, inner sep=1.5pt] at (J) {$\vect{J}$};
+    \node[anchor=west, inner sep=2pt] at (1.03,0) {$\vect{v}_1$};
+    \node[anchor=south, inner sep=2pt] at (0,1.03) {$\vect{v}_2$};
+    \node[anchor=north, inner sep=2pt] at (0.7660,0) {$x_1$};
+    \node[anchor=east, inner sep=2pt] at (0,0.6428) {$x_2$};
+  \end{scope}
+
+  % the far-field operator
+  \tdBentEdge{(24mm,9mm)}{(42mm,9mm)}{0.3}
+  \node[anchor=south, inner sep=2pt] at (33mm,13.2mm) {$\farop$};
+
+  % ellipse of far fields in the plane of u_1 and u_2
+  \begin{scope}[shift={(70mm,0)}, x=17mm, y=17mm]
+    \draw[td/wide] (0,0) ellipse[x radius=1.5, y radius=0.6];
+    \coordinate (FJ) at (1.1491,0.3857);
+    \draw[td/narrow, dash pattern=on 2pt off 1.5pt] (FJ) -- (1.1491,0);
+    \draw[td/narrow, dash pattern=on 2pt off 1.5pt] (FJ) -- (0,0.3857);
+    \tdAxis{(0,0)}{(1.5,0)}
+    \tdAxis{(0,0)}{(0,0.6)}
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    \fill (FJ) circle[radius=0.6mm];
+    \node[anchor=south west, inner sep=1.5pt] at (FJ) {$\farop\vect{J}$};
+    \node[anchor=west, inner sep=2pt] at (1.53,0) {$\sigma_1\vect{u}_1$};
+    \node[anchor=south, inner sep=2pt] at (0,0.63) {$\sigma_2\vect{u}_2$};
+    \node[anchor=north, inner sep=2pt] at (1.1491,0) {$\sigma_1 x_1$};
+    \node[anchor=east, inner sep=2pt] at (0,0.3857) {$\sigma_2 x_2$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff2 svd ellipse}
+\end{tikzpicture}

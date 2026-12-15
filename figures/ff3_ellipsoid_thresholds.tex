@@ -1,0 +1,46 @@
+% Semi axes sigma_n = 2^(1-n), n = 1, ..., 10, of an ellipsoid (def:Ellipsoid)
+% and the thresholds 2 eps and eps/4 of the bounds in eq:EllipsoidCodeLength
+% (rem:EllipsoidCodeLength) for eps = 0.15.
+% Drawn with tikztool/tikzdrawings.sty and pgfplots. Included from
+% proofs/08_EllipsoidEntropy.tex after rem:EllipsoidCodeLength.
+% Check (2026-11-28, python3): eps = 0.15 < sigma_1/2 = 0.5, so
+% eq:EllipsoidCodeLength applies; 2 eps = 0.3 and eps/4 = 0.0375.
+% sigma_n > 0.3 exactly for n = 1, 2 (sigma_2 = 0.5, sigma_3 = 0.25), so
+% n(2 eps) = 2 (black); sigma_n > 0.0375 exactly for n <= 5 (sigma_5 = 0.0625,
+% sigma_6 = 0.03125), so n(eps/4) = 5 (black and gray); n = 6, ..., 10 white.
+% The labels 2 eps and eps/4 sit at n in [9.6, 10.4] above their lines, where
+% the nearest dots are sigma_9 = 0.0039 and sigma_10 = 0.002, more than one
+% decade below.
+\tikzset{ff3 ellipsoid thresholds/.pic={
+  \begin{semilogyaxis}[
+    width=9.5cm, height=4.6cm, scale only axis,
+    xmin=0.5, xmax=10.5, ymin=1e-3, ymax=2,
+    xtick={1,2,...,10},
+    ytick={1e-3,1e-2,1e-1,1},
+    xlabel={$n$},
+    ylabel={$\sigma_n$},
+    grid=major,
+    major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+    axis line style={draw=black, line width=\tdvalue{fine width}},
+    tick style={draw=black, line width=\tdvalue{fine width}},
+    clip mode=individual,
+  ]
+    % thresholds
+    \addplot[black, line width=\tdvalue{narrow width}] coordinates {(0.5,0.3) (10.5,0.3)};
+    \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt] coordinates {(0.5,0.0375) (10.5,0.0375)};
+    \node[anchor=south east, inner sep=2pt] at (axis cs:10.4,0.3) {$2\varepsilon$};
+    \node[anchor=south east, inner sep=2pt] at (axis cs:10.4,0.0375) {$\varepsilon/4$};
+    % semi axes larger than 2 eps
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={draw=black, fill=black}]
+      coordinates {(1,1) (2,0.5)};
+    % semi axes larger than eps/4 and at most 2 eps
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={draw=black, fill=black!35}]
+      coordinates {(3,0.25) (4,0.125) (5,0.0625)};
+    % remaining semi axes
+    \addplot[only marks, mark=*, mark size=2.2pt, mark options={draw=black, fill=white}]
+      coordinates {(6,0.03125) (7,0.015625) (8,0.0078125) (9,0.00390625) (10,0.001953125)};
+  \end{semilogyaxis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 ellipsoid thresholds}
+\end{tikzpicture}

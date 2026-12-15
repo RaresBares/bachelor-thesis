@@ -1,0 +1,45 @@
+% The first 30 elements of the VSH dictionary (def:VSHDictionary), grouped by
+% degree, and the approximation f_M of the proof of thm:EffectiveExponentFF
+% for M = 20.
+% Drawn with tikztool/tikzdrawings.sty. Included from
+% proofs/11_EffectiveExponentFF.tex after def:VSHDictionary (scaled to 3/4).
+% Check (2026-11-28): degree l contributes 2(2l+1) elements, i.e. 6, 10, 14
+% for l = 1, 2, 3, so the degrees end at the indices 6, 16, 30, in agreement
+% with 2L(L+2) = 6, 16, 30 (eq:VSHDictionaryCount). For M = 20 >= 6,
+% L_M = max{L : 2L(L+2) <= 20} = 2 (eq:FFTruncationDegreeDef), because
+% 16 <= 20 < 30. Cells 1-16 (gray) carry the coefficients of f, cells 17-20
+% the coefficient 0, cells 21-30 are not used.
+% Layout: cell i occupies x in [4.4(i-1), 4.4 i] mm, y in [0, 6] mm (total
+% width 132 mm); the index labels 1, 6, 16, 20, 30 lie below their cells at
+% least 17 mm apart; the bracket {1, ..., M} spans the cells 1-20 above the
+% row, the degree brackets lie below the index labels.
+\tikzset{ff3 vsh truncation/.pic={
+  % cells
+  \foreach \i in {1,...,30} {
+    \ifnum\i<17
+      \draw[td/narrow, fill=black!25] ({(\i-1)*4.4mm},0) rectangle ({\i*4.4mm},6mm);
+    \else
+      \draw[td/narrow, fill=white] ({(\i-1)*4.4mm},0) rectangle ({\i*4.4mm},6mm);
+    \fi
+  }
+  % coefficient 0 for the indices 17 to 20
+  \foreach \i in {17,...,20} {
+    \node[inner sep=0pt, font=\small] at ({(\i-0.5)*4.4mm},3mm) {$0$};
+  }
+  % index labels
+  \foreach \i in {1,6,16,20,30} {
+    \node[anchor=north, inner sep=1.5pt, font=\small] at ({(\i-0.5)*4.4mm},-0.5mm) {$\i$};
+  }
+  % index set {1, ..., M}
+  \draw[td/narrow] (0.4mm,7mm) -- (0.4mm,8mm) -- (87.6mm,8mm) -- (87.6mm,7mm);
+  \node[anchor=south, inner sep=2pt] at (44mm,8mm) {$\set{1, \dots, M}$};
+  % degrees
+  \foreach \a/\b/\l in {0/6/1, 6/16/2, 16/30/3} {
+    \draw[td/narrow] ({\a*4.4mm+0.4mm},-5mm) -- ({\a*4.4mm+0.4mm},-6mm)
+                  -- ({\b*4.4mm-0.4mm},-6mm) -- ({\b*4.4mm-0.4mm},-5mm);
+    \node[anchor=north, inner sep=2pt] at ({(\a+\b)*2.2mm},-6mm) {$\ell = \l$};
+  }
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff3 vsh truncation}
+\end{tikzpicture}

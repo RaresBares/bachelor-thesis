@@ -1,0 +1,46 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+% Two pages: the results of the three result chapters and of the appendix on
+% combined classes, each with what it means. Only results that are stated in
+% the thesis are summarized.
+
+This thesis determined how many bits are required to encode the electromagnetic fields of an antenna whose current density lies in the ball~$B_a$ (\cref{def:geometry}) up to a prescribed error.
+For each set of fields, this number is quantified by the optimal exponent (\cref{def:CodeLength}), and the thesis determined whether a fixed dictionary attains it.
+
+The far field of a current density is the radiated field at a large distance from the antenna.
+As shown in \cref{cor:FarFieldEllipsoid}, the set~$\farset$ of far fields (\cref{def:far_field_set}) is an ellipsoid with the singular values of the far-field operator (\cref{def:far_field_operator}) as semi axes.
+Each semi axis is the contribution of one mode, a normalized vector spherical harmonic of a given degree and order, to a far field.
+As shown in \cref{cor:FFSingularValuesGeometric}, these semi axes decrease faster than every geometric sequence as the degree increases, so that the modes of a large degree contribute only a small part of every far field.
+For this reason, the minimax code length of~$\farset$ is bounded by a constant multiple of the third power of the logarithm of the inverse error by \cref{thm:OptimalExponentFF}, and the optimal exponent of~$\farset$ is infinite.
+The number of bits therefore grows more slowly than every power of the inverse error as the error tends to zero.
+In terms of the definition of optimality by Donoho \cite[Sec.~5]{Donoho1996}\citeok{} and Elbr\"achter et al.\ \cite[Def.~V.4]{Elbrachter2021}\citeok{} (\cref{def:optimal_dictionary}), the set~$\farset$ is optimally representable by the VSH dictionary (\cref{def:VSHDictionary}), as shown in \cref{thm:EffectiveExponentFF}.
+
+The near field of a current density on a measurement sphere~$S_R$ (\cref{def:measurement_sphere}) of radius~$R > a$ is the field at a finite distance from the antenna.
+As shown in \cref{thm:NFSingularValues}, the singular vectors of the near-field operator (\cref{def:near_field_operator}) are multipoles of the two types TE and TM, and the singular values of each type define the TE and the TM near-field classes (\cref{def:NearFieldClasses}).
+
+Outside the ball~$B_a$, that is for~$R > a$, the TE and the TM singular values are bounded by constant multiples of the ratio~$a/R$ to the power of the degree by \cref{prop:NFSVBoundTE,prop:NFSVBoundTM}.
+For this reason, both classes have an infinite optimal exponent by \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, like the set of far fields.
+Furthermore, as shown in \cref{thm:EffectiveExponentNF}, both classes are optimally representable by their multipole dictionaries (\cref{def:NFDictionary}).
+
+On the boundary of the ball~$B_a$, that is for~$R = a$, this ratio is equal to one, and the singular value formulas (\cref{def:NFSingularValuesBoundary}) are asymptotically equivalent to constant multiples of powers of the degree by \cref{cor:NFSingularValuesAsymptotic}.
+The TE singular values tend to zero, and the optimal exponent of the TE near-field class is three quarters by \cref{thm:OptimalExponentNF}.
+Its minimax code length is bounded from below by a constant multiple of the inverse error to the power four thirds, so that the number of bits grows at least as fast as this power of the inverse error.
+As shown in \cref{cor:EffectiveExponentNFBoundary}, the multipole dictionary also attains this exponent.
+The TM singular values tend to infinity, so that the TM near-field class on this sphere is unbounded and its minimax code length is infinite for every error by \cref{thm:OptimalExponentNFTM}.
+For the bounded classes, the optimal exponents are
+\begin{equation}
+  \optexp(\farset) = \infty,
+  \qquad
+  \optexp(\mathcal{K}\TE_R) = \optexp(\mathcal{K}\TM_R) = \infty \ \text{for } R > a,
+  \qquad
+  \optexp(\mathcal{K}\TE_a) = \tfrac{3}{4}.
+  \label{eq:ConclusionExponents}
+\end{equation}
+
+The third result chapter determined which values of a far field encode it.
+As shown in \cref{thm:SphereInterpolation}, every band-limited far field (\cref{def:BandLimited}) is determined by its values at the finitely many sampling points of \cref{def:SpherePoints}.
+Furthermore, as shown in \cref{thm:InterpolationError}, the norm of the difference between the far field of a current density in the unit ball~$\unitball$ and its interpolant from these values is at most the square root of two times the tail sum (\cref{def:FarFieldTail}), which tends to zero as the band limit tends to infinity.
+As shown in \cref{thm:SamplingDictionary}, the set~$\farset$ is optimally representable by the sampling dictionary (\cref{def:SamplingDictionary}), whose coefficients are the values of the far field at the sampling points multiplied by the weights (\cref{lem:InterpolationDictionary}).
+
+Finally, as shown in \cref{lem:ExponentCombinedClasses}, the union and the sum (\cref{def:SumOfSets}) of two nonempty sets have the smaller of their two optimal exponents.

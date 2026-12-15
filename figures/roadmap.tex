@@ -1,94 +1,140 @@
-% Roadmap of the draft proofs: one box per proof (number = section in the
-% result chapters), arrows point from a result to the proofs that use it.
-% Included from chapters/draft_proofs.tex (Roadmap). A new proof needs a new box here.
-\def\rnum#1{\fbox{\footnotesize\ref{app:proof_#1}}}
+% Roadmap of the result chapters: one box per section with results, arrows
+% from a section to a later section that uses its results.
+% Drawn with tikztool/tikzdrawings.sty. Included from chapters/draft_proofs.tex.
+%
+% Each box takes its number and its title from the label of its section
+% (\ref and \nameref of app:proof_<file>, written by .latexmkrc), so the boxes
+% always show the current section numbers and titles. A new section with
+% results needs a new box here.
+%
+% Columns: Near Fields (xN), Far Fields (xB, xA), Sampling of Far Fields (xS);
+% the box of Description Complexity lies below the Far Fields, separated by a
+% horizontal line. Section 3.1 (11b, Introduction to the Near Fields) contains
+% no results and has no box.
+%
+% Check (2026-11-28, against the cross references of proofs/*.tex and
+% proofs/appendix/*.tex at commit 1d21b66): every arrow corresponds to a
+% reference from the target section to a label of the source section:
+%   2.1->2.4 lem:AdjFFOp, 2.2->2.3 lem:MultipoleCurl, 2.2->2.4 lem:MultipoleCurl,
+%   2.3->2.5 lem:ElectricMultipoles, 2.4->2.6 lem:FFAdjVSH,
+%   2.5->2.6 lem:MultipoleNorms, 2.6->2.7 thm:FFSingularValues,
+%   2.6->2.9 thm:FFSingularValues, 2.6->3.2 thm:FFSingularValues,
+%   2.7->2.10 cor:FarFieldEllipsoid, 2.7->4.5 thm:FarFieldRepresentation,
+%   2.8->2.10 cor:EllipsoidEntropy, 2.8->2.11 def:CodeLength,
+%   2.8->3.7 lem:EllipsoidUpper, 2.9->2.10 cor:FFSingularValuesGeometric,
+%   2.9->3.4 eq:DoubleFactorial, 2.10->2.12 thm:OptimalExponentFF,
+%   2.10->4.6 thm:OptimalExponentFF, 2.10->5.1 thm:OptimalExponentFF,
+%   2.11->2.12 def:effective_exponent, 2.11->3.8 thm:effexp_le_optexp,
+%   3.2->3.3 cor:GreenExpansionG, 3.3->3.4 cor:NearFieldOp,
+%   3.4->3.5 thm:NFSingularValues, 3.4->3.6 thm:NFSingularValues,
+%   3.6->3.7 prop:NFSVBoundTE, 3.7->3.8 thm:OptimalExponentNF,
+%   4.1->4.3 lem:DiscreteOrthogonality, 4.2->4.3 lem:SincKernelReproducing,
+%   4.3->4.4 lem:SphereQuadrature, 4.4->4.5 thm:SphereInterpolation,
+%   4.5->4.6 thm:InterpolationError.
+% Not every reference has an arrow (for example 2.9->4.5 and 2.10->3.7); the
+% appendix proof of 2.4 uses 2.5 and 2.9, which would point backwards.
+% Layout (measured with \typeout in a test build): box text width 2.9cm,
+% outer box width 3.14cm, box heights 0.83cm (two lines) to 1.53cm (four
+% lines); the bounding box is 14.69cm wide (\textwidth = 14.70cm, no overfull
+% box) and 16.5cm high, so the figure and the following paragraph fit on one
+% page. The lanes run in the gaps between the columns: 2.2->2.4 between xB
+% and xA, 2.10->4.6/5.1 0.33cm right of the A boxes (the separator lies
+% 0.22cm further right), 3.4->3.5 left of the N boxes and 4.1->4.3 right of
+% the S boxes. The separators cross only arrow shafts, never an arrow tip,
+% and no arrow crosses another arrow (checked in the PDF at 150 dpi).
+\def\rbox#1{\textbf{\ref{app:proof_#1}}\enspace\nameref{app:proof_#1}}
 \begin{tikzpicture}[
-  >={Stealth[length=2mm]},
   res/.style={
-    draw, fill=white, align=flush left, text width=3.0cm, minimum height=0.95cm,
-    inner sep=3.5pt, font=\footnotesize,
-    drop shadow={shadow xshift=1.2pt, shadow yshift=-1.2pt, fill=black!70},
+    draw, td/narrow, fill=white, align=flush left, text width=2.9cm,
+    minimum height=0.8cm, inner sep=3pt, font=\scriptsize,
   },
-  dep/.style={->, semithick},
-  head/.style={font=\bfseries},
+  dep/.style={td/narrow, td/signal tip},
+  head/.style={font=\small\bfseries, align=center, text width=3.1cm, anchor=south},
 ]
-  % Columns and rows
-  \def\xN{0}     \def\xB{3.75}  \def\xA{7.3}   \def\xS{11.05}
-  \def\dy{-1.7}
+  % Columns and rows. The distance of two rows is half the sum of the
+  % heights of the two tallest boxes joined by an arrow plus 0.42cm, so
+  % that every vertical arrow is at least 0.42cm long (the tip is 0.25cm).
+  \def\xN{-0.1}  \def\xB{3.5}  \def\xA{7.0}  \def\xS{11.02}
+  \def\yA{0}      \def\yB{-1.65}  \def\yC{-3.45}  \def\yD{-4.9}
+  \def\yE{-6.35}  \def\yF{-7.85}  \def\yG{-9.48}  \def\yH{-10.93}
+  \def\yI{-12.59} \def\yJ{-14.14}
+  \def\xLane{8.9}    % lane right of the A boxes
+  \def\xSepR{9.12}   % separator between Far Fields and Sampling
+  \def\xSepL{1.8}    % separator between Near Fields and Far Fields
 
-  % Column headings and separators
-  \node[head] at (\xN, 0.95) {Near Fields};
-  \node[head] at ({(\xB+\xA)/2}, 0.95) {Far Fields};
-  \node[head] at (\xS, 0.95) {Sampling};
-  \draw[dashed] ({(\xN+\xB)/2}, 1.2) -- ({(\xN+\xB)/2}, {9.5*\dy});
-  \draw[dashed] ({(\xA+\xS)/2}, 1.2) -- ({(\xA+\xS)/2}, {9.5*\dy});
+  % Column headings, separators, and the region of Description Complexity
+  \node[head] at (\xN, 0.65) {\nameref{ch:near_fields}};
+  \node[head, text width=6.5cm] at ({(\xB+\xA)/2}, 0.65) {\nameref{ch:far_fields}};
+  \node[head] at (\xS, 0.65) {\nameref{ch:sampling_of_far_fields}};
+  \draw[td/hidden] (\xSepL, 1.55) -- (\xSepL, {\yJ-0.75});
+  \draw[td/hidden] (\xSepR, 1.55) -- (\xSepR, {\yJ-0.75});
 
-  % Far field: operator and singular values
-  \node[res] (b1)  at (\xA, 0)       {\rnum{01_AdjFFOp} Adjoint far-field operator};
-  \node[res] (b2)  at (\xB, 0)       {\rnum{02_MultipoleCurl} Magnetic multipoles $\vect{M} = -z_\ell\vPhi$};
-  \node[res] (b3)  at (\xB, {1*\dy}) {\rnum{03_ElectricMultipoles} Electric multipoles $\vect{N}$};
-  \node[res] (b4)  at (\xA, {2*\dy}) {\rnum{04_FFAdjVSH} $\faradj$ maps $\vPhi, \vPsi$ to $\vect{M}, \vect{N}$};
-  \node[res] (b5)  at (\xB, {3*\dy}) {\rnum{05_MultipoleNorms} Norms of the multipoles};
-  \node[res] (b6)  at (\xA, {4*\dy}) {\rnum{06_FFSingularValues} SVD of the far-field operator};
-  \node[res] (b7)  at (\xA, {5*\dy}) {\rnum{07_FarFieldRepresentation} Far-field representation, ellipsoid};
-  % Far field: description complexity
-  \node[res] (b9)  at (\xB, {6*\dy}) {\rnum{09_SingularValueBoundsFF} Bessel/Hankel bounds, far-field $\sigma$};
-  \node[res] (b8)  at (\xB, {7*\dy}) {\rnum{08_EllipsoidEntropy} Code Length, Entropy of an Ellipsoid};
-  \node[res] (b10) at (\xA, {6*\dy}) {\rnum{10_OptimalExponentFF} Optimal exponent $\optexp = \infty$};
-  \node[res] (b11) at (\xA, {8*\dy}) {\rnum{11_EffectiveExponentFF} VSH optimal: $\effexp = \optexp$};
-  \node[res] (b25) at (\xA, {9*\dy}) {\rnum{25_ExponentCombinedClasses} Exponent of combined classes};
+  % Far Fields
+  \node[res] (b1)   at (\xA, \yA) {\rbox{01_AdjFFOp}};
+  \node[res] (b2)   at (\xB, \yA) {\rbox{02_MultipoleCurl}};
+  \node[res] (b3)   at (\xB, \yB) {\rbox{03_ElectricMultipoles}};
+  \node[res] (b4)   at (\xA, \yB) {\rbox{04_FFAdjVSH}};
+  \node[res] (b5)   at (\xB, \yC) {\rbox{05_MultipoleNorms}};
+  \node[res] (b6)   at (\xA, \yC) {\rbox{06_FFSingularValues}};
+  \node[res] (b7)   at (\xA, \yE) {\rbox{07_FarFieldRepresentation}};
+  \node[res] (b9)   at (\xB, \yE) {\rbox{09_SingularValueBoundsFF}};
+  \node[res] (b8)   at (\xB, \yH) {\rbox{08_EllipsoidEntropy}};
+  \node[res] (b10)  at (\xA, \yH) {\rbox{10_OptimalExponentFF}};
+  \node[res] (b10b) at (\xB, \yI) {\rbox{10b_EffectiveApproximation}};
+  \node[res] (b11)  at (\xA, \yI) {\rbox{11_EffectiveExponentFF}};
 
-  % Near field
-  \node[res] (b12) at (\xN, {3*\dy}) {\rnum{12_GreenExpansion} Green's function in multipoles};
-  \node[res] (b13) at (\xN, {4*\dy}) {\rnum{13_NearFieldOp} Near-field operator in multipoles};
-  \node[res] (b14) at (\xN, {5*\dy}) {\rnum{14_NFSingularValues} Near-field singular values (TE/TM)};
-  \node[res] (b16) at (\xN, {6*\dy}) {\rnum{16_SingularValueBoundsNF} Bounds for the near-field $\sigma$};
-  \node[res] (b17) at (\xN, {7*\dy}) {\rnum{17_OptimalExponentNF} $\optexp = \infty$ ($R>a$), $\tfrac{3}{4}$ ($R=a$)};
-  \node[res] (b18) at (\xN, {8*\dy}) {\rnum{18_EffectiveExponentNF} Multipoles optimal: $\effexp = \optexp$};
-  \node[res] (b15) at (\xN, {9*\dy}) {\rnum{15_CoveringNumber} Covering number (heuristic)};
+  % Near Fields
+  \node[res] (b12) at (\xN, \yD) {\rbox{12_GreenExpansion}};
+  \node[res] (b13) at (\xN, \yE) {\rbox{13_NearFieldOp}};
+  \node[res] (b14) at (\xN, \yF) {\rbox{14_NFSingularValues}};
+  \node[res] (b16) at (\xN, \yG) {\rbox{16_SingularValueBoundsNF}};
+  \node[res] (b17) at (\xN, \yH) {\rbox{17_OptimalExponentNF}};
+  \node[res] (b18) at (\xN, \yI) {\rbox{18_EffectiveExponentNF}};
+  \node[res] (b15) at (\xN, \yJ) {\rbox{15_CoveringNumber}};
 
-  % Approximation
-  \node[res] (b19) at (\xS, 0)       {\rnum{19_DiscreteOrthogonality} Discrete orthogonality on the circle};
-  \node[res] (b20) at (\xS, {1*\dy}) {\rnum{20_SincKernel} Vector sinc kernel};
-  \node[res] (b21) at (\xS, {2*\dy}) {\rnum{21_SphereQuadrature} Degrees in $\cos\theta$, exact quadrature};
-  \node[res] (b22) at (\xS, {3*\dy}) {\rnum{22_SphereInterpolation} Interpolation formula, discrete inner product};
-  \node[res] (b23) at (\xS, {8*\dy}) {\rnum{23_InterpolationError} Interpolation error};
-  \node[res] (b24) at (\xS, {9*\dy}) {\rnum{24_SamplingDictionary} Sampling dictionary optimal};
+  % Sampling of Far Fields
+  \node[res] (b19) at (\xS, \yA) {\rbox{19_DiscreteOrthogonality}};
+  \node[res] (b20) at (\xS, \yB) {\rbox{20_SincKernel}};
+  \node[res] (b21) at (\xS, \yC) {\rbox{21_SphereQuadrature}};
+  \node[res] (b22) at (\xS, \yD) {\rbox{22_SphereInterpolation}};
+  \node[res] (b23) at (\xS, \yH) {\rbox{23_InterpolationError}};
+  \node[res] (b24) at (\xS, \yI) {\rbox{24_SamplingDictionary}};
 
-  % Far-field dependencies
+
+  % Far-Field dependencies
   \draw[dep] (b1) -- (b4);
   \draw[dep] (b2) -- (b3);
-  \draw[dep] (b3.east) -| ([xshift=-7mm]b4.north);
+  \draw[dep] (b2.east) -- ({(\xB+\xA)/2}, \yA) |- (b4.west);
   \draw[dep] (b3) -- (b5);
   \draw[dep] (b4) -- (b6);
-  \draw[dep] (b5.south) |- (b6.west);
-  \draw[dep] (b5) -- (b9);
+  \draw[dep] (b5) -- (b6);
   \draw[dep] (b6) -- (b7);
+  \draw[dep] ([xshift=-10mm]b6.south) |- (b12.east);
+  \draw[dep] ([xshift=-10mm]b6.south) |- (\xB, \yD) -- (b9.north);
   \draw[dep] (b7) -- (b10);
-  \draw[dep] (b9) -- (b10);
-  \draw[dep] (b8.east) -| ([xshift=-7mm]b10.south);
+  \draw[dep] (b9.south) |- (b14.east);
+  \draw[dep] (b9.south) |- (\xA-1, \yF) -- ([xshift=-10mm]b10.north);
+  \draw[dep] (b8) -- (b10);
+  \draw[dep] (b8) -- (b10b);
   \draw[dep] (b10) -- (b11);
+  \draw[dep] (b10b) -- (b11);
 
-  % Near-field dependencies
-  \draw[dep] (b4.west) -| (b12.north);
+  % Dependencies into the Near Fields
+  \draw[dep] (b8) -- (b17);
+  \draw[dep] (b10b) -- (b18);
   \draw[dep] (b12) -- (b13);
   \draw[dep] (b13) -- (b14);
-  \draw[dep] (b9) -- (b14);
-  \draw[dep] (b5.south) |- (b14.east);
   \draw[dep] (b14) -- (b16);
-  \draw[dep] (b9) -- (b16);
   \draw[dep] (b16) -- (b17);
-  \draw[dep] (b8) -- (b17);
   \draw[dep] (b17) -- (b18);
-  \draw[dep] (b14.west) -- ++(-0.15,0) |- (b15.west);
+  \draw[dep] (b14.west) -- ++(-0.12,0) |- (b15.west);
 
-  % Approximation dependencies
-  \draw[dep] (b19.east) -- ++(0.15,0) |- (b21.east);
+  % Dependencies into the Sampling of Far Fields
+  \draw[dep] (b19.east) -- ++(0.1,0) |- (b21.east);
+  \draw[dep] (b20) -- (b21);
   \draw[dep] (b21) -- (b22);
-  \draw[dep] (b20.east) -- ++(0.4,0) |- (b22.east);
-  \draw[dep] (b20.east) -- ++(0.4,0) |- (b23.east);
   \draw[dep] (b22) -- (b23);
-  \draw[dep] (b7.east) -| ([xshift=-7mm]b23.north);
   \draw[dep] (b23) -- (b24);
-  \draw[dep] (b10.east) -- ++(0.3,0) |- (b24.west);
+  \draw[dep] (b7.east) -| ([xshift=-10mm]b23.north);
+  \draw[dep] (b10.east) -- (\xLane, \yH) |- (b24.west);
 \end{tikzpicture}

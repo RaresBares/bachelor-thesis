@@ -9,13 +9,13 @@
 %    Far Fields
 %
 %  Title:
-%    Bounds for the far-field singular values
+%    Bounds for the Far-Field Singular Values
 %
 %  What is shown:
 %    Explicit bounds, valid for every degree, for the spherical Bessel and Hankel functions and their derivatives. From them follows that the norms of the regular multipoles and the far-field singular values decay faster than any geometric sequence in the degree.
 %
 %  Assumptions:
-%    - x > 0, l >= 1
+%    - x > 0, l >= 0 (l >= 1 for the derivatives, the multipoles and the singular values)
 %
 %  Builds on:
 %    - thm:FFSingularValues, lem:MultipoleNorms
@@ -24,78 +24,136 @@
 %    j_l: classical bound |J_nu(x)| <= (x/2)^nu / Gamma(nu+1) and the alternating power series. h_l: the closed formula for j_l^2 + y_l^2 is a sum of positive terms whose last term (m = l) is the leading one; the term m is at most (4x^2)^(l-m)/(l-m)! times it. Derivatives: (x f_l)' = x f_{l-1} - l f_l. Insert into the norms of the regular multipoles.
 %
 %  Status:
-%    complete, all bounds checked numerically (check_complexity.py); proof in the Appendix
+%    final text, all bounds checked numerically (check_complexity.py); proofs in the Appendix
+%
+%  Final:
+%    yes
 %
 %  Corrections w.r.t. the handwritten notes:
 %    - the notes use the asymptotic forms (~); here explicit inequalities valid for all l are proved, which is what the exponent theorems need
 %
 %  Open questions:
-%    - check the DLMF equation numbers (10.14.4, 10.49 sum formula, 10.51.2, 10.53.1)
+%    - none; the DLMF equation numbers (10.14.4, 10.47.3, 10.49.17, 10.49.18, 10.51.2, 10.53.1, 10.53.2, 5.4.6, 5.5.1) were checked against dlmf.nist.gov
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+The singular values~$\sigma^s_\ell$ of the far-field operator~$\farop$ (the semi axes of the ellipsoid of far fields, \cref{cor:FarFieldEllipsoid}) are, up to a constant factor, norms of the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$, which are integrals of spherical Bessel functions (\cref{thm:FFSingularValues,lem:MultipoleNorms}).
+This section uses the latter to determine how fast these singular values decay.
 
-We only state the bounds for the spherical Bessel and Hankel functions that we use later.
-Their proofs are in \cref{app:proof_of_lem:BesselBounds,app:proof_of_lem:HankelBounds,app:proof_of_prop:FFSingularValueBounds,app:proof_of_cor:FFSingularValuesGeometric}.
+In this section, the sequence~$(f_\ell)_{\ell\in\mathbb{N}_0}$ denotes one of the three sequences~$(j_\ell)$,~$(h_\ell^{(1)})$ and~$(h_\ell^{(2)})$ indexed by~$\ell \in \mathbb{N}_0$.
 
-We write $(-1)!! \define 1$, and $(xf)'$ is the derivative of $x \mapsto x f(x)$.
-For $f_\ell \in \set{j_\ell, h_\ell^{(1)}, h_\ell^{(2)}}$ and $\ell \geq 1$, the recurrence \misspar{Cite DLMF 10.51.2}
+\subsection{Bounds for the Spherical Bessel and Hankel Functions}
+
+This subsection bounds the spherical Bessel and Hankel functions and the derivatives of their products with the argument for every degree.
+The bounds are quotients of powers of the argument and double factorials of odd numbers (\cref{def:double_factorial}).
+
+The bounds for the derivatives are derived from a recurrence relation that expresses the derivative of~$f_\ell$ by~$f_{\ell-1}$ and~$f_\ell$.
+The following lemma states this recurrence relation and the resulting formula for the derivative of the product of~$f_\ell$ with its argument.
+
+\begin{leanlemma}[Recurrence Relation for the Derivatives]
+\label[lemma]{lem:BesselRecurrence}
+Let~$(f_\ell)_{\ell\in\mathbb{N}_0}$ be one of the sequences~$(j_\ell)_{\ell\in\mathbb{N}_0}$,~$(h_\ell^{(1)})_{\ell\in\mathbb{N}_0}$ and~$(h_\ell^{(2)})_{\ell\in\mathbb{N}_0}$, let~$\ell \in \mathbb{N}$, and let~$x \in \reals_{>0}$.
+Then
 \begin{equation}
-  f_\ell' = f_{\ell-1} - \frac{\ell+1}{x} f_\ell
-  \notag
+  f_\ell'(x) = f_{\ell-1}(x) - \frac{\ell+1}{x} f_\ell(x)
+  \label{eq:BesselRecurrence}
 \end{equation}
-gives
+and
 \begin{equation}
-  (x f_\ell)'(x) = f_\ell(x) + x f_\ell'(x) = x f_{\ell-1}(x) - \ell f_\ell(x).
+  (x f_\ell)'(x) = x f_{\ell-1}(x) - \ell f_\ell(x).
   \label{eq:xf_derivative}
 \end{equation}
+\end{leanlemma}
+\begin{proof}
+The first identity is stated by Olver et al.\ \cite[Eq.~10.51.2]{DLMF}\citeok, and the second one follows from it by the product rule,
+\begin{equation}
+  (x f_\ell)'(x)
+  = f_\ell(x) + x f_\ell'(x)
+  \overset{\eqref{eq:BesselRecurrence}}{=} x f_{\ell-1}(x) - \ell f_\ell(x).
+\end{equation}
+\end{proof}
 
-\begin{lemma}[Bounds for spherical Bessel functions]
+The following lemma bounds the absolute values of the spherical Bessel functions and of the derivatives of their products with the argument from above.
+Under a restriction on the argument, it also bounds the spherical Bessel functions from below.
+
+\begin{leanlemma}[Bounds for Spherical Bessel Functions]
 \label[lemma]{lem:BesselBounds}
-Let $x > 0$.
+Let~$x \in \reals_{>0}$.
+Then the following three bounds hold.
 \begin{enumerate}[label=(\roman*)]
-  \item For $\ell \geq 0$,
+  \item For every~$\ell \in \mathbb{N}_0$,
   \begin{equation}
     \abs{j_\ell(x)} \leq \frac{x^\ell}{(2\ell+1)!!}.
     \label{eq:BesselBound}
   \end{equation}
-  \item For $\ell \geq 0$ and $x^2 \leq 2\ell+3$,
+  \item For every~$\ell \in \mathbb{N}_0$ with~$x^2 \leq 2\ell+3$,
   \begin{equation}
     j_\ell(x) \geq \frac{1}{2}\,\frac{x^\ell}{(2\ell+1)!!}.
     \label{eq:BesselLower}
   \end{equation}
-  \item For $\ell \geq 1$,
+  \item For every~$\ell \in \mathbb{N}$,
   \begin{equation}
     \abs{(x j_\ell)'(x)} \leq \frac{3}{2}\,\frac{x^\ell}{(2\ell-1)!!}.
     \label{eq:BesselDerivBound}
   \end{equation}
 \end{enumerate}
-\end{lemma}
+\end{leanlemma}
 
-\begin{lemma}[Bounds for spherical Hankel functions]
+\noindent The proof is in \cref{app:proof_of_lem:BesselBounds}.
+
+The upper bound \eqref{eq:BesselBound} and the lower bound \eqref{eq:BesselLower} differ only by the factor~$1/2$.
+Hence, for~$\ell \in \mathbb{N}_0$ and~$x \in \reals_{>0}$ with~$x^2 \leq 2\ell+3$, the value~$j_\ell(x)$ lies between one half of the quotient of~$x^\ell$ and~$(2\ell+1)!!$ and this quotient.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_bessel_bounds}
+  \caption{The spherical Bessel function~$j_3$ (thick) and the bounds of \cref{lem:BesselBounds} for the degree~$\ell = 3$, for which~$(2\ell+1)!! = 7!! = 105$.
+    The function~$j_3$ lies between the curves~$\pm x^3/7!!$ of \eqref{eq:BesselBound}.
+    For~$x \in (0, 3]$, that is, for~$x^2 \leq 2\ell+3 = 9$, it also lies above the dashed curve~$x^3/(2 \cdot 7!!)$ of \eqref{eq:BesselLower}, which is therefore drawn only up to the dotted line~$x = 3$.
+    For larger~$x$, the function~$j_3$ oscillates, and the upper bound \eqref{eq:BesselBound} exceeds it by a growing factor.}
+  \label{fig:BesselBounds}
+\end{figure}
+
+\Cref{fig:BesselBounds} illustrates the bounds of \cref{lem:BesselBounds} for the degree~$\ell = 3$.
+
+The following lemma gives the corresponding bounds for the spherical Hankel functions.
+It bounds their absolute values from below and from above by multiples of the quotient of a double factorial and a power of the argument, and it bounds the derivative of the product of the first spherical Hankel function with its argument from above.
+
+\begin{leanlemma}[Bounds for Spherical Hankel Functions]
 \label[lemma]{lem:HankelBounds}
-Let $x > 0$.
+Let~$x \in \reals_{>0}$.
+Then the following two bounds hold.
 \begin{enumerate}[label=(\roman*)]
-  \item For $\ell \geq 0$,
+  \item For every~$\ell \in \mathbb{N}_0$,
   \begin{equation}
     \frac{(2\ell-1)!!}{x^{\ell+1}}
     \leq \abs{h_\ell^{(1)}(x)} = \abs{h_\ell^{(2)}(x)}
     \leq e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
     \label{eq:HankelBound}
   \end{equation}
-  \item For $\ell \geq 1$,
+  \item For every~$\ell \in \mathbb{N}$,
   \begin{equation}
     \abs{(x h_\ell^{(1)})'(x)} \leq (x^2 + \ell)\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
     \label{eq:HankelDerivBound}
   \end{equation}
 \end{enumerate}
-\end{lemma}
+\end{leanlemma}
 
-\begin{proposition}[Bounds for the far-field singular values]
+\noindent The proof is in \cref{app:proof_of_lem:HankelBounds}.
+
+The factor~$e^{2x^2}$ in \eqref{eq:HankelBound} does not depend on the degree~$\ell$.
+Hence, for fixed~$x \in \reals_{>0}$ and every~$\ell \in \mathbb{N}_0$, the absolute value of~$h_\ell^{(1)}(x)$ is at least the quotient of~$(2\ell-1)!!$ and~$x^{\ell+1}$ and at most this quotient multiplied by the same factor~$e^{2x^2}$.
+
+\subsection{Bounds for the Singular Values}
+
+As shown in \cref{lem:BesselBounds}, the spherical Bessel function~$j_\ell$ of degree~$\ell \in \mathbb{N}$ and the derivative~$(x j_\ell)'$ are bounded by constant multiples of the quotients of~$x^\ell$ and the double factorials~$(2\ell+1)!!$ and~$(2\ell-1)!!$, respectively.
+This subsection inserts these bounds into the norms of the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms} and thereby bounds the singular values of the far-field operator (\cref{thm:FFSingularValues}).
+
+\begin{leanproposition}[Bounds for the Far-Field Singular Values]
 \label[proposition]{prop:FFSingularValueBounds}
-For $\ell \geq 1$:
+Let~$a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let~$k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let~$\ell \in \mathbb{N}$.
+Then the following three statements hold.
 \begin{enumerate}[label=(\roman*)]
-  \item The norms of the regular multipoles satisfy
+  \item The norms of the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$ satisfy
   \begin{align}
     \norm{\vect{M}\regular_\ell}_{\currents}^2
     &\leq \frac{k^{2\ell}\, a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2},
@@ -104,13 +162,13 @@ For $\ell \geq 1$:
     &\leq \frac{5}{2k^2}\cdot\frac{k^{2\ell}\, a^{2\ell+1}}{(2\ell+1)\,((2\ell-1)!!)^2}.
     \label{eq:NregNormBound}
   \end{align}
-  \item If $(ka)^2 \leq 2\ell+3$, then also
+  \item If~$(ka)^2 \leq 2\ell+3$, then
   \begin{equation}
     \norm{\vect{M}\regular_\ell}_{\currents}^2
     \geq \frac{1}{4}\cdot\frac{k^{2\ell}\, a^{2\ell+3}}{(2\ell+3)\,((2\ell+1)!!)^2}.
     \label{eq:MregNormLower}
   \end{equation}
-  \item The singular values of \cref{thm:FFSingularValues} satisfy
+  \item The singular values of the far-field operator (\cref{thm:FFSingularValues}) satisfy
   \begin{equation}
     \sigma\TE_\ell \leq k\sqrt{Z}\, a^{3/2}\, \frac{(ka)^\ell}{(2\ell+1)!!\,\sqrt{2\ell+3}},
     \qquad
@@ -118,23 +176,64 @@ For $\ell \geq 1$:
     \label{eq:FFSVBound}
   \end{equation}
 \end{enumerate}
-\end{proposition}
+\end{leanproposition}
 
-\begin{corrolary}[Geometric decay of the far-field singular values]
+\noindent The proof is in \cref{app:proof_of_prop:FFSingularValueBounds}.
+
+The numerators in \eqref{eq:FFSVBound} are powers of~$ka$, whereas the denominators contain double factorials, which are products of~$\ell$ or~$\ell+1$ odd positive integers and not powers of a fixed number, so the degrees~$\ell$ for which a bound in \eqref{eq:FFSVBound} exceeds a given threshold are difficult to determine directly.
+For this reason, the double factorials are bounded from below by the factorial~$\ell!$, and the quotient of~$(ka)^\ell$ and~$\ell!$ is bounded by a constant multiple of a geometric sequence.
+For an ellipsoid (\cref{def:Ellipsoid}) whose semi axes are bounded by a geometric sequence, the counting function, which enters the bounds of \cref{cor:EllipsoidEntropy}, is easier to bound.
+The following corollary states that, for every geometric sequence with a ratio strictly between zero and one, the singular values are bounded by a constant multiple of this sequence.
+
+\begin{leancorrolary}[Geometric Decay of the Far-Field Singular Values]
 \label[corrolary]{cor:FFSingularValuesGeometric}
-For every $q \in (0,1)$,
+Let~$a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let~$k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let~$q \in \reals$ with~$0 < q < 1$.
+Then there exists a constant~$C_q \in \reals_{>0}$ such that, for every~$\ell \in \mathbb{N}$,
 \begin{equation}
-  \sigma\TE_\ell,\ \sigma\TM_\ell \in O\del{q^\ell},
-  \qquad \ell \to \infty.
-  \notag
-\end{equation}
-More precisely, there is a constant $C_q$ such that
-\begin{equation}
-  \sigma\TE_\ell,\ \sigma\TM_\ell \leq C_q\, q^\ell
-  \qquad \text{for all } \ell \geq 1.
+  \sigma\TE_\ell \leq C_q\, q^\ell
+  \qquad\text{and}\qquad
+  \sigma\TM_\ell \leq C_q\, q^\ell.
   \label{eq:FFSVGeometric}
 \end{equation}
-\end{corrolary}
+In particular,
+\begin{equation}
+  \sigma\TE_\ell \in O\del{q^\ell}
+  \qquad\text{and}\qquad
+  \sigma\TM_\ell \in O\del{q^\ell},
+  \qquad \ell \to \infty.
+  \label{eq:FFSVGeometricO}
+\end{equation}
+\end{leancorrolary}
 
+\noindent The proof is in \cref{app:proof_of_cor:FFSingularValuesGeometric}.
 
-\misspar{Interpretation: what does the result mean?}
+\subsection{Discussion}
+
+The following remark combines the bounds of this section for the singular values of the far-field operator.
+
+\begin{remark}[Bounds for the Singular Values]
+\label[remark]{rem:FFSVBounds}
+By \cref{prop:FFSingularValueBounds,cor:FFSingularValuesGeometric}, for every~$q \in (0,1)$ there is a constant~$C_q \in \reals_{>0}$ such that the singular values~$\sigma^s_\ell$ of the far-field operator (\cref{thm:FFSingularValues}) satisfy
+\begin{equation}
+  \sigma^s_\ell \leq C_q\, q^\ell,
+  \qquad\text{and}\qquad
+  \sigma\TE_\ell \geq \frac{1}{2}\, k\sqrt{Z}\, a^{3/2}\, \frac{(ka)^\ell}{(2\ell+1)!!\,\sqrt{2\ell+3}}
+  \quad\text{if } (ka)^2 \leq 2\ell+3,
+  \label{eq:FFSVDiscussion}
+\end{equation}
+where the lower bound is~$k\sqrt{Z}$ times the square root of \eqref{eq:MregNormLower}.
+Hence the singular values decay faster than every geometric sequence, and only finitely many of them are larger than any given~$\delta \in \reals_{>0}$.
+\end{remark}
+
+\begin{figure}[H]
+  \centering
+  \input{figures/ff3_singular_value_bounds}
+  \caption{The TE singular values~$\sigma\TE_\ell$ of the far-field operator (dots) for~$ka = 5$ and the degrees~$\ell \in \set{1, \dots, 20}$, on a logarithmic scale, together with the upper bound of \eqref{eq:FFSVBound}, the lower bound of \eqref{eq:FFSVDiscussion} for~$\ell \geq 11$, where~$(ka)^2 \leq 2\ell+3$, and the geometric bound~$C_{1/2}\,2^{-\ell}$ of \eqref{eq:FFSVDiscussion} with~$C_{1/2} = k\sqrt{Z}\,a^{3/2}\,e^{10}/\sqrt{5}$.
+    All values are divided by~$k\sqrt{Z}\,a^{3/2}$.
+    For small degrees, the singular values lie far below the upper bound, and for~$\ell \geq 11$ they lie between the lower and the upper bound.
+    The geometric bound lies far above the singular values and decreases more slowly than they do.}
+  \label{fig:FFSVBounds}
+\end{figure}
+
+\Cref{fig:FFSVBounds} shows the bounds of \cref{rem:FFSVBounds} for the TE singular values with~$ka = 5$.
+

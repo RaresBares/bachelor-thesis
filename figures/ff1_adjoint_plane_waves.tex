@@ -1,0 +1,62 @@
+% The adjoint far-field operator as a superposition of plane waves
+% (rem:AdjFFOpPlaneWaves). Included from proofs/01_AdjFFOp.tex.
+% (a) The unit sphere S^2 (outline of radius 15 mm, equator drawn for the
+%     elevation 20 deg, half axes 15 mm and 15 sin 20 deg = 5.130 mm) and three
+%     directions r'_j in the plane of the drawing, at the angles 50, 155 and
+%     275 deg, with values F(r'_j) of a far field along the tangent of the
+%     outline (lengths 10, 8 and 9 mm).
+% (b) The ball B_a (outline of radius 12 mm, equator half axes 12 mm and
+%     4.104 mm) and, for each direction r'_j, three wavefronts of the plane
+%     wave with the wave vector k r'_j: segments of length 12 mm orthogonal to
+%     r'_j at the distances 17.5, 21 and 24.5 mm from the centre on the side of
+%     -r'_j, the wave vector (arrow from distance 28.5 mm to distance 14.5 mm, in
+%     the direction r'_j) and the polarization (arrow of length 5.5 mm along
+%     the middle front, parallel to F(r'_j)).
+% Numerical check (2026-11-28): every tangent arrow in (a) is orthogonal to
+% its radius, since its angle differs from the angle of the direction by
+% 90 deg, and its tip lies sqrt(15^2 + L^2) - 15 >= 2.0 mm outside the
+% outline (L = 8, 9, 10 mm). The polarization arrows in (b) have the same
+% angles as the tangent arrows in (a) (-40, 65 and 5 deg), so they are
+% parallel to F(r'_j) and orthogonal to the wave vectors. The fronts and the
+% wave vectors stay at a distance of at least 14.5 mm > 12 mm from the
+% centre, so they do not enter the outline of B_a; the three groups lie in
+% disjoint sectors around the angles 230, 335 and 95 deg (half width of a
+% group: atan(6/17.5) = 18.9 deg < 60 deg).
+% Labels checked in the PDF for overlaps.
+\tikzset{ff1 adjoint plane waves/.pic={
+  % (a) unit sphere with three directions and the values of the far field
+  \begin{scope}[x=1mm, y=1mm]
+    \draw[td/wide] (0,0) circle[radius=15];
+    \draw[td/medium] (15,0) arc[start angle=0, end angle=-180, x radius=15, y radius=5.130];
+    \draw[td/hidden] (15,0) arc[start angle=0, end angle=180, x radius=15, y radius=5.130];
+    % direction / angle of the value F / length of the value F
+    \foreach \a/\b/\L in {50/-40/10, 155/65/8, 275/5/9} {
+      \tdAxis{(0,0)}{(\a:15)}
+      \tdVector{(\a:15)}{($(\a:15)+(\b:\L)$)}
+    }
+    \node[anchor=east, inner sep=1pt] at ($(50:11)+(-0.6,0.3)$) {$\hat{\vect{r}}'$};
+    \node[anchor=west, inner sep=2pt] at ($(50:15)+(-40:10)$) {$\vect{F}(\hat{\vect{r}}')$};
+    \node[anchor=south east, inner sep=1pt] at (112:19) {$S^2$};
+    \tdLabelLine{(112:18.9)}{(108:15)}{0.1}
+    \node[anchor=north west, inner sep=0pt] at (-27,21) {(a)};
+  \end{scope}
+
+  % (b) ball B_a and the plane waves with the wave vectors k r'_j
+  \begin{scope}[shift={(78mm,0)}, x=1mm, y=1mm]
+    \draw[td/wide] (0,0) circle[radius=12];
+    \draw[td/medium] (12,0) arc[start angle=0, end angle=-180, x radius=12, y radius=4.104];
+    \draw[td/hidden] (12,0) arc[start angle=0, end angle=180, x radius=12, y radius=4.104];
+    \foreach \a/\b in {50/-40, 155/65, 275/5} {
+      \tdPlaneWave[td/narrow][3.5mm]{(0,0)}{5}{7}{\a+180}{12mm}
+      \tdVector{(\a+180:28.5)}{(\a+180:14.5)}
+      \tdVector{(\a+180:21)}{($(\a+180:21)+(\b:5.5)$)}
+    }
+    \node[anchor=north east, inner sep=2pt] at (230:28.5) {$k\hat{\vect{r}}'$};
+    \node[anchor=south west, inner sep=1pt] at (40:17) {$B_a$};
+    \tdLabelLine{(40:16.9)}{(44:12)}{0.1}
+    \node[anchor=north west, inner sep=0pt] at (-34,21) {(b)};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{ff1 adjoint plane waves}
+\end{tikzpicture}

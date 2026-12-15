@@ -75,6 +75,9 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
     if (!defined $part || $new_part ne $part) {
       $part = $new_part;
       print $out "\\chapter{" . $tex->($part) . "}\n\\label{ch:" . $slug->($part) . "}\n";
+      # A chapter starts with proofs/notation/<slug>.tex, if present.
+      my $notation = "proofs/notation/" . $slug->($part);
+      print $out "\\input{$notation}\n\\clearpage\n" if -e "$notation.tex";
     }
     print $out "\\section{" . $tex->($p->{title}) . "}\n\\label{app:proof_$p->{name}}\n";
     my @info = grep { $doc{$_} } ('What is shown', 'Status');
@@ -91,13 +94,21 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
   print $out "\\misspar{No draft proofs in proofs/}\n" unless $count;
   close $out;
 
-  my $file = 'build/proofs_index.tex';
-  my $old = '';
-  if (open(my $in, '<', $file)) { local $/; $old = <$in>; close $in; }
-  if ($old ne $index) {
-    open(my $fh, '>', $file) or die "$file: $!";
-    print $fh $index;
-    close $fh;
+  # The full index, and one index per part (build/proofs_index_<slug>.tex),
+  # which thesis.tex uses to compile a single result chapter.
+  my %files = ('build/proofs_index.tex' => $index);
+  for my $chunk (split /(?=\\chapter\{)/, $index) {
+    next unless $chunk =~ /^\\chapter\{([^}]*)\}/;
+    $files{'build/proofs_index_' . $slug->($1) . '.tex'} = $chunk;
+  }
+  for my $file (sort keys %files) {
+    my $old = '';
+    if (open(my $in, '<', $file)) { local $/; $old = <$in>; close $in; }
+    if ($old ne $files{$file}) {
+      open(my $fh, '>', $file) or die "$file: $!";
+      print $fh $files{$file};
+      close $fh;
+    }
   }
 }
 

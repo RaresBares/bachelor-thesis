@@ -1,0 +1,66 @@
+% The sums of lem:DiscreteOrthogonality (eq:DiscreteOrthogonality) for n = 5
+% and p = 1, 2, 5 in the complex plane: the terms e^{i p phi_k},
+% k = 0, ..., 4, are drawn as arrows of length 1, placed head to tail and
+% starting at 0, so that the end point of the last arrow is the sum. The first
+% arrow is the term with k = 0, which is 1.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/19_DiscreteOrthogonality.tex.
+% Check (2026-11-28, python3, cmath): partial sums S_1, ..., S_5 of
+% e^{i p 2 pi k / 5}:
+%   p = 1: (1,0) (1.3090,0.9511) (0.5000,1.5388) (-0.3090,0.9511) (0,0),
+%          a regular pentagon, sum 0 (|S_5| < 2e-16);
+%   p = 2: (1,0) (0.1910,0.5878) (0.5000,-0.3633) (0.8090,0.5878) (0,0),
+%          a pentagram, sum 0 (|S_5| < 4e-16);
+%   p = 5: (1,0) (2,0) (3,0) (4,0) (5,0), sum 5 = n.
+% The coordinates below are these partial sums, rounded to 4 digits. All
+% three chains use the same scale of 17 mm per unit; the upper row spans
+% -0.31 .. 3.6 units, the lower row 5 units (85 mm), both less than the text
+% width of 147 mm. The labels p = 1 and p = 2 lie 0.24 units below the lowest
+% point of their chains (y = 0 and y = -0.3633).
+% Rendered at 150 dpi and checked for overlaps of labels, arrows and dots.
+\tikzset{sa1 roots of unity/.pic={
+  \begin{scope}[x=17mm, y=17mm]
+    % p = 1: regular pentagon
+    \coordinate (A0) at (0,0);
+    \coordinate (A1) at (1,0);
+    \coordinate (A2) at (1.3090,0.9511);
+    \coordinate (A3) at (0.5000,1.5388);
+    \coordinate (A4) at (-0.3090,0.9511);
+    \tdVector{(A0)}{(A1)}
+    \tdVector{(A1)}{(A2)}
+    \tdVector{(A2)}{(A3)}
+    \tdVector{(A3)}{(A4)}
+    \tdVector{(A4)}{(A0)}
+    \fill (A0) circle[radius=0.6mm];
+    \node[anchor=north east, inner sep=1pt] at (A0) {$0$};
+    \node[anchor=north] at (0.5,-0.6) {$p = 1$};
+    % p = 2: pentagram
+    \begin{scope}[shift={(2.6,0)}]
+      \coordinate (B0) at (0,0);
+      \coordinate (B1) at (1,0);
+      \coordinate (B2) at (0.1910,0.5878);
+      \coordinate (B3) at (0.5000,-0.3633);
+      \coordinate (B4) at (0.8090,0.5878);
+      \tdVector{(B0)}{(B1)}
+      \tdVector{(B1)}{(B2)}
+      \tdVector{(B2)}{(B3)}
+      \tdVector{(B3)}{(B4)}
+      \tdVector{(B4)}{(B0)}
+      \fill (B0) circle[radius=0.6mm];
+      \node[anchor=east, inner sep=2pt] at (B0) {$0$};
+      \node[anchor=north] at (0.5,-0.6) {$p = 2$};
+    \end{scope}
+    % p = 5 = n: all terms are equal to 1
+    \begin{scope}[shift={(-0.855,-1.5)}]
+      \foreach \k in {0,...,4} {
+        \tdVector{(\k,0)}{(\k+1,0)}
+      }
+      \fill (0,0) circle[radius=0.6mm];
+      \node[anchor=north, inner sep=4pt] at (0,0) {$0$};
+      \node[anchor=north, inner sep=4pt] at (5,0) {$5$};
+      \node[anchor=north] at (2.5,-0.25) {$p = 5$};
+    \end{scope}
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{sa1 roots of unity}
+\end{tikzpicture}

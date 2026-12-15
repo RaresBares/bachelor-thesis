@@ -3,42 +3,55 @@
 %  Moved out of proofs/02_MultipoleCurl.tex; the statements stay there.
 % =============================================================================
 
-\proofsection{lem:MultipoleCurl}{Magnetic multipoles}
+\proofsection{lem:MultipoleCurl}{Magnetic Multipoles}
 \begin{proof}
-We use the product rule for the curl and the fact that $\vect{r}$ is curl-free,
+The proof expands the curl in the definition of the magnetic multipole~$\vect{M}^s_{\ell m}$ with the product rule and decomposes the gradient of the scalar spherical wave function into a radial and an angular part.
+Let~$\ell \in \mathbb{N}$,~$m \in \set{-\ell, \dots, \ell}$ and~$s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let~$\psi^s_{\ell m}$ be the scalar spherical wave function and~$z^s_\ell$ its radial function (\cref{def:multipoles}).
+Let~$\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, and let~$r$ and~$\hat{\vect{r}}$ denote its radius and its direction.
+All fields in the proof are evaluated at~$\vect{r}$.
+
+\proofstep{Product Rule.}
+For every continuously differentiable scalar function~$f$ and vector field~$\vect{A}$ on~$\reals^3 \setminus \set{\vect{0}}$, the product rule for the curl holds, and the position vector is curl-free,
 \begin{equation}
   \nabla\times(f\vect{A}) = f\,\nabla\times\vect{A} + \nabla f\times\vect{A},
   \qquad
   \nabla\times\vect{r} = \vect{0}.
-  \notag
+  \label{eq:MC_identities}
 \end{equation}
-This gives
+With~$f = \psi^s_{\ell m}$ and the position vector as~$\vect{A}$, the identities in \eqref{eq:MC_identities} give
 \begin{equation}
   \nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
-  = \psi^s_{\ell m}\, \nabla\times\vect{r} + \nabla\psi^s_{\ell m}\times\vect{r}
-  = -\vect{r}\times\nabla\psi^s_{\ell m}.
-  \notag
+  \overset{\eqref{eq:MC_identities}}{=} \psi^s_{\ell m}\, \nabla\times\vect{r} + \nabla\psi^s_{\ell m}\times\vect{r}
+  \overset{\eqref{eq:MC_identities}}{=} -\vect{r}\times\nabla\psi^s_{\ell m}.
+  \label{eq:MC_curl}
 \end{equation}
-By \eqref{eq:surface_gradient},
+
+\proofstep{Radial and Angular Part.}
+Let~${z^s_\ell}'$ denote the derivative of~$z^s_\ell$ with respect to its argument, and let~$\nabla_\Omega$ denote the surface gradient on the unit sphere (\cref{def:surface_gradient}).
+By the decomposition \eqref{eq:surface_gradient} of the gradient into a radial and an angular part, and since~$Y_{\ell}^m(\hat{\vect{r}})$ does not depend on~$r$,
 \begin{equation}
   \nabla\psi^s_{\ell m}
   = k\, {z^s_\ell}'(kr)\, Y_{\ell}^m\, \hat{\vect{r}} + \frac{z^s_\ell(kr)}{r}\, \nabla_\Omega Y_{\ell}^m.
-  \notag
+  \label{eq:MC_gradient}
 \end{equation}
-The radial part vanishes in the cross product with $\vect{r} = r\hat{\vect{r}}$, hence
+The cross product of~$\vect{r} = r\hat{\vect{r}}$ with the radial part of \eqref{eq:MC_gradient} vanishes, because the cross product of~$\hat{\vect{r}}$ with itself vanishes.
+Hence, by the definition of the vector spherical harmonics~$\vect{\Phi}_{\ell m}$ and~$\vect{\Psi}_{\ell m}$ (\cref{def:vsh}),
 \begin{equation}
   \vect{r}\times\nabla\psi^s_{\ell m}
-  = z^s_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
+  \overset{\eqref{eq:MC_gradient}}{=} z^s_\ell(kr)\, \hat{\vect{r}}\times\nabla_\Omega Y_{\ell}^m
   = z^s_\ell(kr)\, \vect{\Phi}_{\ell m}
   = \sqrt{\ell(\ell+1)}\, z^s_\ell(kr)\, \vPhi_{\ell m}.
-  \notag
+  \label{eq:MC_cross}
 \end{equation}
-Putting both computations together,
+
+\proofstep{Normalization.}
+Consequently,
 \begin{equation}
   \frac{1}{\sqrt{\ell(\ell+1)}}\, \nabla\times\del{\vect{r}\,\psi^s_{\ell m}}
-  = -\frac{1}{\sqrt{\ell(\ell+1)}}\, \vect{r}\times\nabla\psi^s_{\ell m}
-  = -z^s_\ell(kr)\, \vPhi_{\ell m},
-  \notag
+  \overset{\eqref{eq:MC_curl}}{=} -\frac{1}{\sqrt{\ell(\ell+1)}}\, \vect{r}\times\nabla\psi^s_{\ell m}
+  \overset{\eqref{eq:MC_cross}}{=} -z^s_\ell(kr)\, \vPhi_{\ell m}.
+  \label{eq:MC_product}
 \end{equation}
-which is \eqref{eq:MultipoleCurl}.
+By \cref{def:multipoles}, the left-hand side of \eqref{eq:MC_product} is the magnetic multipole~$\vect{M}^s_{\ell m}$, which proves \eqref{eq:MultipoleCurl}.
 \end{proof}

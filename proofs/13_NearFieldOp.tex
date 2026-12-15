@@ -9,7 +9,7 @@
 %    Near Fields
 %
 %  Title:
-%    The near-field operator in multipoles
+%    The Near-Field Operator in Multipoles
 %
 %  What is shown:
 %    The near-field operator maps each regular multipole in the system to the corresponding outgoing multipole on the measurement sphere, with factor -k^2 Z.
@@ -26,21 +26,108 @@
 %  Status:
 %    known result, stated without proof (old proof in the throwaway chapter)
 %
+%  Final:
+%    yes
+%
 %  Corrections w.r.t. the handwritten notes:
 %    - space of currents is L^2(B_a), not L^2(S^3); fields on S_R are taken with dS (full field, including the radial part)
 %    - prefactor i w mu (convention exp(-i w t)); i w mu * ik = -w mu k = -k^2 Z
 %    - inner product <J, M^reg> (conjugate on M), not <M^reg, J>
 %
+%  Corrections in round 2 (grid, 2026-11-28):
+%    - the radii relations and the boundedness of the near-field operator are lem:NearFieldOpBounded; its proof writes out the Cauchy-Schwarz estimate that the previous text only named
+%    - the constant -k^2 Z is rem:NearFieldOpConstant
+%    - references to sections replaced by def:time_harmonic and def:adjoint; figure fig:NearFieldOpCoupling added
+%
 %  Open questions:
 %    - ...
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+As shown in \cref{cor:GreenExpansionG}, if the observation point has a larger norm than the source point, the dyadic Green's function~$\matr{G}$ (\cref{def:greens_function}) is a series of products of outgoing multipoles at the observation point and Hermitian transposes of regular multipoles (\cref{def:multipoles}) at the source point.
+The near-field operator~$\nearop$ (\cref{def:near_field_operator}) integrates the product of this kernel and a current density over the ball~$B_a$, whose elements have a smaller norm than the points of the measurement sphere~$S_R$ (\cref{def:measurement_sphere}).
+This section expresses the near-field operator and its adjoint in terms of the multipoles.
 
-\begin{corrolary}[Near-field operator in multipoles]
+\subsection{Expansion of the Near-Field Operator}
+
+This subsection expands the near-field operator and its adjoint in the multipoles.
+The aim is the singular value decomposition of the near-field operator in the next section, which consists of pairs of elements that the near-field operator and its adjoint map to multiples of each other.
+For this, two things are needed.
+First, the adjoint~$\nearop^*$ (\cref{def:adjoint}) has to exist, which holds for bounded linear operators between Hilbert spaces.
+Second, the expansion of the dyadic Green's function in \cref{cor:GreenExpansionG} has to apply to the kernel of the near-field operator, which requires that every point of~$S_R$ has a larger norm than every point of~$B_a$.
+The following lemma shows that the near-field operator is bounded and that the points are separated in this way.
+
+\begin{lemma}[Boundedness of the Near-Field Operator]
+\label[lemma]{lem:NearFieldOpBounded}
+Let~$R \in \reals$ with~$R > a$.
+Then every~$\vect{r} \in S_R$ and every~$\vect{r}' \in B_a$ satisfy
+\begin{equation}
+  \norm{\vect{r}'} \leq a < R = \norm{\vect{r}},
+  \qquad
+  \norm{\vect{r} - \vect{r}'} \geq R - a > 0,
+  \label{eq:NearFieldOpRadii}
+\end{equation}
+and the near-field operator~$\nearop : \currents \to \fields$ is a bounded linear operator.
+\end{lemma}
+\begin{proof}
+The proof derives \eqref{eq:NearFieldOpRadii} from the definitions of~$B_a$ and~$S_R$ and bounds the kernel of~$\nearop$ on~$S_R \times B_a$.
+Let~$\vect{r} \in S_R$ and~$\vect{r}' \in B_a$.
+The first relation in \eqref{eq:NearFieldOpRadii} follows from \cref{def:geometry,def:measurement_sphere}, and the second one follows from the first one and the reverse triangle inequality.
+
+\proofstep{Kernel.}
+The scalar Green's function~$g$ in \eqref{eq:greens_function} is built from the norm~$\norm{\vect{r}-\vect{r}'}$, the exponential function and the function~$x \mapsto 1/x$, which are infinitely differentiable where~$\vect{r} \neq \vect{r}'$.
+Hence~$g$ and its second partial derivatives, and therefore all entries of~$\matr{G}$, are continuous in~$(\vect{r},\vect{r}')$ wherever~$\vect{r} \neq \vect{r}'$.
+By the second relation in \eqref{eq:NearFieldOpRadii}, this holds on the compact set~$S_R \times B_a$, so every entry of~$\matr{G}$ is bounded there.
+Hence there exists~$C \in \reals_{>0}$ with
+\begin{equation}
+  \abs{\matr{G}(\vect{r},\vect{r}')\,\vect{v}} \leq C\abs{\vect{v}}
+  \qquad\text{for all } \vect{r} \in S_R,\ \vect{r}' \in B_a \text{ and } \vect{v} \in \complexset^3.
+  \label{eq:NearFieldOpKernelBound}
+\end{equation}
+
+\proofstep{Boundedness.}
+Let~$\vect{J} \in \currents$.
+For~$\vect{r} \in S_R$, the bound \eqref{eq:NearFieldOpKernelBound} and the Cauchy--Schwarz inequality in~$L^2(B_a)$ give
+\begin{equation}
+  \abs{(\nearop\vect{J})(\vect{r})}
+  \overset{\eqref{eq:near_field_operator}}{\leq} \omega\mu\, C \int_{B_a} \abs{\vect{J}(\vect{r}')} \dif V'
+  \leq \omega\mu\, C \sqrt{\tfrac{4}{3}\pi a^3}\; \norm{\vect{J}}_{\currents},
+  \label{eq:NearFieldOpPointwise}
+\end{equation}
+because the volume of~$B_a$ is~$\tfrac{4}{3}\pi a^3$.
+Integrating the square of \eqref{eq:NearFieldOpPointwise} over~$S_R$, whose area is~$4\pi R^2$, gives
+\begin{equation}
+  \norm{\nearop\vect{J}}_{\fields}
+  \overset{\eqref{eq:ip_fields}}{\leq} \omega\mu\, C \sqrt{\tfrac{4}{3}\pi a^3}\,\sqrt{4\pi R^2}\; \norm{\vect{J}}_{\currents}.
+  \label{eq:NearFieldOpBound}
+\end{equation}
+The integral in \eqref{eq:near_field_operator} is linear in~$\vect{J}$, so~$\nearop$ is linear and, by \eqref{eq:NearFieldOpBound}, bounded.
+\end{proof}
+
+\begin{corrolary}[Adjoint of the Near-Field Operator]
+\label[corrolary]{cor:NearFieldOpAdjoint}
+Let~$R \in \reals$ with~$R > a$.
+Then the near-field operator~$\nearop : \currents \to \fields$ has a unique adjoint~$\nearop^* : \fields \to \currents$ (\cref{def:adjoint}), and~$\nearop^*$ is linear and bounded.
+\end{corrolary}
+\begin{proof}
+The space~$\currents$ is a Hilbert space by \cref{rem:currents_hilbert}, and~$\fields = L^2(S_R;\complexset^3)$ (\cref{def:field_space}) is a Hilbert space by Rudin \cite[Ex.~4.5(b)]{Rudin1987}\citeok.
+By \cref{lem:NearFieldOpBounded},~$\nearop$ is a bounded linear operator between them.
+Hence the statement follows from \cref{rem:adjoint_existence}.
+\end{proof}
+
+The following corollary results from inserting the expansion \eqref{eq:G_expansion} of the dyadic Green's function (\cref{cor:GreenExpansionG}), which applies by \cref{lem:NearFieldOpBounded}, into the definition of the near-field operator (\cref{def:near_field_operator}) and of its adjoint (\cref{cor:NearFieldOpAdjoint}), exchanging the series and the integral, and combining the constant~$\mathrm{i}\omega\mu$ in front of the integral in \eqref{eq:near_field_operator} with the factor~$\mathrm{i}k$ in \eqref{eq:G_expansion}, which gives by \cref{def:wavenumber}
+\begin{equation}
+  \mathrm{i}\omega\mu \cdot \mathrm{i}k = -\omega\mu\, k = -k^2 Z,
+  \qquad\text{because}\qquad
+  \omega\mu = \omega\sqrt{\varepsilon\mu}\,\sqrt{\mu/\varepsilon} = kZ.
+  \label{eq:NearFieldOpConstant}
+\end{equation}
+It is the classical multipole expansion of the radiated field (\cref{def:multipole_expansion}) and is stated without proof, together with the corresponding expansion of the adjoint.
+Multipole expansions of the radiated field whose coefficients are integrals of the current density against regular multipoles are given by Jackson \cite[Eq.~9.165]{Jackson1999}\citeok{} and by Marengo and Devaney \cite[Eqs.~2 and~3]{MarengoDevaney1999}\citeok.
+
+\begin{corrolary}[Near-Field Operator in Multipoles]
 \label[corrolary]{cor:NearFieldOp}
-Let $R > a$.
-For $\vect{J} \in \currents$, $\vect{f} \in \fields$, $\vect{r} \in S_R$ and $\vect{r}' \in B_a$,
+Let~$R \in \reals$ with~$R > a$, and let~$\vect{J} \in \currents$,~$\vect{f} \in \fields$,~$\vect{r} \in S_R$ and~$\vect{r}' \in B_a$.
+Then
 \begin{align}
   (\nearop\vect{J})(\vect{r})
   &= -k^2 Z \sum_{\ell\geq1,\,m} \ip{\vect{J}}{\vect{M}\regular_{\ell m}}_{\currents} \vect{M}\outgoing_{\ell m}(\vect{r})
@@ -52,7 +139,15 @@ For $\vect{J} \in \currents$, $\vect{f} \in \fields$, $\vect{r} \in S_R$ and $\v
   \label{eq:NearFieldOpAdj}
 \end{align}
 \end{corrolary}
-\noindent This is the classical multipole expansion of the radiated field, so we state it without proof.
-\misspar{Cite: e.g.\ Marengo \& Devaney, IEEE TAP 47(2), 1999; Jackson, Classical Electrodynamics, Sec.~9.10--9.12}
 
-\misspar{Interpretation: what does the result mean?}
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_multipole_coupling}
+  \caption{The coupling of the multipoles in \cref{cor:NearFieldOp}.
+    The near-field operator~$\nearop$ (solid arrows) maps the component of a current density along each regular multipole in~$\currents$ to a multiple of the outgoing multipole of the same type, degree~$\ell$ and order~$m$ in~$\fields$.
+    Its adjoint~$\nearop^*$ (dashed arrows) maps back along the same rows.
+    Every arrow carries the factor~$-k^2 Z$, and no arrow connects two different rows.}
+  \label{fig:NearFieldOpCoupling}
+\end{figure}
+
+\Cref{fig:NearFieldOpCoupling} illustrates the coupling of the regular multipoles in~$B_a$ with the outgoing multipoles on~$S_R$ in \cref{cor:NearFieldOp}.

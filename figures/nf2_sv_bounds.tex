@@ -1,0 +1,93 @@
+% Bounds of prop:NFSVBoundTE, prop:NFSVBoundTM and prop:NFSVLowerTE against
+% the degree l = 1, ..., 20, together with the singular values themselves, for
+% k a = 1/2 and R = a and R = 2a. (a) TE, normalized by k Z a^(3/2);
+% (b) TM, normalized by Z sqrt(a). Lines connect the values at integer degrees.
+% Drawn with tikztool/tikzdrawings.sty. Included from
+% proofs/16_SingularValueBoundsNF.tex.
+%
+% Bounds (exact formulas, evaluated by pgfplots), with x = k R = r/2, r = R/a:
+%   TE upper  e^(2 x^2) / ((2l+1) sqrt(2l+3)) r^(-l)            (eq:NFSVBoundTE)
+%   TE lower  1 / (2 (2l+1) sqrt(2l+3)) r^(-l)                  (eq:NFSVLowerTE)
+%   TM upper  sqrt(5/(2(2l+1))) (x^2 + 2l) e^(2 x^2) / x r^(-l)  (eq:NFSVBoundTM)
+% The hypothesis (k a)^2 <= 2l+3 of prop:NFSVLowerTE holds for every l >= 1.
+%
+% Singular values (marks): python3 (standard library only) evaluates the
+% explicit forms eq:NF_sv_TE and eq:NF_sv_TM of thm:NFSingularValues,
+%   sigma_TE / (k Z a^(3/2)) = x |h_l(x)| sqrt( int_0^1 j_l(t/2)^2 t^2 dt ),
+%   sigma_TM / (Z sqrt(a))   = sqrt( int_0^1 [((x j_l)'(t/2))^2 + l(l+1) j_l(t/2)^2] dt )
+%                              * sqrt( |(x h_l)'(x)|^2 + l(l+1) |h_l(x)|^2 ),
+% with j_l from its power series (DLMF 10.53.1), y_l by upward recurrence,
+% (x f_l)' = x f_(l-1) - l f_l (DLMF 10.51.2) and Simpson's rule with 4000
+% intervals.
+% Check (2026-11-28): the series and the recurrence agree with the closed
+% forms of j_0, j_1, j_2, y_2 to 1e-12; Simpson's rule agrees with the Lommel
+% integral int_0^1 j_l(ct)^2 t^2 dt = (j_l(c)^2 - j_(l-1)(c) j_(l+1)(c))/2
+% to 1e-11; the Wronskian j_l y_l' - j_l' y_l equals x^(-2) to 1e-15. For
+% l = 1, ..., 20 and both radii, lower bound <= sigma_TE <= upper bound and
+% sigma_TM <= upper bound hold, and the ratios of the singular values to the
+% first relations of eq:NF_sv_TE_asym and eq:NF_sv_TM_asym are 1.0004 and
+% 1.0001 (R = a) and 1.0101 and 1.0093 (R = 2a) at l = 20.
+% Values: sigma_TE(a) decreases from 0.164 to 3.72e-3, sigma_TE(2a) from
+% 0.104 to 3.58e-9, sigma_TM(a) increases from 1.67 to 6.40, sigma_TM(2a)
+% decreases from 0.514 to 3.08e-6; the TM upper bound for R = a increases
+% from 6.77 to 32.8. All values lie inside the plotted ranges.
+\tikzset{nf2 sv bounds/.pic={
+  \pgfplotsset{
+    nf2 sv axis/.style={
+      width=5.2cm, height=4.4cm, scale only axis,
+      xmin=0, xmax=21, xtick={1,5,10,15,20},
+      xlabel={$\ell$},
+      samples at={1,...,20},
+      grid=major,
+      major grid style={draw=\tdvalue{grid color}, line width=\tdvalue{fine width}},
+      axis line style={draw=black, line width=\tdvalue{fine width}},
+      tick style={draw=black, line width=\tdvalue{fine width}},
+      title style={at={(0,1)}, anchor=south west, inner sep=2pt},
+    },
+    nf2 upper/.style={black, line width=\tdvalue{narrow width}},
+    nf2 lower/.style={black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt},
+    nf2 value/.style={black, only marks, mark=*, mark size=1.1pt},
+  }
+  % (a) TE
+  \begin{semilogyaxis}[
+    nf2 sv axis, at={(0,0)},
+    ymin=1e-10, ymax=1e1,
+    ytick={1e-10,1e-8,1e-6,1e-4,1e-2,1},
+    ylabel={$\sigma\TE_\ell(R)\,/\,(kZa^{3/2})$},
+    title={(a)},
+    legend style={at={(1.202,-0.27)}, anchor=north, legend columns=3,
+      draw=black, line width=\tdvalue{fine width}, fill=white, font=\small,
+      /tikz/every even column/.append style={column sep=4mm}},
+    legend cell align=left,
+  ]
+    \addplot[nf2 upper] {exp(0.5)/((2*x+1)*sqrt(2*x+3))};
+    \addlegendentry{upper bound}
+    \addplot[nf2 lower] {1/(2*(2*x+1)*sqrt(2*x+3))};
+    \addlegendentry{lower bound}
+    \addplot[nf2 value] coordinates {(1,1.6371e-01) (2,7.7842e-02) (3,4.8283e-02) (4,3.3781e-02) (5,2.5355e-02) (6,1.9942e-02) (7,1.6218e-02) (8,1.3527e-02) (9,1.1507e-02) (10,9.9450e-03) (11,8.7072e-03) (12,7.7067e-03) (13,6.8843e-03) (14,6.1985e-03) (15,5.6196e-03) (16,5.1255e-03) (17,4.6999e-03) (18,4.3301e-03) (19,4.0063e-03) (20,3.7211e-03)};
+    \addlegendentry{singular value}
+    \addplot[nf2 upper, forget plot] {exp(2)/((2*x+1)*sqrt(2*x+3))*2^(-x)};
+    \addplot[nf2 lower, forget plot] {1/(2*(2*x+1)*sqrt(2*x+3))*2^(-x)};
+    \addplot[nf2 value, forget plot] coordinates {(1,1.0354e-01) (2,2.2399e-02) (3,6.5298e-03) (4,2.2298e-03) (5,8.2640e-04) (6,3.2246e-04) (7,1.3043e-04) (8,5.4183e-05) (9,2.2978e-05) (10,9.9058e-06) (11,4.3283e-06) (12,1.9125e-06) (13,8.5308e-07) (14,3.8362e-07) (15,1.7373e-07) (16,7.9161e-08) (17,3.6267e-08) (18,1.6696e-08) (19,7.7194e-09) (20,3.5830e-09)};
+    \node[anchor=south, inner sep=2pt, font=\small] at (axis cs:14,4e-2) {$R = a$};
+    \node[anchor=south west, inner sep=2pt, font=\small] at (axis cs:15,1e-5) {$R = 2a$};
+  \end{semilogyaxis}
+  % (b) TM
+  \begin{semilogyaxis}[
+    nf2 sv axis, at={(7.3cm,0)},
+    ymin=1e-7, ymax=1e3,
+    ytick={1e-6,1e-4,1e-2,1,1e2},
+    ylabel={$\sigma\TM_\ell(R)\,/\,(Z\sqrt{a})$},
+    title={(b)},
+  ]
+    \addplot[nf2 upper] {sqrt(5/(2*(2*x+1)))*(0.25+2*x)*exp(0.5)/0.5};
+    \addplot[nf2 value] coordinates {(1,1.6736e+00) (2,2.2076e+00) (3,2.6293e+00) (4,2.9891e+00) (5,3.3087e+00) (6,3.5995e+00) (7,3.8682e+00) (8,4.1192e+00) (9,4.3556e+00) (10,4.5798e+00) (11,4.7934e+00) (12,4.9979e+00) (13,5.1942e+00) (14,5.3835e+00) (15,5.5662e+00) (16,5.7432e+00) (17,5.9148e+00) (18,6.0816e+00) (19,6.2439e+00) (20,6.4021e+00)};
+    \addplot[nf2 upper] {sqrt(5/(2*(2*x+1)))*(1+2*x)*exp(2)*2^(-x)};
+    \addplot[nf2 value] coordinates {(1,5.1403e-01) (2,3.0009e-01) (3,1.7366e-01) (4,9.7440e-02) (5,5.3507e-02) (6,2.8949e-02) (7,1.5494e-02) (8,8.2252e-03) (9,4.3385e-03) (10,2.2766e-03) (11,1.1895e-03) (12,6.1932e-04) (13,3.2147e-04) (14,1.6643e-04) (15,8.5968e-05) (16,4.4318e-05) (17,2.2806e-05) (18,1.1718e-05) (19,6.0122e-06) (20,3.0808e-06)};
+    \node[anchor=south, inner sep=2pt, font=\small] at (axis cs:14,6e1) {$R = a$};
+    \node[anchor=south west, inner sep=2pt, font=\small] at (axis cs:15,3e-3) {$R = 2a$};
+  \end{semilogyaxis}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{nf2 sv bounds}
+\end{tikzpicture}

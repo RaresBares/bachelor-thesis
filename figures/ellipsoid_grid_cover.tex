@@ -2,12 +2,30 @@
 % partitioned into cells of side h; the grid points are the cell midpoints.
 % f is rounded to the midpoint g of its cell; a grid point outside the ellipse
 % is replaced by an element c_g of the ellipse.
-% Scale: h = 1, so eps/4 = sqrt(2) h/2 and eps/2 = sqrt(2) h.
-% Drawn with tikztool/tikzdrawings.sty. Included from proofs/08_EllipsoidEntropy.tex.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/08_EllipsoidEntropy.tex
+% after lem:EllipsoidUpper.
+% Scale: h = 1, so eps = 2 sqrt(2) h, eps/4 = sqrt(2) h/2 = 0.707 and
+% eps/2 = sqrt(2) h = 1.414 (radius of the dashed ball).
+% Check (2026-11-28, python3): sigma_1 = 3 and sigma_2 = 1.7 > eps/4, so
+% N = n(eps/4) = 2 if the remaining semi axes are at most eps/4;
+% T = ceil(2 sigma_1/h) = 6 cells per side with midpoints -2.5, ..., 2.5.
+% f = (0.76, 0.55) lies in the ellipse and has distance 0.265 <= eps/4 to its
+% grid point g = (0.5, 0.5). The grid point (2.5, 1.5) lies outside the
+% ellipse (value 1.473 of x^2/9 + y^2/2.89), its distance to the ellipse is
+% 0.451, and c_g = (1.9, 0.9) lies in the ellipse (value 0.681) at distance
+% 0.849 <= eps/2 from it.
+% The grid is drawn with step=1 in xy-coordinates, so that its lines bound
+% the cells of side h (before 2026-11-28 the default step of 1 cm did not
+% match the unit of 12.5 mm, and the ellipse had the semi axis 2.8 instead of
+% sigma_1 = 3). The label E lies in a free quadrant of a grid cell. The label
+% c_g occupies about x in [2.09, 2.30], y in [0.60, 0.87], inside the dashed
+% circle (corner distances 0.66 to 0.99 < 1.414), below the arrow (y >= 1.09
+% there) and the ellipse (y >= 1.09 there), 0.09 right of the grid line
+% x = 2, and 0.22 from the grid point (2.5, 0.5).
 \tikzset{ellipsoid grid cover/.pic={
   \begin{scope}[x=12.5mm, y=12.5mm]
     % cells of side h = 1 in the square [-3,3]^2
-    \draw[td/fine, draw=\tdvalue{grid color}] (-3,-3) grid (3,3);
+    \draw[td/fine, draw=\tdvalue{grid color}] (-3,-3) grid[step=1] (3,3);
     \draw[td/medium] (-3,-3) rectangle (3,3);
     % grid points = cell midpoints
     \foreach \i in {0,...,5} {
@@ -16,8 +34,8 @@
       }
     }
     % the ellipse
-    \draw[td/wide] (0,0) ellipse[x radius=2.8, y radius=1.7];
-    \node[fill=white, inner sep=1pt] at (-1.55,-1.0) {$\mathcal{E}$};
+    \draw[td/wide] (0,0) ellipse[x radius=3, y radius=1.7];
+    \node[inner sep=1pt] at (-1.25,-0.75) {$\mathcal{E}$};
 
     % f, its cell and its grid point g
     \coordinate (f) at (0.76,0.55);
@@ -36,8 +54,8 @@
     \tdVector{(go)}{(cg)}
     \fill (go) circle[radius=0.6mm];
     \fill (cg) circle[radius=0.6mm];
-    \node[anchor=south, fill=white, inner sep=1pt] at ($(go)+(0,1.5mm)$) {$g$};
-    \node[anchor=east, fill=white, inner sep=1pt] at ($(cg)+(-1.5mm,0)$) {$c_g$};
+    \node[anchor=south, inner sep=1pt] at ($(go)+(0,1.5mm)$) {$g$};
+    \node[anchor=north west, inner sep=1pt] at ($(cg)+(2mm,0)$) {$c_g$};
 
     % side of a cell and side of the square
     \tdDim{(0,3)}{(1,3)}{(0,3.45)}{(1,3.45)}{south}{$h$}

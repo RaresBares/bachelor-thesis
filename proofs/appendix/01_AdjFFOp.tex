@@ -3,49 +3,91 @@
 %  Moved out of proofs/01_AdjFFOp.tex; the statements stay there.
 % =============================================================================
 
-\proofsection{lem:AdjFFOp}{Adjoint far-field operator}
+\proofsection{lem:AdjFFOp}{Integral Representation of the Adjoint Far-Field Operator}
 \begin{proof}
-The adjoint is defined by
+The proof writes both sides of the defining relation of the adjoint far-field operator as integrals over~$B_a$ and compares the integrands.
+Let~$\currents$ be the space of current densities (\cref{def:currents}) and let~$\farfields$ be the far-field space (\cref{def:far_field_space}).
+By \cref{def:AdjFFOp}, the adjoint~$\faradj$ of the far-field operator~$\farop$ (\cref{def:far_field_operator}) satisfies
 \begin{equation}
   \ip{\farop\vect{J}}{\vect{F}}_{\farfields} = \ip{\vect{J}}{\faradj\vect{F}}_{\currents}
   \qquad\text{for all } \vect{J} \in \currents,\ \vect{F} \in \farfields.
   \label{eq:AdjFFOp_def}
 \end{equation}
-We write out both sides as integrals, bring the left-hand side into the form of the right-hand side, and read off $\faradj\vect{F}$.
-The right-hand side is
+Let~$\vect{J} \in \currents$ and~$\vect{F} \in \farfields$.
+By the definition \eqref{eq:ip_currents} of the inner product of~$\currents$, the right-hand side of \eqref{eq:AdjFFOp_def} is
 \begin{equation}
   \ip{\vect{J}}{\faradj\vect{F}}_{\currents} = \int_{B_a} \vect{J}(\vect{r}') \cdot (\faradj\vect{F})^*(\vect{r}') \dif V'.
-  \notag
+  \label{eq:AdjFFOp_right}
 \end{equation}
-For the left-hand side we insert \cref{def:far_field_operator}. Since $\omega\mu = kZ$, its constant is
+By \eqref{eq:wavenumber}, the angular frequency~$\omega$ (\cref{def:time_harmonic}), the permeability~$\mu$, the wavenumber~$k$ and the wave impedance~$Z$ (\cref{def:wavenumber}) satisfy~$\omega\mu = kZ$.
+Hence the constant~$c$ of \cref{def:far_field_operator} is
 \begin{equation}
-  c = \frac{\mathrm{i}\omega\mu}{4\pi\sqrt{Z}} = \frac{\mathrm{i}k\sqrt{Z}}{4\pi}.
-  \notag
+  c = \frac{\mathrm{i}\omega\mu}{4\pi\sqrt{Z}} = \frac{\mathrm{i}k\sqrt{Z}}{4\pi},
+  \label{eq:AdjFFOp_constant}
 \end{equation}
+and, by \eqref{eq:far_field_operator} and \eqref{eq:tangential_projection}, the far-field operator is given, for~$\hat{\vect{r}} \in S^2$, by
+\begin{equation}
+  (\farop\vect{J})(\hat{\vect{r}})
+  = \frac{\mathrm{i}k\sqrt{Z}}{4\pi}\, (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T) \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V'.
+  \label{eq:AdjFFOp_operator}
+\end{equation}
+
+\proofstep{Symmetry of the Projection.}
+For every~$\hat{\vect{r}} \in S^2$, the matrix~$\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T$ is real and symmetric, and hence
+\begin{equation}
+  \del{(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{u}} \cdot \vect{v}
+  = \del{(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{v}} \cdot \vect{u}
+  \qquad\text{for all } \vect{u}, \vect{v} \in \complexset^3.
+  \label{eq:AdjFFOp_symmetry}
+\end{equation}
+The inner product \eqref{eq:ip_far_fields} of~$\farfields$, the representation \eqref{eq:AdjFFOp_operator} and the identity \eqref{eq:AdjFFOp_symmetry} give
+\begin{align}
+  \MoveEqLeft \ip{\farop\vect{J}}{\vect{F}}_{\farfields}
+  \notag \\
+  &\overset{\eqref{eq:AdjFFOp_operator}}{=} \int_{S^2} \sbr{ \frac{\mathrm{i}k\sqrt{Z}}{4\pi}\, (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T) \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' } \cdot \vect{F}^*(\hat{\vect{r}}) \dif\Omega
+  \notag \\
+  &\overset{\eqref{eq:AdjFFOp_symmetry}}{=} \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \del{(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{F}^*(\hat{\vect{r}})} \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega.
+  \label{eq:AdjFFOp_step1}
+\end{align}
+
+\proofstep{Removal of the Projection.}
+For almost every~$\hat{\vect{r}} \in S^2$, the product~$\hat{\vect{r}}\T\vect{F}^*(\hat{\vect{r}})$ is the complex conjugate of~$\hat{\vect{r}} \cdot \vect{F}(\hat{\vect{r}})$, because~$\hat{\vect{r}}$ is real, and it vanishes by \eqref{eq:tangential}.
+Hence, for almost every~$\hat{\vect{r}} \in S^2$,
+\begin{equation}
+  (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\,\vect{F}^*(\hat{\vect{r}}) = \vect{F}^*(\hat{\vect{r}}).
+  \label{eq:AdjFFOp_tangential}
+\end{equation}
+Inserting \eqref{eq:AdjFFOp_tangential} into \eqref{eq:AdjFFOp_step1} gives
+\begin{equation}
+  \ip{\farop\vect{J}}{\vect{F}}_{\farfields}
+  = \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}}) \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega.
+  \label{eq:AdjFFOp_step2}
+\end{equation}
+
+\proofstep{Exchange of the Integrals.}
+The integrand in \eqref{eq:AdjFFOp_step2}, as a function on the product of~$S^2$ and~$B_a$, has absolute value at most the product of~$\abs{\vect{F}(\hat{\vect{r}})}$ and~$\abs{\vect{J}(\vect{r}')}$, because the exponential function has absolute value one.
+This product is integrable on the product of~$S^2$ and~$B_a$, because~$\vect{F}$ and~$\vect{J}$ are square integrable on sets of finite measure and hence integrable.
+Hence Fubini's theorem gives
 \begin{align}
   \ip{\farop\vect{J}}{\vect{F}}_{\farfields}
-  &= \int_{S^2} \sbr{ \frac{\mathrm{i}k\sqrt{Z}}{4\pi}\, (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T) \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' } \cdot \vect{F}^*(\hat{\vect{r}}) \dif\Omega
+  &\overset{\eqref{eq:AdjFFOp_step2}}{=} \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}}) \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega
   \notag \\
-  &= \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \del{(\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\vect{F}^*(\hat{\vect{r}})} \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega
-  \label{eq:AdjFFOp_step1} \\
-  &= \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}}) \cdot \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V' \dif\Omega
-  \label{eq:AdjFFOp_step2} \\
   &= \int_{B_a} \vect{J}(\vect{r}') \cdot \sbr{ \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}})\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif\Omega } \dif V'.
   \label{eq:AdjFFOp_step3}
 \end{align}
-In \eqref{eq:AdjFFOp_step1} we pulled out the constant and moved the projector to the other side of the dot product, which is allowed because the projector is real and symmetric.
-In \eqref{eq:AdjFFOp_step2} we used that $\vect{F}$ is tangential, so the projector does not change it:
-\begin{equation}
-  (\matr{I} - \hat{\vect{r}}\hat{\vect{r}}\T)\,\vect{F}^* = \vect{F}^*.
-  \notag
-\end{equation}
-In \eqref{eq:AdjFFOp_step3} we swapped the two integrals (Fubini; both domains are bounded and the integrand is square-integrable).
 
-Now both sides of \eqref{eq:AdjFFOp_def} are integrals over $B_a$ of $\vect{J}(\vect{r}')$ against some field.
-Since this holds for every $\vect{J} \in \currents$, the two fields must agree:
+\proofstep{Comparison of the Integrands.}
+The expression in the square brackets of \eqref{eq:AdjFFOp_step3} is a continuous function of~$\vect{r}' \in B_a$ by the dominated convergence theorem, because the exponential function is continuous in~$\vect{r}'$ with absolute value one and~$\vect{F}$ is integrable on~$S^2$.
+In particular, this function is bounded on the compact set~$B_a$ and hence square integrable on~$B_a$.
+By \eqref{eq:AdjFFOp_def}, the right-hand sides of \eqref{eq:AdjFFOp_right} and \eqref{eq:AdjFFOp_step3} are equal for every~$\vect{J} \in \currents$.
+Let~$\vect{D} \in \currents$ be the difference of~$(\faradj\vect{F})^*$ and the expression in the square brackets of \eqref{eq:AdjFFOp_step3}.
+The choice of the complex conjugate~$\vect{D}^*$ as~$\vect{J}$ shows that the integral of~$\abs{\vect{D}}^2$ over~$B_a$ vanishes, so~$\vect{D}$ vanishes almost everywhere.
+Hence, for almost every~$\vect{r}' \in B_a$,
 \begin{equation}
   (\faradj\vect{F})^*(\vect{r}') = \frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}^*(\hat{\vect{r}})\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif\Omega.
-  \notag
+  \label{eq:AdjFFOp_conjugate}
 \end{equation}
-Taking the complex conjugate (which turns $\mathrm{i}$ into $-\mathrm{i}$) and renaming the variables ($\vect{r}' \to \vect{r}$, $\hat{\vect{r}} \to \hat{\vect{r}}'$) gives \eqref{eq:AdjFFOp}.
+The element~$\faradj\vect{F}$ of~$\currents$ is identified with its continuous representative, so that \eqref{eq:AdjFFOp_conjugate} holds for every~$\vect{r}' \in B_a$.
+Since~$k$ and~$\sqrt{Z}$ are real, complex conjugation of \eqref{eq:AdjFFOp_conjugate} replaces~$\mathrm{i}$ by~$-\mathrm{i}$ and~$\vect{F}^*$ by~$\vect{F}$.
+Renaming the variables~$\vect{r}'$ and~$\hat{\vect{r}}$ to~$\vect{r}$ and~$\hat{\vect{r}}'$ then gives \eqref{eq:AdjFFOp}.
 \end{proof}

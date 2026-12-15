@@ -1,0 +1,109 @@
+% Union (a) and sum (b) (def:SumOfSets) of two ellipses C_1, C_2 in R^2 whose
+% centres are 0. C_1 has the semi axes 2 and 0.6 along the coordinate axes;
+% C_2 has the semi axes 1.3 and 0.6, and its longer semi axis makes the angle
+% 70 deg with the first coordinate axis. In (b), f = f_1 + f_2 with f_1 in C_1
+% and f_2 in C_2.
+% Drawn with tikztool/tikzdrawings.sty. Included from proofs/25_ExponentCombinedClasses.tex.
+% Computation (python3, standard library only, 2026-11-28): an ellipse
+% E = {A z : |z| <= 1} with A = R(phi) diag(a, b) has, for a unit normal u,
+% the support point A A^T u / |A^T u| and the support value |A^T u|. The
+% boundary of C_1 + C_2 consists of the sums of the support points of C_1 and
+% C_2 with the same normal u; it is embedded below for 144 normals with
+% equispaced angles.
+% Checks: the boundary polygon of the sum is convex (all turns positive); the
+% sum extends over |x| <= 2.718 and |y| <= 1.839. Since 0 lies in C_1 and in
+% C_2 (their support values are at least 0.6), C_1 and C_2 lie in C_1 + C_2
+% (rem:SumContainsSummands). f_1 = (1.2, 0.25) lies in C_1 (quadratic form
+% 0.534 <= 1), f_2 = (0.3, 0.95) lies in C_2 (quadratic form 0.591 <= 1), and
+% f = (1.5, 1.2) lies in the sum (distance at least 0.523 to every supporting
+% line) but neither in C_1 (quadratic form 4.56) nor in C_2 (quadratic form
+% 4.37). Label positions (quadratic forms of C_1 and C_2): C_1 at (-1.45, 0)
+% (0.53, 5.30), the label of C_2 at (0.55, -1.45) (5.92, 3.67), the label of
+% f_2 at (-0.45, 1.4) (5.50, 3.06), the label of f_1 around (1.35, 0.1)
+% (0.48, 4.42), the label 0 around (-0.15, -0.18) (0.10, 0.05). The label
+% lines end on the outline of C_2 at (0.022, -1.068) and next to f_2. Labels
+% checked in the PDF for overlaps.
+\tikzset{dc union sum ellipses/.pic={
+  % the two ellipses
+  \def\ellipseone{(0,0) ellipse[x radius=2, y radius=0.6]}
+  \def\ellipsetwo{plot[domain=0:360, samples=120, smooth cycle, variable=\s]
+    ({1.3*cos(\s)*cos(70) - 0.6*sin(\s)*sin(70)},
+     {1.3*cos(\s)*sin(70) + 0.6*sin(\s)*cos(70)})}
+
+  % (a) the union
+  \begin{scope}[x=10mm, y=10mm]
+    \fill[black!8] \ellipseone;
+    \fill[black!8] \ellipsetwo;
+    % parts of each outline inside the other ellipse
+    \draw[td/narrow] \ellipseone;
+    \draw[td/narrow] \ellipsetwo;
+    % boundary of the union: each outline outside the other ellipse (the
+    % clipping rectangles do not enter the bounding box)
+    \begin{pgfinterruptboundingbox}
+      \begin{scope}[even odd rule]
+        \clip (-3,-3) rectangle (3,3) \ellipsetwo;
+        \draw[td/wide] \ellipseone;
+      \end{scope}
+      \begin{scope}[even odd rule]
+        \clip (-3,-3) rectangle (3,3) \ellipseone;
+        \draw[td/wide] \ellipsetwo;
+      \end{scope}
+    \end{pgfinterruptboundingbox}
+    \node at (-1.45,0) {$\mathcal{C}_1$};
+    \node[anchor=west, inner sep=1pt] at (0.55,-1.45) {$\mathcal{C}_2$};
+    \tdLabelLine{(0.55,-1.42)}{(0.022,-1.068)}{0.1}
+    \node[anchor=south west, inner sep=0pt] at (-2.2,2.05) {(a) $\mathcal{C}_1 \cup \mathcal{C}_2$};
+  \end{scope}
+
+  % (b) the sum
+  \begin{scope}[shift={(62mm,0)}, x=10mm, y=10mm]
+    \def\sumboundary{plot[smooth cycle] coordinates {
+      (2.7180,0.5953) (2.7164,0.6711) (2.7119,0.7396) (2.7052,0.8016) (2.6966,0.8577) (2.6864,0.9087) (2.6751,0.9551) (2.6627,0.9976)
+      (2.6495,1.0366) (2.6355,1.0727) (2.6207,1.1063) (2.6052,1.1378) (2.5889,1.1674) (2.5718,1.1956) (2.5537,1.2226) (2.5346,1.2487)
+      (2.5143,1.2740) (2.4925,1.2989) (2.4690,1.3235) (2.4433,1.3480) (2.4151,1.3727) (2.3839,1.3978) (2.3488,1.4235) (2.3091,1.4500)
+      (2.2636,1.4776) (2.2108,1.5065) (2.1490,1.5370) (2.0757,1.5692) (1.9879,1.6032) (1.8821,1.6391) (1.7538,1.6764) (1.5982,1.7143)
+      (1.4109,1.7515) (1.1886,1.7856) (0.9320,1.8136) (0.6468,1.8322) (0.3451,1.8387) (0.0428,1.8321) (-0.2439,1.8134) (-0.5031,1.7852)
+      (-0.7290,1.7505) (-0.9211,1.7124) (-1.0826,1.6730) (-1.2180,1.6336) (-1.3323,1.5949) (-1.4299,1.5570) (-1.5145,1.5198) (-1.5894,1.4829)
+      (-1.6569,1.4459) (-1.7190,1.4082) (-1.7774,1.3692) (-1.8334,1.3281) (-1.8880,1.2843) (-1.9421,1.2369) (-1.9963,1.1850) (-2.0511,1.1277)
+      (-2.1069,1.0640) (-2.1638,0.9931) (-2.2216,0.9142) (-2.2802,0.8265) (-2.3387,0.7301) (-2.3963,0.6250) (-2.4519,0.5123) (-2.5042,0.3933)
+      (-2.5520,0.2703) (-2.5943,0.1458) (-2.6303,0.0222) (-2.6597,-0.0979) (-2.6826,-0.2126) (-2.6992,-0.3203) (-2.7101,-0.4201) (-2.7162,-0.5118)
+      (-2.7180,-0.5953) (-2.7164,-0.6711) (-2.7119,-0.7396) (-2.7052,-0.8016) (-2.6966,-0.8577) (-2.6864,-0.9087) (-2.6751,-0.9551) (-2.6627,-0.9976)
+      (-2.6495,-1.0366) (-2.6355,-1.0727) (-2.6207,-1.1063) (-2.6052,-1.1378) (-2.5889,-1.1674) (-2.5718,-1.1956) (-2.5537,-1.2226) (-2.5346,-1.2487)
+      (-2.5143,-1.2740) (-2.4925,-1.2989) (-2.4690,-1.3235) (-2.4433,-1.3480) (-2.4151,-1.3727) (-2.3839,-1.3978) (-2.3488,-1.4235) (-2.3091,-1.4500)
+      (-2.2636,-1.4776) (-2.2108,-1.5065) (-2.1490,-1.5370) (-2.0757,-1.5692) (-1.9879,-1.6032) (-1.8821,-1.6391) (-1.7538,-1.6764) (-1.5982,-1.7143)
+      (-1.4109,-1.7515) (-1.1886,-1.7856) (-0.9320,-1.8136) (-0.6468,-1.8322) (-0.3451,-1.8387) (-0.0428,-1.8321) (0.2439,-1.8134) (0.5031,-1.7852)
+      (0.7290,-1.7505) (0.9211,-1.7124) (1.0826,-1.6730) (1.2180,-1.6336) (1.3323,-1.5949) (1.4299,-1.5570) (1.5145,-1.5198) (1.5894,-1.4829)
+      (1.6569,-1.4459) (1.7190,-1.4082) (1.7774,-1.3692) (1.8334,-1.3281) (1.8880,-1.2843) (1.9421,-1.2369) (1.9963,-1.1850) (2.0511,-1.1277)
+      (2.1069,-1.0640) (2.1638,-0.9931) (2.2216,-0.9142) (2.2802,-0.8265) (2.3387,-0.7301) (2.3963,-0.6250) (2.4519,-0.5123) (2.5042,-0.3933)
+      (2.5520,-0.2703) (2.5943,-0.1458) (2.6303,-0.0222) (2.6597,0.0979) (2.6826,0.2126) (2.6992,0.3203) (2.7101,0.4201) (2.7162,0.5118)
+    }}
+    \fill[black!8] \sumboundary;
+    \draw[td/wide] \sumboundary;
+    \draw[td/hidden] \ellipseone;
+    \draw[td/hidden] \ellipsetwo;
+    % f = f_1 + f_2
+    \coordinate (f1) at (1.2,0.25);
+    \coordinate (f2) at (0.3,0.95);
+    \coordinate (f) at (1.5,1.2);
+    \draw[td/narrow] (f1) -- (f);
+    \draw[td/narrow] (f2) -- (f);
+    \tdVector{(0,0)}{(f1)}
+    \tdVector{(0,0)}{(f2)}
+    \fill (0,0) circle[radius=\tdvalue{leader dot radius}];
+    \fill (f1) circle[radius=\tdvalue{leader dot radius}];
+    \fill (f2) circle[radius=\tdvalue{leader dot radius}];
+    \fill (f) circle[radius=\tdvalue{leader dot radius}];
+    \node[anchor=north east, inner sep=1.5pt] at (0,0) {$0$};
+    \node[anchor=north west, inner sep=1.5pt] at (f1) {$f_1$};
+    \node[anchor=east, inner sep=1pt] at (-0.45,1.4) {$f_2$};
+    \tdLabelLine*[halo color=black!8]{(-0.45,1.4)}{($(f2)+(-0.06,0.04)$)}{0.1}
+    \node[anchor=west, inner sep=2pt] at (f) {$f$};
+    \node at (-1.45,0) {$\mathcal{C}_1$};
+    \node[anchor=west, inner sep=1pt] at (0.55,-1.45) {$\mathcal{C}_2$};
+    \tdLabelLine*[halo color=black!8]{(0.55,-1.42)}{(0.022,-1.068)}{0.1}
+    \node[anchor=south west, inner sep=0pt] at (-2.75,2.05) {(b) $\mathcal{C}_1 + \mathcal{C}_2$};
+  \end{scope}
+}}
+\begin{tikzpicture}
+  \tdPrintFig[padding=1mm]{dc union sum ellipses}
+\end{tikzpicture}

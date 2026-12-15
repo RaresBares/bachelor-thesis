@@ -8,7 +8,7 @@
 %    Near Fields
 %
 %  Title:
-%    Multipole expansion of the Green's function
+%    Multipole Expansion of the Green's Function
 %
 %  What is shown:
 %    Outside the source radius the dyadic Green's function is a sum of products of outgoing and conjugated regular multipoles. The gradient (L) terms cancel.
@@ -27,6 +27,9 @@
 %  Status:
 %    known result, stated without proof (old proof in the throwaway chapter)
 %
+%  Final:
+%    yes
+%
 %  Corrections w.r.t. the handwritten notes:
 %    - convention exp(-i w t): factor ik instead of -jk, h^(1) instead of h^(2)
 %    - normalized VSH: the factors 1/(l(l+1)) are absorbed into M and N
@@ -34,15 +37,29 @@
 %    - conjugation: projections use Phi* and the result is (M^reg)^H e_j
 %    - the step "curl D = sum ... Phi" (yellow note) is replaced by a complete argument: Step 4 below
 %
+%  Corrections in round 2 (grid, 2026-11-28):
+%    - the Hermitian transpose is plain notation (no reference to a section); figure fig:GreenExpansionPoints added
+%
 %  Open questions:
-%    - cite the scalar addition theorem and the convergence statement
+%    - cite the scalar addition theorem and the convergence statement (only needed for the old proof in the throwaway chapter)
+%    - Kuang, Miller and Miller, IEEE TAP 2025, Eq. (8), was suggested as a further source; it is not cited, because its bibliographic data could not be checked
 % =============================================================================
 
-\misspar{Motivation: why do we need this result?}
+The near-field operator~$\nearop$ (\cref{def:near_field_operator}) is an integral operator over the ball~$B_a$ (\cref{def:geometry}) whose kernel is the dyadic Green's function~$\matr{G}$ (\cref{def:greens_function}), multiplied by a constant.
+Furthermore, as shown in \cref{thm:FFSingularValues}, the far-field operator (\cref{def:far_field_operator}) maps every regular multipole (\cref{def:multipoles}) to a multiple of a normalized vector spherical harmonic (\cref{def:vsh}).
+This section states expansions of the dyadic Green's function in products of multipoles at the observation point and at the source point.
 
-\begin{theorem}[Multipole expansion of $\matr{I}g$]
+\subsection{Expansion of the Green's Functions}
+
+This subsection expands the scalar and the dyadic Green's function in products of functions of the observation point and functions of the source point.
+Both Green's functions depend on the observation point and on the source point only through their difference, so they do not separate the two points.
+For this reason, the following theorem expands the product of~$\matr{I}$ and~$g$ into a series whose terms are products of a function of the observation point and a function of the source point.
+These functions are the multipoles and the gradients of the scalar spherical wave functions (\cref{def:multipoles}), outgoing ones at the observation point and regular ones at the source point.
+The theorem is a classical result and is stated without proof, and expansions of this type are given by Chew \cite[Eqs.~3.7.4 and~7.3.40]{Chew1995}\citeok, up to the normalization of the multipoles.
+
+\begin{theorem}[Multipole Expansion of~$\matr{I}g$]
 \label{thm:GreenExpansion}
-Let $\abs{\vect{r}} > \abs{\vect{r}'}$.
+Let~$\vect{r}, \vect{r}' \in \reals^3$ with~$\norm{\vect{r}} > \norm{\vect{r}'}$.
 Then
 \begin{equation}
   \begin{aligned}
@@ -53,9 +70,28 @@ Then
   \label{eq:Ig_expansion}
 \end{equation}
 \end{theorem}
-\begin{corrolary}[Multipole expansion of the dyadic Green's function]
+
+Every term of the series in \eqref{eq:Ig_expansion} is the product of a column vector that depends only on the observation point~$\vect{r}$ and a row vector that depends only on the source point~$\vect{r}'$.
+The outgoing functions are evaluated at the point with the larger norm and the regular functions at the point with the smaller norm, so the series separates the two points.
+
+\begin{figure}[H]
+  \centering
+  \input{figures/nf1_green_coordinates}
+  \caption{The source point~$\vect{r}'$ on the sphere of radius~$\norm{\vect{r}'}$ (dashed) and the observation point~$\vect{r}$ on the sphere of the larger radius~$\norm{\vect{r}}$, as in \cref{thm:GreenExpansion}.
+    The Green's functions depend only on the difference~$\vect{r} - \vect{r}'$.
+    In each term of the series \eqref{eq:Ig_expansion}, the outgoing multipole, for example~$\vect{M}\outgoing_{\ell m}$, is evaluated at~$\vect{r}$, and the regular multipole, for example~$\vect{M}\regular_{\ell m}$, is evaluated at~$\vect{r}'$.}
+  \label{fig:GreenExpansionPoints}
+\end{figure}
+
+\Cref{fig:GreenExpansionPoints} illustrates the hypothesis of \cref{thm:GreenExpansion} and the points at which the functions in \eqref{eq:Ig_expansion} are evaluated.
+
+By \cref{def:greens_function}, the dyadic Green's function is the sum of~$\matr{I}g$ and the matrix of the second derivatives of~$g$, divided by~$k^2$.
+The following corollary states that the expansion of the dyadic Green's function contains no gradients, so that this matrix cancels the series of the gradients in \eqref{eq:Ig_expansion}.
+The corollary is a classical result as well, it is stated without proof, and expansions of this type are given by Chew \cite[Eq.~7.3.40]{Chew1995}\citeok, up to the normalization of the multipoles.
+
+\begin{corrolary}[Multipole Expansion of the Dyadic Green's Function]
 \label[corrolary]{cor:GreenExpansionG}
-Let $\abs{\vect{r}} > \abs{\vect{r}'}$.
+Let~$\vect{r}, \vect{r}' \in \reals^3$ with~$\norm{\vect{r}} > \norm{\vect{r}'}$.
 Then
 \begin{equation}
   \matr{G}(\vect{r},\vect{r}')
@@ -63,8 +99,3 @@ Then
   \label{eq:G_expansion}
 \end{equation}
 \end{corrolary}
-
-\noindent Both expansions are classical, so we state them without proof.
-\misspar{Cite: e.g.\ Tai, Dyadic Green Functions in Electromagnetic Theory, 1994; Chew, Waves and Fields in Inhomogeneous Media, 1990, Ch.~7; Kuang, Miller \& Miller, IEEE TAP 2025, Eq.~(8)}
-
-\misspar{Interpretation: what does the result mean?}

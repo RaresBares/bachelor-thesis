@@ -1,0 +1,49 @@
+% =============================================================================
+%  Lemma Exponential Decay Beats Powers (appendix), used in the proofs of
+%  thm:EffectiveExponentFF, thm:EffectiveExponentNF and thm:SamplingDictionary; Lean: ThesisLean/ExpBeatsPower.lean
+% =============================================================================
+
+\section{Exponential Decay Beats Powers}
+\label{app:ExpBeatsPower}
+
+The proofs of \cref{thm:EffectiveExponentFF,thm:EffectiveExponentNF,thm:SamplingDictionary} bound the error of the best admissible linear combinations by a power of a number in~$(0,1)$ whose exponent is a multiple of~$\sqrt{M}$.
+The following lemma shows that such a bound decays faster than every power of~$M$.
+
+\begin{leanlemma}[Exponential Decay Beats Powers]
+\label[lemma]{lem:ExpBeatsPower}
+Let~$q \in \reals$ with~$0 < q < 1$, let~$c \in \reals_{>0}$, and let~$\gamma \in \reals$.
+Then
+\begin{equation}
+  M^{\gamma}\, q^{c\sqrt{M}} \xrightarrow{M\to\infty} 0.
+  \label{eq:ExpBeatsPower}
+\end{equation}
+\end{leanlemma}
+\begin{proof}
+The proof substitutes~$t = \sqrt{M}$ and reduces the limit to a known one.
+
+\proofstep{Substitution.}
+Let
+\begin{equation}
+  b \define c\,\ln\frac{1}{q},
+  \qquad
+  t \define \sqrt{M}.
+\end{equation}
+Since~$0 < q < 1$, the number~$1/q$ is larger than~$1$, so~$\ln(1/q) > 0$ and~$b > 0$.
+For~$M > 0$, the definitions give~$M = t^2$ and~$q = e^{-\ln(1/q)}$, so
+\begin{equation}
+  M^{\gamma}\, q^{c\sqrt{M}}
+  = \del{t^2}^{\gamma}\, e^{-c\ln(1/q)\, t}
+  = t^{2\gamma}\, e^{-b t}.
+  \label{eq:ExpBeatsPowerSubstitution}
+\end{equation}
+
+\proofstep{Limit.}
+As~$M \to \infty$, also~$t = \sqrt{M} \to \infty$ and~$x \define b t \to \infty$.
+By Olver et al.\ \cite[Eq.~4.4.15]{DLMF}\citeok,~$x^{2\gamma} e^{-x} \to 0$ as~$x \to \infty$, and hence
+\begin{equation}
+  t^{2\gamma}\, e^{-b t}
+  = b^{-2\gamma}\, x^{2\gamma}\, e^{-x}
+  \xrightarrow{t\to\infty} 0.
+\end{equation}
+Together with \eqref{eq:ExpBeatsPowerSubstitution}, this proves \eqref{eq:ExpBeatsPower}.
+\end{proof}
