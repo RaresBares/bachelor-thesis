@@ -36,21 +36,11 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, for every $R \in \reals$ with $R > a$, the TE near-field class $\mathcal{K}\TE_R$ and the TM near-field class $\mathcal{K}\TM_R$ (\cref{def:NearFieldClasses}) are compact subsets of the field space on the sphere of radius $R$ (\cref{def:field_space}) with infinite optimal exponent (\cref{def:CodeLength}).
-Furthermore, as shown in \cref{thm:OptimalExponentNF}, the TE near-field class $\mathcal{K}\TE_a$ on the boundary of the ball $B_a$ (\cref{def:geometry}) is compact and has the optimal exponent $3/4$.
-This section determines the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of these classes in the dictionaries that consist of the left singular vectors of the near-field operator (\cref{def:near_field_operator}), and compares it with their optimal exponent.
+As shown in \cref{thm:OptimalExponentNF,thm:OptimalExponentNFTM}, for every~$R \in \reals$ with~$R > a$, the TE near-field class~$\mathcal{K}\TE_R$ and the TM near-field class~$\mathcal{K}\TM_R$ (\cref{def:NearFieldClasses}) are compact subsets of the field space on the sphere of radius~$R$ (\cref{def:field_space}) with infinite optimal exponent (\cref{def:CodeLength}).
+Furthermore, as shown in \cref{thm:OptimalExponentNF}, the TE near-field class~$\mathcal{K}\TE_a$ on the boundary of the ball~$B_a$ (\cref{def:geometry}) is compact and has the optimal exponent~$3/4$.
+This section determines the effective best~$M$-term approximation rate (\cref{def:effective_exponent}) of these classes in the dictionaries that consist of the left singular vectors of the near-field operator (\cref{def:near_field_operator}), and compares it with their optimal exponent.
 
-\subsection*{Notation}
-
-Throughout this section, $a \in \reals_{>0}$ denotes the radius of the ball $B_a$ (\cref{def:geometry}), and $k \in \reals_{>0}$ denotes the wavenumber (\cref{def:wavenumber}).
-The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
-For $R \in \reals$ with $R \geq a$, the sphere of radius $R$ is denoted by $S_R$, and the Hilbert space $L^2(S_R;\complexset^3)$ with the inner product $\ip{\cdot}{\cdot}_{\fields}$ and the norm $\norm{\cdot}_{\fields}$ of \cref{def:field_space} is denoted by $\fields$.
-For $\ell \in \mathbb{N}$, the spherical Hankel function of the first kind of degree $\ell$ is denoted by $h_\ell^{(1)}$ (\cref{def:bessel_hankel}).
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized vector spherical harmonic $\vPhi_{\ell m}$ is that of \cref{def:vsh}.
-The symbol $s$ denotes one of the two types $\mathrm{TE}$ and $\mathrm{TM}$.
-For $R \in \reals$ with $R \geq a$, $s \in \set{\mathrm{TE}, \mathrm{TM}}$, $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the singular value $\sigma^s_\ell(R)$ and the left singular vector $\vect{u}^s_{\ell m}$ are those of \cref{thm:NFSingularValues}, where for $R = a$ the formulas of this theorem are used as definitions, and $\mathcal{K}^s_R \subseteq \fields$ denotes the near-field class of type $s$ of \cref{def:NearFieldClasses}.
-For a nonempty subset $\mathcal{C} \subseteq \fields$ and $\varepsilon \in \reals_{>0}$, the minimax code length and the optimal exponent of $\mathcal{C}$ are denoted by $\codelen(\varepsilon,\mathcal{C})$ and $\optexp(\mathcal{C})$ (\cref{def:CodeLength}).
-For a nonempty subset $\mathcal{C} \subseteq \fields$, a dictionary $\dict$ in $\fields$, a polynomial $\pi$ and $M \in \mathbb{N}$, the largest error of the best admissible linear combinations and the effective best $M$-term approximation rate are denoted by $\varepsilon^\pi_{\mathcal{C},\dict}(M)$ and $\effexp(\mathcal{C},\dict)$ (\cref{def:effective_exponent}).
+For~$R = a$, the numbers~$\sigma^s_\ell(a)$ are those of \cref{def:NFSingularValuesBoundary}, and the symbols~$\vect{u}^s_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on~$S_a$.
 
 \subsection{Multipole Dictionaries and Linear Truncation}
 
@@ -59,97 +49,87 @@ The approximation uses that the left singular vectors of each type are orthonorm
 
 \begin{remark}[Orthonormality of the Left Singular Vectors]
 \label[remark]{rem:NFLeftSingularOrthonormal}
-Let $R \in \reals$ with $R \geq a$ and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
-The left singular vectors $\vect{u}^s_{\ell m}$ with $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ are orthonormal in $\fields$, because, by \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM}, they are the negatives of normalized outgoing multipoles (\cref{def:multipoles}), which are mutually orthogonal in $\fields$ by \cref{lem:MultipoleNorms}.
-For $R = a$, \cref{lem:MultipoleNorms} applies with a radius smaller than $a$ in place of $a$, because its statements on the outgoing multipoles on $S_R$ do not involve the radius $a$.
+Let~$R \in \reals$ with~$R \geq a$ and let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The left singular vectors~$\vect{u}^s_{\ell m}$ with~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$ are orthonormal in~$\fields$, because, by \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM}, they are the negatives of normalized outgoing multipoles (\cref{def:multipoles}), which are mutually orthogonal in~$\fields$ by \cref{lem:MultipoleNorms}.
+For~$R = a$, \cref{lem:MultipoleNorms} does not apply directly, because it assumes that the radius of the ball is smaller than the radius of the sphere.
+It is therefore applied with the radius~$a/2$ of a smaller ball in place of~$a$, which satisfies
+\begin{equation}
+  0 < \frac{a}{2} < a = R.
+\end{equation}
+The radius of the ball enters \cref{lem:MultipoleNorms} only in the norms \eqref{eq:norm_M_reg} and \eqref{eq:norm_N_reg} of the regular multipoles, whereas its statements on the outgoing multipoles on~$S_R$ contain only~$R$.
+Hence these statements hold on~$S_a$, and the normalized outgoing multipoles are orthonormal in~$\fields$ also for~$R = a$.
 \end{remark}
 
 The following definition introduces sequences of these left singular vectors and thereby specifies the dictionaries (\cref{def:effective_exponent}) in which the near-field classes are approximated.
-It arranges the left singular vectors in the same way as the VSH dictionary (\cref{def:VSHDictionary}) arranges the normalized vector spherical harmonics.
+It arranges the left singular vectors in the same way as \cref{def:VSHDictionary} arranges the normalized vector spherical harmonics.
 
 \begin{definition}[Multipole Dictionaries on the Measurement Sphere]
 \label{def:NFDictionary}
-Let $R \in \reals$ with $R \geq a$ and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$.
-The multipole dictionary of type $s$ on $S_R$ is the sequence that contains each left singular vector $\vect{u}^s_{\ell m}$ of \cref{thm:NFSingularValues} on $S_R$, with $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, exactly once, ordered by increasing degree $\ell$ and, within one degree, in a fixed arrangement of the orders $m$,
+Let~$R \in \reals$ with~$R \geq a$ and let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$.
+The multipole dictionary of type~$s$ on~$S_R$ is the sequence that contains each left singular vector~$\vect{u}^s_{\ell m}$ of \cref{thm:NFSingularValues} on~$S_R$, with~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$, exactly once, ordered by increasing degree~$\ell$ and, within one degree, in a fixed arrangement of the orders~$m$,
 \begin{equation}
   \dict^s_R \define (\varphi_i)_{i\in\mathbb{N}}.
   \label{eq:NFDictionary}
 \end{equation}
-For $i \in \mathbb{N}$, the degree of $\varphi_i$ is the degree $\ell$ of the left singular vector $\vect{u}^s_{\ell m}$ that is equal to $\varphi_i$.
+For~$i \in \mathbb{N}$, the degree of~$\varphi_i$ is the degree~$\ell$ of the left singular vector~$\vect{u}^s_{\ell m}$ that is equal to~$\varphi_i$.
 \end{definition}
 
-The multipole dictionary $\dict^s_R$ lists the left singular vectors of type $s$ such that no element of a larger degree precedes an element of a smaller degree.
-The following remark counts the elements of $\dict^s_R$ up to a given degree.
+The multipole dictionary~$\dict^s_R$ lists the left singular vectors of type~$s$ such that no element of a larger degree precedes an element of a smaller degree.
+The following remark counts the elements of~$\dict^s_R$ up to a given degree.
 
 \begin{remark}[Number of Elements up to a Degree]
 \label[remark]{rem:NFDictionaryCount}
-Let $R \in \reals$ with $R \geq a$, let $s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let $L \in \mathbb{N}$.
-The multipole dictionary $\dict^s_R$ contains $2\ell+1$ elements of every degree $\ell \in \mathbb{N}$, one for each order $m$, and no element of a larger degree precedes an element of a smaller degree.
-Hence its elements of degree at most $L$ are exactly its first
+Let~$R \in \reals$ with~$R \geq a$, let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let~$L \in \mathbb{N}$.
+The multipole dictionary~$\dict^s_R$ contains~$2\ell+1$ elements of every degree~$\ell \in \mathbb{N}$, one for each order~$m$, and no element of a larger degree precedes an element of a smaller degree.
+Hence its elements of degree at most~$L$ are exactly its first
 \begin{equation}
   \sum_{\ell=1}^{L} (2\ell+1) = L(L+2)
   \label{eq:NFDictionaryCount}
 \end{equation}
-elements, where the identity holds because the sum of the first $L$ positive integers is $L(L+1)/2$.
+elements, where the identity holds because the sum of the first~$L$ positive integers is~$L(L+1)/2$.
 \end{remark}
 
-\Cref{def:NFDictionary} fixes the arrangement of the orders within one degree but does not prescribe it.
-The following example determines the index of every left singular vector for the arrangement by increasing order.
-
-\begin{example}[Orders Arranged Increasingly]
-\label[example]{ex:NFDictionaryIncreasing}
-Let $R \in \reals$ with $R \geq a$ and $s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let the orders of each degree in the multipole dictionary $\dict^s_R = (\varphi_i)_{i\in\mathbb{N}}$ be arranged increasingly.
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
-If $\ell \geq 2$, the elements of degree smaller than $\ell$ are the first $(\ell-1)(\ell+1)$ elements of $\dict^s_R$ by \eqref{eq:NFDictionaryCount} with $L = \ell-1$, and if $\ell = 1$, there are no such elements and $(\ell-1)(\ell+1)$ is zero.
-Among the $2\ell+1$ elements of degree $\ell$, the left singular vector $\vect{u}^s_{\ell m}$ has the position $m + \ell + 1$, so it is the element $\varphi_i$ with the index
-\begin{equation}
-  i = (\ell-1)(\ell+1) + m + \ell + 1 = \ell(\ell+1) + m.
-  \label{eq:NFDictionaryIndex}
-\end{equation}
-In particular, the element of degree $\ell$ and order $\ell$ has the index $\ell(\ell+2)$, in accordance with \eqref{eq:NFDictionaryCount}.
-\end{example}
-
-The error $\varepsilon^\pi_{\mathcal{C},\dict}(M)$ of \cref{def:effective_exponent} is a supremum of infima over all admissible linear combinations and is therefore difficult to determine directly.
+The error~$\varepsilon^\pi_{\mathcal{C},\dict}(M)$ of \cref{def:effective_exponent} is a supremum of infima over all admissible linear combinations and is therefore difficult to determine directly.
 For this reason, it is bounded from above by the error of one admissible linear combination for each element of a near-field class, namely the sum of the terms of this element up to a fixed degree.
-In the proof of \cref{thm:EffectiveExponentFF}, the same choice shows that the effective best $M$-term approximation rate of the set of far fields (\cref{def:far_field_set}) in the VSH dictionary is infinite.
+In the proof of \cref{thm:EffectiveExponentFF}, the same choice shows that the effective best~$M$-term approximation rate of the set of far fields (\cref{def:far_field_set}) in the VSH dictionary is infinite.
 The following definition introduces this sum and thereby specifies the linear combination of dictionary elements with which each element of a near-field class is compared.
 
 \begin{definition}[Linear Truncation]
 \label{def:NFLinearTruncation}
-Let $R \in \reals$ with $R \geq a$, let $s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let $f \in \mathcal{K}^s_R$ with coefficients $x_{\ell m} \in \complexset$, $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$, as in \cref{def:NearFieldClasses}, that is,
+Let~$R \in \reals$ with~$R \geq a$, let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let~$f \in \mathcal{K}^s_R$ with coefficients~$x_{\ell m} \in \complexset$,~$\ell \in \mathbb{N}$,~$m \in \set{-\ell, \dots, \ell}$, as in \cref{def:NearFieldClasses}, that is,
 \begin{equation}
   f = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sigma^s_\ell(R)\, x_{\ell m}\, \vect{u}^s_{\ell m},
   \qquad
   \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \abs{x_{\ell m}}^2 \leq 1.
   \label{eq:NFClassElement}
 \end{equation}
-For $L \in \mathbb{N}$, the linear truncation of $f$ at degree $L$ is the sum of the terms of $f$ of degree at most $L$,
+For~$L \in \mathbb{N}$, the linear truncation of~$f$ at degree~$L$ is the sum of the terms of~$f$ of degree at most~$L$,
 \begin{equation}
   f_L \define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sigma^s_\ell(R)\, x_{\ell m}\, \vect{u}^s_{\ell m}.
   \label{eq:NFLinearTruncation}
 \end{equation}
 \end{definition}
 
-The linear truncation $f_L$ uses the same dictionary elements for every element of $\mathcal{K}^s_R$, namely those of degree at most $L$.
+The linear truncation~$f_L$ uses the same dictionary elements for every element of~$\mathcal{K}^s_R$, namely those of degree at most~$L$.
 The following remark expresses its coefficients by inner products with these dictionary elements.
 
 \begin{remark}[Coefficients of the Linear Truncation]
 \label[remark]{rem:NFTruncationCoefficients}
-Let $R \in \reals$ with $R \geq a$, let $s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let $f \in \mathcal{K}^s_R$ have the coefficients $x_{\ell m}$ of \eqref{eq:NFClassElement}.
-Since the left singular vectors of type $s$ are orthonormal in $\fields$ (\cref{rem:NFLeftSingularOrthonormal}) and the series in \eqref{eq:NFClassElement} converges in $\fields$, every $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ satisfy
+Let~$R \in \reals$ with~$R \geq a$, let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$, and let~$f \in \mathcal{K}^s_R$ have the coefficients~$x_{\ell m}$ of \eqref{eq:NFClassElement}.
+Since the left singular vectors of type~$s$ are orthonormal in~$\fields$ (\cref{rem:NFLeftSingularOrthonormal}) and the series in \eqref{eq:NFClassElement} converges in~$\fields$, every~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$ satisfy
 \begin{equation}
   \sigma^s_\ell(R)\, x_{\ell m} = \ip{f}{\vect{u}^s_{\ell m}}_{\fields}.
   \label{eq:NFTruncationInnerProduct}
 \end{equation}
-Hence, for every $L \in \mathbb{N}$, the linear truncation $f_L$ does not depend on the choice of the coefficients $x_{\ell m}$, and it depends linearly on $f$.
+Hence, for every~$L \in \mathbb{N}$, the linear truncation~$f_L$ does not depend on the choice of the coefficients~$x_{\ell m}$, and it depends linearly on~$f$.
 \end{remark}
 
-The following lemma bounds the distance between the elements of a near-field class and their linear truncations uniformly over the class and thereby bounds the error $\varepsilon^\pi_{\mathcal{C},\dict}(M)$ of \cref{def:effective_exponent} for one polynomial $\pi$.
+The following lemma bounds the distance between the elements of a near-field class and their linear truncations uniformly over the class and thereby bounds the error~$\varepsilon^\pi_{\mathcal{C},\dict}(M)$ of \cref{def:effective_exponent} for one polynomial~$\pi$.
 
-\begin{lemma}[Error of the Linear Truncation]
+\begin{leanlemma}[Error of the Linear Truncation]
 \label[lemma]{lem:NFTruncationError}
-Let $R \in \reals$ with $R \geq a$, let $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that $\sigma^s_\ell(R)$ tends to zero as $\ell \to \infty$, and let $\dict^s_R$ be the multipole dictionary of type $s$ on $S_R$ (\cref{def:NFDictionary}).
-Let the largest singular value $\sigma_{\max}$ and the polynomial $\pi$ be
+Let~$R \in \reals$ with~$R \geq a$, let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that~$\sigma^s_\ell(R)$ tends to zero as~$\ell \to \infty$, and let~$\dict^s_R$ be the multipole dictionary of type~$s$ on~$S_R$ (\cref{def:NFDictionary}).
+Let the largest singular value~$\sigma_{\max}$ and the polynomial~$\pi$ be
 \begin{equation}
   \sigma_{\max} \define \max_{\ell \in \mathbb{N}} \sigma^s_\ell(R),
   \qquad
@@ -157,23 +137,21 @@ Let the largest singular value $\sigma_{\max}$ and the polynomial $\pi$ be
   \quad\text{for } M \in \mathbb{N},
   \label{eq:NFTruncationPolynomial}
 \end{equation}
-and let $L, M \in \mathbb{N}$ with $L(L+2) \leq M$.
+and let~$L, M \in \mathbb{N}$ with~$L(L+2) \leq M$.
 Then
 \begin{equation}
   \varepsilon^\pi_{\mathcal{K}^s_R,\dict^s_R}(M)
   \leq \max_{\ell > L} \sigma^s_\ell(R).
   \label{eq:NFTruncationRate}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
-The proof shows that the linear truncation (\cref{def:NFLinearTruncation}) of every element of $\mathcal{K}^s_R$ at degree $L$ is an admissible linear combination (\cref{def:effective_exponent}) and bounds its error.
-The singular values $\sigma^s_\ell(R)$, $\ell \in \mathbb{N}$, are nonnegative, because \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} express them by moduli and square roots.
-Since they are nonnegative and tend to zero, the maximum in \eqref{eq:NFTruncationPolynomial} and the maximum over the degrees $\ell > L$ in \eqref{eq:NFTruncationRate} exist.
-Let $f \in \mathcal{K}^s_R$ have the coefficients $x_{\ell m}$ of \eqref{eq:NFClassElement}.
+The singular values are nonnegative by \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} and tend to zero, so both maxima exist.
+Let~$f \in \mathcal{K}^s_R$ have the coefficients~$x_{\ell m}$ of \eqref{eq:NFClassElement}.
+Since the sum of all~$\abs{x_{\ell m}}^2$ is at most~$1$, every coefficient satisfies~$\abs{x_{\ell m}} \leq 1$.
 
-\proofstep{Constraints on Indices and Coefficients.}
-Let $I \define \set{1, \dots, M}$.
-For $i \in I$, let $(\ell,m)$ be the pair of indices with $\varphi_i = \vect{u}^s_{\ell m}$, and let
+\proofstep{Admissibility.}
+Let~$I \define \set{1, \dots, M}$, and for~$i \in I$ with~$\varphi_i = \vect{u}^s_{\ell m}$ let
 \begin{equation}
   c_i \define
   \begin{cases}
@@ -182,55 +160,53 @@ For $i \in I$, let $(\ell,m)$ be the pair of indices with $\varphi_i = \vect{u}^
   \end{cases}
   \label{eq:NFTruncationCoefficients}
 \end{equation}
-The set $I$ has $M$ elements, and its elements and the coefficients satisfy
+Then~$I$ has~$M$ elements, every~$i \in I$ satisfies~$i \leq M \leq \pi(M)$, and every~$i \in I$ of degree~$\ell \leq L$ satisfies
 \begin{equation}
-  I \subseteq \set{1, \dots, \pi(M)},
-  \qquad
-  \abs{c_i} \leq \sigma_{\max} \leq \pi(M)
-  \quad\text{for } i \in I,
-  \label{eq:NFTruncationAdmissible}
+  \abs{c_i}
+  = \sigma^s_\ell(R)\,\abs{x_{\ell m}}
+  \leq \sigma^s_\ell(R)
+  \leq \sigma_{\max}
+  \leq \pi(M),
 \end{equation}
-because $M$ is at most $\pi(M)$ and, by \eqref{eq:NFClassElement}, the modulus of every $x_{\ell m}$ is at most one.
-Hence the index set $I$ and the coefficients $c_i$ satisfy the constraints under the infimum in \eqref{eq:EffectiveError}, so the linear combination of the $\varphi_i$, $i \in I$, with the coefficients $c_i$ is admissible.
-By \eqref{eq:NFDictionaryCount} and the hypothesis on $L$ and $M$, every dictionary element of degree at most $L$ has an index in $I$, so this linear combination is the linear truncation $f_L$ of \eqref{eq:NFLinearTruncation}.
+while~$c_i = 0$ for the other degrees.
+Hence the linear combination of the~$\varphi_i$,~$i \in I$, with the coefficients~$c_i$ is admissible in \eqref{eq:EffectiveError}.
+By \eqref{eq:NFDictionaryCount} and~$L(L+2) \leq M$, the set~$I$ contains the indices of all dictionary elements of degree at most~$L$, so this linear combination is~$f_L$.
 
 \proofstep{Error.}
-Since the $\vect{u}^s_{\ell m}$ are orthonormal in $\fields$ by \cref{rem:NFLeftSingularOrthonormal},
+The difference~$f - f_L$ consists of the terms of degree larger than~$L$, and the~$\vect{u}^s_{\ell m}$ are orthonormal by \cref{rem:NFLeftSingularOrthonormal}, so
 \begin{align}
-  \norm*{f - \sum_{i \in I} c_i\varphi_i}_{\fields}^2
-  &= \norm*{\sum_{\ell > L}\sum_{m=-\ell}^{\ell} \sigma^s_\ell(R)\, x_{\ell m}\, \vect{u}^s_{\ell m}}_{\fields}^2
-  = \sum_{\ell > L}\sum_{m=-\ell}^{\ell} \sigma^s_\ell(R)^2 \abs{x_{\ell m}}^2
+  \norm{f - f_L}_{\fields}^2
+  &= \sum_{\ell > L}\sum_{m=-\ell}^{\ell} \sigma^s_\ell(R)^2 \abs{x_{\ell m}}^2
   \notag\\
   &\leq \max_{\ell > L} \sigma^s_\ell(R)^2 \sum_{\ell > L}\sum_{m=-\ell}^{\ell} \abs{x_{\ell m}}^2
   \overset{\eqref{eq:NFClassElement}}{\leq} \max_{\ell > L} \sigma^s_\ell(R)^2.
   \label{eq:NF_truncation_error}
 \end{align}
-By \eqref{eq:EffectiveError}, the error $\varepsilon^\pi_{\mathcal{K}^s_R,\dict^s_R}(M)$ is the supremum over $f \in \mathcal{K}^s_R$ of the infimum of the errors of all admissible linear combinations.
-For every $f \in \mathcal{K}^s_R$, this infimum is at most the error of the admissible linear combination $f_L$.
-Since the bound \eqref{eq:NF_truncation_error} does not depend on $f$, taking the square root and the supremum over $f \in \mathcal{K}^s_R$ gives \eqref{eq:NFTruncationRate}.
+Since~$f_L$ is admissible, the infimum in \eqref{eq:EffectiveError} is at most~$\norm{f - f_L}_{\fields} \leq \max_{\ell > L} \sigma^s_\ell(R)$.
+This bound does not depend on~$f$, so taking the supremum over~$f \in \mathcal{K}^s_R$ gives \eqref{eq:NFTruncationRate}.
 \end{proof}
 
 \begin{figure}[H]
   \centering
   \input{figures/sa1_multipole_index_triangle}
-  \caption{The construction in the proof of \cref{lem:NFTruncationError} for $L = 3$ and $M = 20$.
-    Each cell represents a pair $(\ell, m)$ of a degree $\ell \in \set{1, \dots, 5}$ and an order $m \in \set{-\ell, \dots, \ell}$, and it contains the index $i$ of the left singular vector $\vect{u}^s_{\ell m}$ in the multipole dictionary $\dict^s_R$ for the arrangement of \cref{ex:NFDictionaryIncreasing}.
-    The linear combination in the proof uses the indices $i \in \set{1, \dots, M}$.
-    The dark cells above the thick line are the $L(L+2) = 15$ elements of degree at most $L$, which carry the coefficients of the linear truncation $f_L$.
-    The light cells carry the coefficient $0$, and the white cells are not used.
-    The error $f - f_L$ consists of the terms of all degrees below the thick line.}
+  \caption{The construction in the proof of \cref{lem:NFTruncationError} for~$L = 3$ and~$M = 20$.
+    Each cell represents a pair~$(\ell, m)$ of a degree~$\ell \in \set{1, \dots, 5}$ and an order~$m \in \set{-\ell, \dots, \ell}$, and it contains the index~$i$ of the left singular vector~$\vect{u}^s_{\ell m}$ in the multipole dictionary~$\dict^s_R$ when the orders of each degree are arranged increasingly.
+    The linear combination in the proof uses the indices~$i \in \set{1, \dots, M}$.
+    The dark cells above the thick line are the~$L(L+2) = 15$ elements of degree at most~$L$, which carry the coefficients of the linear truncation~$f_L$.
+    The light cells carry the coefficient~$0$, and the white cells are not used.
+    The error~$f - f_L$ consists of the terms of all degrees below the thick line.}
   \label{fig:NFTruncationIndices}
 \end{figure}
 
-\Cref{fig:NFTruncationIndices} illustrates the construction in the proof of \cref{lem:NFTruncationError} for $L = 3$ and $M = 20$.
+\Cref{fig:NFTruncationIndices} illustrates the construction in the proof of \cref{lem:NFTruncationError} for~$L = 3$ and~$M = 20$.
 
-The right-hand side of \eqref{eq:NFTruncationRate} does not increase as $L$ increases, because the maximum is then taken over fewer degrees.
-For this reason, the degree $L$ in \cref{lem:NFTruncationError} is chosen as the largest degree $L \in \mathbb{N}$ with $L(L+2) \leq M$.
-The following lemma shows that this degree exists and bounds it from below in terms of the square root of $M$.
+The right-hand side of \eqref{eq:NFTruncationRate} does not increase as~$L$ increases, because the maximum is then taken over fewer degrees.
+For this reason, the degree~$L$ in \cref{lem:NFTruncationError} is chosen as the largest degree~$L \in \mathbb{N}$ with~$L(L+2) \leq M$.
+The following lemma shows that this degree exists and bounds it from below in terms of the square root of~$M$.
 
 \begin{leanlemma}[Largest Admitted Degree]
 \label[lemma]{lem:NFLargestDegree}
-Let $M \in \mathbb{N}$ with $M \geq 3$.
+Let~$M \in \mathbb{N}$ with~$M \geq 3$.
 Then the largest degree
 \begin{equation}
   L_M \define \max\set{L \in \mathbb{N} : L(L+2) \leq M}
@@ -241,7 +217,7 @@ exists and satisfies
   M < (L_M+1)(L_M+3) \leq (L_M+2)^2.
   \label{eq:NFLargestDegreeUpper}
 \end{equation}
-If, in addition, $M \geq 4$, then
+If, in addition,~$M \geq 4$, then
 \begin{equation}
   L_M + 1
   > \sqrt{M} - 1
@@ -250,10 +226,10 @@ If, in addition, $M \geq 4$, then
 \end{equation}
 \end{leanlemma}
 \begin{proof}
-The proof uses the maximality of $L_M$.
-The set in \eqref{eq:NFLargestDegree} contains the degree $1$, because $M \geq 3$.
-Every element $L$ of this set is at most $L(L+2)$ and hence at most $M$, so the set is finite and its maximum $L_M$ exists.
-By the maximality of $L_M$, the degree $L_M + 1$ is not an element of this set, which is the first inequality in \eqref{eq:NFLargestDegreeUpper}.
+The proof uses the maximality of~$L_M$.
+The set in \eqref{eq:NFLargestDegree} contains the degree~$1$, because~$M \geq 3$.
+Every element~$L$ of this set is at most~$L(L+2)$ and hence at most~$M$, so the set is finite and its maximum~$L_M$ exists.
+By the maximality of~$L_M$, the degree~$L_M + 1$ is not an element of this set, which is the first inequality in \eqref{eq:NFLargestDegreeUpper}.
 The second inequality in \eqref{eq:NFLargestDegreeUpper} holds because
 \begin{equation}
   (L_M+1)(L_M+3) = (L_M+2)^2 - 1.
@@ -266,7 +242,7 @@ Taking the square root in \eqref{eq:NFLargestDegreeUpper} gives
   \label{eq:NFLargestDegreeRoot}
 \end{equation}
 which is the first inequality in \eqref{eq:NFLargestDegreeLower}.
-If $M \geq 4$, then $\sqrt{M} \geq 2$, and therefore
+If~$M \geq 4$, then~$\sqrt{M} \geq 2$, and therefore
 \begin{equation}
   \sqrt{M} - 1 - \frac{1}{2}\sqrt{M}
   = \frac{1}{2}\del{\sqrt{M} - 2}
@@ -278,32 +254,32 @@ which is the second inequality in \eqref{eq:NFLargestDegreeLower}.
 
 \subsection{Near Fields Outside the Sources}
 
-As shown in \cref{lem:NFTruncationError,lem:NFLargestDegree}, the largest error of the best admissible linear combinations (\cref{def:effective_exponent}) of a near-field class with singular values that tend to zero is at most the largest singular value of a degree larger than the largest admitted degree $L_M$ of \cref{lem:NFLargestDegree}, and $L_M + 1$ is larger than half the square root of $M$ for every $M \in \mathbb{N}$ with $M \geq 4$.
-This subsection applies these two bounds to the near-field classes (\cref{def:NearFieldClasses}) on a sphere outside the ball $B_a$.
-The following theorem determines the effective best $M$-term approximation rate of these classes in their multipole dictionaries (\cref{def:NFDictionary}).
+As shown in \cref{lem:NFTruncationError,lem:NFLargestDegree}, the largest error of the best admissible linear combinations (\cref{def:effective_exponent}) of a near-field class with singular values that tend to zero is at most the largest singular value of a degree larger than the largest admitted degree~$L_M$ of \cref{lem:NFLargestDegree}, and~$L_M + 1$ is larger than half the square root of~$M$ for every~$M \in \mathbb{N}$ with~$M \geq 4$.
+This subsection applies these two bounds to the near-field classes (\cref{def:NearFieldClasses}) on a sphere outside the ball~$B_a$.
+The following theorem determines the effective best~$M$-term approximation rate of these classes in their multipole dictionaries (\cref{def:NFDictionary}).
 
-\begin{theorem}[Effective Best $M$-Term Approximation Rate of the Near Fields Outside the Sources]
+\begin{leantheorem}[Effective Best~$M$-Term Approximation Rate of the Near Fields Outside the Sources]
 \label{thm:EffectiveExponentNF}
-Let $R \in \reals$ with $R > a$, let $s \in \set{\mathrm{TE}, \mathrm{TM}}$, let $\mathcal{K}^s_R$ be the near-field class of type $s$ on $S_R$ (\cref{def:NearFieldClasses}), and let $\dict^s_R$ be the multipole dictionary of type $s$ on $S_R$ (\cref{def:NFDictionary}).
+Let~$R \in \reals$ with~$R > a$, let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$, let~$\mathcal{K}^s_R$ be the near-field class of type~$s$ on~$S_R$ (\cref{def:NearFieldClasses}), and let~$\dict^s_R$ be the multipole dictionary of type~$s$ on~$S_R$ (\cref{def:NFDictionary}).
 Then
 \begin{equation}
   \effexp(\mathcal{K}^s_R, \dict^s_R) = \infty = \optexp(\mathcal{K}^s_R).
   \label{eq:EffectiveExponentNF_out}
 \end{equation}
-Hence $\mathcal{K}^s_R$ is optimally representable by the multipole dictionary $\dict^s_R$ (\cref{def:optimal_dictionary}).
-\end{theorem}
+Hence~$\mathcal{K}^s_R$ is optimally representable by the multipole dictionary~$\dict^s_R$ (\cref{def:optimal_dictionary}).
+\end{leantheorem}
 \begin{proof}
 The proof inserts the geometric decay of the singular values into \cref{lem:NFTruncationError,lem:NFLargestDegree}.
-By \eqref{eq:NFClassGeometric} in the proof of \cref{thm:OptimalExponentNF} for $s = \mathrm{TE}$ and by \eqref{eq:NFClassGeometricTM} in the proof of \cref{thm:OptimalExponentNFTM} for $s = \mathrm{TM}$, there exist $C \in \reals_{>0}$ and $q \in \reals$ with $0 < q < 1$ such that, for every $\ell \in \mathbb{N}$,
+By \eqref{eq:NFClassGeometric} in the proof of \cref{thm:OptimalExponentNF} for~$s = \mathrm{TE}$ and by \eqref{eq:NFClassGeometricTM} in the proof of \cref{thm:OptimalExponentNFTM} for~$s = \mathrm{TM}$, there exist~$C \in \reals_{>0}$ and~$q \in \reals$ with~$0 < q < 1$ such that, for every~$\ell \in \mathbb{N}$,
 \begin{equation}
   \sigma^s_\ell(R) \leq C\,q^\ell.
   \label{eq:NFGeometricDecay}
 \end{equation}
-In particular, $\sigma^s_\ell(R)$ tends to zero as $\ell \to \infty$, so \cref{lem:NFTruncationError} applies.
+In particular,~$\sigma^s_\ell(R)$ tends to zero as~$\ell \to \infty$, so \cref{lem:NFTruncationError} applies.
 
 \proofstep{Error Bound.}
-Let $\pi$ be the polynomial of \eqref{eq:NFTruncationPolynomial}, let $M \in \mathbb{N}$ with $M \geq 4$, and let $L_M$ be the degree of \eqref{eq:NFLargestDegree}, which satisfies the hypothesis of \cref{lem:NFTruncationError} with $L = L_M$ by its definition.
-Since $q^\ell$ decreases with increasing $\ell \in \mathbb{N}$ and $L_M + 1$ is at least half the square root of $M$ by \eqref{eq:NFLargestDegreeLower},
+Let~$\pi$ be the polynomial of \eqref{eq:NFTruncationPolynomial}, let~$M \in \mathbb{N}$ with~$M \geq 4$, and let~$L_M$ be the degree of \eqref{eq:NFLargestDegree}, which satisfies the hypothesis of \cref{lem:NFTruncationError} with~$L = L_M$ by its definition.
+Since~$q^\ell$ decreases with increasing~$\ell \in \mathbb{N}$ and~$L_M + 1$ is at least half the square root of~$M$ by \eqref{eq:NFLargestDegreeLower},
 \begin{equation}
   \varepsilon^\pi_{\mathcal{K}^s_R,\dict^s_R}(M)
   \overset{\eqref{eq:NFTruncationRate}}{\leq} \max_{\ell > L_M} \sigma^s_\ell(R)
@@ -313,27 +289,18 @@ Since $q^\ell$ decreases with increasing $\ell \in \mathbb{N}$ and $L_M + 1$ is 
 \end{equation}
 
 \proofstep{Effective Rate.}
-Let $\gamma \in \reals_{>0}$.
-The right-hand side of \eqref{eq:NFEffectiveErrorOut} is in $O(M^{-\gamma})$ as $M \to \infty$, because
+Let~$\gamma \in \reals_{>0}$.
+Since~$q^{\sqrt{M}/2}$ decays faster than every power of~$M$,\footnote{This is \cref{lem:ExpBeatsPower} in the appendix with~$c = 1/2$; its proof is verified in Lean.}
 \begin{equation}
   M^{\gamma}\,q^{\sqrt{M}/2}
-  \to 0
-  \qquad\text{as } M \to \infty.
+  \xrightarrow{M\to\infty} 0,
   \label{eq:NFExponentialBeatsPower}
 \end{equation}
-The limit \eqref{eq:NFExponentialBeatsPower} holds because
-\begin{equation}
-  M^{\gamma}\,q^{\sqrt{M}/2} = 4^{\gamma}\,t^{2\gamma}\,q^{t},
-  \qquad
-  t \define \frac{1}{2}\sqrt{M},
-  \label{eq:NFSubstitution}
-\end{equation}
-where $t$ tends to infinity as $M \to \infty$, and because every fixed power of $t$ times $q^t$ tends to zero as $t \to \infty$, since $q$ is positive and smaller than one.
-The polynomial $\pi$ does not depend on $\gamma$.
-By \eqref{eq:effective_exponent}, the effective best $M$-term approximation rate is therefore at least $\gamma$ for every $\gamma \in \reals_{>0}$, so it is infinite.
+so the right-hand side of \eqref{eq:NFEffectiveErrorOut} is in~$O(M^{-\gamma})$ as~$M \to \infty$.
+The polynomial~$\pi$ does not depend on~$\gamma$, so by \eqref{eq:effective_exponent} the effective best~$M$-term approximation rate is at least~$\gamma$ for every~$\gamma \in \reals_{>0}$, hence infinite.
 
 \proofstep{Optimality.}
-The optimal exponent is infinite by \cref{thm:OptimalExponentNF}~(i) for $s = \mathrm{TE}$ and by \cref{thm:OptimalExponentNFTM}~(i) for $s = \mathrm{TM}$.
+The optimal exponent is infinite by \cref{thm:OptimalExponentNF}~(i) for~$s = \mathrm{TE}$ and by \cref{thm:OptimalExponentNFTM}~(i) for~$s = \mathrm{TM}$.
 Hence
 \begin{equation}
   \effexp(\mathcal{K}^s_R,\dict^s_R) = \infty
@@ -342,18 +309,18 @@ Hence
   \label{eq:NFBothInfinite}
 \end{equation}
 which is \eqref{eq:EffectiveExponentNF_out}.
-By the same two theorems, $\mathcal{K}^s_R$ is compact, so it is optimally representable by $\dict^s_R$ in the sense of \cref{def:optimal_dictionary}.
+By the same two theorems,~$\mathcal{K}^s_R$ is compact, so it is optimally representable by~$\dict^s_R$ in the sense of \cref{def:optimal_dictionary}.
 \end{proof}
 
 \subsection{TE Near Fields on the Source Boundary}
 
-As shown in \cref{thm:EffectiveExponentNF}, on every sphere outside the ball $B_a$ the near-field classes (\cref{def:NearFieldClasses}) are optimally representable (\cref{def:optimal_dictionary}) by their multipole dictionaries (\cref{def:NFDictionary}), and both exponents are infinite.
-This subsection treats the TE near-field class on the boundary of the ball $B_a$, whose optimal exponent (\cref{def:CodeLength}) is finite by \cref{thm:OptimalExponentNF}.
-The following theorem bounds the effective best $M$-term approximation rate (\cref{def:effective_exponent}) of this class from below and its optimal exponent from above.
+As shown in \cref{thm:EffectiveExponentNF}, on every sphere outside the ball~$B_a$ the near-field classes (\cref{def:NearFieldClasses}) are optimally representable (\cref{def:optimal_dictionary}) by their multipole dictionaries (\cref{def:NFDictionary}), and both exponents are infinite.
+This subsection treats the TE near-field class on the boundary of the ball~$B_a$, whose optimal exponent (\cref{def:CodeLength}) is finite by \cref{thm:OptimalExponentNF}.
+The following theorem bounds the effective best~$M$-term approximation rate (\cref{def:effective_exponent}) of this class from below and its optimal exponent from above.
 
-\begin{theorem}[Effective Best $M$-Term Approximation Rate of the TE Near Fields on the Source Boundary]
+\begin{leantheorem}[Effective Best~$M$-Term Approximation Rate of the TE Near Fields on the Source Boundary]
 \label{thm:EffectiveExponentNFBoundary}
-Let $R = a$, let $\mathcal{K}\TE_a$ be the TE near-field class on $S_a$ (\cref{def:NearFieldClasses}), let $\dict\TE_a$ be the multipole dictionary of type $\mathrm{TE}$ on $S_a$ (\cref{def:NFDictionary}), and let $\eta \in \reals_{>0}$.
+Let~$R = a$, let~$\mathcal{K}\TE_a$ be the TE near-field class on~$S_a$ (\cref{def:NearFieldClasses}), let~$\dict\TE_a$ be the multipole dictionary of type~$\mathrm{TE}$ on~$S_a$ (\cref{def:NFDictionary}), and let~$\eta \in \reals_{>0}$.
 Then
 \begin{equation}
   \frac{3}{4} + \eta
@@ -362,35 +329,50 @@ Then
   \geq \frac{3}{4}.
   \label{eq:EffectiveExponentNF_boundary}
 \end{equation}
-\end{theorem}
+\end{leantheorem}
 \begin{proof}
 The proof shows the three inequalities from right to left: the first one with the linear truncation (\cref{def:NFLinearTruncation}), the second one with \cref{thm:effexp_le_optexp}, and the third one with the lower bound on the minimax code length in \cref{thm:OptimalExponentNF}.
 
-\proofstep{Lower Bound on the Effective Best $M$-Term Approximation Rate.}
-By the two-sided bound \eqref{eq:NF_boundary_twosided} in the proof of \cref{thm:OptimalExponentNF}, there exists a constant $c_2 \in \reals_{>0}$ such that, for every $\ell \in \mathbb{N}$,
+\proofstep{Lower Bound on the Effective Best~$M$-Term Approximation Rate.}
+By the two-sided bound \eqref{eq:NF_boundary_twosided} in the proof of \cref{thm:OptimalExponentNF}, there exists a constant~$c_2 \in \reals_{>0}$ such that, for every~$\ell \in \mathbb{N}$,
 \begin{equation}
   \sigma\TE_\ell(a) \leq c_2\,\ell^{-3/2}.
   \label{eq:NFBoundaryUpper}
 \end{equation}
-In particular, $\sigma\TE_\ell(a)$ tends to zero as $\ell \to \infty$, so \cref{lem:NFTruncationError} applies.
-Let $\pi$ be the polynomial of \eqref{eq:NFTruncationPolynomial} with $s = \mathrm{TE}$ and $R = a$, let $M \in \mathbb{N}$ with $M \geq 4$, and let $L_M$ be the degree of \eqref{eq:NFLargestDegree}.
-Since $\ell^{-3/2}$ decreases with increasing $\ell \in \mathbb{N}$ and $L_M + 1$ is at least half the square root of $M$ by \eqref{eq:NFLargestDegreeLower},
+In particular,~$\sigma\TE_\ell(a)$ tends to zero as~$\ell \to \infty$, so \cref{lem:NFTruncationError} applies.
+Let~$\pi$ be the polynomial of \eqref{eq:NFTruncationPolynomial} with~$s = \mathrm{TE}$ and~$R = a$, let~$M \in \mathbb{N}$ with~$M \geq 4$, and let~$L_M$ be the degree of \eqref{eq:NFLargestDegree}.
+Every degree~$\ell > L_M$ satisfies~$\ell \geq L_M + 1$, and~$t \mapsto t^{-3/2}$ is decreasing on~$\reals_{>0}$, so
+\begin{equation}
+  \sigma\TE_\ell(a)
+  \overset{\eqref{eq:NFBoundaryUpper}}{\leq} c_2\,\ell^{-3/2}
+  \leq c_2\,(L_M+1)^{-3/2}
+  \qquad\text{for every } \ell > L_M.
+  \label{eq:NFBoundaryTailDegree}
+\end{equation}
+By \eqref{eq:NFLargestDegreeLower},~$L_M + 1 \geq \sqrt{M}/2$, and since~$t \mapsto t^{-3/2}$ is decreasing,
+\begin{equation}
+  (L_M+1)^{-3/2}
+  \leq \del{\frac{\sqrt{M}}{2}}^{-3/2}
+  = 2^{3/2}\, M^{-3/4}.
+  \label{eq:NFBoundaryDegreeToM}
+\end{equation}
+Together,
 \begin{equation}
   \varepsilon^\pi_{\mathcal{K}\TE_a,\dict\TE_a}(M)
   \overset{\eqref{eq:NFTruncationRate}}{\leq} \max_{\ell > L_M} \sigma\TE_\ell(a)
-  \overset{\eqref{eq:NFBoundaryUpper}}{\leq} c_2\,(L_M+1)^{-3/2}
-  \overset{\eqref{eq:NFLargestDegreeLower}}{\leq} 2^{3/2}\, c_2\, M^{-3/4}.
+  \overset{\eqref{eq:NFBoundaryTailDegree}}{\leq} c_2\,(L_M+1)^{-3/2}
+  \overset{\eqref{eq:NFBoundaryDegreeToM}}{\leq} 2^{3/2}\, c_2\, M^{-3/4}.
   \label{eq:NFEffectiveErrorBoundary}
 \end{equation}
-Hence the left-hand side of \eqref{eq:NFEffectiveErrorBoundary} is in $O(M^{-3/4})$ as $M \to \infty$, and \eqref{eq:effective_exponent} gives
+Hence the left-hand side of \eqref{eq:NFEffectiveErrorBoundary} is in~$O(M^{-3/4})$ as~$M \to \infty$, and \eqref{eq:effective_exponent} gives
 \begin{equation}
   \effexp(\mathcal{K}\TE_a,\dict\TE_a) \geq \frac{3}{4}.
   \label{eq:NFBoundaryEffLower}
 \end{equation}
 
 \proofstep{Comparison with the Optimal Exponent.}
-By \cref{thm:OptimalExponentNF}~(ii), the set $\mathcal{K}\TE_a$ is compact.
-Hence the effective best $M$-term approximation rate is at most the optimal exponent by \cref{thm:effexp_le_optexp}, and together with \eqref{eq:NFBoundaryEffLower} this yields
+By \cref{thm:OptimalExponentNF}~(ii), the set~$\mathcal{K}\TE_a$ is compact.
+Hence the effective best~$M$-term approximation rate is at most the optimal exponent by \cref{thm:effexp_le_optexp}, and together with \eqref{eq:NFBoundaryEffLower} this yields
 \begin{equation}
   \optexp(\mathcal{K}\TE_a)
   \geq \effexp(\mathcal{K}\TE_a,\dict\TE_a)
@@ -399,13 +381,13 @@ Hence the effective best $M$-term approximation rate is at most the optimal expo
 \end{equation}
 
 \proofstep{Upper Bound on the Optimal Exponent.}
-By the lower bound in \eqref{eq:OptimalExponentNF_length}, there exists a constant $c \in \reals_{>0}$ such that, for all sufficiently small $\varepsilon \in \reals_{>0}$,
+By the lower bound in \eqref{eq:OptimalExponentNF_length}, there exists a constant~$c \in \reals_{>0}$ such that, for all sufficiently small~$\varepsilon \in \reals_{>0}$,
 \begin{equation}
   \codelen(\varepsilon,\mathcal{K}\TE_a) \geq c\,\varepsilon^{-4/3}.
   \label{eq:NFBoundaryCodeLengthLower}
 \end{equation}
-Let $\gamma \in \reals$ with $\gamma \geq 3/4 + \eta$.
-If $\codelen(\varepsilon,\mathcal{K}\TE_a)$ were in $O(\varepsilon^{-1/\gamma})$ as $\varepsilon \to 0$, then there would exist a constant $C \in \reals_{>0}$ such that, for all sufficiently small $\varepsilon \in \reals_{>0}$,
+Let~$\gamma \in \reals$ with~$\gamma \geq 3/4 + \eta$.
+If~$\codelen(\varepsilon,\mathcal{K}\TE_a)$ were in~$O(\varepsilon^{-1/\gamma})$ as~$\varepsilon \to 0$, then there would exist a constant~$C \in \reals_{>0}$ such that, for all sufficiently small~$\varepsilon \in \reals_{>0}$,
 \begin{equation}
   c\,\varepsilon^{-4/3}
   \overset{\eqref{eq:NFBoundaryCodeLengthLower}}{\leq} \codelen(\varepsilon,\mathcal{K}\TE_a)
@@ -414,8 +396,8 @@ If $\codelen(\varepsilon,\mathcal{K}\TE_a)$ were in $O(\varepsilon^{-1/\gamma})$
   \frac{c}{C} \leq \varepsilon^{4/3 - 1/\gamma}.
   \label{eq:NFBoundaryOptContradiction}
 \end{equation}
-This is impossible, because $\gamma$ is larger than $3/4$, so the exponent of $\varepsilon$ on the right-hand side of the last inequality in \eqref{eq:NFBoundaryOptContradiction} is positive, and this right-hand side tends to zero as $\varepsilon \to 0$.
-Hence no $\gamma \in \reals$ with $\gamma \geq 3/4 + \eta$ belongs to the set in the definition \eqref{eq:OptimalExponent} of the optimal exponent, and the supremum of this set satisfies
+This is impossible, because~$\gamma$ is larger than~$3/4$, so the exponent of~$\varepsilon$ on the right-hand side of the last inequality in \eqref{eq:NFBoundaryOptContradiction} is positive, and this right-hand side tends to zero as~$\varepsilon \to 0$.
+Hence no~$\gamma \in \reals$ with~$\gamma \geq 3/4 + \eta$ belongs to the set in the definition \eqref{eq:OptimalExponent} of the optimal exponent, and the supremum of this set satisfies
 \begin{equation}
   \optexp(\mathcal{K}\TE_a) \leq \frac{3}{4} + \eta.
   \label{eq:NFBoundaryOptUpper}
@@ -423,58 +405,38 @@ Hence no $\gamma \in \reals$ with $\gamma \geq 3/4 + \eta$ belongs to the set in
 The inequalities \eqref{eq:NFBoundaryOptUpper} and \eqref{eq:NFBoundaryChain} together are \eqref{eq:EffectiveExponentNF_boundary}.
 \end{proof}
 
-The number $\eta \in \reals_{>0}$ in \cref{thm:EffectiveExponentNFBoundary} is arbitrary, while the two exponents in \eqref{eq:EffectiveExponentNF_boundary} do not depend on it.
+The number~$\eta \in \reals_{>0}$ in \cref{thm:EffectiveExponentNFBoundary} is arbitrary, while the two exponents in \eqref{eq:EffectiveExponentNF_boundary} do not depend on it.
 The following corollary uses this to determine both exponents.
 
-\begin{corrolary}[Optimality of the Multipoles on the Source Boundary]
+\begin{leancorrolary}[Optimality of the Multipoles on the Source Boundary]
 \label[corrolary]{cor:EffectiveExponentNFBoundary}
-Let $R = a$, let $\mathcal{K}\TE_a$ be the TE near-field class on $S_a$ (\cref{def:NearFieldClasses}), and let $\dict\TE_a$ be the multipole dictionary of type $\mathrm{TE}$ on $S_a$ (\cref{def:NFDictionary}).
+Let~$R = a$, let~$\mathcal{K}\TE_a$ be the TE near-field class on~$S_a$ (\cref{def:NearFieldClasses}), and let~$\dict\TE_a$ be the multipole dictionary of type~$\mathrm{TE}$ on~$S_a$ (\cref{def:NFDictionary}).
 Then
 \begin{equation}
   \optexp(\mathcal{K}\TE_a) = \effexp(\mathcal{K}\TE_a, \dict\TE_a) = \frac{3}{4},
   \label{eq:NFBoundaryOptimality}
 \end{equation}
-so $\mathcal{K}\TE_a$ is optimally representable by $\dict\TE_a$ (\cref{def:optimal_dictionary}).
-\end{corrolary}
+so~$\mathcal{K}\TE_a$ is optimally representable by~$\dict\TE_a$ (\cref{def:optimal_dictionary}).
+\end{leancorrolary}
 \begin{proof}
-The proof derives a contradiction from the assumption that the two exponents differ and then determines their common value with the same argument.
-In this proof, $\optexp$ and $\effexp$ abbreviate $\optexp(\mathcal{K}\TE_a)$ and $\effexp(\mathcal{K}\TE_a, \dict\TE_a)$.
-By \eqref{eq:EffectiveExponentNF_boundary}, the optimal exponent $\optexp$ is finite.
-Assume that $\optexp \neq \effexp$.
-Then
+In this proof,~$\optexp$ and~$\effexp$ abbreviate~$\optexp(\mathcal{K}\TE_a)$ and~$\effexp(\mathcal{K}\TE_a, \dict\TE_a)$.
+By \eqref{eq:EffectiveExponentNF_boundary}, every~$\eta \in \reals_{>0}$ satisfies
 \begin{equation}
-  \optexp \geq \effexp \geq \frac{3}{4},
-  \qquad
-  \optexp > \frac{3}{4},
+  \frac{3}{4} \leq \effexp \leq \optexp \leq \frac{3}{4} + \eta.
   \label{eq:NFBoundaryCorChain}
 \end{equation}
-where the first chain is contained in \eqref{eq:EffectiveExponentNF_boundary} and the last inequality follows from this chain and the assumption.
-Let
-\begin{equation}
-  \eta \define \frac{1}{2}\del{\optexp - \frac{3}{4}} \in \reals_{>0}.
-  \label{eq:NFBoundaryEta}
-\end{equation}
-Then \eqref{eq:EffectiveExponentNF_boundary} gives
-\begin{equation}
-  \optexp
-  \leq \frac{3}{4} + \eta
-  \overset{\eqref{eq:NFBoundaryEta}}{=} \frac{1}{2}\del{\optexp + \frac{3}{4}}
-  < \optexp,
-  \label{eq:NFBoundaryContradiction}
-\end{equation}
-which is a contradiction.
-Hence $\optexp = \effexp$.
-If $\optexp$ were larger than $3/4$, then the same choice \eqref{eq:NFBoundaryEta} of $\eta$ would again give the contradiction \eqref{eq:NFBoundaryContradiction}.
-Hence $\optexp$ is at most $3/4$, and together with \eqref{eq:EffectiveExponentNF_boundary} both exponents are equal to $3/4$, which is \eqref{eq:NFBoundaryOptimality}.
-The set $\mathcal{K}\TE_a$ is compact by \cref{thm:OptimalExponentNF}~(ii), so it is optimally representable by $\dict\TE_a$ in the sense of \cref{def:optimal_dictionary}.
+In particular,~$\optexp$ is finite.
+If~$\optexp > 3/4$, then~$\eta \define \frac{1}{2}\del{\optexp - \frac{3}{4}} \in \reals_{>0}$ would satisfy~$\optexp > \frac{3}{4} + \eta$, contradicting \eqref{eq:NFBoundaryCorChain}.
+Hence~$\optexp = 3/4$, and \eqref{eq:NFBoundaryCorChain} gives~$\effexp = 3/4$, which is \eqref{eq:NFBoundaryOptimality}.
+The set~$\mathcal{K}\TE_a$ is compact by \cref{thm:OptimalExponentNF}~(ii), so it is optimally representable by~$\dict\TE_a$ in the sense of \cref{def:optimal_dictionary}.
 \end{proof}
 
 \begin{figure}[H]
   \centering
   \input{figures/sa1_truncation_error_bounds}
-  \caption{The bounds on the error of the linear truncation in the proofs of \cref{thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary} for $M \in \set{4, \dots, 10^4}$, with the sequences $(2^{-\ell})_{\ell\in\mathbb{N}}$ for $R > a$ and $(\ell^{-3/2})_{\ell\in\mathbb{N}}$ for $R = a$ in place of the singular values, which satisfy \eqref{eq:NFGeometricDecay} with $C = 1$ and $q = 1/2$ and \eqref{eq:NFBoundaryUpper} with $c_2 = 1$.
-    The solid lines are the right-hand side of \eqref{eq:NFTruncationRate} for $L = L_M$, and the dashed lines are the bounds \eqref{eq:NFEffectiveErrorOut} and \eqref{eq:NFEffectiveErrorBoundary}.
-    On the logarithmic axes, the dashed line for $R = a$ is straight with slope $-3/4$, and the dashed line for $R > a$ bends downwards and eventually lies below every straight line with negative slope.}
+  \caption{The bounds on the error of the linear truncation in the proofs of \cref{thm:EffectiveExponentNF,thm:EffectiveExponentNFBoundary} for~$M \in \set{4, \dots, 10^4}$, with the sequences~$(2^{-\ell})_{\ell\in\mathbb{N}}$ for~$R > a$ and~$(\ell^{-3/2})_{\ell\in\mathbb{N}}$ for~$R = a$ in place of the singular values, which satisfy \eqref{eq:NFGeometricDecay} with~$C = 1$ and~$q = 1/2$ and \eqref{eq:NFBoundaryUpper} with~$c_2 = 1$.
+    The solid lines are the right-hand side of \eqref{eq:NFTruncationRate} for~$L = L_M$, and the dashed lines are the bounds \eqref{eq:NFEffectiveErrorOut} and \eqref{eq:NFEffectiveErrorBoundary}.
+    On the logarithmic axes, the dashed line for~$R = a$ is straight with slope~$-3/4$, and the dashed line for~$R > a$ bends downwards and eventually lies below every straight line with negative slope.}
   \label{fig:NFTruncationErrorBounds}
 \end{figure}
 

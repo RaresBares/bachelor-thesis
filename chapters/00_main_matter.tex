@@ -1,0 +1,33 @@
+% Related work: places the thesis in the context of earlier work, before the
+% roadmap and the background. It refers to no later result by number.
+\input{chapters/01_related_work}
+
+\chapter*{Roadmap}
+\addcontentsline{toc}{chapter}{Roadmap}
+\markboth{Roadmap}{Roadmap}
+\label{ch:roadmap}
+
+% The result chapters (Far Fields, Near Fields, Sampling of Far Fields,
+% Description Complexity) are generated from proofs/*.tex by .latexmkrc on
+% every build (build/proofs_index.tex), grouped by the "Part" field.
+\Cref{ch:background} introduces the notation, the setting, Maxwell's equations, spherical coordinates, spherical harmonics, spherical Bessel and Hankel functions, multipoles, plane waves, and the near-field and far-field operators that are used in the thesis, each object in a numbered definition.
+It precedes the three chapters that contain the results of the thesis.
+\Cref{ch:far_fields} treats far fields, \cref{ch:near_fields} treats near fields, and \cref{ch:sampling_of_far_fields} treats the sampling of far fields.
+\Cref{ch:conclusion} follows these three chapters and summarizes their results.
+Known results are stated in these chapters without proof, and their proofs are given in Appendix~\ref{app:proofs} or are cited.
+Appendix~\ref{ch:description_complexity} shows that the optimal exponent of the union and of the sum of two sets is the smaller of the two optimal exponents.
+Results marked with \leanmark{}, as in Lemma\leanmark{}, are, in addition, verified in the proof assistant Lean~4 with the library Mathlib, and the Lean files are in the folder \texttt{lean/} of the repository of this thesis.
+In these Lean proofs, the formulas of Olver et al.\ \cite{DLMF}\citeok{} that the proofs in this thesis cite and the results of this thesis that a proof uses without a Lean proof of their own are assumptions, and all other steps are verified.
+Each of the three result chapters ends with an overview of its results.
+\begin{center}
+  \input{figures/roadmap}
+\end{center}
+The preceding figure shows the dependencies between the results of these three chapters.
+Each box represents a section with results and contains the number and the title of this section.
+An arrow points from a section to a later section that uses its results, and not every use is shown by an arrow.
+Section~\ref{app:proof_11b_NearFieldCrashCourse} introduces the objects of the near fields and contains no results.
+
+% Background: notation, setting and all definitions the result chapters use.
+\input{chapters/02_background}
+
+\InputIfFileExists{build/proofs_index.tex}{}{\misspar{Proof index missing, build with latexmk}}

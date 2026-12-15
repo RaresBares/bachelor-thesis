@@ -44,326 +44,300 @@
 %    - "Far-Field Power Wave" from Alex's paper -> sampling theorem / sinc sampling: compare
 % =============================================================================
 
-As shown in \cref{thm:SphereInterpolation}, the interpolation operator (\cref{def:InterpolationOperator}) leaves every band-limited far field (\cref{def:BandLimited}) unchanged.
-Furthermore, as shown in \cref{thm:FarFieldRepresentation}, the far field of a current density $\vect{J} \in \currents$ (\cref{def:currents}) is a series in the normalized vector spherical harmonics (\cref{def:vsh}) whose coefficients contain the singular values of the far-field operator (\cref{def:far_field_operator}) as factors.
-This section bounds the error of the interpolation operator for the far fields of the current densities in the unit ball, which are in general not band-limited, in terms of these singular values.
-
-\subsection*{Notation}
-
-Throughout this section, $\currents$ denotes the space of current densities with norm $\norm{\cdot}_{\currents}$ and $\unitball$ its unit ball (\cref{def:currents}), $\farfields$ denotes the far-field space with inner product $\ip{\cdot}{\cdot}_{\farfields}$ and norm $\norm{\cdot}_{\farfields}$ (\cref{def:far_field_space}), and $\farop$ denotes the far-field operator (\cref{def:far_field_operator}).
-The wavenumber and the wave impedance are denoted by $k \in \reals_{>0}$ and $Z \in \reals_{>0}$ (\cref{def:wavenumber}), and the radius of the ball $B_a$ by $a \in \reals_{>0}$ (\cref{def:geometry}).
-The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
-The modulus of a complex number and the Euclidean norm of a vector in $\complexset^3$ are both denoted by $\abs{\cdot}$, $\operatorname{Re}$ denotes the real part, and $\Herm$ denotes the Hermitian transpose.
-The unit sphere is denoted by $S^2$, and its surface element by $\dif\Omega$ (\cref{def:geometry}).
-For $L \in \mathbb{N}$, the space of band-limited far fields with band limit $L$ is denoted by $\bandlim_L$ (\cref{def:BandLimited}), the vector sinc kernel by $\kernel_L$ (\cref{def:SincKernel}), and the interpolation operator by $\interp_L$ (\cref{def:InterpolationOperator}).
-For $L \in \mathbb{N}$, every element of $\bandlim_L$ is identified with its finite linear combination of normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), so that its value at every point of $S^2$ is defined.
-For $\ell \in \mathbb{N}$, the singular values of the far-field operator of \cref{thm:FFSingularValues} are denoted by $\sigma\TE_\ell$ and $\sigma\TM_\ell$.
-For $n \in \mathbb{N}$, the double factorial of $n$ is denoted by $n!!$ (\cref{def:double_factorial}).
-In every sum or maximum, $\ell$ ranges over positive integers, and an index $m$ without stated range ranges over $\set{-\ell, \dots, \ell}$.
+This section bounds the error of the interpolation operator (\cref{def:InterpolationOperator}) for the far fields of the current densities in the unit ball (\cref{def:currents}), which are in general not band-limited (\cref{def:BandLimited}).
+The bound is expressed by the singular values of the far-field operator (\cref{thm:FFSingularValues}).
 
 \subsection{Aliasing}
 
-As shown in \cref{cor:DiscreteInnerProduct}, the squared norm of a band-limited far field is equal to the weighted sum of the squared moduli of its values at the sampling points (\cref{def:SpherePoints}).
-This subsection bounds the norm of the interpolant of a continuous tangential field (\cref{def:InterpolationOperator}) by the values of this field at the sampling points.
-The following lemma states that, for a continuous tangential field that is not necessarily band-limited, this weighted sum is an upper bound for the squared norm of its interpolant.
-For scalar functions and the hyperinterpolation operator, a bound of this type is proved by Sloan \cite{Sloan1995}.
+This subsection bounds the norm of the interpolant of a continuous tangential field (\cref{def:InterpolationOperator}) by the values of this field at the sampling points (\cref{def:SpherePoints}).
+For scalar functions and the hyperinterpolation operator, a bound of this type is proved by Sloan \cite[Lem.~5 and Thm.~1]{Sloan1995}\citeok.
 
-\begin{lemma}[Aliasing Bound]
+\begin{leanlemma}[Aliasing Bound]
 \label[lemma]{lem:AliasingBound}
-Let $L \in \mathbb{N}$, let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}, and let $\vect{G}$ be a continuous tangential field on $S^2$.
+Let~$L \in \mathbb{N}$, let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}, and let~$\vect{G}$ be a continuous tangential field on~$S^2$.
 Then
 \begin{equation}
   \norm{\interp_L\vect{G}}_{\farfields}^2 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2.
   \label{eq:AliasingBound}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
-The proof expands a nonnegative weighted sum of the squared differences between $\vect{G}$ and its interpolant $\interp_L\vect{G}$ at the sampling points, and it expresses the mixed term and the term that contains only $\interp_L\vect{G}$ by the squared norm of $\interp_L\vect{G}$.
-In this proof, $\norm{\cdot}$ denotes the norm of $\farfields$.
-The weights $w_q$ are positive by \cref{lem:SpherePointsProperties}.
-Hence
-\begin{equation}
-  0 \leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2.
-  \label{eq:AliasingNonnegative}
-\end{equation}
-By \eqref{eq:InterpolationProjection}, the interpolant $\interp_L\vect{G}$ lies in $\bandlim_L$.
+The proof expands a weighted sum of squared differences at the sampling points.
+In this proof,~$\norm{\cdot}$ denotes the norm of~$\farfields$, and~$\vect{H} \define \interp_L\vect{G}$ denotes the interpolant of~$\vect{G}$, which lies in~$\bandlim_L$ by \eqref{eq:InterpolationProjection}.
 
 \proofstep{Mixed Term.}
-By \eqref{eq:SincKernelProperties}, the kernel is Hermitian, so, for every $\hat{\vect{r}} \in S^2$ and every $q \in \set{1, \dots, Q}$,
+By \eqref{eq:SincKernelProperties}, the kernel is Hermitian, so, for every~$\hat{\vect{r}} \in S^2$ and every~$q \in \set{1, \dots, Q}$,
 \begin{equation}
   \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\Herm = \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q).
   \label{eq:AliasingKernelHermitian}
 \end{equation}
-The reproducing property (\cref{lem:SincKernelReproducing}) applies to $\interp_L\vect{G} \in \bandlim_L$.
-Since the sum over $q$ is finite, it can be exchanged with the integral, and
+Hence
 \begin{align}
-  \sum_{q=1}^{Q} w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q)
-  &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q \sbr{\int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,(\interp_L\vect{G})(\hat{\vect{r}})\dif\Omega}\Herm \vect{G}(\hat{\vect{p}}_q)
+  \sum_{q=1}^{Q} w_q\,\vect{H}(\hat{\vect{p}}_q)\Herm\,\vect{G}(\hat{\vect{p}}_q)
+  &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q \sbr{\int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,\vect{H}(\hat{\vect{r}})\dif\Omega}\Herm \vect{G}(\hat{\vect{p}}_q)
   \notag \\
-  &\overset{\eqref{eq:AliasingKernelHermitian}}{=} \sum_{q=1}^{Q} w_q \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\dif\Omega\; \vect{G}(\hat{\vect{p}}_q)
+  &\overset{\eqref{eq:AliasingKernelHermitian}}{=} \sum_{q=1}^{Q} w_q \int_{S^2}\vect{H}(\hat{\vect{r}})\Herm\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\dif\Omega\; \vect{G}(\hat{\vect{p}}_q)
   \notag \\
-  &= \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)\dif\Omega
+  &= \int_{S^2}\vect{H}(\hat{\vect{r}})\Herm \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)\dif\Omega
   \notag \\
-  &\overset{\eqref{eq:InterpolationOperator}}{=} \int_{S^2}(\interp_L\vect{G})(\hat{\vect{r}})\Herm\,(\interp_L\vect{G})(\hat{\vect{r}})\dif\Omega
-  \notag \\
-  &= \norm{\interp_L\vect{G}}^2.
+  &\overset{\eqref{eq:InterpolationOperator}}{=} \int_{S^2}\vect{H}(\hat{\vect{r}})\Herm\,\vect{H}(\hat{\vect{r}})\dif\Omega
+  = \norm{\vect{H}}^2.
   \label{eq:AliasingMixed}
 \end{align}
+The first step is the reproducing property (\cref{lem:SincKernelReproducing}) for~$\vect{H} \in \bandlim_L$, and the last step is the definition of the norm of~$\farfields$.
+The third step exchanges the finite sum over~$q$ with the integral.
+This is allowed because the integrands are continuous on the compact set~$S^2$ and hence integrable:~$\vect{H}$ and, by \cref{lem:SincKernelProperties}, the columns of~$\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)$ as functions of~$\hat{\vect{r}}$ lie in~$\bandlim_L$, and every element of~$\bandlim_L$ is continuous by \cref{lem:InterpolationProjection}.
 
 \proofstep{Quadratic Term in the Interpolant.}
-Since $\interp_L\vect{G} \in \bandlim_L$, \cref{cor:DiscreteInnerProduct} with $\vect{X} = \vect{Y} = \interp_L\vect{G}$ gives
+Since~$\vect{H} \in \bandlim_L$, \cref{cor:DiscreteInnerProduct} with~$\vect{X} = \vect{Y} = \vect{H}$ gives
 \begin{equation}
-  \sum_{q=1}^{Q} w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2 = \norm{\interp_L\vect{G}}^2.
+  \sum_{q=1}^{Q} w_q\abs{\vect{H}(\hat{\vect{p}}_q)}^2
+  = \sum_{q=1}^{Q} w_q\,\vect{H}(\hat{\vect{p}}_q)\Herm\vect{H}(\hat{\vect{p}}_q)
+  \overset{\eqref{eq:DiscreteInnerProduct}}{=} \ip{\vect{H}}{\vect{H}}_{\farfields}
+  = \norm{\vect{H}}^2.
   \label{eq:AliasingPure}
 \end{equation}
 
-\proofstep{Expansion of the Square.}
-All $\vect{a}, \vect{b} \in \complexset^3$ satisfy
+\proofstep{Conclusion.}
+All~$\vect{a}, \vect{b} \in \complexset^3$ satisfy
 \begin{equation}
   \abs{\vect{a}-\vect{b}}^2 = \abs{\vect{a}}^2 - 2\operatorname{Re}\vect{b}\Herm\vect{a} + \abs{\vect{b}}^2.
   \label{eq:SquareExpansion}
 \end{equation}
-Since the weights are real, it follows that
+The weights are positive by \cref{lem:SpherePointsProperties}, so
 \begin{align}
-  0 &\overset{\eqref{eq:AliasingNonnegative}}{\leq} \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - (\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  0 &\leq \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q) - \vect{H}(\hat{\vect{p}}_q)}^2
   \notag \\
   &\overset{\eqref{eq:SquareExpansion}}{=} \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2
-  - 2\operatorname{Re}\sum_{q=1}^{Q} w_q\,(\interp_L\vect{G})(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)
-  + \sum_{q=1}^{Q} w_q\abs{(\interp_L\vect{G})(\hat{\vect{p}}_q)}^2
+  - 2\operatorname{Re}\sum_{q=1}^{Q} w_q\,\vect{H}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)
+  + \sum_{q=1}^{Q} w_q\abs{\vect{H}(\hat{\vect{p}}_q)}^2
   \notag \\
-  &\overset{\eqref{eq:AliasingMixed},\,\eqref{eq:AliasingPure}}{=} \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\norm{\interp_L\vect{G}}^2 + \norm{\interp_L\vect{G}}^2
+  &\overset{\eqref{eq:AliasingMixed},\,\eqref{eq:AliasingPure}}{=} \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - 2\norm{\vect{H}}^2 + \norm{\vect{H}}^2
   \notag \\
-  &= \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - \norm{\interp_L\vect{G}}^2.
+  &= \sum_{q=1}^{Q} w_q\abs{\vect{G}(\hat{\vect{p}}_q)}^2 - \norm{\vect{H}}^2,
   \label{eq:AliasingExpanded}
 \end{align}
-Rearranging \eqref{eq:AliasingExpanded} gives \eqref{eq:AliasingBound}.
+where the second step also uses that the weights are real.
+Rearranging \eqref{eq:AliasingExpanded} and inserting~$\vect{H} = \interp_L\vect{G}$ gives \eqref{eq:AliasingBound}.
 \end{proof}
-
-The right-hand side of \eqref{eq:AliasingBound} depends only on the values of the field at the sampling points.
-Hence a field whose values at the sampling points are small has an interpolant with a small norm, even if the field itself is not band-limited.
 
 \subsection{Interpolation Error}
 
-As shown in \cref{lem:AliasingBound}, the squared norm of the interpolant of a continuous tangential field (\cref{def:InterpolationOperator}) is at most the weighted sum of the squared moduli of its values at the sampling points (\cref{def:SpherePoints}).
-This subsection applies this bound to the part of the far field of a current density in the unit ball that is orthogonal to the band-limited far fields (\cref{def:BandLimited}).
-The following definition introduces this part of a far field and the sum of the squared singular values of the far-field operator (\cref{thm:FFSingularValues}) whose degree is larger than the band limit.
+This subsection applies \cref{lem:AliasingBound} to the part of the far field of a current density in the unit ball that is orthogonal to the band-limited far fields (\cref{def:BandLimited}).
+The following definition introduces this part and the sum of the squared singular values of the far-field operator (\cref{thm:FFSingularValues}) with degree larger than the band limit.
 
 \begin{definition}[Tail of a Far Field and Tail Sum]
 \label{def:FarFieldTail}
-Let $\vect{F} \in \farfields$.
-For $L \in \mathbb{N}$, the band-limited part of $\vect{F}$ with band limit $L$ is the orthogonal projection $\vect{F}_{\leq L}$ of $\vect{F}$ onto $\bandlim_L$, and $\vect{F}_{\leq 0} \define \vect{0}$.
-For $L \in \mathbb{N}_0$, the tail of $\vect{F}$ above the band limit $L$ is the difference
+Let~$\vect{F} \in \farfields$.
+For~$L \in \mathbb{N}$, the band-limited part of~$\vect{F}$ with band limit~$L$ is the orthogonal projection~$\vect{F}_{\leq L}$ of~$\vect{F}$ onto~$\bandlim_L$, and~$\vect{F}_{\leq 0} \define \vect{0}$.
+For~$L \in \mathbb{N}_0$, the tail of~$\vect{F}$ above the band limit~$L$ is the difference
 \begin{equation}
   \vect{F}_{>L} \define \vect{F} - \vect{F}_{\leq L}.
   \label{eq:FarFieldTail}
 \end{equation}
-For $L \in \mathbb{N}_0$, the tail sum $S_L$ is the nonnegative square root of the sum of the squared singular values of the far-field operator with degree larger than $L$, each counted with the multiplicity $2\ell+1$ of its degree $\ell$,
+For~$L \in \mathbb{N}_0$, the tail sum~$S_L$ is the nonnegative square root of the sum of the squared singular values of the far-field operator with degree larger than~$L$, each counted with the multiplicity~$2\ell+1$ of its degree~$\ell$,
 \begin{equation}
   S_L^2 \define \sum_{\ell > L} (2\ell+1)\del{ (\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2 },
   \label{eq:SL}
 \end{equation}
-and $S_L \define \infty$ if this series diverges.
+and~$S_L \define \infty$ if this series diverges.
 \end{definition}
 
-The tail $\vect{F}_{>L}$ is the part of $\vect{F}$ that is orthogonal to $\bandlim_L$, and the tail sum $S_L$ depends only on the singular values and not on $\vect{F}$.
 The following lemma states that the tail sums are finite and tend to zero.
 
-\begin{lemma}[Finiteness of the Tail Sums]
+\begin{leanlemma}[Finiteness of the Tail Sums]
 \label[lemma]{lem:TailSumFinite}
-Let $S_L$ with $L \in \mathbb{N}_0$ be the tail sums (\cref{def:FarFieldTail}).
-Then $S_L$ is finite for every $L \in \mathbb{N}_0$, and $S_L$ tends to zero as $L \to \infty$.
-\end{lemma}
+Let~$S_L$ with~$L \in \mathbb{N}_0$ be the tail sums (\cref{def:FarFieldTail}).
+Then~$S_L$ is finite for every~$L \in \mathbb{N}_0$, and~$S_L$ tends to zero as~$L \to \infty$.
+\end{leanlemma}
 \begin{proof}
 The proof bounds the terms of the series \eqref{eq:SL} by a convergent series.
-By \cref{cor:FFSingularValuesGeometric} with the ratio $\tfrac{1}{2}$, there exists a constant $C_{1/2} \in \reals_{>0}$ such that every $\ell \in \mathbb{N}$ satisfies
-\begin{equation}
+
+\proofstep{Bound on the Terms.}
+By \cref{cor:FFSingularValuesGeometric} with the ratio~$\tfrac{1}{2}$, there exists a constant~$C_{1/2} \in \reals_{>0}$ such that every~$\ell \in \mathbb{N}$ satisfies
+\begin{align}
   (2\ell+1)\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
-  \overset{\eqref{eq:FFSVGeometric}}{\leq} 2C_{1/2}^2\,(2\ell+1)\,4^{-\ell}.
+  &\overset{\eqref{eq:FFSVGeometric}}{\leq} (2\ell+1)\del{\del{C_{1/2}\,2^{-\ell}}^2 + \del{C_{1/2}\,2^{-\ell}}^2}
+  \notag \\
+  &= 2C_{1/2}^2\,(2\ell+1)\,4^{-\ell}.
   \label{eq:SLTermBound}
+\end{align}
+
+\proofstep{Convergence.}
+For every~$\ell \in \mathbb{N}$, the quotient of two consecutive terms of the right-hand side of \eqref{eq:SLTermBound} satisfies
+\begin{equation}
+  \frac{2C_{1/2}^2\,(2\ell+3)\,4^{-\ell-1}}{2C_{1/2}^2\,(2\ell+1)\,4^{-\ell}}
+  = \frac{1}{4}\cdot\frac{2\ell+3}{2\ell+1}
+  = \frac{1}{4}\del{1 + \frac{2}{2\ell+1}}
+  \leq \frac{1}{4}\del{1 + \frac{2}{3}}
+  = \frac{5}{12}.
 \end{equation}
-The series over $\ell \in \mathbb{N}$ of the right-hand side of \eqref{eq:SLTermBound} converges by the ratio test, so the series \eqref{eq:SL} converges for $L = 0$.
-Hence $S_L$ is finite for every $L \in \mathbb{N}_0$, and $S_L$ tends to zero as $L \to \infty$, because $S_L^2$ is a remainder of the convergent series $S_0^2$.
+Hence the series over~$\ell \in \mathbb{N}$ of the right-hand side of \eqref{eq:SLTermBound} converges by the ratio test.
+By the comparison test with \eqref{eq:SLTermBound}, the series \eqref{eq:SL} with~$L = 0$ converges, that is,~$S_0$ is finite.
+For every~$L \in \mathbb{N}_0$, the series~$S_L^2$ is the remainder of the convergent series~$S_0^2$ after its first~$L$ terms.
+Hence~$S_L$ is finite, and~$S_L$ tends to zero as~$L \to \infty$.
 \end{proof}
 
-The following lemma expresses the tail of the far field of a current density by the terms of degree larger than the band limit of the series in \cref{thm:FarFieldRepresentation}.
-
-\begin{lemma}[Expansion of the Tail]
-\label[lemma]{lem:TailExpansion}
-Let $\vect{J} \in \unitball$, let $\vect{F} \define \farop\vect{J}$, and let $x_{\ell m}, y_{\ell m} \in \complexset$ with $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ be the coefficients \eqref{eq:FarField_coefficients} of $\vect{J}$ in \cref{thm:FarFieldRepresentation}.
-Let $L \in \mathbb{N}_0$, and let $\vect{F}_{>L}$ be the tail of $\vect{F}$ above the band limit $L$ (\cref{def:FarFieldTail}).
-Then
+\begin{remark}[Expansion of the Tail]
+\label[remark]{rem:TailExpansion}
+Let~$\vect{J} \in \unitball$, let~$\vect{F} \define \farop\vect{J}$, and let~$x_{\ell m}, y_{\ell m} \in \complexset$ with~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$ be the coefficients \eqref{eq:FarField_coefficients} of~$\vect{J}$ in \cref{thm:FarFieldRepresentation}.
+By \cref{thm:FarFieldRepresentation},~$\vect{F}$ is a series in the normalized vector spherical harmonics~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$, which are orthonormal by \eqref{eq:VSHBasisFact}, and for~$L \in \mathbb{N}_0$ the projection~$\vect{F}_{\leq L}$ onto~$\bandlim_L$ (\cref{def:FarFieldTail}) consists of its terms with~$\ell \leq L$.
+Hence the tail~$\vect{F}_{>L} = \vect{F} - \vect{F}_{\leq L}$ consists of the remaining terms, and \eqref{eq:Bessel_coefficients} with~$\norm{\vect{J}}_{\currents} \leq 1$ bounds the coefficients,
 \begin{equation}
   \vect{F}_{>L} = \sum_{\ell>L,\,m}\sbr{\sigma\TE_\ell x_{\ell m}\vPhi_{\ell m} + \sigma\TM_\ell y_{\ell m}\vPsi_{\ell m}},
   \qquad
   \sum_{\ell,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2} \leq \norm{\vect{J}}_{\currents}^2 \leq 1,
   \label{eq:TailRepresentation}
 \end{equation}
-where the series converges in $\farfields$.
-\end{lemma}
-\begin{proof}
-The proof identifies the orthogonal projection $\vect{F}_{\leq L}$ with a part of the series of \cref{thm:FarFieldRepresentation}.
-By \cref{thm:FarFieldRepresentation}, the far field $\vect{F}$ is the series \eqref{eq:FarFieldRepresentation} in $\farfields$.
-The normalized vector spherical harmonics are orthonormal by \eqref{eq:VSHBasisFact}, and those with $\ell \leq L$ span $\bandlim_L$ by \eqref{eq:BandLimited}, so, for $L \in \mathbb{N}$, the projection $\vect{F}_{\leq L}$ consists of the terms of this series with $\ell \leq L$.
-For $L = 0$, the projection $\vect{F}_{\leq 0}$ is zero by \cref{def:FarFieldTail}, and no term of the series has a degree $\ell \leq 0$.
-Hence $\vect{F}_{>L}$ is the sum of the terms with $\ell > L$, which is the first statement in \eqref{eq:TailRepresentation}.
-Since, in addition, $\vect{J}$ lies in the unit ball, \eqref{eq:Bessel_coefficients} in \cref{thm:FarFieldRepresentation} gives the second statement in \eqref{eq:TailRepresentation}.
-\end{proof}
+where the series converges in~$\farfields$.
+\end{remark}
 
-The series \eqref{eq:TailRepresentation} converges in $\farfields$, which determines $\vect{F}_{>L}$ only up to a set of measure zero.
-The interpolation operator, however, uses the values at the sampling points.
+The interpolation operator uses the values of a field at the sampling points.
 The following lemma states that the tail is a continuous tangential field and bounds its values at every point by the tail sum.
 
-\begin{lemma}[Pointwise Bound on the Tail]
+\begin{leanlemma}[Pointwise Bound on the Tail]
 \label[lemma]{lem:TailPointwise}
-Let $\vect{J} \in \unitball$, let $\vect{F} \define \farop\vect{J}$, and let $x_{\ell m}, y_{\ell m} \in \complexset$ be the coefficients of \cref{lem:TailExpansion}.
-Let $L \in \mathbb{N}_0$, and let $\vect{F}_{>L}$ and $S_L$ be the tail of $\vect{F}$ above the band limit $L$ and the tail sum (\cref{def:FarFieldTail}).
-Then $\vect{F}_{>L}$ is a continuous tangential field on $S^2$, the series in \eqref{eq:TailRepresentation} converges to $\vect{F}_{>L}$ absolutely and uniformly on $S^2$, and every $\hat{\vect{r}} \in S^2$ satisfies
+Let~$\vect{J} \in \unitball$, let~$\vect{F} \define \farop\vect{J}$, and let~$x_{\ell m}, y_{\ell m} \in \complexset$ be the coefficients of \cref{rem:TailExpansion}.
+Let~$L \in \mathbb{N}_0$, and let~$\vect{F}_{>L}$ and~$S_L$ be the tail of~$\vect{F}$ above the band limit~$L$ and the tail sum (\cref{def:FarFieldTail}).
+Then~$\vect{F}_{>L}$ is a continuous tangential field on~$S^2$, the series in \eqref{eq:TailRepresentation} converges to~$\vect{F}_{>L}$ absolutely and uniformly on~$S^2$, and every~$\hat{\vect{r}} \in S^2$ satisfies
 \begin{equation}
   \abs{\vect{F}_{>L}(\hat{\vect{r}})}^2 \leq \frac{S_L^2}{4\pi}.
   \label{eq:TailPointwise}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
-The proof shows the continuity, bounds the terms of the series \eqref{eq:TailRepresentation} pointwise by the Cauchy--Schwarz inequality, and identifies the sum of the series with $\vect{F}_{>L}$ at every point.
+The proof shows that~$\vect{F}_{>L}$ is continuous, bounds the series \eqref{eq:TailRepresentation} by the tail sum, and identifies its sum with~$\vect{F}_{>L}$.
 
 \proofstep{Continuity.}
-By \eqref{eq:far_field_operator}, the value $\vect{F}(\hat{\vect{r}})$ is the image under the tangential projection $\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) of a constant multiple of an integral over $B_a$ whose integrand depends continuously on $\hat{\vect{r}} \in S^2$ and has the modulus $\abs{\vect{J}(\vect{r}')}$ at $\vect{r}' \in B_a$.
-This integral depends continuously on $\hat{\vect{r}}$ by the dominated convergence theorem, because $\vect{J}$ is square integrable and hence integrable over the bounded set $B_a$.
-The matrix $\matr{P}_{\hat{\vect{r}}}$ depends continuously on $\hat{\vect{r}}$ and projects onto the plane orthogonal to $\hat{\vect{r}}$, so the far field $\vect{F}$ is a continuous tangential field (\cref{def:InterpolationOperator}).
-For $L \in \mathbb{N}$, the projection $\vect{F}_{\leq L}$ is a finite linear combination of normalized vector spherical harmonics, which are continuous and tangential (\cref{def:vsh}).
-Hence the field $\vect{F}_{>L}$ is a continuous tangential field, and the function that maps $\hat{\vect{r}} \in S^2$ to $\abs{\vect{F}_{>L}(\hat{\vect{r}})}$ attains its maximum on the compact set $S^2$.
+By \eqref{eq:far_field_operator}, every~$\hat{\vect{r}} \in S^2$ satisfies
+\begin{equation}
+  \vect{F}(\hat{\vect{r}}) = c\, \matr{P}_{\hat{\vect{r}}} \int_{B_a} \vect{J}(\vect{r}')\, e^{-\mathrm{i}k\ip{\hat{\vect{r}}}{\vect{r}'}} \dif V'.
+\end{equation}
+The integrand depends continuously on~$\hat{\vect{r}}$ and is bounded by the integrable function~$\abs{\vect{J}}$, so the integral is continuous in~$\hat{\vect{r}}$ by dominated convergence.
+The tangential projection~$\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) is continuous in~$\hat{\vect{r}}$ and maps onto the plane orthogonal to~$\hat{\vect{r}}$, so~$\vect{F}$ is a continuous tangential field.
+The projection~$\vect{F}_{\leq L}$ is zero for~$L = 0$ and a continuous tangential field for~$L \in \mathbb{N}$ by \cref{lem:InterpolationProjection}, so~$\vect{F}_{>L} = \vect{F} - \vect{F}_{\leq L}$ is a continuous tangential field.
 
-\proofstep{Sums over the Orders.}
-Let $\hat{\vect{r}} \in S^2$.
-The singular values do not depend on $m$, so, for every $\ell \in \mathbb{N}$,
-\begin{align}
-  &\sum_{m=-\ell}^{\ell}\del{(\sigma\TE_\ell)^2\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
-  \notag \\
-  &\qquad= (\sigma\TE_\ell)^2 \sum_{m=-\ell}^{\ell}\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2 \sum_{m=-\ell}^{\ell}\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2
-  \notag \\
-  &\qquad\overset{\eqref{eq:SincKernelDiagonal}}{=} \frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}.
-  \label{eq:PointwiseOrderSum}
-\end{align}
-
-\proofstep{Uniform Convergence.}
-For $L' \in \mathbb{N}_0$ with $L' \geq L$, the Cauchy--Schwarz inequality, \eqref{eq:TailRepresentation} and \eqref{eq:PointwiseOrderSum} give
+\proofstep{Bound on the Series.}
+Let~$\hat{\vect{r}} \in S^2$ and~$L' \in \mathbb{N}_0$ with~$L' \geq L$.
+Then
 \begin{align}
   &\sum_{\ell>L',\,m}\sbr{\abs{x_{\ell m}}\,\sigma\TE_\ell\abs{\vPhi_{\ell m}(\hat{\vect{r}})} + \abs{y_{\ell m}}\,\sigma\TM_\ell\abs{\vPsi_{\ell m}(\hat{\vect{r}})}}
   \notag \\
-  &\qquad\leq \del{\sum_{\ell>L'}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}}^{1/2}
+  &\qquad\leq \del{\sum_{\ell>L',\,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}}^{1/2}
+  \notag \\
+  &\qquad\qquad\cdot \del{\sum_{\ell>L'}\sbr{(\sigma\TE_\ell)^2\sum_{m=-\ell}^{\ell}\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\sum_{m=-\ell}^{\ell}\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}}^{1/2}
+  \notag \\
+  &\qquad\overset{\eqref{eq:TailRepresentation},\,\eqref{eq:SincKernelDiagonal}}{\leq} \del{\sum_{\ell>L'}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}}^{1/2}
   \overset{\eqref{eq:SL}}{=} \frac{S_{L'}}{\sqrt{4\pi}}.
   \label{eq:PointwiseSeriesTail}
 \end{align}
-Since $S_{L'}$ tends to zero as $L' \to \infty$ by \cref{lem:TailSumFinite}, \eqref{eq:PointwiseSeriesTail} shows that the series in \eqref{eq:TailRepresentation} converges absolutely and uniformly on $S^2$.
-Its sum is therefore continuous on $S^2$, and it coincides with $\vect{F}_{>L}$ in $\farfields$, that is, almost everywhere on $S^2$, because the series converges to $\vect{F}_{>L}$ in $\farfields$ by \eqref{eq:TailRepresentation} and uniform convergence on $S^2$ implies convergence in $\farfields$.
-Two continuous functions on $S^2$ that coincide almost everywhere coincide at every point, because every nonempty open subset of $S^2$ has positive surface measure.
-Hence $\vect{F}_{>L}(\hat{\vect{r}})$ is the sum of the series in \eqref{eq:TailRepresentation} at $\hat{\vect{r}}$.
+The first step is the Cauchy--Schwarz inequality, with the singular values taken out of the sums over~$m$.
+The second step bounds the first factor by~$1$ with the second statement in \eqref{eq:TailRepresentation} and evaluates the sums over~$m$ by \eqref{eq:SincKernelDiagonal}.
+
+\proofstep{Identification of the Sum.}
+By \cref{lem:TailSumFinite}, the right-hand side of \eqref{eq:PointwiseSeriesTail} is finite and tends to zero as~$L' \to \infty$, and it does not depend on~$\hat{\vect{r}}$.
+Hence the series in \eqref{eq:TailRepresentation} converges absolutely and uniformly on~$S^2$, and its sum is continuous.
+By \cref{rem:TailExpansion}, the series also converges to~$\vect{F}_{>L}$ in~$\farfields$, so its sum and~$\vect{F}_{>L}$ coincide almost everywhere on~$S^2$.
+Both are continuous, and every nonempty open subset of~$S^2$ has positive surface measure, so they coincide at every point,
+\begin{equation}
+  \vect{F}_{>L}(\hat{\vect{r}}) = \sum_{\ell>L,\,m}\sbr{\sigma\TE_\ell x_{\ell m}\vPhi_{\ell m}(\hat{\vect{r}}) + \sigma\TM_\ell y_{\ell m}\vPsi_{\ell m}(\hat{\vect{r}})}
+  \qquad\text{for every } \hat{\vect{r}} \in S^2.
+  \label{eq:TailPointwiseSeries}
+\end{equation}
 
 \proofstep{Pointwise Bound.}
-The triangle inequality and the Cauchy--Schwarz inequality give
-\begin{align}
-  \abs{\vect{F}_{>L}(\hat{\vect{r}})}^2
-  &\leq \del{ \sum_{\ell>L,\,m}\sbr{\abs{x_{\ell m}}\,\sigma\TE_\ell\abs{\vPhi_{\ell m}(\hat{\vect{r}})} + \abs{y_{\ell m}}\,\sigma\TM_\ell\abs{\vPsi_{\ell m}(\hat{\vect{r}})}} }^2
-  \notag \\
-  &\leq \underbrace{\sum_{\ell>L,\,m}\del{\abs{x_{\ell m}}^2+\abs{y_{\ell m}}^2}}_{\leq 1} \cdot \sum_{\ell>L,\,m}\del{(\sigma\TE_\ell)^2\abs{\vPhi_{\ell m}(\hat{\vect{r}})}^2 + (\sigma\TM_\ell)^2\abs{\vPsi_{\ell m}(\hat{\vect{r}})}^2}
-  \notag \\
-  &\overset{\eqref{eq:PointwiseOrderSum}}{\leq} \sum_{\ell>L}\frac{2\ell+1}{4\pi}\del{(\sigma\TE_\ell)^2 + (\sigma\TM_\ell)^2}
-  \overset{\eqref{eq:SL}}{=} \frac{S_L^2}{4\pi},
+By the triangle inequality and \eqref{eq:PointwiseSeriesTail} with~$L' = L$,
+\begin{equation}
+  \abs{\vect{F}_{>L}(\hat{\vect{r}})}
+  \overset{\eqref{eq:TailPointwiseSeries}}{\leq} \sum_{\ell>L,\,m}\sbr{\abs{x_{\ell m}}\,\sigma\TE_\ell\abs{\vPhi_{\ell m}(\hat{\vect{r}})} + \abs{y_{\ell m}}\,\sigma\TM_\ell\abs{\vPsi_{\ell m}(\hat{\vect{r}})}}
+  \overset{\eqref{eq:PointwiseSeriesTail}}{\leq} \frac{S_L}{\sqrt{4\pi}},
   \label{eq:PointwiseTailBound}
-\end{align}
-where the first factor is at most $1$ by \eqref{eq:TailRepresentation}.
-Since $\hat{\vect{r}} \in S^2$ was arbitrary, this is \eqref{eq:TailPointwise}.
+\end{equation}
+and squaring gives \eqref{eq:TailPointwise}.
 \end{proof}
 
-The bound \eqref{eq:TailPointwise} does not depend on the current density $\vect{J} \in \unitball$ and, by \cref{lem:TailSumFinite}, tends to zero as $L \to \infty$.
-The following theorem bounds the squared interpolation error, that is, the squared norm of the difference between the far field of a current density in the unit ball and its interpolant, by the singular values of the far-field operator (\cref{thm:FFSingularValues}) whose degree is larger than the band limit.
+The following theorem bounds the squared interpolation error, that is, the squared norm of the difference between the far field of a current density in the unit ball and its interpolant, by the singular values of the far-field operator (\cref{thm:FFSingularValues}) with degree larger than the band limit.
 
-\begin{theorem}[Interpolation Error]
+\begin{leantheorem}[Interpolation Error]
 \label{thm:InterpolationError}
-Let $\vect{J} \in \unitball$, let $\vect{F} \define \farop\vect{J}$, and let $S_L$ with $L \in \mathbb{N}_0$ be the tail sums (\cref{def:FarFieldTail}).
-Then, for every $L \in \mathbb{N}$,
+Let~$\vect{J} \in \unitball$, let~$\vect{F} \define \farop\vect{J}$, and let~$S_L$ with~$L \in \mathbb{N}_0$ be the tail sums (\cref{def:FarFieldTail}).
+Then, for every~$L \in \mathbb{N}$,
 \begin{equation}
   \norm{\vect{F} - \interp_L\vect{F}}_{\farfields}^2
   \leq \max_{\ell > L}\max\del{\sigma\TE_\ell, \sigma\TM_\ell}^2 + S_L^2
   \leq 2S_L^2.
   \label{eq:InterpolationError}
 \end{equation}
-\end{theorem}
+\end{leantheorem}
 \begin{proof}
-The proof splits the interpolation error into the tail of $\vect{F}$, which is orthogonal to $\bandlim_L$, and the interpolant of this tail, and it bounds both terms by the singular values.
-In this proof, $\norm{\cdot}$ denotes the norm of $\farfields$ for a far field and the norm of $\currents$ for a current density.
-For $L \in \mathbb{N}_0$, let $\vect{F}_{\leq L}$ and $\vect{F}_{>L}$ be the band-limited part and the tail of $\vect{F}$ (\cref{def:FarFieldTail}).
-Some steps of the proof hold for every $L \in \mathbb{N}_0$, and each step states the range of $L$ for which it holds.
+The proof splits the interpolation error into the tail of~$\vect{F}$ and the interpolant of this tail, and it bounds both by the singular values.
+Let~$L \in \mathbb{N}$, let~$\vect{F}_{\leq L}$ and~$\vect{F}_{>L}$ be the band-limited part and the tail of~$\vect{F}$ (\cref{def:FarFieldTail}), and let~$\norm{\cdot}$ denote the norm of~$\farfields$.
 
 \proofstep{Pythagorean Theorem.}
-Let $L \in \mathbb{N}$.
-By \cref{lem:TailPointwise} with $L = 0$, the field $\vect{F}_{>0} = \vect{F}$ is a continuous tangential field, so its interpolant $\interp_L\vect{F}$ is defined.
-By the definition \eqref{eq:FarFieldTail},
-\begin{equation}
-  \vect{F} = \vect{F}_{\leq L} + \vect{F}_{>L}.
-  \label{eq:FarFieldSplit}
-\end{equation}
-Since $\vect{F}_{\leq L} \in \bandlim_L$, \cref{thm:SphereInterpolation} gives
+By \cref{lem:TailPointwise} with~$L = 0$, the field~$\vect{F}_{>0} = \vect{F}$ is a continuous tangential field, so its interpolant~$\interp_L\vect{F}$ is defined.
+By \cref{lem:TailPointwise}, also~$\vect{F}_{>L}$ is a continuous tangential field.
+Since~$\vect{F}_{\leq L} \in \bandlim_L$, \eqref{eq:InterpolationProjection} gives
 \begin{equation}
   \interp_L\vect{F}_{\leq L} = \vect{F}_{\leq L}.
   \label{eq:InterpolationLowPart}
 \end{equation}
-The field $\vect{F}_{>L}$ is orthogonal to $\bandlim_L$, because $\vect{F}_{\leq L}$ is the orthogonal projection of $\vect{F}$ onto $\bandlim_L$, and $\interp_L\vect{F}_{>L}$ lies in $\bandlim_L$ by \eqref{eq:InterpolationProjection} in \cref{lem:InterpolationProjection}, so
+The tail~$\vect{F}_{>L}$ is orthogonal to~$\bandlim_L$, because~$\vect{F}_{\leq L}$ is the orthogonal projection of~$\vect{F}$ onto~$\bandlim_L$, and~$\interp_L\vect{F}_{>L}$ lies in~$\bandlim_L$ by \eqref{eq:InterpolationProjection}, so
 \begin{equation}
   \ip{\vect{F}_{>L}}{\interp_L\vect{F}_{>L}}_{\farfields} = 0.
   \label{eq:CutOffAliasingOrthogonal}
 \end{equation}
-Since $\interp_L$ is linear by \cref{lem:InterpolationProjection},
+Hence
 \begin{align}
   \norm{\vect{F} - \interp_L\vect{F}}^2
-  &\overset{\eqref{eq:FarFieldSplit}}{=} \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \del{\interp_L\vect{F}_{\leq L} + \interp_L\vect{F}_{>L}}}^2
+  &\overset{\eqref{eq:FarFieldTail}}{=} \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \interp_L\vect{F}_{\leq L} - \interp_L\vect{F}_{>L}}^2
   \notag \\
-  &\overset{\eqref{eq:InterpolationLowPart}}{=} \norm{\vect{F}_{\leq L} + \vect{F}_{>L} - \del{\vect{F}_{\leq L} + \interp_L\vect{F}_{>L}}}^2
+  &\overset{\eqref{eq:InterpolationLowPart}}{=} \norm{\vect{F}_{>L} - \interp_L\vect{F}_{>L}}^2
   \notag \\
-  &= \norm{\vect{F}_{>L} - \interp_L\vect{F}_{>L}}^2
+  &= \norm{\vect{F}_{>L}}^2 - 2\operatorname{Re}\ip{\vect{F}_{>L}}{\interp_L\vect{F}_{>L}}_{\farfields} + \norm{\interp_L\vect{F}_{>L}}^2
   \notag \\
   &\overset{\eqref{eq:CutOffAliasingOrthogonal}}{=} \underbrace{\norm{\vect{F}_{>L}}^2}_{\text{cut-off}} + \underbrace{\norm{\interp_L\vect{F}_{>L}}^2}_{\text{aliasing}}.
   \label{eq:ErrorDecomposition}
 \end{align}
-In this proof, the first term on the right-hand side of \eqref{eq:ErrorDecomposition} is called the cut-off term, and the second term is called the aliasing term.
-The following steps bound the two terms separately.
+The first step also uses that~$\interp_L$ is linear by \cref{lem:InterpolationProjection}, and the third step expands the squared norm of a difference.
 
 \proofstep{Cut-Off.}
-Let $L \in \mathbb{N}_0$, and let $x_{\ell m}, y_{\ell m} \in \complexset$ be the coefficients of \cref{lem:TailExpansion}.
-By \cref{lem:TailExpansion}, the tail $\vect{F}_{>L}$ is the series \eqref{eq:TailRepresentation} in $\farfields$.
-The maximum over $\ell > L$ of the singular values exists, because the singular values are positive and tend to zero by \eqref{eq:FFSVGeometric}.
-Since the normalized vector spherical harmonics are orthonormal by \eqref{eq:VSHBasisFact},
-\begin{equation}
-  \norm{\vect{F}_{>L}}^2 = \sum_{\ell>L,\,m}\sbr{(\sigma\TE_\ell)^2\abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2\abs{y_{\ell m}}^2} \leq \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2.
+Let~$x_{\ell m}, y_{\ell m} \in \complexset$ be the coefficients of \cref{rem:TailExpansion}.
+The maximum over~$\ell > L$ of the singular values exists, because the singular values are positive by \cref{thm:FFSingularValues} and tend to zero by \eqref{eq:FFSVGeometric}.
+Hence
+\begin{align}
+  \norm{\vect{F}_{>L}}^2
+  &\overset{\eqref{eq:TailRepresentation},\,\eqref{eq:VSHBasisFact}}{=} \sum_{\ell>L,\,m}\sbr{(\sigma\TE_\ell)^2\abs{x_{\ell m}}^2 + (\sigma\TM_\ell)^2\abs{y_{\ell m}}^2}
+  \notag \\
+  &\leq \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \sum_{\ell>L,\,m}\del{\abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2}
+  \overset{\eqref{eq:TailRepresentation}}{\leq} \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2.
   \label{eq:CutOffBound}
-\end{equation}
+\end{align}
+The first step uses that the normalized vector spherical harmonics~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$ are orthonormal, so the squared norm of the series in \eqref{eq:TailRepresentation} is the sum of the squared moduli of its coefficients.
+The last step bounds the sum over~$\ell > L$ by the sum over all~$\ell$, which is at most~$1$ by the second statement in \eqref{eq:TailRepresentation}.
 
 \proofstep{Aliasing.}
-Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
-The weights are positive, and their sum is $4\pi$, by \eqref{eq:SphereWeightsSum} in \cref{lem:SpherePointsProperties}.
-By \cref{lem:TailPointwise}, the tail $\vect{F}_{>L}$ is a continuous tangential field, and the modulus of its values attains its maximum on $S^2$.
-Hence \cref{lem:AliasingBound}, applied to the continuous tangential field $\vect{F}_{>L}$, gives
+Let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+Since~$\vect{F}_{>L}$ is a continuous tangential field, \cref{lem:AliasingBound} applies to it, and
 \begin{equation}
   \norm{\interp_L\vect{F}_{>L}}^2
   \overset{\eqref{eq:AliasingBound}}{\leq} \sum_{q=1}^{Q} w_q\abs{\vect{F}_{>L}(\hat{\vect{p}}_q)}^2
-  \leq 4\pi\max_{\hat{\vect{r}} \in S^2}\abs{\vect{F}_{>L}(\hat{\vect{r}})}^2.
-  \label{eq:AliasingByMaximum}
-\end{equation}
-By the pointwise bound \eqref{eq:TailPointwise} in \cref{lem:TailPointwise}, every $L \in \mathbb{N}$ therefore satisfies
-\begin{equation}
-  \norm{\interp_L\vect{F}_{>L}}^2
-  \overset{\eqref{eq:AliasingByMaximum}}{\leq} 4\pi\max_{\hat{\vect{r}} \in S^2}\abs{\vect{F}_{>L}(\hat{\vect{r}})}^2
-  \overset{\eqref{eq:TailPointwise}}{\leq} S_L^2.
+  \overset{\eqref{eq:TailPointwise}}{\leq} \sum_{q=1}^{Q} w_q\,\frac{S_L^2}{4\pi}
+  \overset{\eqref{eq:SphereWeightsProperties}}{=} S_L^2.
   \label{eq:AliasingTermBound}
 \end{equation}
+The second step uses that the weights are positive, and the third step that their sum is~$4\pi$, both by \eqref{eq:SphereWeightsProperties} in \cref{lem:SpherePointsProperties}.
 
 \proofstep{Conclusion.}
-Let $L \in \mathbb{N}$.
-Every term of \eqref{eq:SL} is nonnegative and $2\ell+1 \geq 1$, so
+Let~$\ell_0 > L$ be a degree at which the maximum in \eqref{eq:CutOffBound} is attained.
+Then
 \begin{equation}
-  \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2 \leq S_L^2.
+  \max_{\ell>L}\max(\sigma\TE_\ell,\sigma\TM_\ell)^2
+  \leq (\sigma\TE_{\ell_0})^2 + (\sigma\TM_{\ell_0})^2
+  \leq (2\ell_0+1)\del{(\sigma\TE_{\ell_0})^2 + (\sigma\TM_{\ell_0})^2}
+  \overset{\eqref{eq:SL}}{\leq} S_L^2,
   \label{eq:MaximumBelowTail}
 \end{equation}
+where the last step holds because the series \eqref{eq:SL} has nonnegative terms, so each term is at most its sum.
 Therefore
 \begin{align}
   \norm{\vect{F} - \interp_L\vect{F}}^2
@@ -379,10 +353,10 @@ which is \eqref{eq:InterpolationError}.
 \begin{figure}[H]
   \centering
   \input{figures/sa2_error_decomposition}
-  \caption{The decomposition \eqref{eq:ErrorDecomposition} in the proof of \cref{thm:InterpolationError}, drawn schematically in the far-field space $\farfields$.
-    The plane represents the subspace $\bandlim_L$, which contains the band-limited part $\vect{F}_{\leq L}$ and the interpolant $\interp_L\vect{F}$.
-    The tail $\vect{F}_{>L}$ is orthogonal to $\bandlim_L$, and the interpolant $\interp_L\vect{F}_{>L}$ of the tail lies in $\bandlim_L$.
-    Hence the error $\vect{F} - \interp_L\vect{F}$ is the hypotenuse of a right triangle whose legs are the tail (cut-off term) and its interpolant (aliasing term).}
+  \caption{The decomposition \eqref{eq:ErrorDecomposition} in the proof of \cref{thm:InterpolationError}, drawn schematically in the far-field space~$\farfields$.
+    The plane represents the subspace~$\bandlim_L$, which contains the band-limited part~$\vect{F}_{\leq L}$ and the interpolant~$\interp_L\vect{F}$.
+    The tail~$\vect{F}_{>L}$ is orthogonal to~$\bandlim_L$, and the interpolant~$\interp_L\vect{F}_{>L}$ of the tail lies in~$\bandlim_L$.
+    Hence the error~$\vect{F} - \interp_L\vect{F}$ is the hypotenuse of a right triangle whose legs are the tail (cut-off term) and its interpolant (aliasing term).}
   \label{fig:ErrorDecomposition}
 \end{figure}
 
@@ -391,10 +365,10 @@ which is \eqref{eq:InterpolationError}.
 \begin{figure}[H]
   \centering
   \input{figures/sa2_error_bound_decay}
-  \caption{The bound $2S_L^2$ of \eqref{eq:InterpolationError} on the squared interpolation error, multiplied by $k/Z$, as a function of the band limit $L$, for $ka \in \set{2, 5, 10}$.
-    The values are computed numerically from the singular values of \cref{thm:FFSingularValues} with the norms of \cref{lem:MultipoleNorms}, and after the multiplication by $k/Z$ they depend only on $ka$.
-    On the logarithmic scale, each curve decreases slowly while $L$ is smaller than $ka$ and with increasing steepness for larger $L$.}
+  \caption{The bound~$2S_L^2$ of \eqref{eq:InterpolationError} on the squared interpolation error, multiplied by~$k/Z$, as a function of the band limit~$L$, for~$ka \in \set{2, 5, 10}$.
+    The values are computed numerically from the singular values of \cref{thm:FFSingularValues} with the norms of \cref{lem:MultipoleNorms}, and after the multiplication by~$k/Z$ they depend only on~$ka$.
+    On the logarithmic scale, each curve decreases slowly while~$L$ is smaller than~$ka$ and with increasing steepness for larger~$L$.}
   \label{fig:ErrorBoundDecay}
 \end{figure}
 
-\Cref{fig:ErrorBoundDecay} shows the bound of \cref{thm:InterpolationError} for three values of $ka$.
+\Cref{fig:ErrorBoundDecay} shows the bound of \cref{thm:InterpolationError} for three values of~$ka$.

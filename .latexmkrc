@@ -75,6 +75,9 @@ $clean_ext .= ' acr acn alg glo gls glg ist glsdefs';
     if (!defined $part || $new_part ne $part) {
       $part = $new_part;
       print $out "\\chapter{" . $tex->($part) . "}\n\\label{ch:" . $slug->($part) . "}\n";
+      # A chapter starts with proofs/notation/<slug>.tex, if present.
+      my $notation = "proofs/notation/" . $slug->($part);
+      print $out "\\input{$notation}\n\\clearpage\n" if -e "$notation.tex";
     }
     print $out "\\section{" . $tex->($p->{title}) . "}\n\\label{app:proof_$p->{name}}\n";
     my @info = grep { $doc{$_} } ('What is shown', 'Status');

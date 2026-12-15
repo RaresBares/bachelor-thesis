@@ -1,0 +1,35 @@
+\chapter*{Related Work}
+\addcontentsline{toc}{chapter}{Related Work}
+\markboth{Related Work}{Related Work}
+\label{ch:related_work}
+
+This thesis asks how much information is needed to describe the field of an antenna whose current density lies in a ball.
+It answers this question in two ways: by the number of bits needed to store the field up to a given error, and by the number of measured values of the far field needed to recover it.
+The thesis connects three areas, namely the theory of electromagnetic fields, the theory of the complexity of sets of functions, and sampling theory.
+This chapter describes what is known in each area and what this thesis adds.
+
+The field of a bounded source can be written as a sum of multipoles, and this expansion is part of the standard textbooks on electromagnetics \cite{Jackson1999,Chew1995,ColtonKress2019}\citeok.
+In antenna engineering, the expansion is the basis of classical results on small antennas \cite{Chu1948}\citeok{} and of spherical near-field antenna measurements \cite{Yaghjian1986,Breinbjerg2016}\citeok.
+A common observation in this work is that only finitely many terms of the expansion matter, and that their number grows with the size of the antenna.
+Bucci and Franceschetti \cite{BucciFranceschetti1987,BucciFranceschetti1989}\citeok{} make this observation precise and call the number of relevant terms the number of degrees of freedom of the field.
+The same expansion is also used for the inverse source problem, in which a current density is reconstructed from its field \cite{MarengoDevaney1999,GriesmaierSylvester2018}\citeok.
+This thesis builds on these results.
+It describes the far fields of all current densities in a ball with explicit bounds, and it turns the number of relevant terms into a number of bits.
+
+The question of how many bits are needed to describe the elements of a set goes back to Kolmogorov and Tikhomirov \cite{Kolmogorov1959}\citeok, who introduced the entropy of a set of functions.
+Donoho \cite{Donoho1996}\citeok{} shows that this entropy is the number of bits that the best possible encoder needs.
+Donoho \cite{Donoho1993,Donoho2001}\citeok{} also studies how well expansions in bases and dictionaries compress a set of functions.
+Grohs \cite{Grohs2015}\citeok{} presents the resulting framework in the form that this thesis follows.
+The framework has been used for classes of functions such as images and, more recently, for neural networks \cite{Elbrachter2021,Boelcskei2019}\citeok.
+This thesis applies it to antenna fields.
+It shows that the far fields are easy to store, and that the same holds for the near fields at a positive distance from the ball.
+Sampling theory asks how many measured values determine a function.
+Shannon \cite{Shannon1949}\citeok{} shows that a band-limited signal is determined by equally spaced samples.
+For functions on the sphere, similar results and quadrature rules are known \cite{DriscollHealy1994,Atkinson1982,Sloan1995,TrefethenWeideman2014}\citeok.
+These results concern scalar functions, while far fields are tangential vector fields on the sphere.
+This thesis extends the sampling results to far fields and states how many measured values are needed to recover a far field up to a given error.
+
+These results matter wherever antenna fields are measured or stored.
+The bounds on the number of bits are a limit that no method of measurement or compression can beat, and the sampling results show that an explicit measurement reaches this limit.
+The results on near fields show that measuring at some distance from the antenna is much cheaper than measuring on the boundary of the ball.
+Through the results on neural networks mentioned above, the bounds also limit how well neural networks of a given size can approximate antenna fields.

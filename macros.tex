@@ -72,6 +72,12 @@
 \newcommand{\leanmark}{\textsuperscript{\textsf{L$\exists\forall$N}}}
 \newtheorem{leanlemma}[theorem]{Lemma\leanmark}
 \crefname{leanlemma}{Lemma}{Lemmas}
+\newtheorem{leanproposition}[theorem]{Proposition\leanmark}
+\crefname{leanproposition}{Proposition}{Propositions}
+\newtheorem{leancorrolary}[theorem]{Corollary\leanmark}
+\crefname{leancorrolary}{Corollary}{Corollaries}
+\newtheorem{leantheorem}[theorem]{Theorem\leanmark}
+\crefname{leantheorem}{Theorem}{Theorems}
 
 % Lemmas, corollaries, propositions and remarks share the theorem counter, so
 % cleveref would call them "Theorem". Label them as \label[lemma]{lem:...},
@@ -120,6 +126,10 @@
   innerleftmargin=8pt, innerrightmargin=0pt, innertopmargin=1pt,
   innerbottommargin=1pt, skipabove=2pt, skipbelow=1.3\bigskipamount,
   font=\small\color{black!65}]{resultinfo}
+% With \infoboxes set to 0 in thesis.tex, the box and its content are dropped.
+\ifnum\infoboxes=0
+  \RenewDocumentEnvironment{resultinfo}{+b}{}{}
+\fi
 
 % Heading of a proof in the appendix: \proofsection{lem:AdjFFOp}{Adjoint far-field operator}
 % gives the section "Proof of Lemma 1.1 (Adjoint far-field operator)" with the

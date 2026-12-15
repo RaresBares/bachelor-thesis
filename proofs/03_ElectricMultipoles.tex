@@ -36,31 +36,24 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{lem:MultipoleCurl}, every magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) is the negative of the product of a radial function (\cref{def:radial_functions}), evaluated at the wavenumber times the radius, and a normalized vector spherical harmonic (\cref{def:vsh}) of the direction.
-Furthermore, by \cref{def:multipoles}, every electric multipole $\vect{N}^s_{\ell m}$ is the curl of the magnetic multipole $\vect{M}^s_{\ell m}$ with the same indices, divided by the wavenumber.
-This section expresses every electric multipole $\vect{N}^s_{\ell m}$ by normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ and scalar spherical harmonics $Y_{\ell}^m$ (\cref{def:spherical_harmonics}).
-
-\subsection*{Notation}
-
-Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-The wavenumber $k \in \reals_{>0}$ is that of \cref{def:wavenumber}.
-For $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the radius and the direction of $\vect{r}$ are denoted by $r$ and $\hat{\vect{r}}$.
-The unit sphere is denoted by $S^2$ (\cref{def:geometry}), and for $\hat{\vect{r}} \in S^2$, the polar angle $\theta$ and the local orthonormal basis $\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ are those of \cref{def:spherical_coords}.
+As shown in \cref{lem:MultipoleCurl}, every magnetic multipole~$\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) is the negative of the product of a radial function (\cref{def:radial_functions}), evaluated at the wavenumber times the radius, and a normalized vector spherical harmonic (\cref{def:vsh}) of the direction.
+Furthermore, by \cref{def:multipoles}, every electric multipole~$\vect{N}^s_{\ell m}$ is the curl of the magnetic multipole~$\vect{M}^s_{\ell m}$ with the same indices, divided by the wavenumber.
+This section expresses every electric multipole~$\vect{N}^s_{\ell m}$ by normalized vector spherical harmonics~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$ and scalar spherical harmonics~$Y_{\ell}^m$ (\cref{def:spherical_harmonics}).
 
 \subsection{Tangential and Radial Part of the Electric Multipoles}
 
-The electric multipoles $\vect{N}^s_{\ell m}$ are defined as the curl of the magnetic multipoles $\vect{M}^s_{\ell m}$ divided by $k$ (\cref{def:multipoles}).
+The electric multipoles~$\vect{N}^s_{\ell m}$ are defined as the curl of the magnetic multipoles~$\vect{M}^s_{\ell m}$ divided by~$k$ (\cref{def:multipoles}).
 The following lemma evaluates this curl and separates the dependence on the radius from the dependence on the direction.
 
 \begin{lemma}[Electric Multipoles]
 \label[lemma]{lem:ElectricMultipoles}
-Let $\ell \in \mathbb{N}$, $m \in \set{-\ell, \dots, \ell}$ and $s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
-Let $z^s_\ell$ be the radial function (\cref{def:radial_functions}), let $Y_{\ell}^m$ be the scalar spherical harmonic (\cref{def:spherical_harmonics}), and let $\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
+Let~$\ell \in \mathbb{N}$,~$m \in \set{-\ell, \dots, \ell}$ and~$s \in \set{\mathrm{out}, \mathrm{in}, \mathrm{reg}}$.
+Let~$z^s_\ell$ be the radial function (\cref{def:radial_functions}), let~$Y_{\ell}^m$ be the scalar spherical harmonic (\cref{def:spherical_harmonics}), and let~$\psi^s_{\ell m}$ be the scalar spherical wave function of \cref{def:multipoles},
 \begin{equation}
   \psi^s_{\ell m}(\vect{r}) = z^s_\ell(kr)\,Y_{\ell}^m(\hat{\vect{r}}),
   \qquad \vect{r} \in \reals^3 \setminus \set{\vect{0}}.
 \end{equation}
-Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the electric multipole $\vect{N}^s_{\ell m}$ and the magnetic multipole $\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) satisfy
+Then, for every~$\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the electric multipole~$\vect{N}^s_{\ell m}$ and the magnetic multipole~$\vect{M}^s_{\ell m}$ (\cref{def:multipoles}) satisfy
 \begin{equation}
   \vect{N}^s_{\ell m}(\vect{r})
   = \frac{1}{k}\, \nabla\times\vect{M}^s_{\ell m}(\vect{r})
@@ -71,15 +64,15 @@ Then, for every $\vect{r} \in \reals^3 \setminus \set{\vect{0}}$, the electric m
 \end{lemma}
 \noindent This is a generally known result. The proof is given in \cref{app:proof_of_lem:ElectricMultipoles} for completeness.
 
-By \cref{lem:ElectricMultipoles}, the electric multipole $\vect{N}^s_{\ell m}$ is the sum of a tangential term along $\vPsi_{\ell m}$ and a radial term along $\hat{\vect{r}}$, and in each term the dependence on the radius is separated from the dependence on the direction.
+By \cref{lem:ElectricMultipoles}, the electric multipole~$\vect{N}^s_{\ell m}$ is the sum of a tangential term along~$\vPsi_{\ell m}$ and a radial term along~$\hat{\vect{r}}$, and in each term the dependence on the radius is separated from the dependence on the direction.
 
 \begin{figure}[H]
   \centering
   \input{figures/ff1_vsh_frame}
-  \caption{The values of the normalized vector spherical harmonics $\vPsi_{10}$ and $\vPhi_{10}$ at the direction $\hat{\vect{r}} \in S^2$ with the polar angle $\pi/2$ and the azimuth $7\pi/4$, drawn with the same scale.
-    Both values lie in the plane orthogonal to $\hat{\vect{r}}$ (shaded square), $\vPsi_{10}(\hat{\vect{r}})$ along the meridian through $\hat{\vect{r}}$ and $\vPhi_{10}(\hat{\vect{r}})$ along the equator, and $\vPhi_{10}(\hat{\vect{r}})$ is the cross product of $\hat{\vect{r}}$ and $\vPsi_{10}(\hat{\vect{r}})$.
-    For $\rho \in \reals_{>0}$, the magnetic multipole $\vect{M}^s_{\ell m}$ of degree one and order zero at $\rho\hat{\vect{r}}$ is a multiple of $\vPhi_{10}(\hat{\vect{r}})$, and the tangential part of the electric one is a multiple of $\vPsi_{10}(\hat{\vect{r}})$.}
+  \caption{The values of the normalized vector spherical harmonics~$\vPsi_{10}$ and~$\vPhi_{10}$ at the direction~$\hat{\vect{r}} \in S^2$ with the polar angle~$\pi/2$ and the azimuth~$7\pi/4$, drawn with the same scale.
+    Both values lie in the plane orthogonal to~$\hat{\vect{r}}$ (shaded square),~$\vPsi_{10}(\hat{\vect{r}})$ along the meridian through~$\hat{\vect{r}}$ and~$\vPhi_{10}(\hat{\vect{r}})$ along the equator, and~$\vPhi_{10}(\hat{\vect{r}})$ is the cross product of~$\hat{\vect{r}}$ and~$\vPsi_{10}(\hat{\vect{r}})$.
+    For~$\rho \in \reals_{>0}$, the magnetic multipole~$\vect{M}^s_{\ell m}$ of degree one and order zero at~$\rho\hat{\vect{r}}$ is a multiple of~$\vPhi_{10}(\hat{\vect{r}})$, and the tangential part of the electric one is a multiple of~$\vPsi_{10}(\hat{\vect{r}})$.}
   \label{fig:VSHFrame}
 \end{figure}
 
-\Cref{fig:VSHFrame} illustrates the directions of the values of $\vPsi_{10}$ and $\vPhi_{10}$ of \cref{ex:vsh} at one direction.
+\Cref{fig:VSHFrame} illustrates the directions of the values of~$\vPsi_{10}$ and~$\vPhi_{10}$ of \cref{ex:vsh} at one direction.

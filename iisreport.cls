@@ -337,10 +337,10 @@
     \def\@advisors{\misspar{Specify advisors}}
    \fi
    \begin{tabular}{ll}
-    Advisors:
-     \forlistloop{\@printadvisor}{\@advisors}
+    Supervisor: & \@professor \\
     \rule{0pt}{3ex}%
-    Professor: & \@professor \\
+    Co-Supervisor:
+     \forlistloop{\@printadvisor}{\@advisors}
    \end{tabular}
 
   \end{center}

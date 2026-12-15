@@ -24,7 +24,7 @@
 %    As for the far field, the class is an ellipsoid with the near-field singular values as semi axes. (i) Geometric decay (a/R)^l gives polylogarithmic code length. (ii) sigma_l ~ l^(-3/2) and multiplicity 2l+1: about eps^(-4/3) semi axes exceed eps, so the code length is eps^(-4/3) up to a logarithm, from above and from below; hence gamma* = 3/4.
 %
 %  Status:
-%    proofs written out; open: the classes have complex coefficients, whereas the ellipsoid bounds are stated for real coefficients, and the limit R to a is not justified
+%    proofs written out; complex coefficients handled by rem:NFComplexCoefficients (real field space, every semi axis counted twice, as in the far-field chapter); open: the limit R to a is not justified
 %
 %  Final:
 %    yes
@@ -35,69 +35,60 @@
 %
 %  Open questions:
 %    - R = a: justify the limit R -> a of the near-field operator (TE part)
-%    - def:Ellipsoid has real coefficients, def:NearFieldClasses complex ones: in real terms every semi axis appears twice, which changes the constants in the bounds on n(delta); this also concerns the application of cor:EllipsoidEntropy in the compactness steps
 % =============================================================================
 
-As shown in \cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}, for $R \in \reals$ with $R \geq a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$, $\ell \in \mathbb{N}$, of the near-field operator $\nearop$ (\cref{def:near_field_operator}) are bounded from above, and the TE singular values of large degree also from below, by explicit multiples of the $\ell$-th power of the ratio of the radius $a$ to the radius $R$.
+As shown in \cref{prop:NFSVBoundTE,prop:NFSVBoundTM,prop:NFSVLowerTE}, for~$R \in \reals$ with~$R \geq a$, the singular values~$\sigma\TE_\ell(R)$ and~$\sigma\TM_\ell(R)$,~$\ell \in \mathbb{N}$, of the near-field operator~$\nearop$ (\cref{def:near_field_operator}) are bounded from above, and the TE singular values of large degree also from below, by explicit multiples of the~$\ell$-th power of the ratio of the radius~$a$ to the radius~$R$.
 Furthermore, as shown in \cref{cor:CodeLengthCovering,cor:EllipsoidEntropy}, the minimax code length (\cref{def:CodeLength}) of an ellipsoid (\cref{def:Ellipsoid}) is bounded from below and from above in terms of its semi axes.
 This section determines the optimal exponent (\cref{def:CodeLength}) of the sets of near fields of the current densities in the unit ball, separately for the TE and the TM modes, both for a measurement sphere outside the ball that contains the current densities and for the sphere on the boundary of this ball.
 
-\subsection*{Notation}
-
-Throughout this section, $a \in \reals_{>0}$ denotes the radius of the ball $B_a$ (\cref{def:geometry}), $k \in \reals_{>0}$ and $Z \in \reals_{>0}$ denote the wavenumber and the wave impedance (\cref{def:wavenumber}), and $\currents$ and $\unitball$ denote the space of current densities and its unit ball (\cref{def:currents}).
-The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of integers by $\mathbb{Z}$, the set of real numbers by $\reals$, and the set of positive real numbers by $\reals_{>0}$.
-The logarithm to base $2$ is denoted by $\log$.
-For $R \in \reals$ with $R \geq a$, the sphere of radius $R$ centered at the origin is denoted by $S_R$, and the Hilbert space $L^2(S_R;\complexset^3)$ of fields on $S_R$ with the inner product and the norm of \cref{def:field_space} is denoted by $\fields$.
-The set of all pairs of a degree $\ell$ and an order $m$ is denoted by
+The set of all pairs of a degree~$\ell$ and an order~$m$ is denoted by
 \begin{equation}
   \Lambda \define \set{(\ell, m) \in \mathbb{N} \times \mathbb{Z} : \abs{m} \leq \ell}.
   \label{eq:NFClassIndexSet}
 \end{equation}
-For $(\ell, m) \in \Lambda$ and $R \in \reals$ with $R > a$, the singular values $\sigma\TE_\ell(R)$ and $\sigma\TM_\ell(R)$, the right singular vectors $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$, and the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ of the near-field operator $\nearop$ (\cref{def:near_field_operator}) are those of \cref{thm:NFSingularValues}.
-For $R = a$, the symbols $\sigma\TE_\ell(a)$ and $\sigma\TM_\ell(a)$ denote the right-hand sides of \eqref{eq:NF_sv_TE} and \eqref{eq:NF_sv_TM} evaluated at $R = a$, and the symbols $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on $S_a$.
-All statements with the $O$-notation (\cref{def:asymptotic_notation}) refer to the limits $\varepsilon \to 0$ and $\delta \to 0$ of the variables $\varepsilon, \delta \in \reals_{>0}$.
+For~$R = a$, the numbers~$\sigma^s_\ell(a)$ are those of \cref{def:NFSingularValuesBoundary}, and the symbols~$\vect{u}^s_{\ell m}$ denote the normalized outgoing multipoles of \eqref{eq:NF_vectors_TE} and \eqref{eq:NF_vectors_TM} on~$S_a$.
 
 \subsection{Near-Field Classes}
 
-As shown in \cref{cor:FarFieldEllipsoid}, the set $\farset$ of far fields (\cref{def:far_field_set}) is the ellipsoid whose semi axes are the singular values of the far-field operator along its left singular vectors.
-The near-field operator has the analogous singular value decomposition of \cref{thm:NFSingularValues}, and for $R = a$ the singular values and the left singular vectors are given by the formulas fixed in the notation of this section.
-The following definition introduces the near-field classes and thereby specifies the sets of near fields on $S_R$ whose minimax code length (\cref{def:CodeLength}) is bounded in this section.
+As shown in \cref{cor:FarFieldEllipsoid}, the set~$\farset$ of far fields (\cref{def:far_field_set}) is the ellipsoid whose semi axes are the singular values of the far-field operator along its left singular vectors.
+The near-field operator has the analogous singular value decomposition of \cref{thm:NFSingularValues}, and for~$R = a$ the singular values and the left singular vectors are given by the formulas fixed at the beginning of this section.
+The following definition introduces the near-field classes and thereby specifies the sets of near fields on~$S_R$ whose minimax code length (\cref{def:CodeLength}) is bounded in this section.
 
 \begin{definition}[Near-Field Classes]
 \label{def:NearFieldClasses}
-For $R \in \reals$ with $R > a$, the near-field class $\mathcal{K}_R$ is the set of the near fields on $S_R$ of all current densities in the unit ball,
+For~$R \in \reals$ with~$R > a$, the near-field class~$\mathcal{K}_R$ is the set of the near fields on~$S_R$ of all current densities in the unit ball,
 \begin{equation}
   \mathcal{K}_R \define \nearop(\unitball) \subseteq \fields.
 \end{equation}
-For $R \in \reals$ with $R \geq a$, the TE near-field class and the TM near-field class on $S_R$ are
+For~$R \in \reals$ with~$R \geq a$, the TE near-field class and the TM near-field class on~$S_R$ are
 \begin{align}
   \mathcal{K}\TE_R &\define \set*{ \sum_{(\ell,m)\in\Lambda} \sigma\TE_\ell(R)\, x_{\ell m}\, \vect{u}\TE_{\ell m} : \sum_{(\ell,m)\in\Lambda}\abs{x_{\ell m}}^2 \leq 1 },
   \\
   \mathcal{K}\TM_R &\define \set*{ \sum_{(\ell,m)\in\Lambda} \sigma\TM_\ell(R)\, x_{\ell m}\, \vect{u}\TM_{\ell m} : \sum_{(\ell,m)\in\Lambda}\abs{x_{\ell m}}^2 \leq 1 },
 \end{align}
-where the numbers $x_{\ell m} \in \complexset$ are the coefficients of a TE or a TM current density along the right singular vectors $\vect{v}\TE_{\ell m}$ or $\vect{v}\TM_{\ell m}$.
-The current density lies in the unit ball $\unitball$, hence the sum of the squared absolute values of its coefficients is at most one.
-For $R = a$, only coefficients with a convergent series are admitted.
+where the numbers~$x_{\ell m} \in \complexset$ are the coefficients of a TE or a TM current density along the right singular vectors~$\vect{v}\TE_{\ell m}$ or~$\vect{v}\TM_{\ell m}$.
+The current density lies in the unit ball~$\unitball$, hence the sum of the squared absolute values of its coefficients is at most one.
+For~$R = a$, only coefficients with a convergent series are admitted.
 \end{definition}
 
 
 
-\begin{lemma}[Positivity of the Singular Values]
+\begin{leanlemma}[Positivity of the Singular Values]
 \label[lemma]{lem:NFSingularValuesPositive}
-Let $\ell \in \mathbb{N}$.
-Then the spherical Hankel function $h_\ell^{(1)}$ (\cref{def:bessel_hankel}) has no zero on the positive real axis, and $\sigma^s_\ell(R) \in \reals_{>0}$ for every $s \in \set{\mathrm{TE}, \mathrm{TM}}$ and every $R \in \reals$ with $R \geq a$.
-\end{lemma}
+Let~$\ell \in \mathbb{N}$.
+Then the spherical Hankel function~$h_\ell^{(1)}$ (\cref{def:bessel_hankel}) has no zero on the positive real axis, and~$\sigma^s_\ell(R) \in \reals_{>0}$ for every~$s \in \set{\mathrm{TE}, \mathrm{TM}}$ and every~$R \in \reals$ with~$R \geq a$.
+\end{leanlemma}
 \begin{proof}
 \proofstep{Zeros of the Hankel Function.}
-By the lower bound in \eqref{eq:HankelBound} of \cref{lem:HankelBounds}, every $x \in \reals_{>0}$ satisfies
+By the lower bound in \eqref{eq:HankelBound} of \cref{lem:HankelBounds}, every~$x \in \reals_{>0}$ satisfies
 \begin{equation}
   \abs{h_\ell^{(1)}(x)} \geq \frac{(2\ell-1)!!}{x^{\ell+1}} > 0,
   \label{eq:NFClassHankelPositive}
 \end{equation}
-so $h_\ell^{(1)}$ has no zero on the positive real axis.
+so~$h_\ell^{(1)}$ has no zero on the positive real axis.
 
 \proofstep{Positivity.}
-By \eqref{eq:NFSVProduct}, which holds for every $R \geq a$ (\cref{rem:NFSVFormulas}), each singular value is $k^2 Z$ times the norm of a regular multipole times the norm of an outgoing multipole.
+By \eqref{eq:NFSVProduct}, which holds for every~$R \geq a$ (\cref{rem:NFSVFormulas}), each singular value is~$k^2 Z$ times the norm of a regular multipole times the norm of an outgoing multipole.
 The norms of the regular multipoles are positive, because the regular multipoles are nonzero (\cref{thm:NFSingularValues}).
 The norms of the outgoing multipoles are positive, because
 \begin{equation}
@@ -117,16 +108,16 @@ The following definition introduces these objects for the TE and TM near-field c
 
 \begin{definition}[Semi Axes of a Near-Field Class]
 \label{def:NFClassSemiAxes}
-Let $R \in \reals$ with $R \geq a$, and let $s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that $\sigma^s_\ell(R)$ tends to zero as $\ell \to \infty$.
-The semi axes of $\mathcal{K}^s_R$ are the singular values $\sigma^s_\ell(R)$, where every degree $\ell \in \mathbb{N}$ contributes the $2\ell+1$ semi axes $\sigma^s_\ell(R)$ along the left singular vectors $\vect{u}^s_{\ell m}$, $m \in \set{-\ell, \dots, \ell}$.
-The sequence $(\sigma_n)_{n\in\mathbb{N}}$ lists these semi axes in nonincreasing order, so that $\sigma_1$ is the largest of them.
-For $\delta \in \reals_{>0}$, the counting function of $\mathcal{K}^s_R$ is the number of semi axes larger than $\delta$,
+Let~$R \in \reals$ with~$R \geq a$, and let~$s \in \set{\mathrm{TE}, \mathrm{TM}}$ be such that~$\sigma^s_\ell(R)$ tends to zero as~$\ell \to \infty$.
+The semi axes of~$\mathcal{K}^s_R$ are the singular values~$\sigma^s_\ell(R)$, where every degree~$\ell \in \mathbb{N}$ contributes the~$2\ell+1$ semi axes~$\sigma^s_\ell(R)$ along the left singular vectors~$\vect{u}^s_{\ell m}$,~$m \in \set{-\ell, \dots, \ell}$.
+The sequence~$(\sigma_n)_{n\in\mathbb{N}}$ lists these semi axes in nonincreasing order, so that~$\sigma_1$ is the largest of them.
+For~$\delta \in \reals_{>0}$, the counting function of~$\mathcal{K}^s_R$ is the number of semi axes larger than~$\delta$,
 \begin{equation}
   n^s(\delta) \define \#\set{n \in \mathbb{N} : \sigma_n > \delta},
   \label{eq:NFClassCountingFunction}
 \end{equation}
 as in \eqref{eq:counting_function}.
-If both types satisfy this condition, the counting function of all semi axes of both types is denoted by $n(\delta)$ without a superscript.
+If both types satisfy this condition, the counting function of all semi axes of both types is denoted by~$n(\delta)$ without a superscript.
 \end{definition}
 
 The semi axes are positive by \cref{lem:NFSingularValuesPositive}, and since they tend to zero, only finitely many of them exceed each positive number, so they can be arranged in nonincreasing order and the counting function is finite.
@@ -134,59 +125,70 @@ The following remark compares the near-field classes with the ellipsoids of \cre
 
 \begin{remark}[Near-Field Classes as Ellipsoids]
 \label[remark]{rem:NFClassEllipsoid}
-Let $R$ and $s$ be as in \cref{def:NFClassSemiAxes}.
-As in \cref{cor:FarFieldEllipsoid}, the class $\mathcal{K}^s_R$ is an ellipsoid in the sense of \eqref{eq:ellipsoid}, with the semi axes $\sigma_n$ of \cref{def:NFClassSemiAxes} along the corresponding left singular vectors, and its counting function is that of \eqref{eq:counting_function}.
-If both types satisfy the condition of \cref{def:NFClassSemiAxes} and $R > a$, then $\mathcal{K}_R$ is likewise an ellipsoid, its semi axes are those of both types, and its counting function is $n(\delta)$.
+Let~$R$ and~$s$ be as in \cref{def:NFClassSemiAxes}.
+As in \cref{cor:FarFieldEllipsoid}, the class~$\mathcal{K}^s_R$ is an ellipsoid in the sense of \eqref{eq:ellipsoid}, with the semi axes~$\sigma_n$ of \cref{def:NFClassSemiAxes} along the corresponding left singular vectors, and its counting function is that of \eqref{eq:counting_function}.
+If both types satisfy the condition of \cref{def:NFClassSemiAxes} and~$R > a$, then~$\mathcal{K}_R$ is likewise an ellipsoid, its semi axes are those of both types, and its counting function is~$n(\delta)$.
 \end{remark}
 
-The counting function counts semi axes, and every degree contributes $2\ell+1$ of them, so the number of semi axes of bounded degree is a sum of odd numbers.
+The ellipsoids of \cref{def:Ellipsoid} have one real coefficient along each direction, whereas the coefficients in \cref{def:NearFieldClasses} are complex.
+The following remark transfers the bounds of \cref{cor:EllipsoidEntropy} to complex coefficients in the same way as for the far fields.
+
+\begin{remark}[Complex Coefficients]
+\label[remark]{rem:NFComplexCoefficients}
+Let~$R$ and~$s$ be as in \cref{def:NFClassSemiAxes}.
+The proofs of this section treat~$\mathcal{K}^s_R$ as an ellipsoid with real coefficients.
+For complex coefficients, the argument for the far fields (\cref{lem:FarFieldRealEllipsoid}) applies in the same way: every semi axis is counted twice, once for the real part and once for the imaginary part of its coefficient.
+This changes only the constants in the bounds of this section, so all its statements also hold for complex coefficients.
+\end{remark}
+
+The counting function counts semi axes, and every degree contributes~$2\ell+1$ of them, so the number of semi axes of bounded degree is a sum of odd numbers.
 The following lemma evaluates this sum.
 
-\begin{lemma}[Number of Semi Axes of Bounded Degree]
+\begin{leanlemma}[Number of Semi Axes of Bounded Degree]
 \label[lemma]{lem:NFClassDegreeSum}
-Let $p \in \mathbb{N}_0$.
-Then the number of pairs $(\ell, m) \in \Lambda$ with $\ell \leq p$ is
+Let~$p \in \mathbb{N}_0$.
+Then the number of pairs~$(\ell, m) \in \Lambda$ with~$\ell \leq p$ is
 \begin{equation}
   \sum_{\ell=1}^{p} (2\ell+1) = (p+1)^2 - 1 = p\,(p+2).
   \label{eq:NFClassDegreeSum}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
 The proof counts the orders of each degree and evaluates the resulting sum of odd numbers as a telescoping sum.
-For every $\ell \in \mathbb{N}$, the pairs $(\ell, m) \in \Lambda$ with the degree $\ell$ are the $2\ell+1$ pairs with $m \in \set{-\ell, \dots, \ell}$, which gives the sum in \eqref{eq:NFClassDegreeSum}.
-For every $j \in \mathbb{N}_0$, the odd number $2j+1$ is the difference of $(j+1)^2$ and $j^2$, so the sum of the first $p+1$ odd numbers is
+For every~$\ell \in \mathbb{N}$, the pairs~$(\ell, m) \in \Lambda$ with the degree~$\ell$ are the~$2\ell+1$ pairs with~$m \in \set{-\ell, \dots, \ell}$, which gives the sum in \eqref{eq:NFClassDegreeSum}.
+For every~$j \in \mathbb{N}_0$, the odd number~$2j+1$ is the difference of~$(j+1)^2$ and~$j^2$, so the sum of the first~$p+1$ odd numbers is
 \begin{equation}
   \sum_{j=0}^{p} (2j+1) = \sum_{j=0}^{p} \del{(j+1)^2 - j^2} = (p+1)^2.
   \label{eq:NFClassOddSum}
 \end{equation}
-Omitting the term $1$ for $j = 0$ gives \eqref{eq:NFClassDegreeSum}.
+Omitting the term~$1$ for~$j = 0$ gives \eqref{eq:NFClassDegreeSum}.
 \end{proof}
 
-Hence, for $R$ and $s$ as in \cref{def:NFClassSemiAxes}, the class $\mathcal{K}^s_R$ has $p\,(p+2)$ semi axes of degree at most $p$, one for each such pair.
+Hence, for~$R$ and~$s$ as in \cref{def:NFClassSemiAxes}, the class~$\mathcal{K}^s_R$ has~$p\,(p+2)$ semi axes of degree at most~$p$, one for each such pair.
 
 \begin{figure}[H]
   \centering
   \input{figures/nf2_index_set}
-  \caption{The pairs $(\ell, m) \in \Lambda$ with $\ell \leq 6$, one dot for each pair.
-    The column of the degree $\ell$ contains the $2\ell+1$ orders $m \in \set{-\ell, \dots, \ell}$, and the number above the column is $2\ell+1$.
-    The filled dots are the $p\,(p+2) = 15$ pairs with $\ell \leq p = 3$ of \cref{lem:NFClassDegreeSum}, and the open dots are the pairs of larger degree.}
+  \caption{The pairs~$(\ell, m) \in \Lambda$ with~$\ell \leq 6$, one dot for each pair.
+    The column of the degree~$\ell$ contains the~$2\ell+1$ orders~$m \in \set{-\ell, \dots, \ell}$, and the number above the column is~$2\ell+1$.
+    The filled dots are the~$p\,(p+2) = 15$ pairs with~$\ell \leq p = 3$ of \cref{lem:NFClassDegreeSum}, and the open dots are the pairs of larger degree.}
   \label{fig:NFIndexSet}
 \end{figure}
 
-\Cref{fig:NFIndexSet} illustrates \cref{lem:NFClassDegreeSum} for $p = 3$.
+\Cref{fig:NFIndexSet} illustrates \cref{lem:NFClassDegreeSum} for~$p = 3$.
 
 \subsection{TE Near Fields}
 
 As shown in \cref{cor:CodeLengthCovering}, the minimax code length (\cref{def:CodeLength}) of a nonempty compact set is bounded from below and from above by its metric entropy (\cref{def:CoveringNumber}).
 Furthermore, as shown in \cref{lem:EllipsoidLower,lem:EllipsoidUpper}, the covering number of an ellipsoid (\cref{def:Ellipsoid}) is bounded from below and from above in terms of its semi axes and its counting function.
 This subsection combines these bounds with the number of semi axes of bounded degree (\cref{lem:NFClassDegreeSum}).
-The following theorem determines the optimal exponent of the TE near-field class in both cases $R > a$ and $R = a$.
+The following theorem determines the optimal exponent of the TE near-field class in both cases~$R > a$ and~$R = a$.
 
-\begin{theorem}[Optimal Exponent of the TE Near Fields]
+\begin{leantheorem}[Optimal Exponent of the TE Near Fields]
 \label{thm:OptimalExponentNF}
-Let $R \in \reals$ with $R \geq a$, and let $\mathcal{K}\TE_R$ be the TE near-field class of \cref{def:NearFieldClasses}.
+Let~$R \in \reals$ with~$R \geq a$, and let~$\mathcal{K}\TE_R$ be the TE near-field class of \cref{def:NearFieldClasses}.
 \begin{enumerate}[label=(\roman*)]
-  \item If $R > a$, then $\mathcal{K}\TE_R$ is compact, its minimax code length satisfies
+  \item If~$R > a$, then~$\mathcal{K}\TE_R$ is compact, its minimax code length satisfies
   \begin{equation}
     \codelen(\varepsilon,\mathcal{K}\TE_R) \in O\del{\log^3(1/\varepsilon)},
     \qquad \varepsilon \to 0,
@@ -196,26 +198,26 @@ Let $R \in \reals$ with $R \geq a$, and let $\mathcal{K}\TE_R$ be the TE near-fi
     \optexp(\mathcal{K}\TE_R) = \infty.
     \label{eq:OptimalExponentNF_out}
   \end{equation}
-  \item If $R = a$, then $\mathcal{K}\TE_a$ is compact, and for every $\eta \in \reals_{>0}$ there exist constants $c, C_\eta \in \reals_{>0}$ such that
+  \item If~$R = a$, then~$\mathcal{K}\TE_a$ is compact, and for every~$\eta \in \reals_{>0}$ there exist constants~$c, C_\eta \in \reals_{>0}$ such that
   \begin{equation}
     c\,\varepsilon^{-4/3} \leq \codelen(\varepsilon,\mathcal{K}\TE_a) \leq C_\eta\,\varepsilon^{-4/3-\eta}
     \label{eq:OptimalExponentNF_length}
   \end{equation}
-  for all sufficiently small $\varepsilon \in \reals_{>0}$.
+  for all sufficiently small~$\varepsilon \in \reals_{>0}$.
   In particular,
   \begin{equation}
     \optexp(\mathcal{K}\TE_a) = \frac{3}{4}.
     \label{eq:OptimalExponentNF_boundary}
   \end{equation}
 \end{enumerate}
-\end{theorem}
+\end{leantheorem}
 \begin{proof}
 In both cases, the proof bounds the semi axes, counts those larger than a threshold, and inserts the count into bounds on the code length of an ellipsoid.
 
 \proofstep{Code Length of an Ellipsoid.}
-For $R \geq a$, the right-hand side of \eqref{eq:NFSVBoundTE} tends to zero as $\ell \to \infty$, so the semi axes $\sigma\TE_\ell(R)$ tend to zero.
-Hence $\mathcal{K}\TE_R$ is an ellipsoid (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
-For every $\varepsilon \in \reals$ with $0 < 2\varepsilon < \sigma_1$, \cref{cor:CodeLengthCovering,lem:EllipsoidUpper} give
+For~$R \geq a$, the right-hand side of \eqref{eq:NFSVBoundTE} tends to zero as~$\ell \to \infty$, so the semi axes~$\sigma\TE_\ell(R)$ tend to zero.
+Hence~$\mathcal{K}\TE_R$ is an ellipsoid (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
+For every~$\varepsilon \in \reals$ with~$0 < 2\varepsilon < \sigma_1$, \cref{cor:CodeLengthCovering,lem:EllipsoidUpper} give
 \begin{equation}
   \codelen(\varepsilon,\mathcal{K}\TE_R)
   \overset{\eqref{eq:CodeLengthCovering}}{\leq} 1 + \log\covnum(\varepsilon;\mathcal{K}\TE_R)
@@ -231,64 +233,95 @@ and \cref{cor:CodeLengthCovering,lem:EllipsoidLower} give
   = n\TE(4\varepsilon).
   \label{eq:NFCodeLengthLower}
 \end{equation}
-The last inequality holds because every term of the sum is positive, and every term with $\sigma_n > 4\varepsilon$ is at least $\log 2 = 1$.
+The last inequality holds because every term of the sum is positive, and every term with~$\sigma_n > 4\varepsilon$ is at least~$\log 2 = 1$.
 
-\proofstep{Case 1: $R > a$.}
-Let $q \in \reals$ with $a/R < q < 1$.
-For every $\ell \in \mathbb{N}$,
+\proofstep{Case 1:~$R > a$.}
+Let
+\begin{equation}
+  q \define \frac{a}{R} \in (0,1),
+  \qquad
+  C \define \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{3\sqrt{5}}.
+\end{equation}
+Every~$\ell \in \mathbb{N}$ satisfies~$2\ell+1 \geq 3$ and~$2\ell+3 \geq 5$, hence~$(2\ell+1)\sqrt{2\ell+3} \geq 3\sqrt{5}$, and
 \begin{equation}
   \sigma\TE_\ell(R)
-  \overset{\eqref{eq:NFSVBoundTE}}{\leq}
-  \sbr{ \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}} \del{\frac{a}{Rq}}^\ell } q^\ell.
-\end{equation}
-The expression in square brackets tends to zero as $\ell \to \infty$, because $a/(Rq) < 1$, so it is bounded by a constant $C \in \reals_{>0}$, and
-\begin{equation}
-  \sigma\TE_\ell(R) \leq C\,q^\ell
-  \qquad\text{for all } \ell \in \mathbb{N}.
+  \overset{\eqref{eq:NFSVBoundTE}}{\leq} \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{(2\ell+1)\sqrt{2\ell+3}}\, q^\ell
+  \leq \frac{kZ\, a^{3/2}\, e^{2(kR)^2}}{3\sqrt{5}}\, q^\ell
+  = C\,q^\ell.
   \label{eq:NFClassGeometric}
 \end{equation}
-Let $\delta \in \reals$ with $0 < \delta < C$.
-By \eqref{eq:NFClassGeometric}, a semi axis of degree $\ell$ is larger than $\delta$ only if
+Let~$\delta \in \reals$ with~$0 < \delta < C$, and let
 \begin{equation}
-  C\,q^\ell > \delta
-  \quad\Longleftrightarrow\quad
-  \ell < p_\delta \define \frac{\log(C/\delta)}{\log(1/q)},
+  p_\delta \define \frac{\log(C/\delta)}{\log(1/q)} \in \reals_{>0},
+  \qquad\text{so that}\qquad
+  C\,q^{p_\delta} = \delta.
 \end{equation}
-so \cref{lem:NFClassDegreeSum} gives
+Every degree~$\ell \in \mathbb{N}$ with~$\ell \geq p_\delta$ satisfies
+\begin{equation}
+  \sigma\TE_\ell(R)
+  \overset{\eqref{eq:NFClassGeometric}}{\leq} C\,q^\ell
+  \leq C\,q^{p_\delta}
+  = \delta.
+\end{equation}
+Hence only the degrees~$\ell \leq \lfloor p_\delta \rfloor$ have semi axes larger than~$\delta$, and \cref{lem:NFClassDegreeSum} with~$p = \lfloor p_\delta \rfloor$ gives
 \begin{equation}
   n\TE(\delta)
-  \leq \sum_{\ell\in\mathbb{N}:\,\ell < p_\delta} (2\ell+1)
-  \overset{\eqref{eq:NFClassDegreeSum}}{\leq} (p_\delta + 1)^2
+  \overset{\eqref{eq:NFClassDegreeSum}}{\leq} \lfloor p_\delta \rfloor \del{\lfloor p_\delta \rfloor + 2}
+  \leq \del{p_\delta + 1}^2
   \in O\del{\log^2(1/\delta)}.
   \label{eq:NFClassCountOut}
 \end{equation}
-With $\delta = \varepsilon/4$, the argument of the logarithm in \eqref{eq:NFCodeLengthUpper} is in $O(\varepsilon^{-2})$, so the logarithm is in $O(\log(1/\varepsilon))$, and
+Let~$\varepsilon \in \reals$ with
+\begin{equation}
+  0 < \varepsilon < 4C
+  \qquad\text{and}\qquad
+  2\varepsilon < \sigma_1.
+\end{equation}
+The upper bound \eqref{eq:NFCodeLengthUpper} contains the counting function at~$\varepsilon/4$, because the proof of \cref{lem:EllipsoidUpper} keeps exactly the semi axes larger than~$\varepsilon/4$ and neglects the others.
+Hence \eqref{eq:NFClassCountOut} is used with~$\delta = \varepsilon/4$, and the first condition gives~$\varepsilon/4 < C$, as \eqref{eq:NFClassCountOut} requires.
+The second condition is the assumption under which \eqref{eq:NFCodeLengthUpper} holds.
+Both conditions hold for all sufficiently small~$\varepsilon$, which suffices for the~$O$-notation in the limit~$\varepsilon \to 0$.
+By \eqref{eq:NFClassCountOut} with~$\delta = \varepsilon/4$, the square root of~$n\TE(\varepsilon/4)$ is in~$O(\log(1/\varepsilon))$, so the logarithm in \eqref{eq:NFCodeLengthUpper} satisfies
+\begin{equation}
+  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \in O\del{\log\frac{\log(1/\varepsilon)}{\varepsilon}}
+  \subseteq O\del{\log(1/\varepsilon)}.
+\end{equation}
+Inserting this and \eqref{eq:NFClassCountOut} into \eqref{eq:NFCodeLengthUpper} gives
 \begin{equation}
   \codelen(\varepsilon,\mathcal{K}\TE_R)
-  \overset{\eqref{eq:NFCodeLengthUpper},\,\eqref{eq:NFClassCountOut}}{\in} O\del{\log^3(1/\varepsilon)}.
+  \leq 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \in O\del{\log^3(1/\varepsilon)}.
   \label{eq:NFClassLengthOut}
 \end{equation}
-Every $\gamma \in \reals_{>0}$ satisfies
+Every~$\gamma \in \reals_{>0}$ satisfies
 \begin{equation}
   \lim_{\varepsilon\to0} \varepsilon^{1/\gamma}\log^3(1/\varepsilon) = 0,
   \qquad\text{hence}\qquad
   \codelen(\varepsilon,\mathcal{K}\TE_R) \overset{\eqref{eq:NFClassLengthOut}}{\in} O\del{\varepsilon^{-1/\gamma}}.
 \end{equation}
-By \eqref{eq:OptimalExponent}, the optimal exponent is infinite, which proves statement (i).
+Since~$\gamma$ is arbitrary, \eqref{eq:OptimalExponent} gives an infinite optimal exponent, which proves statement (i).
 
-\proofstep{Case 2: $R = a$.}
-Every $\ell \in \mathbb{N}$ satisfies
+\proofstep{Case 2:~$R = a$.}
+Let~$\ell \in \mathbb{N}$.
+Since~$1 \leq \ell$ and~$3 \leq 3\ell$,
 \begin{equation}
   2\ell \leq 2\ell+1 \leq 3\ell
   \qquad\text{and}\qquad
-  2\ell \leq 2\ell+3 \leq 5\ell,
+  2\ell \leq 2\ell+3 \leq 5\ell.
 \end{equation}
-and multiplying the first chain by the square root of the second gives
+The square root is increasing, so the second chain gives
 \begin{equation}
-  2\sqrt{2}\,\ell^{3/2} \leq (2\ell+1)\sqrt{2\ell+3} \leq 3\sqrt{5}\,\ell^{3/2}.
+  \sqrt{2}\,\ell^{1/2} \leq \sqrt{2\ell+3} \leq \sqrt{5}\,\ell^{1/2}.
+\end{equation}
+All terms of both chains are positive, so multiplying the lower bounds, the middle terms and the upper bounds gives
+\begin{equation}
+  2\ell \cdot \sqrt{2}\,\ell^{1/2} = 2\sqrt{2}\,\ell^{3/2}
+  \leq (2\ell+1)\sqrt{2\ell+3}
+  \leq 3\ell \cdot \sqrt{5}\,\ell^{1/2} = 3\sqrt{5}\,\ell^{3/2}.
   \label{eq:NFBoundaryPowers}
 \end{equation}
-Inserting \eqref{eq:NFBoundaryPowers} into \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVLowerTE} with $R = a$ gives
+Inserting \eqref{eq:NFBoundaryPowers} into \eqref{eq:NFSVBoundTE} and \eqref{eq:NFSVLowerTE} with~$R = a$ gives
 \begin{equation}
   \sigma\TE_\ell(a) \leq c_2\,\ell^{-3/2},
   \quad
@@ -296,114 +329,259 @@ Inserting \eqref{eq:NFBoundaryPowers} into \eqref{eq:NFSVBoundTE} and \eqref{eq:
   \qquad
   \sigma\TE_\ell(a) \geq \frac{kZ\, a^{3/2}}{6\sqrt{5}}\,\ell^{-3/2},
 \end{equation}
-where the lower bound holds for the degrees $\ell$ with $(ka)^2 \leq 2\ell+3$.
+where the lower bound holds for the degrees~$\ell$ with~$(ka)^2 \leq 2\ell+3$.
 The remaining degrees are finitely many, and their semi axes are positive by \cref{lem:NFSingularValuesPositive}.
-Hence there exists a constant $c_1 \in \reals$ with $0 < c_1 \leq c_2$ such that
+Hence there exists a constant~$c_1 \in \reals$ with~$0 < c_1 \leq c_2$ such that
 \begin{equation}
   c_1\, \ell^{-3/2} \leq \sigma\TE_\ell(a) \leq c_2\, \ell^{-3/2}
   \qquad \text{for all } \ell \in \mathbb{N}.
   \label{eq:NF_boundary_twosided}
 \end{equation}
-Let $\delta \in \reals$ with $0 < \delta \leq c_1/2^{3/2}$, and let
+Let~$\delta \in \reals$ with
 \begin{equation}
-  y \define \del{\frac{c_2}{\delta}}^{2/3} \geq 1,
-  \qquad
-  z \define \del{\frac{c_1}{\delta}}^{2/3} \geq 2.
+  0 < \delta \leq c_1\, 2^{-3/2},
+  \label{eq:NFBoundaryDelta}
 \end{equation}
-By \eqref{eq:NF_boundary_twosided}, all semi axes of a degree $\ell < z$ are larger than $\delta$, and no semi axis of a degree $\ell \geq y$ is.
-Let $p$ be the largest integer smaller than $z$, so that $p \geq z - 1 \geq z/2$.
-Counting the semi axes of the degrees $1, \dots, p$ and of the degrees $1, \dots, \lfloor y \rfloor$ with \cref{lem:NFClassDegreeSum} gives
+and let
+\begin{equation}
+  z \define \del{\frac{c_1}{\delta}}^{2/3},
+  \qquad
+  y \define \del{\frac{c_2}{\delta}}^{2/3},
+  \qquad\text{so that}\qquad
+  c_1\, z^{-3/2} = \delta = c_2\, y^{-3/2}.
+\end{equation}
+The first inequality below holds by \eqref{eq:NFBoundaryDelta}, and the second because~$c_1 \leq c_2$:
+\begin{equation}
+  2
+  = \del{\frac{c_1}{c_1\, 2^{-3/2}}}^{2/3}
+  \overset{\eqref{eq:NFBoundaryDelta}}{\leq} \del{\frac{c_1}{\delta}}^{2/3}
+  = z
+  \leq \del{\frac{c_2}{\delta}}^{2/3}
+  = y.
+  \label{eq:NFBoundaryThresholds}
+\end{equation}
+
+\emph{Degrees with Semi Axes Larger than~$\delta$.}
+The function~$t \mapsto t^{-3/2}$ is decreasing on~$\reals_{>0}$.
+Hence every degree~$\ell \in \mathbb{N}$ with~$\ell < z$ satisfies
+\begin{equation}
+  \sigma\TE_\ell(a)
+  \overset{\eqref{eq:NF_boundary_twosided}}{\geq} c_1\, \ell^{-3/2}
+  > c_1\, z^{-3/2}
+  = \delta,
+\end{equation}
+and every degree~$\ell \in \mathbb{N}$ with~$\ell \geq y$ satisfies
+\begin{equation}
+  \sigma\TE_\ell(a)
+  \overset{\eqref{eq:NF_boundary_twosided}}{\leq} c_2\, \ell^{-3/2}
+  \leq c_2\, y^{-3/2}
+  = \delta.
+\end{equation}
+
+\emph{Lower Bound on the Count.}
+Let~$p$ be the largest integer smaller than~$z$.
+Then~$p \geq z - 1$, and~$z - 1 \geq z/2$ by \eqref{eq:NFBoundaryThresholds}, so~$p \geq z/2$.
+The degrees~$1, \dots, p$ are smaller than~$z$, so all their semi axes are larger than~$\delta$, and \cref{lem:NFClassDegreeSum} gives
+\begin{equation}
+  n\TE(\delta)
+  \overset{\eqref{eq:NFClassDegreeSum}}{\geq} p\,(p+2)
+  \geq p^2
+  \geq \del{\frac{z}{2}}^2
+  = \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3},
+  \label{eq:NFBoundaryCountLower}
+\end{equation}
+where the last step inserts~$z^2 = (c_1/\delta)^{4/3}$.
+
+\emph{Upper Bound on the Count.}
+A semi axis larger than~$\delta$ has a degree~$\ell < y$, hence~$\ell \leq \lfloor y \rfloor$.
+Both~$\lfloor y \rfloor$ and~$\lfloor y \rfloor + 2$ are at most~$2y$, because~$y \geq 2$ by \eqref{eq:NFBoundaryThresholds}, so \cref{lem:NFClassDegreeSum} gives
+\begin{equation}
+  n\TE(\delta)
+  \overset{\eqref{eq:NFClassDegreeSum}}{\leq} \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
+  \leq 2y \cdot 2y
+  = 4y^2
+  = 4\del{\frac{c_2}{\delta}}^{4/3},
+  \label{eq:NFBoundaryCountUpper}
+\end{equation}
+where the last step inserts~$y^2 = (c_2/\delta)^{4/3}$.
+
+\emph{Both Bounds on the Count.}
+The lower bound \eqref{eq:NFBoundaryCountLower} and the upper bound \eqref{eq:NFBoundaryCountUpper} were derived for the same~$\delta$, and this~$\delta$ was arbitrary with \eqref{eq:NFBoundaryDelta}.
+Writing them as one chain, every~$\delta \in \reals$ with~$0 < \delta \leq c_1\, 2^{-3/2}$ satisfies
 \begin{equation}
   \frac{1}{4}\del{\frac{c_1}{\delta}}^{4/3}
-  = \frac{z^2}{4}
-  \leq p\,(p+2)
-  \leq n\TE(\delta)
-  \leq \lfloor y \rfloor \del{\lfloor y \rfloor + 2}
-  \leq 4y^2
-  = 4\del{\frac{c_2}{\delta}}^{4/3}.
+  \overset{\eqref{eq:NFBoundaryCountLower}}{\leq} n\TE(\delta)
+  \overset{\eqref{eq:NFBoundaryCountUpper}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}.
   \label{eq:NFBoundaryCount}
 \end{equation}
-Let $\eta \in \reals_{>0}$, and let $\varepsilon \in \reals_{>0}$ be sufficiently small that $2\varepsilon < \sigma_1$, that \eqref{eq:NFBoundaryCount} holds for $\delta = \varepsilon/4$ and $\delta = 4\varepsilon$, and that $\log(1/\varepsilon) \leq \varepsilon^{-\eta}$.
-With $\delta = \varepsilon/4$, the argument of the logarithm in \eqref{eq:NFCodeLengthUpper} is in $O(\varepsilon^{-5/3})$, so there exists a constant $C_\eta \in \reals_{>0}$ with
+Thus the number of semi axes larger than~$\delta$ grows like the power~$4/3$ of~$1/\delta$, with the constant~$c_1$ in the lower and~$c_2$ in the upper bound.
+
+\emph{Choice of~$\varepsilon$.}
+Let~$\eta \in \reals_{>0}$.
+Let~$x \in \reals$ with~$x \geq 0$.
+The following two cases show
+\begin{equation}
+  2^x \geq x.
+  \label{eq:NFBoundaryPowerTwo}
+\end{equation}
+In the first case,~$0 \leq x < 1$.
+The function~$t \mapsto 2^t$ is increasing, so
+\begin{equation}
+  2^x \geq 2^0 = 1 > x.
+\end{equation}
+In the second case,~$x \geq 1$.
+Bernoulli's inequality states that~$(1+h)^x \geq 1 + xh$ for every~$h \in \reals$ with~$h \geq -1$ and every~$x \geq 1$.
+With~$h = 1$, it gives
+\begin{equation}
+  2^x = (1+1)^x \geq 1 + x > x.
+\end{equation}
+Let~$s \in \reals$ with~$s \geq 4/\eta^2$.
+Then \eqref{eq:NFBoundaryPowerTwo} with~$x = \eta s/2$ gives
+\begin{equation}
+  2^{\eta s}
+  = \del{2^{\eta s/2}}^2
+  \overset{\eqref{eq:NFBoundaryPowerTwo}}{\geq} \del{\frac{\eta s}{2}}^2
+  = \frac{\eta^2 s}{4}\, s
+  \geq s,
+  \label{eq:NFBoundaryExpLinear}
+\end{equation}
+where the last step uses~$\eta^2 s/4 \geq 1$.
+Let
+\begin{equation}
+  \varepsilon_\eta \define \min\set*{\frac{1}{2},\ 2^{-4/\eta^2}},
+\end{equation}
+and let~$\varepsilon \in \reals$ with
+\begin{equation}
+  0 < \varepsilon \leq \varepsilon_\eta,
+  \qquad
+  4\varepsilon \leq c_1\, 2^{-3/2},
+  \qquad
+  2\varepsilon < \sigma_1.
+  \label{eq:NFBoundaryEps}
+\end{equation}
+The three conditions are used as follows.
+
+The first condition gives~$\varepsilon \leq 1/2$, so~$1/\varepsilon \geq 2$, and since~$\log$ is increasing,
+\begin{equation}
+  \log(1/\varepsilon) \geq \log 2 = 1.
+\end{equation}
+It also gives~$\varepsilon \leq 2^{-4/\eta^2}$, so~$1/\varepsilon \geq 2^{4/\eta^2}$, and since~$\log$ is increasing,~$\log(1/\varepsilon) \geq 4/\eta^2$.
+Hence \eqref{eq:NFBoundaryExpLinear} with~$s = \log(1/\varepsilon)$ and~$2^{\log(1/\varepsilon)} = 1/\varepsilon$ gives
+\begin{equation}
+  \log(1/\varepsilon)
+  \overset{\eqref{eq:NFBoundaryExpLinear}}{\leq} 2^{\eta\log(1/\varepsilon)}
+  = \del{2^{\log(1/\varepsilon)}}^\eta
+  = \varepsilon^{-\eta}.
+\end{equation}
+Finally,~$1/\varepsilon \geq 1$ gives~$(1/\varepsilon)^{1/3} \geq 1$ and~$(1/\varepsilon)^{4/3} \geq 1$, so
+\begin{equation}
+  \varepsilon^{-5/3}
+  = \varepsilon^{-4/3}\, \varepsilon^{-1/3}
+  \geq \varepsilon^{-4/3}
+  \geq 1.
+\end{equation}
+Together, the first condition gives
+\begin{equation}
+  1 \leq \log(1/\varepsilon) \leq \varepsilon^{-\eta}
+  \qquad\text{and}\qquad
+  1 \leq \varepsilon^{-4/3} \leq \varepsilon^{-5/3}.
+  \label{eq:NFBoundaryEpsConsequences}
+\end{equation}
+
+The second condition gives
+\begin{equation}
+  \frac{\varepsilon}{4} < 4\varepsilon \leq c_1\, 2^{-3/2},
+\end{equation}
+so both~$\delta = \varepsilon/4$ and~$\delta = 4\varepsilon$ satisfy \eqref{eq:NFBoundaryDelta}, and \eqref{eq:NFBoundaryCount} holds for both.
+These are the two arguments of the counting function in \eqref{eq:NFCodeLengthUpper} and \eqref{eq:NFCodeLengthLower}.
+
+The third condition is the assumption~$2\varepsilon < \sigma_1$ under which \eqref{eq:NFCodeLengthUpper} and \eqref{eq:NFCodeLengthLower} hold.
+
+\emph{Upper Bound on the Code Length.}
+By \eqref{eq:NFBoundaryCount} with~$\delta = \varepsilon/4$,
+\begin{equation}
+  n\TE(\varepsilon/4) \leq 4\del{\frac{4c_2}{\varepsilon}}^{4/3}
+  \qquad\text{and}\qquad
+  \sqrt{n\TE(\varepsilon/4)} \leq 2\del{\frac{4c_2}{\varepsilon}}^{2/3}.
+  \label{eq:NFBoundaryCountEps}
+\end{equation}
+Hence the argument of the logarithm in \eqref{eq:NFCodeLengthUpper} satisfies
+\begin{align}
+  \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1
+  &\overset{\eqref{eq:NFBoundaryCountEps}}{\leq} 8\,(4c_2)^{2/3}\,\sigma_1\, \varepsilon^{-5/3} + 1
+  \notag \\
+  &\overset{\eqref{eq:NFBoundaryEpsConsequences}}{\leq} \del{8\,(4c_2)^{2/3}\,\sigma_1 + 1} \varepsilon^{-5/3}
+  \eqdef B\, \varepsilon^{-5/3},
+\end{align}
+where~$B > 1$, so~$\log B > 0$.
+Taking the logarithm gives
+\begin{equation}
+  \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  \leq \log B + \frac{5}{3}\log(1/\varepsilon)
+  \overset{\eqref{eq:NFBoundaryEpsConsequences}}{\leq} \del{\log B + \frac{5}{3}} \log(1/\varepsilon).
+  \label{eq:NFBoundaryLogBound}
+\end{equation}
+Let
+\begin{equation}
+  C_\eta \define 1 + 4\,(4c_2)^{4/3} \del{\log B + \frac{5}{3}}.
+\end{equation}
+Inserting \eqref{eq:NFBoundaryCountEps} and \eqref{eq:NFBoundaryLogBound} into \eqref{eq:NFCodeLengthUpper} gives
 \begin{align}
   \codelen(\varepsilon,\mathcal{K}\TE_a)
-  &\overset{\eqref{eq:NFCodeLengthUpper},\,\eqref{eq:NFBoundaryCount}}{\leq} 1 + 4\del{\frac{4c_2}{\varepsilon}}^{4/3} \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
+  &\overset{\eqref{eq:NFCodeLengthUpper}}{\leq} 1 + n\TE(\varepsilon/4) \log\del{ \frac{4\sqrt{n\TE(\varepsilon/4)}\,\sigma_1}{\varepsilon} + 1 }
   \notag \\
-  &\leq C_\eta\,\varepsilon^{-4/3}\log(1/\varepsilon)
-  \leq C_\eta\,\varepsilon^{-4/3-\eta}.
+  &\overset{\eqref{eq:NFBoundaryCountEps},\,\eqref{eq:NFBoundaryLogBound}}{\leq} 1 + 4\,(4c_2)^{4/3} \del{\log B + \frac{5}{3}} \varepsilon^{-4/3} \log(1/\varepsilon)
+  \notag \\
+  &\overset{\eqref{eq:NFBoundaryEpsConsequences}}{\leq} C_\eta\, \varepsilon^{-4/3} \log(1/\varepsilon)
+  \overset{\eqref{eq:NFBoundaryEpsConsequences}}{\leq} C_\eta\, \varepsilon^{-4/3-\eta},
+  \label{eq:NFBoundaryLengthUpperTE}
 \end{align}
-With $\delta = 4\varepsilon$,
+where the third step uses~$1 \leq \varepsilon^{-4/3}\log(1/\varepsilon)$.
+Here~$\eta \in \reals_{>0}$ is arbitrary, so this bound holds for every~$\eta \in \reals_{>0}$ and every~$\varepsilon$ with \eqref{eq:NFBoundaryEps}.
+
+\emph{Lower Bound on the Code Length.}
+Let
+\begin{equation}
+  c \define \frac{1}{4}\del{\frac{c_1}{4}}^{4/3}.
+\end{equation}
+By \eqref{eq:NFBoundaryCount} with~$\delta = 4\varepsilon$,
 \begin{equation}
   \codelen(\varepsilon,\mathcal{K}\TE_a)
   \overset{\eqref{eq:NFCodeLengthLower}}{\geq} n\TE(4\varepsilon)
   \overset{\eqref{eq:NFBoundaryCount}}{\geq} \frac{1}{4}\del{\frac{c_1}{4\varepsilon}}^{4/3}
-  \eqdef c\,\varepsilon^{-4/3}.
+  = c\,\varepsilon^{-4/3}.
+  \label{eq:NFBoundaryLengthLowerTE}
 \end{equation}
-These two bounds are \eqref{eq:OptimalExponentNF_length}.
-If $\gamma < 3/4$, the upper bound with $\eta = 1/\gamma - 4/3 > 0$ gives $\codelen(\varepsilon,\mathcal{K}\TE_a) \in O(\varepsilon^{-1/\gamma})$.
-If $\gamma > 3/4$, a bound $\codelen(\varepsilon,\mathcal{K}\TE_a) \leq C'\varepsilon^{-1/\gamma}$ together with the lower bound would give
+The bounds \eqref{eq:NFBoundaryLengthUpperTE} and \eqref{eq:NFBoundaryLengthLowerTE} hold for every~$\varepsilon$ with \eqref{eq:NFBoundaryEps}, hence for all sufficiently small~$\varepsilon$, which proves \eqref{eq:OptimalExponentNF_length}.
+
+\emph{Optimal Exponent.}
+By \eqref{eq:NFBoundaryLengthLowerTE} and \eqref{eq:NFBoundaryLengthUpperTE}, every~$\eta \in \reals_{>0}$ and all sufficiently small~$\varepsilon$ satisfy
 \begin{equation}
-  0 < \frac{c}{C'} \leq \varepsilon^{4/3 - 1/\gamma}
-  \xrightarrow{\varepsilon \to 0} 0,
+  c\,\varepsilon^{-4/3}
+  \leq \codelen(\varepsilon,\mathcal{K}\TE_a)
+  \leq C_\eta\,\varepsilon^{-(4/3+\eta)}.
+  \label{eq:NFBoundaryLengthBoth}
 \end{equation}
-a contradiction.
-By \eqref{eq:OptimalExponent}, the optimal exponent is $3/4$, which proves statement (ii).
+Since this holds for every~$\eta \in \reals_{>0}$, the right bound and the left bound in \eqref{eq:NFBoundaryLengthBoth} give, for every~$\eta \in \reals_{>0}$,
+\begin{equation}
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \in O\del{\varepsilon^{-(4/3+\eta)}}
+  \qquad\text{and}\qquad
+  \codelen(\varepsilon,\mathcal{K}\TE_a) \notin O\del{\varepsilon^{-(4/3-\eta)}},
+\end{equation}
+and hence, by \eqref{eq:OptimalExponent}, the optimal exponent is~$3/4$, which proves statement (ii).
 \end{proof}
-
-The proof of \cref{thm:OptimalExponentNF} bounds the counting function of $\mathcal{K}\TE_a$ in \eqref{eq:NFBoundaryCount} by multiples of the power $4/3$ of $1/\delta$.
-The following corollary expresses this bound in terms of the semi axes in nonincreasing order.
-
-\begin{corrolary}[Ordered Semi Axes on the Boundary]
-\label[corrolary]{cor:NFBoundaryOrderedSemiAxes}
-Let $(\sigma_n)_{n\in\mathbb{N}}$ be the semi axes of $\mathcal{K}\TE_a$ in nonincreasing order (\cref{def:NFClassSemiAxes}), let $c_1, c_2 \in \reals_{>0}$ be the constants of the two-sided bound \eqref{eq:NF_boundary_twosided} in the proof of \cref{thm:OptimalExponentNF}, and let $n \in \mathbb{N}$ satisfy $\sigma_n \leq c_1/2^{3/2}$.
-Then
-\begin{equation}
-  2^{-3/2}\, c_1\, n^{-3/4} \leq \sigma_n \leq 2^{3/2}\, c_2\, n^{-3/4}.
-  \label{eq:NFBoundaryOrderedSemiAxes}
-\end{equation}
-\end{corrolary}
-\begin{proof}
-The proof evaluates the bounds \eqref{eq:NFBoundaryCount} on the counting function at thresholds close to $\sigma_n$ and solves them for these thresholds.
-
-\proofstep{Upper Bound.}
-Let $\delta \in \reals$ with $0 < \delta < \sigma_n$.
-The semi axes $\sigma_1, \dots, \sigma_n$ are larger than $\delta$, so $n\TE(\delta) \geq n$, and $\delta < \sigma_n \leq c_1/2^{3/2}$, so \eqref{eq:NFBoundaryCount} applies and gives
-\begin{equation}
-  n \leq n\TE(\delta) \overset{\eqref{eq:NFBoundaryCount}}{\leq} 4\del{\frac{c_2}{\delta}}^{4/3}.
-\end{equation}
-Solving for $\delta$ gives $\delta \leq 2^{3/2}\, c_2\, n^{-3/4}$, and letting $\delta$ tend to $\sigma_n$ gives the upper bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
-
-\proofstep{Lower Bound.}
-At most $n-1$ semi axes are larger than $\sigma_n$, so $n\TE(\sigma_n) \leq n$, and \eqref{eq:NFBoundaryCount} with $\delta = \sigma_n$ gives
-\begin{equation}
-  \frac{1}{4}\del{\frac{c_1}{\sigma_n}}^{4/3} \overset{\eqref{eq:NFBoundaryCount}}{\leq} n\TE(\sigma_n) \leq n.
-\end{equation}
-Solving for $\sigma_n$ gives the lower bound in \eqref{eq:NFBoundaryOrderedSemiAxes}.
-\end{proof}
-
-\begin{figure}[H]
-  \centering
-  \input{figures/nf2_ordered_semi_axes}
-  \caption{The semi axes $\sigma_n$ of $\mathcal{K}\TE_a$ in nonincreasing order for $ka = 1/2$, divided by $kZa^{3/2}$ together with the constants, on logarithmic axes.
-    The step of the degree $\ell$ covers the $2\ell+1$ indices $n$ with $\ell^2 \leq n \leq \ell^2 + 2\ell$, so the steps become longer as $\ell$ increases.
-    The two lines are the bounds of \cref{cor:NFBoundaryOrderedSemiAxes}, drawn for the indices $n \geq 25$, for which the semi axes lie below the dotted threshold $c_1/2^{3/2}$.
-    The semi axes decay as the power $3/4$ of $1/n$, although $\sigma\TE_\ell(a)$ decays as the power $3/2$ of $1/\ell$.}
-  \label{fig:NFBoundaryOrderedSemiAxes}
-\end{figure}
-
-\Cref{fig:NFBoundaryOrderedSemiAxes} illustrates \cref{cor:NFBoundaryOrderedSemiAxes} for $ka = 1/2$.
 
 \subsection{TM Near Fields}
 
-As shown in \cref{thm:OptimalExponentNF}, the optimal exponent (\cref{def:CodeLength}) of the TE near-field class (\cref{def:NearFieldClasses}) is infinite for $R > a$ and equal to $3/4$ for $R = a$.
+As shown in \cref{thm:OptimalExponentNF}, the optimal exponent (\cref{def:CodeLength}) of the TE near-field class (\cref{def:NearFieldClasses}) is infinite for~$R > a$ and equal to~$3/4$ for~$R = a$.
 Furthermore, as shown in \cref{prop:NFSVBoundTM}, the upper bound on the TM singular values contains the same geometric factor as the upper bound on the TE singular values.
-This subsection determines the optimal exponent of the TM near-field class for $R > a$ and its minimax code length (\cref{def:CodeLength}) for $R = a$.
+This subsection determines the optimal exponent of the TM near-field class for~$R > a$ and its minimax code length (\cref{def:CodeLength}) for~$R = a$.
 
-\begin{theorem}[Optimal Exponent of the TM Near Fields]
+\begin{leantheorem}[Optimal Exponent of the TM Near Fields]
 \label{thm:OptimalExponentNFTM}
-Let $R \in \reals$ with $R \geq a$, and let $\mathcal{K}\TM_R$ be the TM near-field class of \cref{def:NearFieldClasses}.
+Let~$R \in \reals$ with~$R \geq a$, and let~$\mathcal{K}\TM_R$ be the TM near-field class of \cref{def:NearFieldClasses}.
 \begin{enumerate}[label=(\roman*)]
-  \item If $R > a$, then $\mathcal{K}\TM_R$ is compact, its minimax code length satisfies
+  \item If~$R > a$, then~$\mathcal{K}\TM_R$ is compact, its minimax code length satisfies
   \begin{equation}
     \codelen(\varepsilon,\mathcal{K}\TM_R) \in O\del{\log^3(1/\varepsilon)},
     \qquad \varepsilon \to 0,
@@ -412,63 +590,41 @@ Let $R \in \reals$ with $R \geq a$, and let $\mathcal{K}\TM_R$ be the TM near-fi
   \begin{equation}
     \optexp(\mathcal{K}\TM_R) = \infty.
   \end{equation}
-  \item If $R = a$, then $\mathcal{K}\TM_a$ is unbounded, and no pair of an encoder and a decoder of finite length achieves a finite uniform error over it, that is,
+  \item If~$R = a$, then~$\mathcal{K}\TM_a$ is unbounded, and no pair of an encoder and a decoder of finite length achieves a finite uniform error over it, that is,
   \begin{equation}
     \codelen(\varepsilon,\mathcal{K}\TM_a) = \infty
     \qquad\text{for every } \varepsilon \in \reals_{>0}.
   \end{equation}
 \end{enumerate}
-\end{theorem}
+\end{leantheorem}
 \begin{proof}
-The proof transfers Case 1 of the proof of \cref{thm:OptimalExponentNF} to the TM singular values, and for $R = a$ it shows that $\mathcal{K}\TM_a$ is unbounded.
+The proof treats the cases~$R > a$ and~$R = a$ separately.
 
-\proofstep{Case 1: $R > a$.}
-Let $q \in \reals$ with $a/R < q < 1$.
-For every $\ell \in \mathbb{N}$,
+\proofstep{Case 1:~$R > a$.}
+Let~$q \in \reals$ with~$a/R < q < 1$, and let~$\theta \define a/(Rq) \in (0,1)$, so that~$(a/R)^\ell = \theta^\ell q^\ell$.
+The sequence~$(\ell\theta^\ell)_{\ell\in\mathbb{N}}$ tends to zero, so~$M \define \sup_{\ell\in\mathbb{N}} \ell\theta^\ell$ is finite.
+Let
+\begin{equation}
+  A \define Z\sqrt{\frac{5a}{6}}\; \frac{\del{(kR)^2 + 2}\, e^{2(kR)^2}}{kR}.
+\end{equation}
+Every~$\ell \in \mathbb{N}$ satisfies~$2\ell+1 \geq 3$ and~$(kR)^2 + 2\ell \leq \del{(kR)^2 + 2}\ell$, so
 \begin{equation}
   \sigma\TM_\ell(R)
-  \overset{\eqref{eq:NFSVBoundTM}}{\leq}
-  \sbr{ Z\sqrt{\frac{5a}{2(2\ell+1)}}\; \frac{\del{(kR)^2 + 2\ell}\, e^{2(kR)^2}}{kR} \del{\frac{a}{Rq}}^\ell } q^\ell.
-\end{equation}
-The expression in square brackets tends to zero as $\ell \to \infty$, because the factor in front of the last power is in $O(\ell^{1/2})$ and the base of this power is smaller than $1$.
-Hence there exists a constant $C \in \reals_{>0}$ such that
-\begin{equation}
-  \sigma\TM_\ell(R) \leq C\,q^\ell
-  \qquad\text{for all } \ell \in \mathbb{N}.
+  \overset{\eqref{eq:NFSVBoundTM}}{\leq} A\, \ell \del{\frac{a}{R}}^\ell
+  = A\, \ell\theta^\ell\, q^\ell
+  \leq A M\, q^\ell.
   \label{eq:NFClassGeometricTM}
 \end{equation}
-In particular, the semi axes tend to zero, so $\mathcal{K}\TM_R$ is an ellipsoid with semi axes that tend to zero (\cref{rem:NFClassEllipsoid}), and it is compact by \cref{cor:EllipsoidEntropy}.
-The step Code Length of an Ellipsoid and the part of Case 1 after \eqref{eq:NFClassGeometric} in the proof of \cref{thm:OptimalExponentNF} use only the bound \eqref{eq:NFClassGeometric}, the compactness of the class and the multiplicity $2\ell+1$ of the semi axes of degree $\ell$.
-Hence they apply with TM in place of TE and with \eqref{eq:NFClassGeometricTM} in place of \eqref{eq:NFClassGeometric}, and they prove statement (i).
+This is \eqref{eq:NFClassGeometric} with TM in place of TE and~$C = AM$.
+Case 1 of the proof of \cref{thm:OptimalExponentNF}, including the step Code Length of an Ellipsoid, uses only this bound and the~$2\ell+1$ semi axes of degree~$\ell$, so it applies to~$\mathcal{K}\TM_R$ and proves statement (i).
 
-\proofstep{Case 2: $R = a$.}
-The proof shows first that $\mathcal{K}\TM_a$ is unbounded and then that its minimax code length is infinite.
-
-\proofstep{Unboundedness.}
-By \eqref{eq:NF_sv_TM_asym} with $R = a$, the ratio of $\sigma\TM_\ell(a)$ and
+\proofstep{Case 2:~$R = a$.}
+By \eqref{eq:NF_sv_TM_asym} with~$R = a$,~$\sigma\TM_\ell(a)$ behaves like a constant multiple of~$\ell^{1/2}$, so
 \begin{equation}
-  \frac{Z}{\sqrt{2}\,k\sqrt{a}}\; \ell^{1/2}
+  \norm{\sigma\TM_\ell(a)\,\vect{u}\TM_{\ell m}}_{\fields} = \sigma\TM_\ell(a) \xrightarrow{\ell\to\infty} \infty,
 \end{equation}
-tends to $1$ as $\ell \to \infty$, and hence $\sigma\TM_\ell(a)$ tends to infinity.
-Let $(\ell, m) \in \Lambda$.
-The choice of the coefficient $1$ for the pair $(\ell, m)$ and $0$ for all other pairs in \cref{def:NearFieldClasses} gives
-\begin{equation}
-  \sigma\TM_\ell(a)\,\vect{u}\TM_{\ell m} \in \mathcal{K}\TM_a,
-  \qquad
-  \norm{\sigma\TM_\ell(a)\,\vect{u}\TM_{\ell m}}_{\fields} = \sigma\TM_\ell(a),
-\end{equation}
-because $\vect{u}\TM_{\ell m}$ is normalized.
-Hence $\mathcal{K}\TM_a$ contains elements of arbitrarily large norm.
-
-\proofstep{Infinite Minimax Code Length.}
-Let $\varepsilon \in \reals_{>0}$, and assume that for some $\nu \in \mathbb{N}$ there exists a pair $(E, D) \in \mathfrak{E}^\nu \times \mathfrak{D}^\nu$ of an encoder and a decoder (\cref{def:CodeLength}) that achieves uniform error $\varepsilon$ over $\mathcal{K}\TM_a$.
-The decoder $D$ takes at most $2^\nu$ different values, so the triangle inequality gives for every $f \in \mathcal{K}\TM_a$
-\begin{equation}
-  \norm{f}_{\fields}
-  \leq \norm{f - D(E(f))}_{\fields} + \norm{D(E(f))}_{\fields}
-  \overset{\eqref{eq:UniformError}}{\leq} \varepsilon + \max_{b \in \set{0,1}^\nu} \norm{D(b)}_{\fields}.
-\end{equation}
-The right-hand side does not depend on $f$, so $\mathcal{K}\TM_a$ is bounded, which contradicts the step Unboundedness.
-Hence no such pair exists, and the minimax code length is infinite by \cref{def:CodeLength}.
-This proves statement (ii).
+where~$\sigma\TM_\ell(a)\,\vect{u}\TM_{\ell m} \in \mathcal{K}\TM_a$ has the coefficient~$1$ for~$(\ell, m)$ and~$0$ for all other pairs.
+Hence~$\mathcal{K}\TM_a$ is unbounded, so no finite set covers it with balls of radius~$\varepsilon$, and~$\covnum(\varepsilon;\mathcal{K}\TM_a) = \infty$ for every~$\varepsilon \in \reals_{>0}$.
+A pair of an encoder and a decoder of length~$\nu$ would give a~$2\varepsilon$-covering with at most~$2^\nu$ elements, as in the proof of \cref{lem:CodeLengthLower}, so~$\codelen(\varepsilon,\mathcal{K}\TM_a) = \infty$ for every~$\varepsilon \in \reals_{>0}$, which proves statement (ii).
+Hence no~$\gamma \in \reals_{>0}$ satisfies~$\codelen(\varepsilon,\mathcal{K}\TM_a) \in O(\varepsilon^{-1/\gamma})$, and the optimal exponent \eqref{eq:OptimalExponent} of~$\mathcal{K}\TM_a$ is not defined.
 \end{proof}

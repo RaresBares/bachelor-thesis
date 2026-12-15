@@ -6,10 +6,10 @@
 \proofsection{lem:DiscreteOrthogonality}{Discrete Orthogonality}
 \begin{proof}
 The proof evaluates the sum in \eqref{eq:DiscreteOrthogonality} as a geometric sum and then compares the weighted sum and the integral in \eqref{eq:TrapezoidExact} term by term.
-Let $n \in \mathbb{N}$ and $p \in \mathbb{Z}$, and let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points \eqref{eq:EquispacedPoints}.
+Let~$n \in \mathbb{N}$ and~$p \in \mathbb{Z}$, and let~$\phi_0, \dots, \phi_{n-1}$ be the equispaced points \eqref{eq:EquispacedPoints}.
 
 \proofstep{Geometric Sum.}
-For every $k \in \set{0, \dots, n-1}$, the term with the index $k$ in \eqref{eq:DiscreteOrthogonality} is the $k$-th power of one complex number $q$,
+For every~$k \in \set{0, \dots, n-1}$, the term with the index~$k$ in \eqref{eq:DiscreteOrthogonality} is the~$k$-th power of one complex number~$q$,
 \begin{equation}
   e^{\mathrm{i}p\phi_k} = q^k,
   \qquad
@@ -18,16 +18,16 @@ For every $k \in \set{0, \dots, n-1}$, the term with the index $k$ in \eqref{eq:
   q^n = e^{2\pi\mathrm{i}p} = 1.
   \label{eq:DO_powers}
 \end{equation}
-Every $x \in \reals$ satisfies
+Every~$x \in \reals$ satisfies
 \begin{equation}
   e^{2\pi\mathrm{i}x} = 1
   \quad\Longleftrightarrow\quad
   x \in \mathbb{Z}.
   \label{eq:DO_unit}
 \end{equation}
-With $x$ equal to $p$ divided by $n$, it follows from \eqref{eq:DO_powers} and \eqref{eq:DO_unit} that the number $q$ is equal to $1$ if and only if $p$ is a multiple of $n$.
-If $p$ is a multiple of $n$, then every term of the sum is $1$, and the sum is $n$.
-Otherwise $q \neq 1$, and the formula for the geometric sum gives
+With~$x$ equal to~$p$ divided by~$n$, it follows from \eqref{eq:DO_powers} and \eqref{eq:DO_unit} that the number~$q$ is equal to~$1$ if and only if~$p$ is a multiple of~$n$.
+If~$p$ is a multiple of~$n$, then every term of the sum is~$1$, and the sum is~$n$.
+Otherwise~$q \neq 1$, and the formula for the geometric sum gives
 \begin{equation}
   \sum_{k=0}^{n-1} q^k = \frac{1-q^n}{1-q} \overset{\eqref{eq:DO_powers}}{=} \frac{1-1}{1-q} = 0.
   \label{eq:DO_geometric}
@@ -35,8 +35,8 @@ Otherwise $q \neq 1$, and the formula for the geometric sum gives
 This proves \eqref{eq:DiscreteOrthogonality}.
 
 \proofstep{Weighted Sum and Integral.}
-Let $g$ be a trigonometric polynomial of degree at most $n-1$ (\cref{def:TrigonometricPolynomial}) with the coefficients $g_p \in \complexset$, $p \in \set{-(n-1), \dots, n-1}$, of \eqref{eq:TrigonometricPolynomial}.
-Every frequency $p \in \set{-(n-1), \dots, n-1}$ has an absolute value smaller than $n$, so the only multiple of $n$ among these frequencies is $p = 0$.
+Let~$g$ be a trigonometric polynomial of degree at most~$n-1$ (\cref{def:TrigonometricPolynomial}) with the coefficients~$g_p \in \complexset$,~$p \in \set{-(n-1), \dots, n-1}$, of \eqref{eq:TrigonometricPolynomial}.
+Every frequency~$p \in \set{-(n-1), \dots, n-1}$ has an absolute value smaller than~$n$, so the only multiple of~$n$ among these frequencies is~$p = 0$.
 Hence \eqref{eq:DiscreteOrthogonality} gives
 \begin{align}
   \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k)
@@ -45,12 +45,12 @@ Hence \eqref{eq:DiscreteOrthogonality} gives
   &\overset{\eqref{eq:DiscreteOrthogonality}}{=} 2\pi g_0.
   \label{eq:DO_quadrature}
 \end{align}
-For every $p \in \mathbb{Z}$, with $\delta_{p0}$ denoting the Kronecker delta, which is $1$ for $p = 0$ and $0$ otherwise,
+For every~$p \in \mathbb{Z}$, with~$\delta_{p0}$ denoting the Kronecker delta, which is~$1$ for~$p = 0$ and~$0$ otherwise,
 \begin{equation}
   \int_0^{2\pi} e^{\mathrm{i}p\phi}\dif\phi = 2\pi\delta_{p0},
   \label{eq:DO_integral}
 \end{equation}
-because the integrand is $1$ for $p = 0$ and has an antiderivative with period $2\pi$ otherwise.
+because the integrand is~$1$ for~$p = 0$ and has an antiderivative with period~$2\pi$ otherwise.
 Consequently,
 \begin{equation}
   \int_0^{2\pi} g(\phi)\dif\phi

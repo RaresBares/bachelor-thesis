@@ -22,7 +22,7 @@
 %    - hyperinterpolation: Sloan 1995 (the interpolation operator is its vector-valued form)
 %
 %  Idea of the proof:
-%    Reproducing property + exact quadrature of each component of the integral (each row of the kernel is the conjugate transpose of an element of V_L). Inner product: insert the interpolation formula and use the reproducing property again.
+%    Reproducing property + exact quadrature of each component of the integral (each row of the kernel is the conjugate transpose of an element of V_L). Inner product: exact quadrature with F = X, G = Y.
 %
 %  Status:
 %    final text, checked numerically
@@ -39,163 +39,162 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{lem:SincKernelReproducing}, every band-limited far field (\cref{def:BandLimited}) is equal to the integral over the unit sphere $S^2$ (\cref{def:geometry}) of the product of the vector sinc kernel (\cref{def:SincKernel}) with this far field.
-Furthermore, as shown in \cref{lem:SphereQuadrature}, the sampling points and weights (\cref{def:SpherePoints}) integrate the pointwise inner product of any two band-limited far fields exactly.
-This section shows that a band-limited far field is determined by its values at the sampling points, and it expresses the far field and the inner product of two band-limited far fields by these values.
+This section shows that a band-limited far field (\cref{def:BandLimited}) is determined by its values at the sampling points (\cref{def:SpherePoints}).
+It expresses the far field and the inner product of two band-limited far fields by these values.
 
-\subsection*{Notation}
-
-Throughout this section, $\farfields$ denotes the far-field space with inner product $\ip{\cdot}{\cdot}_{\farfields}$ (\cref{def:far_field_space}).
-The set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, and the set of complex numbers by $\complexset$.
-The superscripts $\T$ and $\Herm$ denote the transpose and the Hermitian transpose, $^*$ denotes the complex conjugate, and the trace of a square matrix is denoted by $\tr$.
-The unit sphere is denoted by $S^2$, and its surface element by $\dif\Omega$ (\cref{def:geometry}).
-For $L \in \mathbb{N}$, the space of band-limited far fields with band limit $L$ is denoted by $\bandlim_L$ (\cref{def:BandLimited}), and the vector sinc kernel by $\kernel_L$ (\cref{def:SincKernel}).
-For $L \in \mathbb{N}$, every element of $\bandlim_L$ is identified with its finite linear combination of normalized vector spherical harmonics $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ (\cref{def:vsh}), so that its value at every point of $S^2$ is defined.
-For $\ell \in \mathbb{N}_0$, the Legendre polynomial of degree $\ell$ is denoted by $P_\ell$ (\cref{def:legendre}), and $\theta$ denotes the polar angle of a point of $S^2$ (\cref{def:spherical_coords}).
-In this section, the symbol $k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
-For $j \in \set{1, 2, 3}$, the $j$-th standard unit vector of $\complexset^3$ is denoted by $\vect{e}_j$.
+In this section, the symbol~$k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
 
 \subsection{Interpolation}
 
 This subsection expresses a band-limited far field by its values at the sampling points.
-By \cref{lem:SincKernelReproducing}, the value of a band-limited far field at a point of $S^2$ is an integral over $S^2$, and by \cref{lem:SphereQuadrature}, integrals over $S^2$ of pointwise inner products of two band-limited far fields are equal to weighted sums over the sampling points.
-The following theorem combines the two lemmas and replaces the integral in the reproducing property \eqref{eq:SincKernelReproducing} by a weighted sum over the sampling points.
+The following theorem replaces the integral in the reproducing property \eqref{eq:SincKernelReproducing} by a weighted sum over the sampling points.
 
-\begin{theorem}[Interpolation Formula]
+\begin{leantheorem}[Interpolation Formula]
 \label{thm:SphereInterpolation}
-Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
-Then, for every $\vect{F} \in \bandlim_L$ and every $\hat{\vect{r}} \in S^2$,
+Let~$L \in \mathbb{N}$, and let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+Then, for every~$\vect{F} \in \bandlim_L$ and every~$\hat{\vect{r}} \in S^2$,
 \begin{equation}
   \vect{F}(\hat{\vect{r}}) = \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q)
   = \sum_{i=1}^{L+1}\sum_{k=0}^{2L} w_{ik}\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_{ik})\, \vect{F}(\hat{\vect{p}}_{ik}).
   \label{eq:SphereInterpolation}
 \end{equation}
-\end{theorem}
+\end{leantheorem}
 \begin{proof}
-The proof applies \cref{lem:SphereQuadrature} to each component of the integral in the reproducing property.
-Let $\vect{F} \in \bandlim_L$ and $\hat{\vect{r}} \in S^2$.
-By the reproducing property \eqref{eq:SincKernelReproducing},
-\begin{equation}
-  \vect{F}(\hat{\vect{r}}) = \int_{S^2}\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}}).
-  \label{eq:InterpolationIntegral}
-\end{equation}
+The proof applies \cref{lem:SphereQuadrature} to each component of the reproducing property \eqref{eq:SincKernelReproducing}.
+Let~$\vect{F} \in \bandlim_L$ and~$\hat{\vect{r}} \in S^2$, and for~$j \in \set{1, 2, 3}$ let~$\vect{e}_j$ be the~$j$-th standard unit vector of~$\complexset^3$.
 
 \proofstep{Rows of the Kernel.}
-For $j \in \set{1, 2, 3}$, let
+Let~$j \in \set{1, 2, 3}$, and let
 \begin{equation}
-  \vect{G}_j \define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \del{\vect{e}_j\T\vPhi_{\ell m}(\hat{\vect{r}})}^*\,\vPhi_{\ell m} + \del{\vect{e}_j\T\vPsi_{\ell m}(\hat{\vect{r}})}^*\,\vPsi_{\ell m} },
+  \vect{G}_j \define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \del{\vect{e}_j\T\vPhi_{\ell m}(\hat{\vect{r}})}^*\,\vPhi_{\ell m} + \del{\vect{e}_j\T\vPsi_{\ell m}(\hat{\vect{r}})}^*\,\vPsi_{\ell m} }.
   \label{eq:InterpolationRowField}
 \end{equation}
-which lies in $\bandlim_L$ by \eqref{eq:BandLimited}.
-By the definition \eqref{eq:SincKernel} of the kernel, every $\hat{\vect{s}} \in S^2$ satisfies
+It is a finite linear combination of the normalized vector spherical harmonics~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$ with~$\ell \leq L$, so~$\vect{G}_j \in \bandlim_L$ by \eqref{eq:BandLimited}.
+For every~$\hat{\vect{s}} \in S^2$, the~$j$-th row of the kernel is
 \begin{align}
   \vect{e}_j\T\kernel_L(\hat{\vect{r}},\hat{\vect{s}})
   &\overset{\eqref{eq:SincKernel}}{=} \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \del{\vect{e}_j\T\vPhi_{\ell m}(\hat{\vect{r}})}\,\vPhi_{\ell m}(\hat{\vect{s}})\Herm + \del{\vect{e}_j\T\vPsi_{\ell m}(\hat{\vect{r}})}\,\vPsi_{\ell m}(\hat{\vect{s}})\Herm }
   \notag \\
+  &= \del{ \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \del{\vect{e}_j\T\vPhi_{\ell m}(\hat{\vect{r}})}^*\,\vPhi_{\ell m}(\hat{\vect{s}}) + \del{\vect{e}_j\T\vPsi_{\ell m}(\hat{\vect{r}})}^*\,\vPsi_{\ell m}(\hat{\vect{s}}) } }\Herm
+  \notag \\
   &\overset{\eqref{eq:InterpolationRowField}}{=} \vect{G}_j(\hat{\vect{s}})\Herm.
   \label{eq:InterpolationRowProduct}
 \end{align}
-Hence the $j$-th component of the integrand in \eqref{eq:InterpolationIntegral} is the pointwise inner product of the two band-limited far fields $\vect{F}$ and $\vect{G}_j$.
+The second equality holds, because the Hermitian transpose of~$c^*\vect{v}$ is~$c\,\vect{v}\Herm$ for every~$c \in \complexset$ and every~$\vect{v} \in \complexset^3$.
 
 \proofstep{Quadrature.}
-Let $j \in \set{1, 2, 3}$.
-By \cref{lem:SphereQuadrature} with $\vect{G} = \vect{G}_j$,
+Let~$j \in \set{1, 2, 3}$.
+Then
 \begin{align}
   \vect{e}_j\T\vect{F}(\hat{\vect{r}})
-  &\overset{\eqref{eq:InterpolationIntegral},\,\eqref{eq:InterpolationRowProduct}}{=} \int_{S^2}\vect{G}_j\Herm\vect{F}\dif\Omega
-  \overset{\eqref{eq:SphereQuadrature}}{=} \sum_{q=1}^{Q} w_q\, \vect{G}_j(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q)
+  &\overset{\eqref{eq:SincKernelReproducing}}{=} \int_{S^2}\vect{e}_j\T\kernel_L(\hat{\vect{r}},\hat{\vect{s}})\,\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})
+  \overset{\eqref{eq:InterpolationRowProduct}}{=} \int_{S^2}\vect{G}_j(\hat{\vect{s}})\Herm\vect{F}(\hat{\vect{s}})\dif\Omega(\hat{\vect{s}})
   \notag \\
-  &\overset{\eqref{eq:InterpolationRowProduct}}{=} \vect{e}_j\T \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q).
+  &\overset{\eqref{eq:SphereQuadrature}}{=} \sum_{q=1}^{Q} w_q\, \vect{G}_j(\hat{\vect{p}}_q)\Herm\vect{F}(\hat{\vect{p}}_q)
+  \overset{\eqref{eq:InterpolationRowProduct}}{=} \vect{e}_j\T \sum_{q=1}^{Q} w_q\, \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\, \vect{F}(\hat{\vect{p}}_q).
   \label{eq:InterpolationComponent}
 \end{align}
-Since \eqref{eq:InterpolationComponent} holds for every component $j \in \set{1, 2, 3}$, it gives the first equality in \eqref{eq:SphereInterpolation}.
-The second equality holds, because the index $q$ enumerates the pairs $(i,k)$ by \eqref{eq:SpherePointsSingleIndex}.
+The first equality is \eqref{eq:SincKernelReproducing} multiplied by~$\vect{e}_j\T$ from the left, and the third equality is \cref{lem:SphereQuadrature} with~$\vect{G} = \vect{G}_j$, which applies because~$\vect{F}, \vect{G}_j \in \bandlim_L$.
+Since \eqref{eq:InterpolationComponent} holds for every component~$j \in \set{1, 2, 3}$, it gives the first equality in \eqref{eq:SphereInterpolation}.
+The second equality in \eqref{eq:SphereInterpolation} holds, because the index~$q$ enumerates the pairs~$(i,k)$ by \eqref{eq:SpherePointsSingleIndex}.
 \end{proof}
 
-By \eqref{eq:SphereInterpolation}, a band-limited far field is the weighted sum of the vector sinc kernel at the sampling points, applied to the values of the far field at these points.
-Each summand depends on $\hat{\vect{r}} \in S^2$ through the kernel with the second argument at one sampling point.
-\Cref{fig:SincKernelTrace} shows the trace of this kernel for one fixed second argument as a function of the angle between the two arguments.
+By \eqref{eq:SphereInterpolation}, a band-limited far field is determined by its values at the~$Q$ sampling points.
+\Cref{fig:SincKernelTrace} shows the trace of the kernel for one fixed second argument as a function of the angle between the two arguments.
 
-The right-hand side of \eqref{eq:SphereInterpolation} depends only on the values of $\vect{F}$ at the $Q$ sampling points.
-For this reason, the right-hand side is also defined for functions on $S^2$ that are not band-limited, provided that they have a value at every point of $S^2$, as continuous functions do.
-The following definition introduces continuous tangential fields, their interpolants and the interpolation operator and thereby specifies the function that the interpolation formula assigns to such a field.
+The right-hand side of \eqref{eq:SphereInterpolation} uses only the values of~$\vect{F}$ at the sampling points, so it is also defined for continuous functions on~$S^2$ that are not band-limited.
+The following definition introduces it for continuous tangential fields.
 
 \begin{definition}[Interpolation Operator]
 \label{def:InterpolationOperator}
-Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
-A continuous tangential field on $S^2$ is a continuous function $\vect{G} : S^2 \to \complexset^3$ whose value at every point is orthogonal to this point,
+Let~$L \in \mathbb{N}$, and let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+A continuous tangential field on~$S^2$ is a continuous function~$\vect{G} : S^2 \to \complexset^3$ whose value at every point is orthogonal to this point,
 \begin{equation}
   \hat{\vect{r}} \cdot \vect{G}(\hat{\vect{r}}) = 0
   \qquad\text{for every } \hat{\vect{r}} \in S^2.
   \label{eq:ContinuousTangentialField}
 \end{equation}
-For a continuous tangential field $\vect{G}$ on $S^2$, the interpolant of $\vect{G}$ is the function $\interp_L\vect{G} : S^2 \to \complexset^3$ that is given at $\hat{\vect{r}} \in S^2$ by the right-hand side of the interpolation formula,
+For a continuous tangential field~$\vect{G}$ on~$S^2$, the interpolant of~$\vect{G}$ is the function~$\interp_L\vect{G} : S^2 \to \complexset^3$ that is given at~$\hat{\vect{r}} \in S^2$ by the right-hand side of the interpolation formula,
 \begin{equation}
   (\interp_L\vect{G})(\hat{\vect{r}}) \define \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q).
   \label{eq:InterpolationOperator}
 \end{equation}
-The interpolation operator $\interp_L$ is the map that assigns to every continuous tangential field on $S^2$ its interpolant.
+The interpolation operator~$\interp_L$ is the map that assigns to every continuous tangential field on~$S^2$ its interpolant.
 \end{definition}
 
-The interpolant of a continuous tangential field depends only on the values of this field at the $Q$ sampling points.
-The interpolation operator is the vector-valued form of the hyperinterpolation operator that Sloan \cite{Sloan1995} introduces for scalar functions.
-The following lemma states that the interpolation operator maps every continuous tangential field to a band-limited far field and leaves every band-limited far field unchanged.
+The interpolation operator is the vector-valued form of the hyperinterpolation operator that Sloan \cite[Eq.~2.9]{Sloan1995}\citeok{} introduces for scalar functions.
+The following lemma states its range.
 
-\begin{lemma}[Range of the Interpolation Operator]
+\begin{leanlemma}[Range of the Interpolation Operator]
 \label[lemma]{lem:InterpolationProjection}
-Let $L \in \mathbb{N}$, and let $\interp_L$ be the interpolation operator (\cref{def:InterpolationOperator}).
-Then $\interp_L$ is linear, every element of $\bandlim_L$ is a continuous tangential field on $S^2$, and every continuous tangential field $\vect{G}$ on $S^2$ satisfies
+Let~$L \in \mathbb{N}$, and let~$\interp_L$ be the interpolation operator (\cref{def:InterpolationOperator}).
+Then~$\interp_L$ is linear, every element of~$\bandlim_L$ is a continuous tangential field on~$S^2$, and every continuous tangential field~$\vect{G}$ on~$S^2$ satisfies
 \begin{equation}
   \interp_L\vect{G} \in \bandlim_L,
   \qquad
   \interp_L\vect{F} = \vect{F} \quad\text{for } \vect{F} \in \bandlim_L.
   \label{eq:InterpolationProjection}
 \end{equation}
-\end{lemma}
+\end{leanlemma}
 \begin{proof}
-The proof derives the statements from \eqref{eq:InterpolationOperator} and from \cref{thm:SphereInterpolation}.
-The interpolation operator is linear, because the right-hand side of \eqref{eq:InterpolationOperator} is linear in $\vect{G}$.
-Every element of $\bandlim_L$ is a continuous tangential field, because the normalized vector spherical harmonics are continuous and tangential (\cref{def:vsh}).
-By \eqref{eq:SincKernel}, for every $q \in \set{1, \dots, Q}$, the function that maps $\hat{\vect{r}} \in S^2$ to $\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)$ is the linear combination of the functions $\vPhi_{\ell m}$ and $\vPsi_{\ell m}$ with $\ell \in \set{1, \dots, L}$ and $m \in \set{-\ell, \dots, \ell}$ with the coefficients $\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ and $\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$.
-Hence $\interp_L\vect{G}$ is a finite linear combination of these functions and lies in $\bandlim_L$ by \eqref{eq:BandLimited}, which is the first statement in \eqref{eq:InterpolationProjection}.
-The second statement is \cref{thm:SphereInterpolation}, because for $\vect{F} \in \bandlim_L$ the right-hand sides of \eqref{eq:InterpolationOperator} and \eqref{eq:SphereInterpolation} agree.
-\end{proof}
+Let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
 
-By \cref{lem:InterpolationProjection}, the interpolation operator maps onto $\bandlim_L$ and is the identity on $\bandlim_L$.
+\proofstep{Linearity.}
+The right-hand side of \eqref{eq:InterpolationOperator} is linear in~$\vect{G}$, so~$\interp_L$ is linear.
+
+\proofstep{Band-Limited Far Fields Are Continuous Tangential Fields.}
+By \eqref{eq:BandLimited}, every element of~$\bandlim_L$ is a finite linear combination of the normalized vector spherical harmonics~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$.
+These functions are continuous (\cref{def:vsh}) and tangential (\cref{rem:VSHTangential}), and hence so is every finite linear combination of them.
+
+\proofstep{Range.}
+Let~$\vect{G}$ be a continuous tangential field on~$S^2$, and let~$\hat{\vect{r}} \in S^2$.
+Then
+\begin{align}
+  (\interp_L\vect{G})(\hat{\vect{r}})
+  &\overset{\eqref{eq:InterpolationOperator}}{=} \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{G}(\hat{\vect{p}}_q)
+  \notag \\
+  &\overset{\eqref{eq:SincKernel}}{=} \sum_{q=1}^{Q} w_q \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \sbr{ \vPhi_{\ell m}(\hat{\vect{r}})\,\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) + \vPsi_{\ell m}(\hat{\vect{r}})\,\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) }
+  \notag \\
+  &= \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \biggl[ \del{ \sum_{q=1}^{Q} w_q\,\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) } \vPhi_{\ell m}(\hat{\vect{r}})
+  \notag \\
+  &\qquad + \del{ \sum_{q=1}^{Q} w_q\,\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q) } \vPsi_{\ell m}(\hat{\vect{r}}) \biggr].
+  \label{eq:InterpolantExpansion}
+\end{align}
+The last equality exchanges the finite sums and uses that the products~$\vPhi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ and~$\vPsi_{\ell m}(\hat{\vect{p}}_q)\Herm\vect{G}(\hat{\vect{p}}_q)$ are complex numbers.
+The sums in round brackets do not depend on~$\hat{\vect{r}}$.
+Hence~$\interp_L\vect{G}$ is a finite linear combination of~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$ with~$1 \leq \ell \leq L$ and~$\abs{m} \leq \ell$, and lies in~$\bandlim_L$ by \eqref{eq:BandLimited}.
+
+\proofstep{Identity on Band-Limited Far Fields.}
+Let~$\vect{F} \in \bandlim_L$, which is a continuous tangential field by the second step, and let~$\hat{\vect{r}} \in S^2$.
+Then
+\begin{equation}
+  (\interp_L\vect{F})(\hat{\vect{r}})
+  \overset{\eqref{eq:InterpolationOperator}}{=} \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{F}(\hat{\vect{p}}_q)
+  \overset{\eqref{eq:SphereInterpolation}}{=} \vect{F}(\hat{\vect{r}}).
+  \label{eq:InterpolantIdentity}
+\end{equation}
+\end{proof}
 
 \subsection{Discrete Inner Product}
 
-As shown in \cref{thm:SphereInterpolation}, every band-limited far field (\cref{def:BandLimited}) is determined by its values at the sampling points (\cref{def:SpherePoints}).
-This subsection expresses the inner product of two band-limited far fields by these values.
-The following corollary replaces the integral in this inner product by a weighted sum over the sampling points.
+This subsection expresses the inner product of two band-limited far fields by their values at the sampling points.
 
-\begin{corrolary}[Discrete Inner Product]
+\begin{leancorrolary}[Discrete Inner Product]
 \label[corrolary]{cor:DiscreteInnerProduct}
-Let $L \in \mathbb{N}$, and let $\hat{\vect{p}}_q$ and $w_q$ with $q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
-Then, for all $\vect{X}, \vect{Y} \in \bandlim_L$,
+Let~$L \in \mathbb{N}$, and let~$\hat{\vect{p}}_q$ and~$w_q$ with~$q \in \set{1, \dots, Q}$ be the sampling points and weights of \cref{def:SpherePoints}.
+Then, for all~$\vect{X}, \vect{Y} \in \bandlim_L$,
 \begin{equation}
   \ip{\vect{X}}{\vect{Y}}_{\farfields} = \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
   \label{eq:DiscreteInnerProduct}
 \end{equation}
-\end{corrolary}
+\end{leancorrolary}
 \begin{proof}
-The proof inserts the interpolation formula for $\vect{X}$ into the inner product and applies the reproducing property to $\vect{Y}$.
-Let $\vect{X}, \vect{Y} \in \bandlim_L$.
-By \eqref{eq:SincKernelProperties}, for every $\hat{\vect{r}} \in S^2$ and every $q \in \set{1, \dots, Q}$,
+Let~$\vect{X}, \vect{Y} \in \bandlim_L$.
+\Cref{lem:SphereQuadrature} with~$\vect{F} = \vect{X}$ and~$\vect{G} = \vect{Y}$ gives
 \begin{equation}
-  \kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\Herm = \kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}}).
-  \label{eq:KernelAtSampleHermitian}
-\end{equation}
-Since the sum over $q$ is finite, it can be exchanged with the integral, and
-\begin{align}
   \ip{\vect{X}}{\vect{Y}}_{\farfields}
-  &\overset{\eqref{eq:SphereInterpolation}}{=} \int_{S^2}\vect{Y}(\hat{\vect{r}})\Herm \sum_{q=1}^{Q} w_q\,\kernel_L(\hat{\vect{r}},\hat{\vect{p}}_q)\,\vect{X}(\hat{\vect{p}}_q)\dif\Omega(\hat{\vect{r}})
-  \notag \\
-  &\overset{\eqref{eq:KernelAtSampleHermitian}}{=} \sum_{q=1}^{Q} w_q \sbr{ \int_{S^2}\kernel_L(\hat{\vect{p}}_q,\hat{\vect{r}})\,\vect{Y}(\hat{\vect{r}})\dif\Omega(\hat{\vect{r}}) }\Herm \vect{X}(\hat{\vect{p}}_q)
-  \notag \\
-  &\overset{\eqref{eq:SincKernelReproducing}}{=} \sum_{q=1}^{Q} w_q\,\vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
+  \overset{\eqref{eq:SphereQuadrature}}{=} \int_{S^2}\vect{Y}\Herm\vect{X}\dif\Omega
+  \overset{\eqref{eq:SphereQuadrature}}{=} \sum_{q=1}^{Q} w_q\, \vect{Y}(\hat{\vect{p}}_q)\Herm\vect{X}(\hat{\vect{p}}_q).
   \label{eq:DiscreteInnerProductChain}
-\end{align}
-The last equality uses the reproducing property for $\vect{Y} \in \bandlim_L$, and \eqref{eq:DiscreteInnerProductChain} is \eqref{eq:DiscreteInnerProduct}.
-Alternatively, \eqref{eq:DiscreteInnerProduct} follows directly from \cref{lem:SphereQuadrature} with $\vect{F} = \vect{X}$ and $\vect{G} = \vect{Y}$.
+\end{equation}
 \end{proof}

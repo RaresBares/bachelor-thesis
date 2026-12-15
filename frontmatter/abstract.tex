@@ -1,12 +1,16 @@
 \chapter*{Abstract}
 
-% Half a page, at most one page. Cover:
-%  - background / motivation: why is this project important?
-%  - objectives of the project
-%  - problems to be addressed and why they are difficult
-%  - approach and methods
-%  - most important results
-%  - main conclusion and its significance
-% Write a draft early, the final version once the rest of the thesis is done.
+% Half a page: setting, question, framework, results, sampling.
 
-\misspar{Abstract}
+The field of an antenna is an infinite-dimensional object, and every measurement or storage of this field requires a finite description of it.
+This thesis considers antennas whose current density lies in a ball and whose field is observed either at a large distance, as a far field on the sphere of directions, or on a measurement sphere at a finite distance, as a near field.
+It determines how many bits are required to encode every such field up to a prescribed error, and whether a fixed dictionary of functions attains this number.
+The number of bits is quantified by the optimal exponent in the framework of Donoho and Grohs, and the dictionaries are compared by their effective best $M$-term approximation rate.
+For far fields, and for near fields at a positive distance from the ball, the number of bits grows more slowly than every power of the inverse error, so that the optimal exponent is infinite.
+On the boundary of the ball, the optimal exponent of the transverse electric near fields is three quarters, and the transverse magnetic near fields cannot be encoded with finitely many bits.
+In each case with a finite number of bits, the expansion in vector spherical harmonics or in multipoles attains the optimal exponent.
+
+Furthermore, the thesis constructs a specific sampling method to store far fields.
+This method uses finitely many sampling points on the sphere, from which every band-limited far field is recovered exactly, and the thesis bounds the error for all other far fields.
+The thesis shows that this sampling method is optimal in the same sense as the expansions above, so that the values of a far field at these points suffice to store it with the optimal exponent.
+Parts of the proofs are verified in the proof assistant Lean~4.

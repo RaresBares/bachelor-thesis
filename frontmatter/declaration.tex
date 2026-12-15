@@ -1,10 +1,17 @@
-\chapter*{Declaration of Originality}
+% Own page, but no entry in the table of contents.
+\chapter*{Use of Generative AI}
+\markboth{Use of Generative AI}{Use of Generative AI}
 
-% Download the official declaration of originality:
+All proofs in this thesis were written by hand.
+Generative AI tools were used only to check the proofs, to help with the writing and the typesetting of the text in \LaTeX{}, and to correct the language.
+The mathematics of this thesis, that is, its results, their proofs and the ideas behind them, is entirely my own work.
+
+% Declaration of originality of ETH Zurich, filled in by hand:
 %   https://www.ethz.ch/content/dam/ethz/main/education/rechtliches-abschluesse/leistungskontrollen/declaration-originality.pdf
-% Fill it in, scan it (without signature for the digital version), save it as
-% figures/declaration_of_originality.pdf and replace the text below with:
-%   \includepdf[scale=0.9]{declaration_of_originality}
-% For the printed version, use the physically signed original.
-
-\misspar{Insert signed declaration of originality}
+% \signeddeclaration (thesis.tex): 1 = signed page (printed version),
+% 0 = the same page without signature (digital version).
+\ifnum\signeddeclaration=1
+  \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{frontmatter/declaration_of_originality_signed.pdf}
+\else
+  \includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{frontmatter/declaration_of_originality_unsigned.pdf}
+\fi

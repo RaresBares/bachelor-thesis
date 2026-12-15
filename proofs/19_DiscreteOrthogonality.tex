@@ -37,26 +37,22 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density $\vect{J} \in \currents$ (\cref{def:currents}) under the far-field operator $\farop$ (\cref{def:far_field_operator}) is a series of normalized vector spherical harmonics (\cref{def:vsh}) in the far-field space $\farfields$ (\cref{def:far_field_space}).
-These functions are formed from the spherical harmonics $Y_\ell^m$ (\cref{def:spherical_harmonics}), which depend on the azimuth $\phi \in [0, 2\pi)$ (\cref{def:spherical_coords}) through the factor $e^{\mathrm{i}m\phi}$ with an integer $m$.
-This section evaluates the sums of such factors over equispaced azimuths and thereby expresses the integral over the azimuth of a finite linear combination of such factors by finitely many of its values.
+The preceding chapters contain theoretical statements, which are abstract.
+This chapter derives explicit formulas instead: exact formulas that evaluate far fields and their integrals from finitely many samples, and approximation formulas with bounds on their error.
+This section starts on the circle and expresses the integral over the azimuth~$\phi \in [0, 2\pi)$ of a finite linear combination of the factors~$e^{\mathrm{i}m\phi}$ with integers~$m$ by finitely many of its values.
 
-\subsection*{Notation}
-
-Throughout this section, the set of positive integers is denoted by $\mathbb{N}$, the set of nonnegative integers by $\mathbb{N}_0$, the set of integers by $\mathbb{Z}$, the set of real numbers by $\reals$, and the set of complex numbers by $\complexset$.
-The imaginary unit is denoted by $\mathrm{i}$.
-The symbol $k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
+In this section, the symbol~$k$ denotes an integer index and not the wavenumber (\cref{def:wavenumber}).
 
 \subsection{Equispaced Points and Trigonometric Polynomials}
 
-This subsection compares the integral over the interval $[0, 2\pi]$ with a sum over equispaced points for finite linear combinations of complex exponentials.
+This subsection compares the integral over the interval~$[0, 2\pi]$ with a sum over equispaced points for finite linear combinations of complex exponentials.
 The following definition introduces trigonometric polynomials and thereby specifies which finite linear combinations of complex exponentials with integer frequencies are considered.
-It follows Katznelson \cite{Katznelson2004}.
+It follows Katznelson \cite[Ch.~I, Sec.~1.1]{Katznelson2004}\citeok.
 
 \begin{definition}[Trigonometric Polynomial]
 \label{def:TrigonometricPolynomial}
-Let $d \in \mathbb{N}_0$.
-A trigonometric polynomial of degree at most $d$ is a function $g : \reals \to \complexset$ for which there exist coefficients $g_p \in \complexset$, $p \in \set{-d, \dots, d}$, with
+Let~$d \in \mathbb{N}_0$.
+A trigonometric polynomial of degree at most~$d$ is a function~$g : \reals \to \complexset$ for which there exist coefficients~$g_p \in \complexset$,~$p \in \set{-d, \dots, d}$, with
 \begin{equation}
   g(\phi) = \sum_{p=-d}^{d} g_p\, e^{\mathrm{i}p\phi}
   \qquad\text{for every } \phi \in \reals.
@@ -64,22 +60,22 @@ A trigonometric polynomial of degree at most $d$ is a function $g : \reals \to \
 \end{equation}
 \end{definition}
 
-A trigonometric polynomial of degree at most $d \in \mathbb{N}_0$ is a linear combination of the complex exponentials with the integer frequencies $p \in \set{-d, \dots, d}$, and it has the period $2\pi$.
+A trigonometric polynomial of degree at most~$d \in \mathbb{N}_0$ is a linear combination of the complex exponentials with the integer frequencies~$p \in \set{-d, \dots, d}$, and it has the period~$2\pi$.
 
-The integral of a function over the interval $[0, 2\pi]$ depends on the values of the function at all points of this interval and is therefore in general not determined by finitely many of these values.
+The integral of a function over the interval~$[0, 2\pi]$ depends on the values of the function at all points of this interval and is therefore in general not determined by finitely many of these values.
 For this reason, the integral of a trigonometric polynomial is compared with the sum of its values at finitely many equispaced points.
 For a complex exponential with integer frequency, this sum is a geometric sum, which has a closed form.
 The following lemma evaluates this sum and compares the resulting weighted sum with the integral.
 
 \begin{leanlemma}[Discrete Orthogonality]
 \label[lemma]{lem:DiscreteOrthogonality}
-Let $n \in \mathbb{N}$, and let
+Let~$n \in \mathbb{N}$, and let
 \begin{equation}
   \phi_k \define \frac{2\pi k}{n}
   \qquad\text{for } k \in \set{0, \dots, n-1}.
   \label{eq:EquispacedPoints}
 \end{equation}
-Then, for every $p \in \mathbb{Z}$,
+Then, for every~$p \in \mathbb{Z}$,
 \begin{equation}
   \sum_{k=0}^{n-1} e^{\mathrm{i}p\phi_k} =
   \begin{cases}
@@ -88,7 +84,7 @@ Then, for every $p \in \mathbb{Z}$,
   \end{cases}
   \label{eq:DiscreteOrthogonality}
 \end{equation}
-Moreover, for every trigonometric polynomial $g$ of degree at most $n-1$ (\cref{def:TrigonometricPolynomial}),
+Moreover, for every trigonometric polynomial~$g$ of degree at most~$n-1$ (\cref{def:TrigonometricPolynomial}),
 \begin{equation}
   \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k) = \int_0^{2\pi} g(\phi)\dif\phi.
   \label{eq:TrapezoidExact}
@@ -99,26 +95,26 @@ Moreover, for every trigonometric polynomial $g$ of degree at most $n-1$ (\cref{
 \begin{figure}[H]
   \centering
   \input{figures/sa1_roots_of_unity}
-  \caption{The sum \eqref{eq:DiscreteOrthogonality} for $n = 5$ and the frequencies $p \in \set{1, 2, 5}$ in the complex plane.
-    Each arrow represents one term $e^{\mathrm{i}p\phi_k}$, $k \in \set{0, \dots, 4}$, as a vector of length $1$, and the arrows are placed head to tail, starting at $0$ with the term $e^{\mathrm{i}p\phi_0} = 1$, so that the end point of the last arrow is the sum.
-    For $p = 1$ and $p = 2$, the terms are the same five complex numbers in different orders, the arrows form a closed regular pentagon and a closed pentagram, and the sum is $0$.
-    For $p = 5$, every term is $1$, and the sum is $5$.}
+  \caption{The sum \eqref{eq:DiscreteOrthogonality} for~$n = 5$ and the frequencies~$p \in \set{1, 2, 5}$ in the complex plane.
+    Each arrow represents one term~$e^{\mathrm{i}p\phi_k}$,~$k \in \set{0, \dots, 4}$, as a vector of length~$1$, and the arrows are placed head to tail, starting at~$0$ with the term~$e^{\mathrm{i}p\phi_0} = 1$, so that the end point of the last arrow is the sum.
+    For~$p = 1$ and~$p = 2$, the terms are the same five complex numbers in different orders, the arrows form a closed regular pentagon and a closed pentagram, and the sum is~$0$.
+    For~$p = 5$, every term is~$1$, and the sum is~$5$.}
   \label{fig:RootsOfUnity}
 \end{figure}
 
-\Cref{fig:RootsOfUnity} illustrates the sum \eqref{eq:DiscreteOrthogonality} for $n = 5$.
+\Cref{fig:RootsOfUnity} illustrates the sum \eqref{eq:DiscreteOrthogonality} for~$n = 5$.
 
-The points $\phi_0, \dots, \phi_{n-1}$ of \cref{lem:DiscreteOrthogonality} are $n$ equispaced points of the interval $[0, 2\pi)$, and the weighted sum on the left-hand side of \eqref{eq:TrapezoidExact} uses only the values at these points.
+The points~$\phi_0, \dots, \phi_{n-1}$ of \cref{lem:DiscreteOrthogonality} are~$n$ equispaced points of the interval~$[0, 2\pi)$, and the weighted sum on the left-hand side of \eqref{eq:TrapezoidExact} uses only the values at these points.
 The following remark identifies this weighted sum with a classical quadrature rule.
 
 \begin{remark}[Trapezoidal Rule]
 \label[remark]{rem:TrapezoidalRule}
-Let $n \in \mathbb{N}$, let $\phi_0, \dots, \phi_{n-1}$ be the equispaced points of \eqref{eq:EquispacedPoints}, and let $g : \reals \to \complexset$ have the period $2\pi$.
-The values of $g$ at the end points $\phi_0 = 0$ and $2\pi$ of the interval $[0, 2\pi]$ agree, so the trapezoidal rule with $n$ subintervals of $[0, 2\pi]$ satisfies
+Let~$n \in \mathbb{N}$, let~$\phi_0, \dots, \phi_{n-1}$ be the equispaced points of \eqref{eq:EquispacedPoints}, and let~$g : \reals \to \complexset$ have the period~$2\pi$.
+The values of~$g$ at the end points~$\phi_0 = 0$ and~$2\pi$ of the interval~$[0, 2\pi]$ agree, so the trapezoidal rule with~$n$ subintervals of~$[0, 2\pi]$ satisfies
 \begin{equation}
   \frac{2\pi}{n}\sbr{\frac{1}{2}\,g(\phi_0) + \sum_{k=1}^{n-1} g(\phi_k) + \frac{1}{2}\,g(2\pi)}
   = \frac{2\pi}{n}\sum_{k=0}^{n-1} g(\phi_k).
   \label{eq:TrapezoidalRule}
 \end{equation}
-Hence the left-hand side of \eqref{eq:TrapezoidExact} is the trapezoidal rule with $n$ subintervals, and by \cref{lem:DiscreteOrthogonality} this rule is exact for trigonometric polynomials of degree at most $n-1$, which is also stated by Trefethen and Weideman \cite{TrefethenWeideman2014}.
+Hence the left-hand side of \eqref{eq:TrapezoidExact} is the trapezoidal rule with~$n$ subintervals, and by \cref{lem:DiscreteOrthogonality} this rule is exact for trigonometric polynomials of degree at most~$n-1$, which is also stated by Trefethen and Weideman \cite[Cor.~3.3]{TrefethenWeideman2014}\citeok.
 \end{remark}

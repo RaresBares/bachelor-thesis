@@ -1,0 +1,34 @@
+% Notation of the chapter Far Fields, input by .latexmkrc directly after the
+% chapter heading. It replaces the former Notation subsections of
+% proofs/01_*.tex to proofs/11_*.tex (archived in throwaway/).
+\section*{Notation}
+\addcontentsline{toc}{section}{Notation}
+\label{sec:notation_far_fields}
+
+Throughout this chapter, the notation of \cref{sec:notation} is used together with the following notation.
+Every symbol that a section of this chapter introduces in a definition or a result keeps its meaning in the later sections of the chapter.
+
+The set of nonnegative integers is denoted by~$\mathbb{N}_0$ and the set of integers by~$\mathbb{Z}$.
+The logarithm to base~$2$ is denoted by~$\log$, the natural logarithm by~$\ln$, and the real part and the imaginary part of a complex number by~$\operatorname{Re}$ and~$\operatorname{Im}$.
+For~$\ell \in \mathbb{N}$, the set of binary strings of length~$\ell$ is denoted by~$\set{0,1}^\ell$.
+A polynomial is a polynomial in one variable with real coefficients, regarded as a function from~$\mathbb{N}$ to~$\reals$, and the infimum of the empty set is~$\infty$.
+For a finite set of functions,~$\operatorname{span}$ denotes the set of all linear combinations of its elements with coefficients in~$\complexset$.
+
+The radius~$a \in \reals_{>0}$, the ball~$B_a$ and the unit sphere~$S^2$ are those of \cref{def:geometry}, and the wavenumber~$k \in \reals_{>0}$ and the wave impedance~$Z \in \reals_{>0}$ are those of \cref{def:wavenumber}.
+For~$R \in \reals$ with~$R > a$, the measurement sphere is denoted by~$S_R$ (\cref{def:measurement_sphere}).
+For~$\hat{\vect{r}} \in S^2$, the polar angle~$\theta$, the azimuth~$\phi$ and the local orthonormal basis~$\set{\hat{\vect{r}}, \hat{\boldsymbol{\theta}}, \hat{\boldsymbol{\phi}}}$ are those of \cref{def:spherical_coords}, and the tangential projection at~$\hat{\vect{r}}$ is denoted by~$\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}).
+The standard basis vectors of~$\reals^3$ are denoted by~$\vect{e}_1, \vect{e}_2, \vect{e}_3$.
+Integration over~$S^2$ is denoted by~$\dif\Omega$, and by~$\dif\Omega'$ if the variable of integration is~$\hat{\vect{r}}'$, and integration over~$S_R$ by~$\dif S$.
+
+The space of current densities is denoted by~$\currents$, with the inner product~$\ip{\cdot}{\cdot}_{\currents}$, the norm~$\norm{\cdot}_{\currents}$ and the unit ball~$\unitball$ (\cref{def:currents}).
+The far-field space is denoted by~$\farfields$, with the inner product~$\ip{\cdot}{\cdot}_{\farfields}$ and the norm~$\norm{\cdot}_{\farfields}$ (\cref{def:far_field_space}), and, for~$R \in \reals$ with~$R > a$, the field space on~$S_R$ by~$\fields$, with the inner product~$\ip{\cdot}{\cdot}_{\fields}$ and the norm~$\norm{\cdot}_{\fields}$ (\cref{def:field_space}).
+The far-field operator is denoted by~$\farop : \currents \to \farfields$ and the constant in its definition by~$c$ (\cref{def:far_field_operator}), and the set of far fields by~$\farset$ (\cref{def:far_field_set}).
+The symbol~$\mathcal{H}$ denotes a general Hilbert space with the inner product~$\ip{\cdot}{\cdot}$, the induced norm~$\norm{\cdot}$ and the field of scalars~$\mathbb{K}$, which is~$\reals$ or~$\complexset$.
+
+For~$\ell \in \mathbb{N}_0$, the spherical Bessel functions of the first and second kind are denoted by~$j_\ell$ and~$y_\ell$, and the spherical Hankel functions of the first and second kind by~$h_\ell^{(1)}$ and~$h_\ell^{(2)}$ (\cref{def:bessel_hankel}).
+For a function~$f$ on~$\reals_{>0}$, the derivative of the function that maps~$x \in \reals_{>0}$ to~$x f(x)$ is denoted by~$(x f)'$.
+For~$\ell \in \mathbb{N}_0$ and~$s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$, the radial function of kind~$s$ is denoted by~$z^s_\ell$ (\cref{def:radial_functions}), and for~$n \in \mathbb{N}_0 \cup \set{-1}$, the double factorial of~$n$ is denoted by~$n!!$ (\cref{def:double_factorial}).
+For~$\ell \in \mathbb{N}_0$ and~$m \in \set{-\ell, \dots, \ell}$, the spherical harmonic is denoted by~$Y_\ell^m$ (\cref{def:spherical_harmonics}).
+For~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$, the vector spherical harmonics are denoted by~$\vect{\Phi}_{\ell m}$ and~$\vect{\Psi}_{\ell m}$, and their normalized versions by~$\vPhi_{\ell m}$ and~$\vPsi_{\ell m}$ (\cref{def:vsh}), and the regular, outgoing and incoming multipoles by~$\vect{M}^s_{\ell m}$ and~$\vect{N}^s_{\ell m}$ with~$s \in \set{\mathrm{reg}, \mathrm{out}, \mathrm{in}}$ (\cref{def:multipoles}).
+As a superscript of a singular value or a singular vector, the symbol~$s$ denotes one of the two types~$\mathrm{TE}$ and~$\mathrm{TM}$.
+A sum over~$\ell, m$ without a stated range runs over all~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$.

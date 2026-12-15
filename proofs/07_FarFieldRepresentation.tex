@@ -40,50 +40,39 @@
 %    - ...
 % =============================================================================
 
-As shown in \cref{thm:FFSingularValues}, the far-field operator $\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities $\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to its left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$, multiplied by its singular values.
-This section expands the far field of every current density in the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
-
-\subsection*{Notation}
-
-Throughout this section, $\currents$ denotes the space of current densities with the inner product $\ip{\cdot}{\cdot}_{\currents}$, the norm $\norm{\cdot}_{\currents}$ and the unit ball $\unitball$ (\cref{def:currents}), and $\farfields$ denotes the far-field space with the inner product $\ip{\cdot}{\cdot}_{\farfields}$ and the norm $\norm{\cdot}_{\farfields}$ (\cref{def:far_field_space}).
-The far-field operator is denoted by $\farop : \currents \to \farfields$ and the constant in its definition by $c$ (\cref{def:far_field_operator}), and the adjoint far-field operator is denoted by $\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}).
-The set of far fields (\cref{def:far_field_set}) is denoted by $\farset$.
-The radius of the ball $B_a$ (\cref{def:geometry}) is denoted by $a \in \reals_{>0}$, and the wavenumber and the wave impedance (\cref{def:wavenumber}) by $k, Z \in \reals_{>0}$.
-The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
-The standard basis vectors of $\reals^3$ are denoted by $\vect{e}_1, \vect{e}_2, \vect{e}_3$, and the tangential projection at $\hat{\vect{r}} \in S^2$ (\cref{def:tangential_projection}) by $\matr{P}_{\hat{\vect{r}}}$.
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the singular values $\sigma\TE_\ell, \sigma\TM_\ell$ of the far-field operator, its right singular vectors $\vect{v}\TE_{\ell m}, \vect{v}\TM_{\ell m}$ and its left singular vectors $\vect{u}\TE_{\ell m}, \vect{u}\TM_{\ell m}$ are those of \cref{thm:FFSingularValues}, and the norms $\norm{\vect{M}\regular_\ell}_{\currents}$ and $\norm{\vect{N}\regular_\ell}_{\currents}$ of the regular multipoles are those of \cref{lem:MultipoleNorms}.
-A sum over $\ell, m$ runs over all $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+As shown in \cref{thm:FFSingularValues}, the far-field operator~$\farop$ (\cref{def:far_field_operator}) maps an orthonormal system of current densities~$\vect{J} \in \currents$ (\cref{def:currents}), its right singular vectors, to its left singular vectors~$\vect{u}\TE_{\ell m}$ and~$\vect{u}\TM_{\ell m}$, multiplied by its singular values.
+This section expands the far field of every current density in the left singular vectors~$\vect{u}\TE_{\ell m}$ and~$\vect{u}\TM_{\ell m}$ and describes the set of far fields (\cref{def:far_field_set}) in terms of the singular values.
 
 \subsection{Expansion in Vector Spherical Harmonics}
 
-By \eqref{eq:left_singular_vectors} and \cref{lem:vsh_orthonormal}, the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ form an orthonormal basis of $\farfields$.
+By \eqref{eq:left_singular_vectors} and \cref{lem:vsh_orthonormal}, the left singular vectors~$\vect{u}\TE_{\ell m}$ and~$\vect{u}\TM_{\ell m}$ form an orthonormal basis of~$\farfields$.
 The following theorem determines the coefficients of the far field of a current density in this basis, and it bounds the coefficients of the current density along the right singular vectors.
 
 \begin{theorem}[Representation of Far Fields]
 \label{thm:FarFieldRepresentation}
-Let $\vect{J} \in \currents$, and for $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$ let
+Let~$\vect{J} \in \currents$, and for~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$ let
 \begin{equation}
   x_{\ell m} \define \ip{\vect{J}}{\vect{v}\TE_{\ell m}}_{\currents},
   \qquad
   y_{\ell m} \define \ip{\vect{J}}{\vect{v}\TM_{\ell m}}_{\currents}.
   \label{eq:FarField_coefficients}
 \end{equation}
-Then the far field of $\vect{J}$ has the form
+Then the far field of~$\vect{J}$ has the form
 \begin{equation}
   (\farop\vect{J})(\hat{\vect{r}})
   = \sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell} \sbr{ \sigma\TE_\ell\, x_{\ell m}\, \vect{u}\TE_{\ell m}(\hat{\vect{r}}) + \sigma\TM_\ell\, y_{\ell m}\, \vect{u}\TM_{\ell m}(\hat{\vect{r}}) },
   \label{eq:FarFieldRepresentation}
 \end{equation}
-where $\hat{\vect{r}} \in S^2$ and the series converges in $\farfields$.
+where~$\hat{\vect{r}} \in S^2$ and the series converges in~$\farfields$.
 Moreover, the coefficients satisfy
 \begin{equation}
   \sum_{\ell,m} \del{ \abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2 } \leq \norm{\vect{J}}_{\currents}^2.
   \label{eq:Bessel_coefficients}
 \end{equation}
-In particular, if $\vect{J} \in \unitball$, the sum in \eqref{eq:Bessel_coefficients} is at most $1$.
+In particular, if~$\vect{J} \in \unitball$, the sum in \eqref{eq:Bessel_coefficients} is at most~$1$.
 \end{theorem}
 \begin{proof}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$. Then
+Let~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$. Then
 \begin{align}
   \ip{\farop\vect{J}}{\vect{u}\TE_{\ell m}}_{\farfields}
   &\overset{\eqref{eq:AdjointRelation}}{=} \ip{\vect{J}}{\faradj\vect{u}\TE_{\ell m}}_{\currents}
@@ -96,36 +85,36 @@ Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$. Then
   \overset{\sigma\TM_\ell \in \reals}{=} \sigma\TM_\ell\, y_{\ell m}.
   \label{eq:FarField_coefficient_TM}
 \end{align}
-These are the coefficients of $\farop\vect{J}$ in the orthonormal basis of the left singular vectors, which gives \eqref{eq:FarFieldRepresentation}.
-Dividing the last equalities in \eqref{eq:FarField_coefficient_TE} and \eqref{eq:FarField_coefficient_TM} on both sides by the real singular values shows that $x_{\ell m}$ and $y_{\ell m}$ are the coefficients of $\vect{J}$ along $\vect{v}\TE_{\ell m}$ and $\vect{v}\TM_{\ell m}$.
-For the inequality \eqref{eq:Bessel_coefficients}, let $L \in \mathbb{N}$ and
+These are the coefficients of~$\farop\vect{J}$ in the orthonormal basis of the left singular vectors, which gives \eqref{eq:FarFieldRepresentation}.
+Dividing the last equalities in \eqref{eq:FarField_coefficient_TE} and \eqref{eq:FarField_coefficient_TM} on both sides by the real singular values shows that~$x_{\ell m}$ and~$y_{\ell m}$ are the coefficients of~$\vect{J}$ along~$\vect{v}\TE_{\ell m}$ and~$\vect{v}\TM_{\ell m}$.
+For the inequality \eqref{eq:Bessel_coefficients}, let~$L \in \mathbb{N}$ and
 \begin{equation}
   \vect{J}_L \define \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \del{x_{\ell m}\,\vect{v}\TE_{\ell m} + y_{\ell m}\,\vect{v}\TM_{\ell m}}.
   \label{eq:FarField_partial_sum}
 \end{equation}
-By this and the orthonormality of \eqref{eq:FF_right_singular_vectors}, the current density $\vect{J} - \vect{J}_L$ is orthogonal to $\vect{J}_L$, so
+By this and the orthonormality of \eqref{eq:FF_right_singular_vectors}, the current density~$\vect{J} - \vect{J}_L$ is orthogonal to~$\vect{J}_L$, so
 \begin{equation}
   \norm{\vect{J}}_{\currents}^2
   = \norm{\vect{J} - \vect{J}_L}_{\currents}^2 + \norm{\vect{J}_L}_{\currents}^2
   \geq \norm{\vect{J}_L}_{\currents}^2
   = \sum_{\ell=1}^{L}\sum_{m=-\ell}^{\ell} \del{ \abs{x_{\ell m}}^2 + \abs{y_{\ell m}}^2 }.
 \end{equation}
-The limit $L \to \infty$ gives \eqref{eq:Bessel_coefficients}.
-Since in the beginning we assumed $\vect{J} \in \unitball$, then $\norm{\vect{J}}_{\currents} \leq 1$ by \cref{def:currents}, so the sum in \eqref{eq:Bessel_coefficients} is at most $1$.
+The limit~$L \to \infty$ gives \eqref{eq:Bessel_coefficients}.
+Since in the beginning we assumed~$\vect{J} \in \unitball$, then~$\norm{\vect{J}}_{\currents} \leq 1$ by \cref{def:currents}, so the sum in \eqref{eq:Bessel_coefficients} is at most~$1$.
 \end{proof}
 
-By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}\TE_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TE_{\ell m}$, multiplied by $\sigma\TE_\ell$, and the coefficient along $\vect{u}\TM_{\ell m}$ is the coefficient of $\vect{J}$ along $\vect{v}\TM_{\ell m}$, multiplied by $\sigma\TM_\ell$.
+By \cref{thm:FarFieldRepresentation}, the coefficient of~$\farop\vect{J}$ along~$\vect{u}\TE_{\ell m}$ is the coefficient of~$\vect{J}$ along~$\vect{v}\TE_{\ell m}$, multiplied by~$\sigma\TE_\ell$, and the coefficient along~$\vect{u}\TM_{\ell m}$ is the coefficient of~$\vect{J}$ along~$\vect{v}\TM_{\ell m}$, multiplied by~$\sigma\TM_\ell$.
 
 \subsection{Left Singular Vectors and Numberings of the Modes}
 
-As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the left singular vectors $\vect{u}\TE_{\ell m}$ and $\vect{u}\TM_{\ell m}$ whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
+As shown in \cref{thm:FarFieldRepresentation}, the far field of every current density is a series over the left singular vectors~$\vect{u}\TE_{\ell m}$ and~$\vect{u}\TM_{\ell m}$ whose terms are labeled by three indices, namely a type (TE or TM), a degree and an order.
 This subsection replaces the three indices by a single index.
 
-As shown in \cref{rem:FFNormsPositive}, the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
+As shown in \cref{rem:FFNormsPositive}, the norms of the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$ are positive, so the regular multipoles can be divided by their norms.
 
 \begin{definition}[Normalized Regular Multipoles]
 \label{def:NormalizedRegularMultipoles}
-For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized regular multipoles are the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) divided by their norms,
+For~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$, the normalized regular multipoles are the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) divided by their norms,
 \begin{equation}
   \hat{\vect{M}}\regular_{\ell m} \define \frac{\vect{M}\regular_{\ell m}}{\norm{\vect{M}\regular_\ell}_{\currents}},
   \qquad
@@ -134,12 +123,12 @@ For $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$, the normalized r
 \end{equation}
 \end{definition}
 
-The normalized regular multipoles have norm $1$.
+The normalized regular multipoles have norm~$1$.
 The following remark expresses the right singular vectors by them.
 
 \begin{remark}[Singular Vectors and Normalized Multipoles]
 \label[remark]{rem:SingularVectorsMultipoles}
-Let $\ell \in \mathbb{N}$ and $m \in \set{-\ell, \dots, \ell}$.
+Let~$\ell \in \mathbb{N}$ and~$m \in \set{-\ell, \dots, \ell}$.
 By \eqref{eq:FF_sv_TE}, \eqref{eq:FF_sv_TM} and \eqref{eq:normalized_regular_multipoles}, the right singular vectors are equal to the normalized regular multipoles up to a phase,
 \begin{equation}
   \vect{v}\TE_{\ell m} = \mathrm{i}^{\ell+1}\,\hat{\vect{M}}\regular_{\ell m},
@@ -150,14 +139,14 @@ By \eqref{eq:FF_sv_TE}, \eqref{eq:FF_sv_TM} and \eqref{eq:normalized_regular_mul
 \end{remark}
 
 The identities \eqref{eq:FF_svd} are labeled by a type, a degree and an order.
-The following definition combines these three indices into a single index $n \in \mathbb{N}$.
+The following definition combines these three indices into a single index~$n \in \mathbb{N}$.
 
 \begin{definition}[Modes and Numberings]
 \label{def:FarFieldModes}
-A mode is a triple $(s, \ell, m)$ of a type $s \in \set{\mathrm{TE}, \mathrm{TM}}$, a degree $\ell \in \mathbb{N}$ and an order $m \in \set{-\ell, \dots, \ell}$, and it is a TE mode or a TM mode according to its type.
-A numbering of the modes is a bijection $\nu$ from $\mathbb{N}$ to the set of all modes, and for $n \in \mathbb{N}$, the mode $\nu(n)$ is the $n$-th mode.
-For a numbering of the modes and $n \in \mathbb{N}$, let $\ell$ and $m$ be the degree and the order of the $n$-th mode.
-The $n$-th triple of the numbering consists of the right singular vector, the singular value and the left singular vector of the $n$-th mode,
+A mode is a triple~$(s, \ell, m)$ of a type~$s \in \set{\mathrm{TE}, \mathrm{TM}}$, a degree~$\ell \in \mathbb{N}$ and an order~$m \in \set{-\ell, \dots, \ell}$, and it is a TE mode or a TM mode according to its type.
+A numbering of the modes is a bijection~$\nu$ from~$\mathbb{N}$ to the set of all modes, and for~$n \in \mathbb{N}$, the mode~$\nu(n)$ is the~$n$-th mode.
+For a numbering of the modes and~$n \in \mathbb{N}$, let~$\ell$ and~$m$ be the degree and the order of the~$n$-th mode.
+The~$n$-th triple of the numbering consists of the right singular vector, the singular value and the left singular vector of the~$n$-th mode,
 \begin{equation}
   (\vect{v}_n, \sigma_n, \vect{u}_n) \define
   \begin{cases}
@@ -169,114 +158,114 @@ The $n$-th triple of the numbering consists of the right singular vector, the si
 where the second equality in each case holds by \eqref{eq:right_singular_vectors_multipoles} and \eqref{eq:left_singular_vectors}.
 \end{definition}
 
-A numbering lists all modes by a single index, and the $n$-th triple consists of the objects that the identities \eqref{eq:FF_svd} assign to the $n$-th mode.
+A numbering lists all modes by a single index, and the~$n$-th triple consists of the objects that the identities \eqref{eq:FF_svd} assign to the~$n$-th mode.
 
 The following lemma shows that numberings of the modes exist and that, for every numbering, the identities \eqref{eq:FF_svd} hold with a single index.
 
-\begin{lemma}[Singular Value Decomposition with a Single Index]
+\begin{leanlemma}[Singular Value Decomposition with a Single Index]
 \label[lemma]{lem:FarFieldSingleIndex}
 There exists a numbering of the modes (\cref{def:FarFieldModes}).
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes.
+Let~$(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes.
 Then
 \begin{equation}
   \farop\vect{v}_n = \sigma_n\,\vect{u}_n
   \qquad\text{for every } n \in \mathbb{N},
   \label{eq:FarField_svd_single_index}
 \end{equation}
-the sequence $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal in $\currents$, and the sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of $\farfields$.
-\end{lemma}
+the sequence~$(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal in~$\currents$, and the sequence~$(\vect{u}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of~$\farfields$.
+\end{leanlemma}
 \begin{proof}
 The proof transfers \cref{thm:FFSingularValues,lem:vsh_orthonormal} from three indices to a single index.
-The set of all modes is the union of the finite sets of modes of the degrees $\ell \in \mathbb{N}$, so it is countably infinite, and a bijection from $\mathbb{N}$ to it exists.
-Let a numbering of the modes be fixed, and let $n \in \mathbb{N}$.
-By \eqref{eq:FarField_triples}, the triple $(\vect{v}_n, \sigma_n, \vect{u}_n)$ consists of the right singular vector, the singular value and the left singular vector of the $n$-th mode, so \eqref{eq:FF_svd} gives \eqref{eq:FarField_svd_single_index}.
-Since the numbering is a bijection, the sequence $(\vect{v}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal system \eqref{eq:FF_right_singular_vectors} exactly once and is therefore orthonormal in $\currents$ by \cref{thm:FFSingularValues}.
-Likewise, the sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal basis \eqref{eq:FFAdjVSH_basis} exactly once and is therefore an orthonormal basis of $\farfields$ by \cref{lem:vsh_orthonormal}.
+The set of all modes is the union of the finite sets of modes of the degrees~$\ell \in \mathbb{N}$, so it is countably infinite, and a bijection from~$\mathbb{N}$ to it exists.
+Let a numbering of the modes be fixed, and let~$n \in \mathbb{N}$.
+By \eqref{eq:FarField_triples}, the triple~$(\vect{v}_n, \sigma_n, \vect{u}_n)$ consists of the right singular vector, the singular value and the left singular vector of the~$n$-th mode, so \eqref{eq:FF_svd} gives \eqref{eq:FarField_svd_single_index}.
+Since the numbering is a bijection, the sequence~$(\vect{v}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal system \eqref{eq:FF_right_singular_vectors} exactly once and is therefore orthonormal in~$\currents$ by \cref{thm:FFSingularValues}.
+Likewise, the sequence~$(\vect{u}_n)_{n\in\mathbb{N}}$ lists every element of the orthonormal basis \eqref{eq:FFAdjVSH_basis} exactly once and is therefore an orthonormal basis of~$\farfields$ by \cref{lem:vsh_orthonormal}.
 \end{proof}
 
 \subsection{The Set of Far Fields as an Ellipsoid}
 
-As shown in \cref{lem:FarFieldSingleIndex}, for every numbering of the modes (\cref{def:FarFieldModes}), the far-field operator maps the $n$-th right singular vector $\vect{v}_n$ to the $n$-th left singular vector $\vect{u}_n$, multiplied by the singular value $\sigma_n$.
-This subsection describes the set $\farset$ of far fields (\cref{def:far_field_set}) by restrictions on the coefficients of its elements along the left singular vectors.
+As shown in \cref{lem:FarFieldSingleIndex}, for every numbering of the modes (\cref{def:FarFieldModes}), the far-field operator maps the~$n$-th right singular vector~$\vect{v}_n$ to the~$n$-th left singular vector~$\vect{u}_n$, multiplied by the singular value~$\sigma_n$.
+This subsection describes the set~$\farset$ of far fields (\cref{def:far_field_set}) by restrictions on the coefficients of its elements along the left singular vectors.
 
-\Cref{def:far_field_set} defines $\farset$ as the image of the unit ball $\unitball$ under the far-field operator, and this definition does not state which restrictions the coefficients of its elements along the left singular vectors satisfy.
+\Cref{def:far_field_set} defines~$\farset$ as the image of the unit ball~$\unitball$ under the far-field operator, and this definition does not state which restrictions the coefficients of its elements along the left singular vectors satisfy.
 By \cref{thm:FarFieldRepresentation}, the coefficient of a far field along a left singular vector is the coefficient of the current density along the corresponding right singular vector, multiplied by the singular value.
-For a current density in $\unitball$, the coefficients along the right singular vectors are restricted by \eqref{eq:Bessel_coefficients}: their squared absolute values have sum at most one.
+For a current density in~$\unitball$, the coefficients along the right singular vectors are restricted by \eqref{eq:Bessel_coefficients}: their squared absolute values have sum at most one.
 The following definition introduces the sets of far fields whose coefficients satisfy the corresponding restriction, namely ellipsoids.
 
 \begin{definition}[Ellipsoid in the Far-Field Space]
 \label{def:FarFieldSpaceEllipsoid}
-Let $(\vect{b}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in $\farfields$ and let $(a_n)_{n\in\mathbb{N}}$ be a bounded sequence in $\reals_{>0}$.
-The ellipsoid with semi axes $a_n$ along the directions $\vect{b}_n$ is the set
+Let~$(\vect{b}_n)_{n\in\mathbb{N}}$ be an orthonormal sequence in~$\farfields$ and let~$(a_n)_{n\in\mathbb{N}}$ be a bounded sequence in~$\reals_{>0}$.
+The ellipsoid with semi axes~$a_n$ along the directions~$\vect{b}_n$ is the set
 \begin{equation}
   \set*{ \sum_n c_n\,\vect{b}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{a_n^2} \leq 1 },
   \label{eq:FarFieldSpaceEllipsoid}
 \end{equation}
-where both sums run over all $n \in \mathbb{N}$, and the series converge in $\farfields$, because $\sum_n \abs{c_n}^2 \leq \sup_n a_n^2$.
-The number $c_n$ is the coefficient of an element of this set along $\vect{b}_n$, and the condition on the right restricts how large these coefficients can be.
-As for the ellipse $c_1^2/a_1^2 + c_2^2/a_2^2 \leq 1$ in the plane, the semi axis $a_n$ is the half length of the ellipsoid in the direction $\vect{b}_n$.
+where both sums run over all~$n \in \mathbb{N}$, and the series converge in~$\farfields$, because~$\sum_n \abs{c_n}^2 \leq \sup_n a_n^2$.
+The number~$c_n$ is the coefficient of an element of this set along~$\vect{b}_n$, and the condition on the right restricts how large these coefficients can be.
+As for the ellipse~$c_1^2/a_1^2 + c_2^2/a_2^2 \leq 1$ in the plane, the semi axis~$a_n$ is the half length of the ellipsoid in the direction~$\vect{b}_n$.
 \end{definition}
 
 The following corollary shows that the set of far fields is an ellipsoid in the far-field space.
 
 \begin{corrolary}[Far Fields of the Unit Ball]
 \label[corrolary]{cor:FarFieldEllipsoid}
-Let $(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes (\cref{def:FarFieldModes}).
-Then the set $\farset$ of far fields (\cref{def:far_field_set}) satisfies
+Let~$(\vect{v}_n, \sigma_n, \vect{u}_n)_{n\in\mathbb{N}}$ be the triples \eqref{eq:FarField_triples} of a numbering of the modes (\cref{def:FarFieldModes}).
+Then the set~$\farset$ of far fields (\cref{def:far_field_set}) satisfies
 \begin{equation}
   \farset
   = \set*{ \sum_n x_n\, \sigma_n\, \vect{u}_n : x_n \in \complexset,\ \sum_n \abs{x_n}^2 \leq 1 },
   \label{eq:FarFieldEllipsoid}
 \end{equation}
-where both sums run over all $n \in \mathbb{N}$.
-Thus $\farset$ is the ellipsoid (\cref{def:FarFieldSpaceEllipsoid}) with semi axes $\sigma_n$ along the directions $\vect{u}_n$.
+where both sums run over all~$n \in \mathbb{N}$.
+Thus~$\farset$ is the ellipsoid (\cref{def:FarFieldSpaceEllipsoid}) with semi axes~$\sigma_n$ along the directions~$\vect{u}_n$.
 \end{corrolary}
 \begin{proof}
 The proof shows both inclusions in \eqref{eq:FarFieldEllipsoid} and then identifies the semi axes.
 
 \proofstep{Far Fields Lie in the Set.}
-Let $\vect{J} \in \unitball$, and for $n \in \mathbb{N}$ let $x_n \define \ip{\vect{J}}{\vect{v}_n}_{\currents}$ be the coefficient of $\vect{J}$ along $\vect{v}_n$.
-By \cref{thm:FarFieldRepresentation}, the coefficient of $\farop\vect{J}$ along $\vect{u}_n$ is $\sigma_n x_n$.
-Since $(\vect{u}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of $\farfields$ by \cref{lem:FarFieldSingleIndex}, $\farop\vect{J}$ is the series of these coefficients, and
+Let~$\vect{J} \in \unitball$, and for~$n \in \mathbb{N}$ let~$x_n \define \ip{\vect{J}}{\vect{v}_n}_{\currents}$ be the coefficient of~$\vect{J}$ along~$\vect{v}_n$.
+By \cref{thm:FarFieldRepresentation}, the coefficient of~$\farop\vect{J}$ along~$\vect{u}_n$ is~$\sigma_n x_n$.
+Since~$(\vect{u}_n)_{n\in\mathbb{N}}$ is an orthonormal basis of~$\farfields$ by \cref{lem:FarFieldSingleIndex},~$\farop\vect{J}$ is the series of these coefficients, and
 \begin{equation}
   \farop\vect{J} = \sum_n x_n\,\sigma_n\,\vect{u}_n,
   \qquad
   \sum_n \abs{x_n}^2 \leq \norm{\vect{J}}_{\currents}^2 \leq 1.
   \label{eq:FarFieldEllipsoid_forward}
 \end{equation}
-The first inequality is from \cref{thm:FarFieldRepresentation}, and the second one holds because $\vect{J} \in \unitball$ has norm at most $1$.
-Hence $\farop\vect{J}$ lies in the set on the right-hand side of \eqref{eq:FarFieldEllipsoid}.
-Since $\farset$ consists of the far fields of all $\vect{J} \in \unitball$ (\cref{def:far_field_set}), $\farset$ is contained in this set.
+The first inequality is from \cref{thm:FarFieldRepresentation}, and the second one holds because~$\vect{J} \in \unitball$ has norm at most~$1$.
+Hence~$\farop\vect{J}$ lies in the set on the right-hand side of \eqref{eq:FarFieldEllipsoid}.
+Since~$\farset$ consists of the far fields of all~$\vect{J} \in \unitball$ (\cref{def:far_field_set}),~$\farset$ is contained in this set.
 
 \proofstep{Every Element Is a Far Field.}
-Let $(x_n)_{n\in\mathbb{N}}$ be a sequence in $\complexset$ with $\sum_n \abs{x_n}^2 \leq 1$.
-Since $(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal, the series
+Let~$(x_n)_{n\in\mathbb{N}}$ be a sequence in~$\complexset$ with~$\sum_n \abs{x_n}^2 \leq 1$.
+Since~$(\vect{v}_n)_{n\in\mathbb{N}}$ is orthonormal, the series
 \begin{equation}
   \vect{J} \define \sum_n x_n\,\vect{v}_n,
   \qquad
   \norm{\vect{J}}_{\currents}^2 = \sum_n \abs{x_n}^2 \leq 1,
   \label{eq:FarFieldEllipsoid_current}
 \end{equation}
-converges in $\currents$, and $\vect{J} \in \unitball$.
-The far-field operator is linear and bounded (\cref{lem:FFBounded}), so it can be applied term by term, and it maps $\vect{v}_n$ to $\sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}),
+converges in~$\currents$, and~$\vect{J} \in \unitball$.
+The far-field operator is linear and bounded (\cref{lem:FFBounded}), so it can be applied term by term, and it maps~$\vect{v}_n$ to~$\sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}),
 \begin{equation}
   \farop\vect{J}
   = \sum_n x_n\,\farop\vect{v}_n
   = \sum_n x_n\,\sigma_n\,\vect{u}_n.
   \label{eq:FarFieldEllipsoid_converse}
 \end{equation}
-Hence every element of the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the far field of a current density in $\unitball$ and lies in $\farset$.
+Hence every element of the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the far field of a current density in~$\unitball$ and lies in~$\farset$.
 
 \proofstep{Semi Axes.}
-It remains to show that the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the ellipsoid of \cref{def:FarFieldSpaceEllipsoid} with the directions $\vect{b}_n = \vect{u}_n$ and the semi axes $a_n = \sigma_n$.
+It remains to show that the set on the right-hand side of \eqref{eq:FarFieldEllipsoid} is the ellipsoid of \cref{def:FarFieldSpaceEllipsoid} with the directions~$\vect{b}_n = \vect{u}_n$ and the semi axes~$a_n = \sigma_n$.
 That definition requires an orthonormal sequence and a bounded sequence of positive numbers.
-The sequence $(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal by \cref{lem:FarFieldSingleIndex}.
-The singular values are positive by \cref{thm:FFSingularValues}, and they are bounded by the operator norm of $\farop$ (\cref{def:bounded_operator}), because $\farop\vect{v}_n = \sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}) and $\vect{v}_n$ and $\vect{u}_n$ have norm $1$,
+The sequence~$(\vect{u}_n)_{n\in\mathbb{N}}$ is orthonormal by \cref{lem:FarFieldSingleIndex}.
+The singular values are positive by \cref{thm:FFSingularValues}, and they are bounded by the operator norm of~$\farop$ (\cref{def:bounded_operator}), because~$\farop\vect{v}_n = \sigma_n\vect{u}_n$ (\cref{lem:FarFieldSingleIndex}) and~$\vect{v}_n$ and~$\vect{u}_n$ have norm~$1$,
 \begin{equation}
   \sigma_n = \norm{\farop\vect{v}_n}_{\farfields} \leq \norm{\farop}\,\norm{\vect{v}_n}_{\currents} = \norm{\farop}.
   \label{eq:FarFieldEllipsoid_bounded}
 \end{equation}
-Since the singular values are positive, $c_n \define \sigma_n x_n$ runs through $\complexset$ when $x_n$ does, and $\abs{x_n}^2 = \abs{c_n}^2/\sigma_n^2$, so
+Since the singular values are positive,~$c_n \define \sigma_n x_n$ runs through~$\complexset$ when~$x_n$ does, and~$\abs{x_n}^2 = \abs{c_n}^2/\sigma_n^2$, so
 \begin{align}
   \farset
   &\overset{\eqref{eq:FarFieldEllipsoid}}{=} \set*{ \sum_n x_n\,\sigma_n\,\vect{u}_n : x_n \in \complexset,\ \sum_n \abs{x_n}^2 \leq 1 }
@@ -284,15 +273,15 @@ Since the singular values are positive, $c_n \define \sigma_n x_n$ runs through 
   &\overset{c_n = \sigma_n x_n}{=} \set*{ \sum_n c_n\,\vect{u}_n : c_n \in \complexset,\ \sum_n \frac{\abs{c_n}^2}{\sigma_n^2} \leq 1 }.
   \label{eq:FarFieldEllipsoid_substitution}
 \end{align}
-The right-hand side is the ellipsoid \eqref{eq:FarFieldSpaceEllipsoid} with $\vect{b}_n = \vect{u}_n$ and $a_n = \sigma_n$.
+The right-hand side is the ellipsoid \eqref{eq:FarFieldSpaceEllipsoid} with~$\vect{b}_n = \vect{u}_n$ and~$a_n = \sigma_n$.
 \end{proof}
 
 \begin{figure}[H]
   \centering
   \input{figures/ff2_svd_ellipse}
-  \caption{The far-field operator $\farop$ on the real plane spanned by the right singular vectors $\vect{v}_1$ and $\vect{v}_2$ of a numbering of the modes, for semi axes $\sigma_1 > \sigma_2$.
-    The current density $\vect{J} = x_1\vect{v}_1 + x_2\vect{v}_2$ with $x_1, x_2 \in \reals$ lies on the boundary of the unit disc of this plane, and its far field $\farop\vect{J} = \sigma_1 x_1\vect{u}_1 + \sigma_2 x_2\vect{u}_2$ lies on the boundary of the ellipse with the semi axes $\sigma_1$ along $\vect{u}_1$ and $\sigma_2$ along $\vect{u}_2$.
-    The unit disc is mapped onto this ellipse, and the right singular vector $\vect{v}_n$ is mapped to $\sigma_n\vect{u}_n$ for $n \in \set{1, 2}$.}
+  \caption{The far-field operator~$\farop$ on the real plane spanned by the right singular vectors~$\vect{v}_1$ and~$\vect{v}_2$ of a numbering of the modes, for semi axes~$\sigma_1 > \sigma_2$.
+    The current density~$\vect{J} = x_1\vect{v}_1 + x_2\vect{v}_2$ with~$x_1, x_2 \in \reals$ lies on the boundary of the unit disc of this plane, and its far field~$\farop\vect{J} = \sigma_1 x_1\vect{u}_1 + \sigma_2 x_2\vect{u}_2$ lies on the boundary of the ellipse with the semi axes~$\sigma_1$ along~$\vect{u}_1$ and~$\sigma_2$ along~$\vect{u}_2$.
+    The unit disc is mapped onto this ellipse, and the right singular vector~$\vect{v}_n$ is mapped to~$\sigma_n\vect{u}_n$ for~$n \in \set{1, 2}$.}
   \label{fig:FarFieldEllipsoid}
 \end{figure}
 

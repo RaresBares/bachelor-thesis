@@ -39,16 +39,9 @@
 %    - ...
 % =============================================================================
 
-The far-field operator $\farop$ (\cref{def:far_field_operator}) maps every current density $\vect{J} \in \currents$ (\cref{def:currents}) to its far field in the far-field space $\farfields$ (\cref{def:far_field_space}) by integrating $\vect{J}$ over the ball $B_a$ (\cref{def:geometry}) against an exponential function.
+The far-field operator~$\farop$ (\cref{def:far_field_operator}) maps every current density~$\vect{J} \in \currents$ (\cref{def:currents}) to its far field in the far-field space~$\farfields$ (\cref{def:far_field_space}) by integrating~$\vect{J}$ over the ball~$B_a$ (\cref{def:geometry}) against an exponential function.
 Furthermore, this exponential function is the complex conjugate of the exponential factor of a plane wave (\cref{def:plane_wave}) whose wave vector is the wavenumber times the direction at which the far field is evaluated.
 This section expresses the adjoint (\cref{def:adjoint}) of the far-field operator as an integral over the unit sphere.
-
-\subsection*{Notation}
-
-Throughout this section, $\currents$ denotes the space of current densities (\cref{def:currents}) with the inner product $\ip{\cdot}{\cdot}_{\currents}$ and the norm $\norm{\cdot}_{\currents}$, $\farfields$ denotes the far-field space (\cref{def:far_field_space}) with the inner product $\ip{\cdot}{\cdot}_{\farfields}$ and the norm $\norm{\cdot}_{\farfields}$, and $\farop : \currents \to \farfields$ denotes the far-field operator (\cref{def:far_field_operator}).
-The set of real numbers is denoted by $\reals$ and the set of positive real numbers by $\reals_{>0}$.
-The radius $a \in \reals_{>0}$, the ball $B_a$ and the unit sphere $S^2$ are those of \cref{def:geometry}, and the wavenumber $k \in \reals_{>0}$ and the wave impedance $Z \in \reals_{>0}$ are those of \cref{def:wavenumber}.
-The integration variable on $S^2$ is denoted by $\hat{\vect{r}}'$, and the corresponding surface element by $\dif\Omega'$.
 
 \subsection{Boundedness and Adjoint of the Far-Field Operator}
 
@@ -58,7 +51,7 @@ The following lemma shows that the far-field operator is linear, and it bounds t
 
 \begin{lemma}[Boundedness of the Far-Field Operator]
 \label[lemma]{lem:FFBounded}
-The far-field operator $\farop : \currents \to \farfields$ (\cref{def:far_field_operator}) is linear, and every current density $\vect{J} \in \currents$ satisfies
+The far-field operator~$\farop : \currents \to \farfields$ (\cref{def:far_field_operator}) is linear, and every current density~$\vect{J} \in \currents$ satisfies
 \begin{equation}
   \norm{\farop\vect{J}}_{\farfields}
   \leq k\sqrt{\frac{Z a^3}{3}}\; \norm{\vect{J}}_{\currents}.
@@ -67,11 +60,11 @@ The far-field operator $\farop : \currents \to \farfields$ (\cref{def:far_field_
 \end{lemma}
 \begin{proof}
 The proof bounds the far field pointwise and integrates the square of this bound over the unit sphere.
-The far-field operator is linear, because the integral and the tangential projection $\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) in \eqref{eq:far_field_operator} are linear.
+The far-field operator is linear, because the integral and the tangential projection~$\matr{P}_{\hat{\vect{r}}}$ (\cref{def:tangential_projection}) in \eqref{eq:far_field_operator} are linear.
 
 \proofstep{Pointwise Bound.}
-Let $\vect{J} \in \currents$ and $\hat{\vect{r}} \in S^2$.
-The tangential projection $\matr{P}_{\hat{\vect{r}}}$ is an orthogonal projection and therefore does not increase the Euclidean norm, the exponent in \eqref{eq:far_field_operator} is purely imaginary for every $\vect{r}' \in B_a$, and the constant $c$ in \eqref{eq:far_field_operator} is $\mathrm{i}$ times a positive real number, so that
+Let~$\vect{J} \in \currents$ and~$\hat{\vect{r}} \in S^2$.
+The tangential projection~$\matr{P}_{\hat{\vect{r}}}$ is an orthogonal projection and therefore does not increase the Euclidean norm, the exponent in \eqref{eq:far_field_operator} is purely imaginary for every~$\vect{r}' \in B_a$, and the constant~$c$ in \eqref{eq:far_field_operator} is~$\mathrm{i}$ times a positive real number, so that
 \begin{equation}
   \abs{\matr{P}_{\hat{\vect{r}}}\vect{u}} \leq \abs{\vect{u}}
   \quad\text{for } \vect{u} \in \complexset^3,
@@ -82,7 +75,7 @@ The tangential projection $\matr{P}_{\hat{\vect{r}}}$ is an orthogonal projectio
   \abs{c} = \frac{k\sqrt{Z}}{4\pi}.
   \label{eq:AdjFFOp_three_properties}
 \end{equation}
-Hence \eqref{eq:AdjFFOp_three_properties} and the Cauchy--Schwarz inequality in $L^2(B_a)$ for the functions $\abs{\vect{J}}$ and $1$ give
+Hence \eqref{eq:AdjFFOp_three_properties} and the Cauchy--Schwarz inequality in~$L^2(B_a)$ for the functions~$\abs{\vect{J}}$ and~$1$ give
 \begin{equation}
   \begin{aligned}
     \abs{(\farop\vect{J})(\hat{\vect{r}})}
@@ -92,11 +85,11 @@ Hence \eqref{eq:AdjFFOp_three_properties} and the Cauchy--Schwarz inequality in 
   \end{aligned}
   \label{eq:AdjFFOp_pointwise}
 \end{equation}
-where the last step uses the norm of $\currents$ (\cref{def:currents}) and the volume $4\pi a^3/3$ of $B_a$.
+where the last step uses the norm of~$\currents$ (\cref{def:currents}) and the volume~$4\pi a^3/3$ of~$B_a$.
 
 \proofstep{Integration over the Unit Sphere.}
-The surface measure of $S^2$ is $4\pi$.
-Integrating the square of \eqref{eq:AdjFFOp_pointwise} over $S^2$ therefore gives
+The surface measure of~$S^2$ is~$4\pi$.
+Integrating the square of \eqref{eq:AdjFFOp_pointwise} over~$S^2$ therefore gives
 \begin{equation}
   \norm{\farop\vect{J}}_{\farfields}^2
   \overset{\eqref{eq:AdjFFOp_pointwise}}{\leq} 4\pi\,\frac{k^2 Z}{16\pi^2}\,\frac{4\pi a^3}{3}\,\norm{\vect{J}}_{\currents}^2
@@ -110,8 +103,8 @@ It is the special case of the adjoint of \cref{def:adjoint} for the far-field op
 
 \begin{definition}[Adjoint Far-Field Operator]
 \label{def:AdjFFOp}
-Let $\farop : \currents \to \farfields$ be the far-field operator (\cref{def:far_field_operator}).
-The adjoint far-field operator is the adjoint of $\farop$ (\cref{def:adjoint}), that is, the operator $\faradj : \farfields \to \currents$ that satisfies
+Let~$\farop : \currents \to \farfields$ be the far-field operator (\cref{def:far_field_operator}).
+The adjoint far-field operator is the adjoint of~$\farop$ (\cref{def:adjoint}), that is, the operator~$\faradj : \farfields \to \currents$ that satisfies
 \begin{equation}
   \ip{\farop\vect{J}}{\vect{F}}_{\farfields} = \ip{\vect{J}}{\faradj\vect{F}}_{\currents}
   \qquad\text{for all } \vect{J} \in \currents \text{ and } \vect{F} \in \farfields.
@@ -119,27 +112,27 @@ The adjoint far-field operator is the adjoint of $\farop$ (\cref{def:adjoint}), 
 \end{equation}
 \end{definition}
 
-The adjoint far-field operator maps a far field $\vect{F} \in \farfields$ to the current density whose inner product with every current density $\vect{J} \in \currents$ is equal to the inner product of the far field of $\vect{J}$ with $\vect{F}$.
+The adjoint far-field operator maps a far field~$\vect{F} \in \farfields$ to the current density whose inner product with every current density~$\vect{J} \in \currents$ is equal to the inner product of the far field of~$\vect{J}$ with~$\vect{F}$.
 The following remark states that this current density exists and is unique.
 
 \begin{remark}[Existence of the Adjoint Far-Field Operator]
 \label[remark]{rem:AdjFFOpExists}
-As shown in \cref{lem:FFBounded}, the far-field operator is a bounded linear operator between the Hilbert spaces $\currents$ and $\farfields$.
-By Kreyszig \cite[Section~3.9]{Kreyszig1978}, every bounded linear operator between Hilbert spaces has a unique adjoint, which is again linear and bounded.
-Hence the adjoint far-field operator $\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}) exists, is unique, and is linear and bounded.
+As shown in \cref{lem:FFBounded}, the far-field operator is a bounded linear operator between the Hilbert spaces~$\currents$ and~$\farfields$.
+By Kreyszig \cite[Thm.~3.9-2]{Kreyszig1978}\citeok, every bounded linear operator between Hilbert spaces has a unique adjoint, which is again linear and bounded.
+Hence the adjoint far-field operator~$\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}) exists, is unique, and is linear and bounded.
 \end{remark}
 
 \subsection{Integral Representation of the Adjoint}
 
 This subsection expresses the values of the adjoint far-field operator (\cref{def:AdjFFOp}) by an integral over the unit sphere.
-For $\vect{F} \in \farfields$, \cref{def:AdjFFOp} specifies $\faradj\vect{F}$ only through its inner products with all current densities and therefore gives no formula for its values at the points of $B_a$.
-For this reason, $\faradj\vect{F}$ is expressed by an integral of the values of $\vect{F}$ over the unit sphere, in the same form as the integral of \cref{def:far_field_operator}, which expresses the far field of a current density by an integral of its values over $B_a$.
+For~$\vect{F} \in \farfields$, \cref{def:AdjFFOp} specifies~$\faradj\vect{F}$ only through its inner products with all current densities and therefore gives no formula for its values at the points of~$B_a$.
+For this reason,~$\faradj\vect{F}$ is expressed by an integral of the values of~$\vect{F}$ over the unit sphere, in the same form as the integral of \cref{def:far_field_operator}, which expresses the far field of a current density by an integral of its values over~$B_a$.
 The following lemma states this formula.
 
 \begin{lemma}[Integral Representation of the Adjoint Far-Field Operator]
 \label[lemma]{lem:AdjFFOp}
-Let $\vect{F} \in \farfields$.
-Then the adjoint far-field operator $\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}) satisfies
+Let~$\vect{F} \in \farfields$.
+Then the adjoint far-field operator~$\faradj : \farfields \to \currents$ (\cref{def:AdjFFOp}) satisfies
 \begin{equation}
   (\faradj \vect{F})(\vect{r})
   = -\frac{\mathrm{i}k\sqrt{Z}}{4\pi} \int_{S^2} \vect{F}(\hat{\vect{r}}')\, e^{\mathrm{i}k\ip{\hat{\vect{r}}'}{\vect{r}}} \dif\Omega',
@@ -155,27 +148,27 @@ The following remark interprets the integral representation of the adjoint far-f
 
 \begin{remark}[Superposition of Plane Waves]
 \label[remark]{rem:AdjFFOpPlaneWaves}
-Let $\vect{F} \in \farfields$ be an element of the far-field space (\cref{def:far_field_space}).
-As shown in \cref{lem:AdjFFOp}, the image of $\vect{F}$ under the adjoint far-field operator (\cref{def:AdjFFOp}) satisfies, for every $\vect{r} \in B_a$,
+Let~$\vect{F} \in \farfields$ be an element of the far-field space (\cref{def:far_field_space}).
+As shown in \cref{lem:AdjFFOp}, the image of~$\vect{F}$ under the adjoint far-field operator (\cref{def:AdjFFOp}) satisfies, for every~$\vect{r} \in B_a$,
 \begin{equation}
   (\faradj\vect{F})(\vect{r})
   = \int_{S^2} \del{-\frac{\mathrm{i}k\sqrt{Z}}{4\pi}\,\vect{F}(\hat{\vect{r}}')}\, e^{\mathrm{i}\ip{k\hat{\vect{r}}'}{\vect{r}}} \dif\Omega'.
   \label{eq:AdjFFOp_plane_waves}
 \end{equation}
-The image $\faradj\vect{F}$ is a current density on $B_a$, and \eqref{eq:AdjFFOp_plane_waves} describes its form.
-For every $\hat{\vect{r}}' \in S^2$, the vector $\vect{F}(\hat{\vect{r}}')$ is orthogonal to $\hat{\vect{r}}'$, because $\vect{F}$ is tangential (\cref{def:far_field_space}).
-Hence the integrand, as a function of $\vect{r}$, has the form of a plane wave (\cref{def:plane_wave}) with the wave vector $k\hat{\vect{r}}'$ and the polarization in the round brackets.
-The current density $\faradj\vect{F}$ is therefore a superposition of plane waves over all directions $\hat{\vect{r}}' \in S^2$, and the plane wave in the direction $\hat{\vect{r}}'$ is weighted with the value of $\vect{F}$ at $\hat{\vect{r}}'$.
+The image~$\faradj\vect{F}$ is a current density on~$B_a$, and \eqref{eq:AdjFFOp_plane_waves} describes its form.
+For every~$\hat{\vect{r}}' \in S^2$, the vector~$\vect{F}(\hat{\vect{r}}')$ is orthogonal to~$\hat{\vect{r}}'$, because~$\vect{F}$ is tangential (\cref{def:far_field_space}).
+Hence the integrand, as a function of~$\vect{r}$, has the form of a plane wave (\cref{def:plane_wave}) with the wave vector~$k\hat{\vect{r}}'$ and the polarization in the round brackets.
+The current density~$\faradj\vect{F}$ is therefore a superposition of plane waves over all directions~$\hat{\vect{r}}' \in S^2$, and the plane wave in the direction~$\hat{\vect{r}}'$ is weighted with the value of~$\vect{F}$ at~$\hat{\vect{r}}'$.
 \end{remark}
 
 \begin{figure}[H]
   \centering
   \input{figures/ff1_adjoint_plane_waves}
-  \caption{The image of a far field $\vect{F} \in \farfields$ under the adjoint far-field operator as a superposition of plane waves.
-    (a) Three directions on the unit sphere $S^2$, in the plane of the drawing, and the values of $\vect{F}$ at these directions (arrows at the sphere), which are orthogonal to the directions.
-    (b) For each of these directions $\hat{\vect{r}}'$, three wavefronts (lines) of the plane wave with the wave vector $k\hat{\vect{r}}'$ (arrow towards the ball, orthogonal to the wavefronts).
-    The arrow on the middle wavefront is parallel to the value $\vect{F}(\hat{\vect{r}}')$ in (a), of which the polarization of the plane wave is a constant multiple.
-    On the ball $B_a$, the image $\faradj\vect{F}$ is the integral of these plane waves over all directions $\hat{\vect{r}}' \in S^2$.}
+  \caption{The image of a far field~$\vect{F} \in \farfields$ under the adjoint far-field operator as a superposition of plane waves.
+    (a) Three directions on the unit sphere~$S^2$, in the plane of the drawing, and the values of~$\vect{F}$ at these directions (arrows at the sphere), which are orthogonal to the directions.
+    (b) For each of these directions~$\hat{\vect{r}}'$, three wavefronts (lines) of the plane wave with the wave vector~$k\hat{\vect{r}}'$ (arrow towards the ball, orthogonal to the wavefronts).
+    The arrow on the middle wavefront is parallel to the value~$\vect{F}(\hat{\vect{r}}')$ in (a), of which the polarization of the plane wave is a constant multiple.
+    On the ball~$B_a$, the image~$\faradj\vect{F}$ is the integral of these plane waves over all directions~$\hat{\vect{r}}' \in S^2$.}
   \label{fig:AdjFFOpPlaneWaves}
 \end{figure}
 

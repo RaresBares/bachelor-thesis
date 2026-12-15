@@ -1,6 +1,6 @@
 % =============================================================================
 %  Effective best M-term approximation in a dictionary and Kolmogorov-Donoho optimality
-%  (moved here from the former section "Description Complexity" of chapters/02_background.tex)
+%  (moved here from the former section "Description Complexity" of the background chapter)
 % =============================================================================
 %
 %  Documentation (for me only, not printed)
@@ -37,38 +37,29 @@
 %    - Theorem V.3 of Elbraechter et al. is stated for compact subsets of L^2(Omega), Omega in R^d; here it is stated in a general Hilbert space (the proof there uses Gram-Schmidt and quantization, which should carry over; not checked line by line)
 % =============================================================================
 
-As shown in \cref{thm:OptimalExponentFF}, the optimal exponent (\cref{def:CodeLength}) of the set $\farset$ of far fields (\cref{def:far_field_set}) induced by current densities $\vect{J} \in \unitball$ (\cref{def:currents}) is infinite, where the optimal exponent refers to arbitrary binary encoders and decoders.
+As shown in \cref{thm:OptimalExponentFF}, the optimal exponent (\cref{def:CodeLength}) of the set~$\farset$ of far fields (\cref{def:far_field_set}) induced by current densities~$\vect{J} \in \unitball$ (\cref{def:currents}) is infinite, where the optimal exponent refers to arbitrary binary encoders and decoders.
 This section considers the approximation of the elements of a nonempty subset of a Hilbert space by linear combinations of a prescribed number of elements of a fixed sequence in the Hilbert space, and it relates the rate of this approximation to the optimal exponent.
-
-\subsection*{Notation}
-
-Throughout this section, $\mathcal{H}$ denotes a Hilbert space with inner product $\ip{\cdot}{\cdot}$ and induced norm $\norm{\cdot}$, and $\mathbb{K}$ denotes its field of scalars, which is $\reals$ or $\complexset$.
-The set of positive integers is denoted by $\mathbb{N}$, the set of real numbers by $\reals$, the set of positive real numbers by $\reals_{>0}$, and the set of complex numbers by $\complexset$.
-The logarithm to base $2$ is denoted by $\log$.
-For a nonempty subset $\mathcal{C} \subseteq \mathcal{H}$ and $\varepsilon \in \reals_{>0}$, the minimax code length of $\mathcal{C}$ is denoted by $\codelen(\varepsilon,\mathcal{C})$, and the optimal exponent of $\mathcal{C}$ by $\optexp(\mathcal{C})$ (\cref{def:CodeLength}).
-A polynomial is a polynomial in one variable with real coefficients, regarded as a function from $\mathbb{N}$ to $\reals$.
-The infimum of the empty set is $\infty$.
 
 \subsection{Approximation in a Dictionary}
 
-The following definition introduces dictionaries and admissible linear combinations of their elements and thereby specifies how fast the elements of a nonempty subset of $\mathcal{H}$ are approximated by linear combinations of $M \in \mathbb{N}$ elements of a dictionary.
-It follows Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015} and is stated in the form given by Elbr\"achter et al.\ \cite[Definition~V.2]{Elbrachter2021}.
-A closely related definition, in which the coefficients are bounded by a constant, is given by B\"olcskei et al.\ \cite{Boelcskei2019}.
+The following definition introduces dictionaries and admissible linear combinations of their elements and thereby specifies how fast the elements of a nonempty subset of~$\mathcal{H}$ are approximated by linear combinations of~$M \in \mathbb{N}$ elements of a dictionary.
+It follows Donoho \cite[Secs.~3 and~6]{Donoho2001}\citeok{} and Grohs \cite[Def.~5.23]{Grohs2015}\citeok{} and is stated in the form given by Elbr\"achter et al.\ \cite[Def.~V.2]{Elbrachter2021}\citeok.
+A closely related definition, in which the coefficients are bounded by a constant, is given by B\"olcskei et al.\ \cite[Def.~2.1]{Boelcskei2019}\citeok.
 
-\begin{definition}[Effective Best $M$-Term Approximation]
+\begin{definition}[Effective Best~$M$-Term Approximation]
 \label{def:effective_exponent}
-A dictionary is a sequence $\dict = (\varphi_i)_{i\in\mathbb{N}}$ of elements of $\mathcal{H}$.
-Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty, let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary, let $\pi$ be a polynomial, and let $M \in \mathbb{N}$.
-For a finite index set $I \subseteq \mathbb{N}$ and coefficients $c_i \in \mathbb{K}$ for $i \in I$, the linear combination
+A dictionary is a sequence~$\dict = (\varphi_i)_{i\in\mathbb{N}}$ of elements of~$\mathcal{H}$.
+Let~$\mathcal{C} \subseteq \mathcal{H}$ be nonempty, let~$\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary, let~$\pi$ be a polynomial, and let~$M \in \mathbb{N}$.
+For a finite index set~$I \subseteq \mathbb{N}$ and coefficients~$c_i \in \mathbb{K}$ for~$i \in I$, the linear combination
 \begin{equation}
   \sum_{i\in I} c_i\varphi_i
   \label{eq:AdmissibleApproximation}
 \end{equation}
-of the dictionary elements with indices in $I$ is admissible if $I$ has $M$ elements, every index $i \in I$ is at most $\pi(M)$, and the absolute value of every coefficient $c_i$ is at most $\pi(M)$.
-For example, for $M = 3$ and $I = \set{2, 5, 7}$, the linear combination is $c_2\varphi_2 + c_5\varphi_5 + c_7\varphi_7$.
-The bound $\pi(M)$ on the indices is called the search depth, because only the first $\pi(M)$ elements of the dictionary are searched for the $M$ terms.
-To approximate an element $f \in \mathcal{C}$, the index set $I$ and the coefficients are chosen depending on $f$.
-The largest error of the best admissible linear combinations over $\mathcal{C}$ is
+of the dictionary elements with indices in~$I$ is admissible if~$I$ has~$M$ elements, every index~$i \in I$ is at most~$\pi(M)$, and the absolute value of every coefficient~$c_i$ is at most~$\pi(M)$.
+For example, for~$M = 3$ and~$I = \set{2, 5, 7}$, the linear combination is~$c_2\varphi_2 + c_5\varphi_5 + c_7\varphi_7$.
+The bound~$\pi(M)$ on the indices is called the search depth, because only the first~$\pi(M)$ elements of the dictionary are searched for the~$M$ terms.
+To approximate an element~$f \in \mathcal{C}$, the index set~$I$ and the coefficients are chosen depending on~$f$.
+The largest error of the best admissible linear combinations over~$\mathcal{C}$ is
 \begin{equation}
   \varepsilon^\pi_{\mathcal{C},\dict}(M)
   \define \sup_{f\in\mathcal{C}}\
@@ -76,78 +67,78 @@ The largest error of the best admissible linear combinations over $\mathcal{C}$ 
   \norm*{f - \sum_{i\in I} c_i\varphi_i}.
   \label{eq:EffectiveError}
 \end{equation}
-The effective best $M$-term approximation rate of $\mathcal{C}$ in the dictionary $\dict$ is
+The effective best~$M$-term approximation rate of~$\mathcal{C}$ in the dictionary~$\dict$ is
 \begin{equation}
   \effexp(\mathcal{C},\dict) \define \sup\set{\gamma \geq 0 : \exists \text{ polynomial } \pi \text{ such that } \varepsilon^\pi_{\mathcal{C},\dict}(M) \in O(M^{-\gamma}),\ M \to \infty}.
   \label{eq:effective_exponent}
 \end{equation}
 \end{definition}
 
-A dictionary is an arbitrary sequence in $\mathcal{H}$, and its elements need not be orthonormal.
-For $M \in \mathbb{N}$, the number $\varepsilon^\pi_{\mathcal{C},\dict}(M)$ is the smallest bound on the error with which every element of $\mathcal{C}$ is approximated by admissible linear combinations of $M$ elements of the dictionary.
-A larger effective best $M$-term approximation rate corresponds to a faster decay of this error as $M \to \infty$.
+A dictionary is an arbitrary sequence in~$\mathcal{H}$, and its elements need not be orthonormal.
+For~$M \in \mathbb{N}$, the number~$\varepsilon^\pi_{\mathcal{C},\dict}(M)$ is the smallest bound on the error with which every element of~$\mathcal{C}$ is approximated by admissible linear combinations of~$M$ elements of the dictionary.
+A larger effective best~$M$-term approximation rate corresponds to a faster decay of this error as~$M \to \infty$.
 
 For a dictionary whose elements are orthonormal, the best admissible linear combinations are determined by the coefficients of the approximated element.
 The following example determines them.
 
 \begin{example}[Orthonormal Dictionary]
 \label[example]{ex:OrthonormalDictionary}
-Let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be an orthonormal sequence in $\mathcal{H}$, let $f \in \mathcal{H}$, let $\pi$ be a polynomial, and let $M \in \mathbb{N}$ with $M \leq \pi(M)$ and $\norm{f} \leq \pi(M)$.
-Let $I \subseteq \set{1, \dots, \pi(M)}$ be an index set with $M$ elements, and let $c_i \in \mathbb{K}$ for $i \in I$.
-The difference of $f$ and the sum of the terms $\ip{f}{\varphi_i}\varphi_i$ with $i \in I$ is orthogonal to every $\varphi_i$ with $i \in I$, so the theorem of Pythagoras gives
+Let~$\dict = (\varphi_i)_{i\in\mathbb{N}}$ be an orthonormal sequence in~$\mathcal{H}$, let~$f \in \mathcal{H}$, let~$\pi$ be a polynomial, and let~$M \in \mathbb{N}$ with~$M \leq \pi(M)$ and~$\norm{f} \leq \pi(M)$.
+Let~$I \subseteq \set{1, \dots, \pi(M)}$ be an index set with~$M$ elements, and let~$c_i \in \mathbb{K}$ for~$i \in I$.
+The difference of~$f$ and the sum of the terms~$\ip{f}{\varphi_i}\varphi_i$ with~$i \in I$ is orthogonal to every~$\varphi_i$ with~$i \in I$, so the theorem of Pythagoras gives
 \begin{equation}
   \norm*{f - \sum_{i\in I} c_i\varphi_i}^2
   = \norm{f}^2 - \sum_{i\in I} \abs{\ip{f}{\varphi_i}}^2 + \sum_{i\in I} \abs{c_i - \ip{f}{\varphi_i}}^2.
   \label{eq:OrthonormalDictionaryError}
 \end{equation}
-The coefficients $c_i \define \ip{f}{\varphi_i}$ minimize \eqref{eq:OrthonormalDictionaryError} for a given index set $I$, and they are admissible, because their absolute values are at most $\norm{f}$ by the Cauchy--Schwarz inequality.
-Hence a best admissible linear combination of $f$ with $M$ terms consists of $M$ indices in $\set{1, \dots, \lfloor\pi(M)\rfloor}$ with the largest values $\abs{\ip{f}{\varphi_i}}$, together with the coefficients $\ip{f}{\varphi_i}$.
+The coefficients~$c_i \define \ip{f}{\varphi_i}$ minimize \eqref{eq:OrthonormalDictionaryError} for a given index set~$I$, and they are admissible, because their absolute values are at most~$\norm{f}$ by the Cauchy--Schwarz inequality.
+Hence a best admissible linear combination of~$f$ with~$M$ terms consists of~$M$ indices in~$\set{1, \dots, \lfloor\pi(M)\rfloor}$ with the largest values~$\abs{\ip{f}{\varphi_i}}$, together with the coefficients~$\ip{f}{\varphi_i}$.
 \end{example}
 
 \begin{figure}[H]
   \centering
   \input{figures/ff3_best_m_term}
-  \caption{The absolute values of the coefficients $\ip{f}{\varphi_i}$ of an element $f \in \mathcal{H}$ in an orthonormal dictionary for $i \in \set{1, \dots, 12}$ (bars), for $M = 3$ and a polynomial $\pi$ with $\pi(3) = 10$.
-    By \cref{ex:OrthonormalDictionary}, the best admissible linear combination with three terms uses the indices $2$, $4$ and $6$ (black), whose coefficients have the largest absolute values among the indices that are at most $\pi(M)$.
-    The largest absolute value belongs to the index $11$, which exceeds $\pi(M)$, so this coefficient is not used (gray).}
+  \caption{The absolute values of the coefficients~$\ip{f}{\varphi_i}$ of an element~$f \in \mathcal{H}$ in an orthonormal dictionary for~$i \in \set{1, \dots, 12}$ (bars), for~$M = 3$ and a polynomial~$\pi$ with~$\pi(3) = 10$.
+    By \cref{ex:OrthonormalDictionary}, the best admissible linear combination with three terms uses the indices~$2$,~$4$ and~$6$ (black), whose coefficients have the largest absolute values among the indices that are at most~$\pi(M)$.
+    The largest absolute value belongs to the index~$11$, which exceeds~$\pi(M)$, so this coefficient is not used (gray).}
   \label{fig:BestMTerm}
 \end{figure}
 
-\Cref{fig:BestMTerm} illustrates \cref{ex:OrthonormalDictionary} and the two restrictions of an admissible linear combination, namely the number $M$ of terms and the largest admissible index $\pi(M)$.
+\Cref{fig:BestMTerm} illustrates \cref{ex:OrthonormalDictionary} and the two restrictions of an admissible linear combination, namely the number~$M$ of terms and the largest admissible index~$\pi(M)$.
 
-The following theorem bounds the effective best $M$-term approximation rate by the optimal exponent (\cref{def:CodeLength}).
-The theorem goes back to Donoho \cite{Donoho1993} and Grohs \cite{Grohs2015}.
-Elbr\"achter et al.\ \cite[Theorem~V.3]{Elbrachter2021} state it for compact subsets of the space of square-integrable functions on a subset of $\reals^d$ with $d \in \mathbb{N}$, and B\"olcskei et al.\ \cite{Boelcskei2019} state the corresponding result for their variant of \cref{def:effective_exponent}.
+The following theorem bounds the effective best~$M$-term approximation rate by the optimal exponent (\cref{def:CodeLength}).
+The theorem goes back to Donoho \cite[Sec.~7]{Donoho2001}\citeok{} and Grohs \cite[Thm.~5.24 and Lem.~5.26]{Grohs2015}\citeok.
+Elbr\"achter et al.\ \cite[Thm.~V.3]{Elbrachter2021}\citeok{} state it for compact subsets of the space of square-integrable functions on a subset of~$\reals^d$ with~$d \in \mathbb{N}$, and B\"olcskei et al.\ \cite[Thm.~3.2]{Boelcskei2019}\citeok{} state the corresponding result for their variant of \cref{def:effective_exponent}.
 
-\begin{theorem}[Effective Rate and Optimal Exponent]
+\begin{leantheorem}[Effective Rate and Optimal Exponent]
 \label{thm:effexp_le_optexp}
-Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
-Then the effective best $M$-term approximation rate of $\mathcal{C}$ in $\dict$ is at most the optimal exponent of $\mathcal{C}$,
+Let~$\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let~$\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
+Then the effective best~$M$-term approximation rate of~$\mathcal{C}$ in~$\dict$ is at most the optimal exponent of~$\mathcal{C}$,
 \begin{equation}
   \effexp(\mathcal{C},\dict) \leq \optexp(\mathcal{C}).
   \label{eq:effexp_le_optexp}
 \end{equation}
-\end{theorem}
+\end{leantheorem}
 
 \noindent The theorem is not proved in this thesis.
-A proof is given by Elbr\"achter et al.\ \cite[Theorem~V.3]{Elbrachter2021}, who follow the proof by Grohs \cite{Grohs2015}.
+A proof is given by Elbr\"achter et al.\ \cite[Thm.~V.3]{Elbrachter2021}\citeok, who follow the proof by Grohs \cite[Thm.~5.24]{Grohs2015}\citeok.
 
-By \cref{thm:effexp_le_optexp}, no dictionary has an effective best $M$-term approximation rate larger than the optimal exponent.
-For this reason, a dictionary whose effective best $M$-term approximation rate is equal to the optimal exponent is the best possible dictionary for the given set.
-The following definition introduces these dictionaries and thereby specifies when a nonempty compact subset of $\mathcal{H}$ is represented optimally by a dictionary.
-The notion goes back to Donoho \cite{Donoho1993} and is stated in the form given by Elbr\"achter et al.\ \cite[Definition~V.4]{Elbrachter2021}.
+By \cref{thm:effexp_le_optexp}, no dictionary has an effective best~$M$-term approximation rate larger than the optimal exponent.
+For this reason, a dictionary whose effective best~$M$-term approximation rate is equal to the optimal exponent is the best possible dictionary for the given set.
+The following definition introduces these dictionaries and thereby specifies when a nonempty compact subset of~$\mathcal{H}$ is represented optimally by a dictionary.
+The notion goes back to Donoho \cite[Sec.~5]{Donoho1996}\citeok{} and is stated in the form given by Elbr\"achter et al.\ \cite[Def.~V.4]{Elbrachter2021}\citeok.
 
 \begin{definition}[Kolmogorov--Donoho Optimality]
 \label{def:optimal_dictionary}
-Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let $\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
-The set $\mathcal{C}$ is optimally representable by $\dict$ if
+Let~$\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let~$\dict = (\varphi_i)_{i\in\mathbb{N}}$ be a dictionary.
+The set~$\mathcal{C}$ is optimally representable by~$\dict$ if
 \begin{equation}
   \effexp(\mathcal{C},\dict) = \optexp(\mathcal{C}).
   \label{eq:OptimalDictionary}
 \end{equation}
 \end{definition}
 
-If $\mathcal{C}$ is optimally representable by $\dict$, then the effective best $M$-term approximation rate of $\mathcal{C}$ in $\dict$ is as large as the optimal exponent of $\mathcal{C}$, which is defined by arbitrary binary encoders and decoders.
+If~$\mathcal{C}$ is optimally representable by~$\dict$, then the effective best~$M$-term approximation rate of~$\mathcal{C}$ in~$\dict$ is as large as the optimal exponent of~$\mathcal{C}$, which is defined by arbitrary binary encoders and decoders.
 
 \subsection{Discussion}
 
@@ -155,11 +146,11 @@ The following remark states what the relation between the two exponents of this 
 
 \begin{remark}[Bound for All Dictionaries]
 \label[remark]{rem:EffexpBound}
-Let $\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let $\dict$ be a dictionary (\cref{def:effective_exponent}).
-As shown in \cref{thm:effexp_le_optexp}, the effective best $M$-term approximation rate (\cref{def:effective_exponent}) and the optimal exponent (\cref{def:CodeLength}) satisfy
+Let~$\mathcal{C} \subseteq \mathcal{H}$ be nonempty and compact, and let~$\dict$ be a dictionary (\cref{def:effective_exponent}).
+As shown in \cref{thm:effexp_le_optexp}, the effective best~$M$-term approximation rate (\cref{def:effective_exponent}) and the optimal exponent (\cref{def:CodeLength}) satisfy
 \begin{equation}
   \effexp(\mathcal{C},\dict) \leq \optexp(\mathcal{C}).
   \label{eq:effexp_le_optexp_discussion}
 \end{equation}
-The optimal exponent depends only on $\mathcal{C}$, whereas the effective best $M$-term approximation rate depends on the dictionary, so \eqref{eq:effexp_le_optexp_discussion} is a bound that holds for all dictionaries at once.
+The optimal exponent depends only on~$\mathcal{C}$, whereas the effective best~$M$-term approximation rate depends on the dictionary, so \eqref{eq:effexp_le_optexp_discussion} is a bound that holds for all dictionaries at once.
 \end{remark}

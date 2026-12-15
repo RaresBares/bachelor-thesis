@@ -68,8 +68,6 @@
   \node[head] at (\xS, 0.65) {\nameref{ch:sampling_of_far_fields}};
   \draw[td/hidden] (\xSepL, 1.55) -- (\xSepL, {\yJ-0.75});
   \draw[td/hidden] (\xSepR, 1.55) -- (\xSepR, {\yJ-0.75});
-  \draw[td/hidden] (\xSepL, {(\yI+\yJ)/2-0.05}) -- (\xSepR, {(\yI+\yJ)/2-0.05});
-  \node[head, anchor=center] at (\xB, \yJ) {\nameref{ch:description_complexity}};
 
   % Far Fields
   \node[res] (b1)   at (\xA, \yA) {\rbox{01_AdjFFOp}};
@@ -102,8 +100,6 @@
   \node[res] (b23) at (\xS, \yH) {\rbox{23_InterpolationError}};
   \node[res] (b24) at (\xS, \yI) {\rbox{24_SamplingDictionary}};
 
-  % Description Complexity
-  \node[res] (b25) at (\xA, \yJ) {\rbox{25_ExponentCombinedClasses}};
 
   % Far-Field dependencies
   \draw[dep] (b1) -- (b4);
@@ -133,7 +129,7 @@
   \draw[dep] (b17) -- (b18);
   \draw[dep] (b14.west) -- ++(-0.12,0) |- (b15.west);
 
-  % Dependencies into the Sampling of Far Fields and Description Complexity
+  % Dependencies into the Sampling of Far Fields
   \draw[dep] (b19.east) -- ++(0.1,0) |- (b21.east);
   \draw[dep] (b20) -- (b21);
   \draw[dep] (b21) -- (b22);
@@ -141,5 +137,4 @@
   \draw[dep] (b23) -- (b24);
   \draw[dep] (b7.east) -| ([xshift=-10mm]b23.north);
   \draw[dep] (b10.east) -- (\xLane, \yH) |- (b24.west);
-  \draw[dep] (b10.east) -- (\xLane, \yH) |- (b25.east);
 \end{tikzpicture}

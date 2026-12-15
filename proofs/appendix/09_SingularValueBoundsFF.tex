@@ -6,33 +6,33 @@
 \proofsection{lem:BesselBounds}{Bounds for Spherical Bessel Functions}
 \begin{proof}
 The proof derives part (i) from a bound for the Bessel function of the first kind, part (ii) from the power series of the spherical Bessel function, and part (iii) from part (i) and the recurrence \eqref{eq:xf_derivative} of \cref{lem:BesselRecurrence}.
-Let $x \in \reals_{>0}$, let $j_\ell$ denote the spherical Bessel function of the first kind of degree $\ell \in \mathbb{N}_0$ (\cref{def:bessel_hankel}), and let $n!!$ denote the double factorial of $n \in \mathbb{N}_0 \cup \set{-1}$ (\cref{def:double_factorial}).
+Let~$x \in \reals_{>0}$, let~$j_\ell$ denote the spherical Bessel function of the first kind of degree~$\ell \in \mathbb{N}_0$ (\cref{def:bessel_hankel}), and let~$n!!$ denote the double factorial of~$n \in \mathbb{N}_0 \cup \set{-1}$ (\cref{def:double_factorial}).
 
 \proofstep{Part (i).}
-Let $\ell \in \mathbb{N}_0$.
-For $\nu \in \reals$ with $\nu \geq 0$, let $J_\nu$ denote the Bessel function of the first kind of order $\nu$ (Olver et al.\ \cite[\S10.2]{DLMF}), and let $\Gamma$ denote the Gamma function (Olver et al.\ \cite[\S5.2]{DLMF}).
-By Olver et al.\ \cite[(10.47.3)]{DLMF}, the spherical Bessel function $j_\ell$ is a multiple of $J_{\ell+1/2}$, and by Olver et al.\ \cite[(10.14.4)]{DLMF}, the function $J_\nu$ satisfies an upper bound on the positive real axis,
+Let~$\ell \in \mathbb{N}_0$.
+For~$\nu \in \reals$ with~$\nu \geq 0$, let~$J_\nu$ denote the Bessel function of the first kind of order~$\nu$ (Olver et al.\ \cite[Eq.~10.2.2]{DLMF}\citeok), and let~$\Gamma$ denote the Gamma function (Olver et al.\ \cite[Eq.~5.2.1]{DLMF}\citeok).
+By Olver et al.\ \cite[Eq.~10.47.3]{DLMF}\citeok, the spherical Bessel function~$j_\ell$ is a multiple of~$J_{\ell+1/2}$, and by Olver et al.\ \cite[Eq.~10.14.4]{DLMF}\citeok, the function~$J_\nu$ satisfies an upper bound on the positive real axis,
 \begin{equation}
   j_\ell(x) = \sqrt{\frac{\pi}{2x}}\,J_{\ell+1/2}(x),
   \qquad
   \abs*{J_\nu(x)} \leq \frac{(x/2)^\nu}{\Gamma(\nu+1)}.
   \label{eq:BesselHalfInteger}
 \end{equation}
-By Olver et al.\ \cite[(5.5.1), (5.4.6)]{DLMF}, the Gamma function satisfies a recursion for every $t \in \reals_{>0}$ and has the following value at $1/2$,
+By Olver et al.\ \cite[Eqs.~5.5.1 and~5.4.6]{DLMF}\citeok, the Gamma function satisfies a recursion for every~$t \in \reals_{>0}$ and has the following value at~$1/2$,
 \begin{equation}
   \Gamma(t+1) = t\,\Gamma(t),
   \qquad
   \Gamma\del{\tfrac12} = \sqrt{\pi}.
   \label{eq:GammaRecursion}
 \end{equation}
-Applying the recursion in \eqref{eq:GammaRecursion} $\ell+1$ times and then inserting the value at $1/2$ gives
+Applying the recursion in \eqref{eq:GammaRecursion}~$\ell+1$ times and then inserting the value at~$1/2$ gives
 \begin{equation}
   \Gamma\del{\ell+\tfrac{3}{2}}
   = \tfrac{2\ell+1}{2}\cdot\tfrac{2\ell-1}{2}\cdots\tfrac{1}{2}\,\Gamma\del{\tfrac12}
   = \frac{\sqrt{\pi}\,(2\ell+1)!!}{2^{\ell+1}}.
   \label{eq:GammaHalfInteger}
 \end{equation}
-Hence, by \eqref{eq:BesselHalfInteger} with $\nu = \ell + 1/2$,
+Hence, by \eqref{eq:BesselHalfInteger} with~$\nu = \ell + 1/2$,
 \begin{equation}
   \abs{j_\ell(x)}
   \leq \sqrt{\frac{\pi}{2x}}\,\frac{(x/2)^{\ell+1/2}}{\Gamma\del{\ell+\tfrac{3}{2}}}
@@ -42,8 +42,8 @@ Hence, by \eqref{eq:BesselHalfInteger} with $\nu = \ell + 1/2$,
 This is \eqref{eq:BesselBound}.
 
 \proofstep{Part (ii).}
-Let $\ell \in \mathbb{N}_0$ with $x^2 \leq 2\ell+3$.
-By Olver et al.\ \cite[(10.53.1)]{DLMF}, the power series of the spherical Bessel function is
+Let~$\ell \in \mathbb{N}_0$ with~$x^2 \leq 2\ell+3$.
+By Olver et al.\ \cite[Eq.~10.53.1]{DLMF}\citeok, the power series of the spherical Bessel function is
 \begin{equation}
   j_\ell(x) = x^\ell \sum_{n=0}^{\infty} \frac{\del{-\tfrac{1}{2}x^2}^n}{n!\,(2\ell+2n+1)!!}.
   \label{eq:BesselBoundsPowerSeries}
@@ -53,7 +53,7 @@ The double factorials satisfy
   (2\ell+3)!! = (2\ell+3)\,(2\ell+1)!!.
   \label{eq:DoubleFactorialStep}
 \end{equation}
-Writing out the terms of \eqref{eq:BesselBoundsPowerSeries} with $n = 0$ and $n = 1$ and using \eqref{eq:DoubleFactorialStep} gives
+Writing out the terms of \eqref{eq:BesselBoundsPowerSeries} with~$n = 0$ and~$n = 1$ and using \eqref{eq:DoubleFactorialStep} gives
 \begin{equation}
   j_\ell(x)
   = \frac{x^\ell}{(2\ell+1)!!} - \frac{x^2}{2}\,\frac{x^\ell}{(2\ell+3)!!} + \dots
@@ -61,14 +61,14 @@ Writing out the terms of \eqref{eq:BesselBoundsPowerSeries} with $n = 0$ and $n 
   \label{eq:BesselTwoTerms}
 \end{equation}
 The series in the brackets of \eqref{eq:BesselTwoTerms} is alternating, and its first term is positive.
-For $n \in \mathbb{N}_0$, the quotient of the absolute values of the terms with the indices $n+1$ and $n$ satisfies, by the hypothesis on $x$,
+For~$n \in \mathbb{N}_0$, the quotient of the absolute values of the terms with the indices~$n+1$ and~$n$ satisfies, by the hypothesis on~$x$,
 \begin{equation}
   \frac{x^2}{2(n+1)(2\ell+2n+3)}
   \leq \frac{x^2}{2(2\ell+3)}
   \leq \frac{1}{2}.
   \label{eq:BesselTermRatio}
 \end{equation}
-By \eqref{eq:BesselTermRatio}, the absolute values of the terms decrease to zero, and the absolute value of the second term is at most $1/2$.
+By \eqref{eq:BesselTermRatio}, the absolute values of the terms decrease to zero, and the absolute value of the second term is at most~$1/2$.
 For an alternating series whose terms decrease in absolute value to zero, the partial sums with an even number of terms form a nondecreasing sequence, because passing from one such partial sum to the next adds a positive term and a negative term whose absolute value is at most that of the positive term.
 These partial sums converge to the sum of the series, so the sum is at least the sum of the first two terms, and hence
 \begin{equation}
@@ -79,8 +79,8 @@ These partial sums converge to the sum of the series, so the sum is at least the
 This is \eqref{eq:BesselLower}.
 
 \proofstep{Part (iii).}
-Let $\ell \in \mathbb{N}$.
-By \eqref{eq:xf_derivative} with $f_\ell = j_\ell$, the triangle inequality, and \eqref{eq:BesselBound} for the degrees $\ell-1$ and $\ell$,
+Let~$\ell \in \mathbb{N}$.
+By \eqref{eq:xf_derivative} with~$f_\ell = j_\ell$, the triangle inequality, and \eqref{eq:BesselBound} for the degrees~$\ell-1$ and~$\ell$,
 \begin{align}
   \abs{(x j_\ell)'(x)}
   &\overset{\eqref{eq:xf_derivative}}{\leq} x\,\abs{j_{\ell-1}(x)} + \ell\,\abs{j_\ell(x)}
@@ -95,38 +95,38 @@ This is \eqref{eq:BesselDerivBound}.
 \proofsection{lem:HankelBounds}{Bounds for Spherical Hankel Functions}
 \begin{proof}
 The proof derives part (i) from a closed formula for the sum of the squares of the two spherical Bessel functions and part (ii) from part (i) and the recurrence \eqref{eq:xf_derivative} of \cref{lem:BesselRecurrence}.
-Let $x \in \reals_{>0}$, and for $\ell \in \mathbb{N}_0$ let $h_\ell^{(1)}$ and $h_\ell^{(2)}$ denote the spherical Hankel functions of degree $\ell$ (\cref{def:bessel_hankel}).
+Let~$x \in \reals_{>0}$, and for~$\ell \in \mathbb{N}_0$ let~$h_\ell^{(1)}$ and~$h_\ell^{(2)}$ denote the spherical Hankel functions of degree~$\ell$ (\cref{def:bessel_hankel}).
 
 \proofstep{Part (i).}
-Let $\ell \in \mathbb{N}_0$, and let $y_\ell$ denote the spherical Bessel function of the second kind of degree $\ell$ (\cref{def:bessel_hankel}).
-The numbers $j_\ell(x)$ and $y_\ell(x)$ are real, because the power series of $j_\ell$ and $y_\ell$ by Olver et al.\ \cite[(10.53.1), (10.53.2)]{DLMF} have real coefficients.
-Hence, by \eqref{eq:hankel}, the numbers $h_\ell^{(1)}(x)$ and $h_\ell^{(2)}(x)$ are complex conjugates of each other.
+Let~$\ell \in \mathbb{N}_0$, and let~$y_\ell$ denote the spherical Bessel function of the second kind of degree~$\ell$ (\cref{def:bessel_hankel}).
+The numbers~$j_\ell(x)$ and~$y_\ell(x)$ are real, because the power series of~$j_\ell$ and~$y_\ell$ by Olver et al.\ \cite[Eqs.~10.53.1 and~10.53.2]{DLMF}\citeok{} have real coefficients.
+Hence, by \eqref{eq:hankel}, the numbers~$h_\ell^{(1)}(x)$ and~$h_\ell^{(2)}(x)$ are complex conjugates of each other.
 Therefore they have the same absolute value, and
 \begin{equation}
   \abs{h_\ell^{(1)}(x)}^2 = j_\ell(x)^2 + y_\ell(x)^2.
   \label{eq:HankelBoundsModulus}
 \end{equation}
-By Olver et al.\ \cite[(10.49.17), (10.49.18)]{DLMF}, the right-hand side of \eqref{eq:HankelBoundsModulus} is a finite sum,
+By Olver et al.\ \cite[Eqs.~10.49.17 and~10.49.18]{DLMF}\citeok, the right-hand side of \eqref{eq:HankelBoundsModulus} is a finite sum,
 \begin{equation}
   j_\ell(x)^2 + y_\ell(x)^2 = \sum_{m=0}^{\ell} \frac{s_m(\ell+\tfrac{1}{2})}{x^{2m+2}},
   \qquad
   s_m(\ell+\tfrac{1}{2}) \define \frac{(2m)!\,(\ell+m)!}{2^{2m}\,(m!)^2\,(\ell-m)!}.
   \label{eq:HankelBoundsSumFormula}
 \end{equation}
-All terms of the sum in \eqref{eq:HankelBoundsSumFormula} are positive, and, since $(2\ell)!$ is the product of $2^\ell\,\ell!$ and $(2\ell-1)!!$, the term with $m = \ell$ is
+All terms of the sum in \eqref{eq:HankelBoundsSumFormula} are positive, and, since~$(2\ell)!$ is the product of~$2^\ell\,\ell!$ and~$(2\ell-1)!!$, the term with~$m = \ell$ is
 \begin{equation}
   \frac{s_\ell(\ell+\tfrac{1}{2})}{x^{2\ell+2}} = \frac{((2\ell-1)!!)^2}{x^{2\ell+2}}.
   \label{eq:HankelBoundsLastTerm}
 \end{equation}
-For the lower bound in \eqref{eq:HankelBound}, omitting all terms of the sum in \eqref{eq:HankelBoundsSumFormula} except the term with $m = \ell$ gives
+For the lower bound in \eqref{eq:HankelBound}, omitting all terms of the sum in \eqref{eq:HankelBoundsSumFormula} except the term with~$m = \ell$ gives
 \begin{equation}
   \abs{h_\ell^{(1)}(x)}^2
   \overset{\eqref{eq:HankelBoundsModulus},\,\eqref{eq:HankelBoundsSumFormula}}{\geq} \frac{s_\ell(\ell+\tfrac{1}{2})}{x^{2\ell+2}}
   \overset{\eqref{eq:HankelBoundsLastTerm}}{=} \frac{((2\ell-1)!!)^2}{x^{2\ell+2}}.
   \label{eq:HankelLowerSquared}
 \end{equation}
-For the upper bound in \eqref{eq:HankelBound}, let $m \in \mathbb{N}_0$ with $m \leq \ell$.
-By the definition of $s_m(\ell+\tfrac{1}{2})$ in \eqref{eq:HankelBoundsSumFormula}, the quotient of the term with index $m$ and the term with index $\ell$ is
+For the upper bound in \eqref{eq:HankelBound}, let~$m \in \mathbb{N}_0$ with~$m \leq \ell$.
+By the definition of~$s_m(\ell+\tfrac{1}{2})$ in \eqref{eq:HankelBoundsSumFormula}, the quotient of the term with index~$m$ and the term with index~$\ell$ is
 \begin{equation}
   \frac{s_m(\ell+\tfrac{1}{2})\,/\,x^{2m+2}}{s_\ell(\ell+\tfrac{1}{2})\,/\,x^{2\ell+2}}
   = \frac{(2m)!}{(2\ell)!}
@@ -135,9 +135,9 @@ By the definition of $s_m(\ell+\tfrac{1}{2})$ in \eqref{eq:HankelBoundsSumFormul
   \cdot \frac{(4x^2)^{\ell-m}}{(\ell-m)!}.
   \label{eq:HankelBoundsTermQuotient}
 \end{equation}
-For $m = \ell$, the first three factors on the right-hand side of \eqref{eq:HankelBoundsTermQuotient} are equal to $1$.
-For $m < \ell$, the denominators of the first two factors each contain, after cancellation, at least $\ell-m$ factors that are at least $\ell$, and all their remaining factors are at least $1$.
-The numerator of $\ell!/m!$ contains, after cancellation, $\ell-m$ factors that are at most $\ell$.
+For~$m = \ell$, the first three factors on the right-hand side of \eqref{eq:HankelBoundsTermQuotient} are equal to~$1$.
+For~$m < \ell$, the denominators of the first two factors each contain, after cancellation, at least~$\ell-m$ factors that are at least~$\ell$, and all their remaining factors are at least~$1$.
+The numerator of~$\ell!/m!$ contains, after cancellation,~$\ell-m$ factors that are at most~$\ell$.
 Hence
 \begin{equation}
   \frac{(2m)!}{(2\ell)!} \leq \frac{1}{\ell^{\ell-m}},
@@ -147,12 +147,12 @@ Hence
   \frac{\ell!}{m!} \leq \ell^{\ell-m}.
   \label{eq:HankelFactorBounds}
 \end{equation}
-By \eqref{eq:HankelFactorBounds}, the product of the first three factors on the right-hand side of \eqref{eq:HankelBoundsTermQuotient} is at most $1$, so the quotient in \eqref{eq:HankelBoundsTermQuotient} is at most
+By \eqref{eq:HankelFactorBounds}, the product of the first three factors on the right-hand side of \eqref{eq:HankelBoundsTermQuotient} is at most~$1$, so the quotient in \eqref{eq:HankelBoundsTermQuotient} is at most
 \begin{equation}
   \frac{(4x^2)^{\ell-m}}{(\ell-m)!}.
   \label{eq:HankelQuotientBound}
 \end{equation}
-Summing over $m$ and comparing with the exponential series of $4x^2$, whose terms are positive, gives
+Summing over~$m$ and comparing with the exponential series of~$4x^2$, whose terms are positive, gives
 \begin{align}
   \abs{h_\ell^{(1)}(x)}^2
   &\overset{\eqref{eq:HankelBoundsModulus},\,\eqref{eq:HankelBoundsSumFormula}}{=} \sum_{m=0}^{\ell} \frac{s_m(\ell+\tfrac{1}{2})}{x^{2m+2}}
@@ -165,8 +165,8 @@ Summing over $m$ and comparing with the exponential series of $4x^2$, whose term
 Since both Hankel functions have the same absolute value, taking square roots in \eqref{eq:HankelLowerSquared} and \eqref{eq:HankelUpperSquared} gives \eqref{eq:HankelBound}.
 
 \proofstep{Part (ii).}
-Let $\ell \in \mathbb{N}$.
-By \eqref{eq:xf_derivative} with $f_\ell = h_\ell^{(1)}$ and the triangle inequality,
+Let~$\ell \in \mathbb{N}$.
+By \eqref{eq:xf_derivative} with~$f_\ell = h_\ell^{(1)}$ and the triangle inequality,
 \begin{equation}
   \abs{(x h_\ell^{(1)})'(x)}
   \overset{\eqref{eq:xf_derivative}}{=} \abs{x h_{\ell-1}^{(1)}(x) - \ell h_\ell^{(1)}(x)}
@@ -179,20 +179,20 @@ The double factorials satisfy
   (2\ell-1)!! = (2\ell-1)\,(2\ell-3)!!.
   \label{eq:DoubleFactorialStepDown}
 \end{equation}
-For the first term, \eqref{eq:HankelBound} for the degree $\ell-1$ gives
+For the first term, \eqref{eq:HankelBound} for the degree~$\ell-1$ gives
 \begin{equation}
   x \abs{h_{\ell-1}^{(1)}(x)}
   \overset{\eqref{eq:HankelBound}}{\leq} x\, e^{2x^2}\,\frac{(2\ell-3)!!}{x^{\ell}}
   \overset{\eqref{eq:DoubleFactorialStepDown}}{=} \frac{x^2}{2\ell-1}\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
   \label{eq:HankelDerivFirstTerm}
 \end{equation}
-For the second term, \eqref{eq:HankelBound} for the degree $\ell$ gives
+For the second term, \eqref{eq:HankelBound} for the degree~$\ell$ gives
 \begin{equation}
   \ell \abs{h_\ell^{(1)}(x)}
   \overset{\eqref{eq:HankelBound}}{\leq} \ell\, e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}.
   \label{eq:HankelDerivSecondTerm}
 \end{equation}
-Inserting \eqref{eq:HankelDerivFirstTerm} and \eqref{eq:HankelDerivSecondTerm} into \eqref{eq:HankelDerivTriangle} and using that $2\ell-1$ is at least $1$ gives
+Inserting \eqref{eq:HankelDerivFirstTerm} and \eqref{eq:HankelDerivSecondTerm} into \eqref{eq:HankelDerivTriangle} and using that~$2\ell-1$ is at least~$1$ gives
 \begin{equation}
   \abs{(x h_\ell^{(1)})'(x)}
   \leq \del{\frac{x^2}{2\ell-1} + \ell} e^{2x^2}\,\frac{(2\ell-1)!!}{x^{\ell+1}}
@@ -203,11 +203,11 @@ This is \eqref{eq:HankelDerivBound}.
 
 \proofsection{prop:FFSingularValueBounds}{Bounds for the Far-Field Singular Values}
 \begin{proof}
-The proof inserts the bounds of \cref{lem:BesselBounds} into the norms of the regular multipoles $\vect{M}\regular_{\ell m}$ and $\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms}.
-Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let $\ell \in \mathbb{N}$.
+The proof inserts the bounds of \cref{lem:BesselBounds} into the norms of the regular multipoles~$\vect{M}\regular_{\ell m}$ and~$\vect{N}\regular_{\ell m}$ (\cref{def:multipoles}) given in \cref{lem:MultipoleNorms}.
+Let~$a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let~$k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, and let~$\ell \in \mathbb{N}$.
 
 \proofstep{Part (i), Magnetic Multipoles.}
-By \eqref{eq:norm_M_reg} and \eqref{eq:BesselBound} with the argument $kr$,
+By \eqref{eq:norm_M_reg} and \eqref{eq:BesselBound} with the argument~$kr$,
 \begin{equation}
   \norm{\vect{M}\regular_\ell}_{\currents}^2
   \overset{\eqref{eq:norm_M_reg}}{=} \int_0^a j_\ell(kr)^2\, r^2 \dif r
@@ -223,7 +223,7 @@ By \eqref{eq:norm_N_reg},
   = \frac{1}{k^2} \int_0^a \sbr{ \del{\frac{\mathrm{d}}{\mathrm{d}r}\sbr{r j_\ell(kr)}}^2 + \ell(\ell+1)\, j_\ell(kr)^2 } \dif r.
   \label{eq:NregNormRecalled}
 \end{equation}
-Let $r \in \reals$ with $0 < r \leq a$, and let $x \define kr$.
+Let~$r \in \reals$ with~$0 < r \leq a$, and let~$x \define kr$.
 By the product rule and the chain rule, the radial derivative in \eqref{eq:NregNormRecalled} satisfies
 \begin{equation}
   \frac{\mathrm{d}}{\mathrm{d}r}\sbr{r j_\ell(kr)}
@@ -263,7 +263,7 @@ By \eqref{eq:NregFirstTerm} and \eqref{eq:NregSecondTerm}, the sum in the bracke
   = \frac{5}{2}\,\frac{(kr)^{2\ell}}{((2\ell-1)!!)^2}.
   \label{eq:NregIntegrandBound}
 \end{equation}
-Inserting \eqref{eq:NregIntegrandBound} into \eqref{eq:NregNormRecalled} and integrating over $r$ gives
+Inserting \eqref{eq:NregIntegrandBound} into \eqref{eq:NregNormRecalled} and integrating over~$r$ gives
 \begin{align}
   \norm{\vect{N}\regular_\ell}_{\currents}^2
   &\overset{\eqref{eq:NregNormRecalled},\,\eqref{eq:NregIntegrandBound}}{\leq} \frac{5}{2k^2} \int_0^a \frac{(kr)^{2\ell}}{((2\ell-1)!!)^2} \dif r
@@ -273,13 +273,13 @@ Inserting \eqref{eq:NregIntegrandBound} into \eqref{eq:NregNormRecalled} and int
 This is \eqref{eq:NregNormBound}.
 
 \proofstep{Part (ii).}
-Assume that $(ka)^2 \leq 2\ell+3$.
-Then every $r \in \reals$ with $0 < r \leq a$ satisfies
+Assume that~$(ka)^2 \leq 2\ell+3$.
+Then every~$r \in \reals$ with~$0 < r \leq a$ satisfies
 \begin{equation}
   (kr)^2 \leq (ka)^2 \leq 2\ell+3.
   \label{eq:BesselLowerApplicable}
 \end{equation}
-By \eqref{eq:BesselLowerApplicable}, the bound \eqref{eq:BesselLower} applies to the argument $kr$, and squaring it gives
+By \eqref{eq:BesselLowerApplicable}, the bound \eqref{eq:BesselLower} applies to the argument~$kr$, and squaring it gives
 \begin{equation}
   j_\ell(kr)^2 \geq \frac{1}{4}\,\frac{(kr)^{2\ell}}{((2\ell+1)!!)^2}.
   \label{eq:BesselLowerSquared}
@@ -306,10 +306,10 @@ Taking square roots in \eqref{eq:MregNormBound} and \eqref{eq:NregNormBound} and
 
 \proofsection{cor:FFSingularValuesGeometric}{Geometric Decay of the Far-Field Singular Values}
 \begin{proof}
-The proof starts from the bounds \eqref{eq:FFSVBound} of \cref{prop:FFSingularValueBounds}, replaces the double factorials by the factorial $\ell!$, and bounds the quotient of $(ka)^\ell$ and $\ell!$ by the exponential series.
-Let $a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let $k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, let $q \in \reals$ with $0 < q < 1$, and let $\ell \in \mathbb{N}$.
-Both $(2\ell-1)!!$ and $\ell!$ are products of $\ell$ factors.
-For every $j \in \set{1, \dots, \ell}$, the $j$-th factor $2j-1$ of $(2\ell-1)!!$ is at least the $j$-th factor $j$ of $\ell!$,
+The proof starts from the bounds \eqref{eq:FFSVBound} of \cref{prop:FFSingularValueBounds}, replaces the double factorials by the factorial~$\ell!$, and bounds the quotient of~$(ka)^\ell$ and~$\ell!$ by the exponential series.
+Let~$a \in \reals_{>0}$ be the radius of \cref{def:geometry}, let~$k, Z \in \reals_{>0}$ be the wavenumber and the wave impedance of \cref{def:wavenumber}, let~$q \in \reals$ with~$0 < q < 1$, and let~$\ell \in \mathbb{N}$.
+Both~$(2\ell-1)!!$ and~$\ell!$ are products of~$\ell$ factors.
+For every~$j \in \set{1, \dots, \ell}$, the~$j$-th factor~$2j-1$ of~$(2\ell-1)!!$ is at least the~$j$-th factor~$j$ of~$\ell!$,
 \begin{equation}
   \begin{array}{rccccccc}
     (2\ell-1)!! = & 1 & \cdot & 3 & \cdot & 5 & \cdots & (2\ell-1) \\
@@ -322,12 +322,12 @@ For example,
 \begin{equation}
   5!! = 1 \cdot 3 \cdot 5 = 15 \geq 6 = 1 \cdot 2 \cdot 3 = 3!.
 \end{equation}
-The double factorial $(2\ell+1)!!$ is the product of $(2\ell-1)!!$ and the factor $2\ell+1$, which is at least $1$, so
+The double factorial~$(2\ell+1)!!$ is the product of~$(2\ell-1)!!$ and the factor~$2\ell+1$, which is at least~$1$, so
 \begin{equation}
   (2\ell+1)!! \geq (2\ell-1)!! \overset{\eqref{eq:DoubleFactorialFactors}}{\geq} \ell!.
   \label{eq:DoubleFactorialLower}
 \end{equation}
-All terms of the exponential series of $ka/q$ are positive, so
+All terms of the exponential series of~$ka/q$ are positive, so
 \begin{equation}
   \frac{(ka)^\ell}{\ell!}
   = q^\ell\, \frac{(ka/q)^\ell}{\ell!}
@@ -335,7 +335,7 @@ All terms of the exponential series of $ka/q$ are positive, so
   = q^\ell\, e^{ka/q}.
   \label{eq:ExponentialSeriesBound}
 \end{equation}
-In each of the following two chains, the last step uses $\ell \geq 1$ in the remaining square root.
+In each of the following two chains, the last step uses~$\ell \geq 1$ in the remaining square root.
 For the TE singular value,
 \begin{align}
   \sigma\TE_\ell
@@ -364,5 +364,5 @@ By \eqref{eq:FFSVGeometricTE} and \eqref{eq:FFSVGeometricTM}, the bounds \eqref{
 \begin{equation}
   C_q \define \max\set*{\frac{k\sqrt{Z}\, a^{3/2}}{\sqrt{5}},\ \sqrt{\frac{5Za}{6}}}\, e^{ka/q}.
 \end{equation}
-The constant $C_q$ does not depend on $\ell$, so \eqref{eq:FFSVGeometric} implies \eqref{eq:FFSVGeometricO}.
+The constant~$C_q$ does not depend on~$\ell$, so \eqref{eq:FFSVGeometric} implies \eqref{eq:FFSVGeometricO}.
 \end{proof}

@@ -33,27 +33,28 @@
     axis line style={draw=black, line width=\tdvalue{fine width}},
     tick style={draw=black, line width=\tdvalue{fine width}},
   }}
-  \begin{axis}[sa1 diagonal axis, title={$\ell = 1$},
-    legend pos=north east, legend columns=2, legend cell align=left,
-    legend style={draw=black, line width=\tdvalue{fine width}, fill=white, font=\small},
-  ]
-    \addlegendimage{black, line width=\tdvalue{narrow width}}
-    \addlegendentry{$m = 0$}
-    \addlegendimage{black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt}
-    \addlegendentry{$\abs{m} = 1$}
-    \addlegendimage{black, line width=\tdvalue{narrow width}, dash pattern=on 1pt off 1.6pt}
-    \addlegendentry{$\abs{m} = 2$}
-    \addlegendimage{black, line width=\tdvalue{wide width}}
-    \addlegendentry{sum}
+  \pgfplotsset{sa1 diagonal legend/.style={
+    legend style={at={(0.5,-0.32)}, anchor=north, draw=black,
+      line width=\tdvalue{fine width}, fill=white, font=\small},
+    legend columns=2, legend cell align=left,
+  }}
+  \begin{axis}[sa1 diagonal axis, sa1 diagonal legend, title={$\ell = 1$}]
     \addplot[black, line width=\tdvalue{narrow width}] {3/(8*pi)*sin(x)^2};
+    \addlegendentry{$\abs{\vPsi_{1,0}}^2$}
     \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt] {3/(16*pi)*(1+cos(x)^2)};
+    \addlegendentry{$\abs{\vPsi_{1,\pm1}}^2$}
     \addplot[black, line width=\tdvalue{wide width}] {3/(4*pi)};
+    \addlegendentry{$\sum_{m}\abs{\vPsi_{1m}}^2$}
   \end{axis}
-  \begin{axis}[sa1 diagonal axis, title={$\ell = 2$}, at={(6.6cm,0)}]
+  \begin{axis}[sa1 diagonal axis, sa1 diagonal legend, title={$\ell = 2$}, at={(6.6cm,0)}]
     \addplot[black, line width=\tdvalue{narrow width}] {15/(8*pi)*cos(x)^2*sin(x)^2};
+    \addlegendentry{$\abs{\vPsi_{2,0}}^2$}
     \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 4pt off 1.6pt] {5/(16*pi)*(cos(2*x)^2+cos(x)^2)};
+    \addlegendentry{$\abs{\vPsi_{2,\pm1}}^2$}
     \addplot[black, line width=\tdvalue{narrow width}, dash pattern=on 1pt off 1.6pt] {5/(16*pi)*sin(x)^2*(1+cos(x)^2)};
+    \addlegendentry{$\abs{\vPsi_{2,\pm2}}^2$}
     \addplot[black, line width=\tdvalue{wide width}] {5/(4*pi)};
+    \addlegendentry{$\sum_{m}\abs{\vPsi_{2m}}^2$}
   \end{axis}
 }}
 \begin{tikzpicture}

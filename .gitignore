@@ -1,6 +1,5 @@
-# Build output (latexmk writes everything here), except the compiled thesis
-/build/*
-!/build/thesis.pdf
+# Build output (latexmk writes everything here); the final PDF is in the root folder
+/build/
 
 # LaTeX artifacts, in case something gets compiled outside of latexmk
 *.aux
@@ -29,3 +28,11 @@
 
 # OS / editor
 .DS_Store
+__pycache__/
+
+# Local tools
+/.claude/
+
+# Signed versions (printed hand-in only; the digital version has no signature)
+/Bachelor_Thesis_Rares_Sahleanu_signed.pdf
+/frontmatter/declaration_of_originality_signed.pdf
